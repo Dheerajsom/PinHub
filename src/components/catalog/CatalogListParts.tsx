@@ -9,25 +9,67 @@ import {
 import { VendorLogo } from "@/components/VendorLogo";
 import { InterfaceChip } from "@/components/InterfaceChip";
 
-type ActiveFilterChipProps = {
+export type ActiveFilter = {
+  key: string;
   label: string;
   onClear: () => void;
 };
 
-export function ActiveFilterChip({ label, onClear }: ActiveFilterChipProps) {
+type ActiveFiltersProps = {
+  filters: readonly ActiveFilter[];
+  onReset: () => void;
+};
+
+/**
+ * Every filter in effect, as the footer of the Platform panel. A removed chip
+ * takes its focus with it, so focus moves to a neighbouring chip first, or to
+ * the panel's own first option once none are left.
+ */
+export function ActiveFilters({ filters, onReset }: ActiveFiltersProps) {
+  if (filters.length === 0) return null;
+
+  const focusPanel = (control: HTMLElement) =>
+    control.closest("section")?.querySelector("button")?.focus({ preventScroll: true });
+
   return (
-    <button
-      type="button"
-      onClick={onClear}
-      aria-label={`Remove ${label} filter`}
-      className="group flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-cyan-300/50 bg-cyan-300/10 py-1 pl-2.5 pr-2 text-xs font-medium text-cyan-50 transition hover:border-cyan-300/80 hover:bg-cyan-300/15"
+    <div
+      role="group"
+      aria-label="Active filters"
+      className="mt-2 flex flex-wrap items-center gap-x-1.5 border-t border-white/10 pt-1"
     >
-      {label}
-      <X
-        className="size-3 text-cyan-200/70 transition group-hover:text-white"
-        aria-hidden="true"
-      />
-    </button>
+      {filters.map(({ key, label, onClear }, index) => (
+        // The pill is small; the button around it keeps the 44 px target.
+        <button
+          key={key}
+          type="button"
+          data-active-filter=""
+          onClick={(event) => {
+            const chips = event.currentTarget.parentElement?.querySelectorAll<HTMLElement>("[data-active-filter]");
+            const neighbour = chips?.[index + 1] ?? chips?.[index - 1];
+            if (neighbour) neighbour.focus({ preventScroll: true });
+            else focusPanel(event.currentTarget);
+            onClear();
+          }}
+          aria-label={`Remove ${label} filter`}
+          className="group flex min-h-11 min-w-11 max-w-full items-center rounded-lg"
+        >
+          <span className="flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-md border border-cyan-300/50 bg-cyan-300/10 py-1 pl-2 pr-1.5 text-left text-xs font-medium text-cyan-50">
+            <span className="min-w-0 break-words">{label}</span>
+            <X className="size-3 shrink-0 text-cyan-100 opacity-70 transition group-hover:opacity-100" aria-hidden="true" />
+          </span>
+        </button>
+      ))}
+      <button
+        type="button"
+        onClick={(event) => {
+          focusPanel(event.currentTarget);
+          onReset();
+        }}
+        className="ml-auto min-h-11 min-w-11 rounded-lg px-1 text-xs text-zinc-400 underline-offset-4 transition hover:text-white hover:underline"
+      >
+        Reset
+      </button>
+    </div>
   );
 }
 
@@ -42,6 +84,7 @@ type FilterPanelProps = {
    * (interface names, logic levels) into a wrapping grid of mono tokens.
    */
   layout?: "list" | "tokens";
+  footer?: ReactNode;
   onChange: (value: string) => void;
 };
 
@@ -52,6 +95,7 @@ export function FilterPanel({
   active,
   counts,
   layout = "list",
+  footer,
   onChange,
 }: FilterPanelProps) {
   return (
@@ -124,6 +168,7 @@ export function FilterPanel({
           })}
         </div>
       )}
+      {footer}
     </section>
   );
 }

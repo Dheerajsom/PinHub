@@ -29,7 +29,7 @@ encodes a real electrical or provenance fact.
 ┌ Header ──────────────────────────────────────────────────────┐
 │ Logo · tagline           Boards/Interfaces/Sources · GitHub  │
 ├ Sticky command bar ──────────────────────────────────────────┤
-│ [ / Search ]  Filters · result count · Favorites · chips     │
+│ [ / Search ]  Filters · result count · Favorites             │
 ├──────────────┬───────────────────────┬───────────────────────┤
 │ Filter rail  │ Board catalog (list)  │ Board detail panel    │
 │ · Category   │ · dense result rows   │ · identity + specs    │
@@ -44,8 +44,8 @@ encodes a real electrical or provenance fact.
 - **Header** — identity strip only: logo, one-line purpose statement, live
   catalog metrics (boards, interfaces, source links), GitHub. Never grows.
 - **Command bar** — sticky. Search input (`/` shortcut), mobile Filters
-  toggle with active-count badge, live result count, Favorites toggle,
-  removable active-filter chips, Reset.
+  toggle with active-count badge, live result count, Favorites toggle.
+  Always one layer: active filters never add a row here.
 - **Filter rail** (left, 15rem) — every facet with per-option counts; see
   §7 for the menu and token controls. Curation note explains why
   some boards lack in-app maps.
@@ -291,7 +291,9 @@ else is a note on the specific pin).
   Interface, Logic level, Power input, Form factor, Wireless, Documentation,
   and Has-pin-map. Every option shows how many catalog boards it holds
   (counted with the filter predicate itself). Active filters render as
-  removable chips in the command bar plus a Reset link.
+  removable chips, plus a Reset link, at the foot of the Platform panel
+  (`ActiveFilters`): small pills inside 44 px buttons, below the options so
+  choosing a platform never moves the options under the pointer.
   - Long facets (Manufacturer, Processor family) use `FacetMenu`
     (`src/components/catalog/FacetMenu.tsx`): a themed list that opens in
     place inside its panel (the rail scrolls, so a floating popup would be
@@ -354,7 +356,7 @@ Pinout data can destroy hardware; provenance is a first-class UI concern.
   the command bar. Max content width 1560px.
 - **Tablet / narrow (<1024px)**: single column. Filters collapse behind the
   command-bar toggle (badge shows active count, choosing a filter closes
-  the sheet); detail stacks below results; selecting a board smooth-scrolls
+  the sheet; opening it from partway down the list scrolls to it); detail stacks below results; selecting a board smooth-scrolls
   to it; "Back to results" returns.
 - **Mobile**: command bar controls scroll horizontally in one row (no tall
   stacks), safe-area insets respected, hit targets ≥44px. Pin maps stay

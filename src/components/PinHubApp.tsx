@@ -35,7 +35,7 @@ import { createBoardDetailLoader } from "@/lib/board-detail-loader";
 import { useFavorites } from "@/lib/favorites";
 import { CircuitBackground } from "@/components/CircuitBackground";
 import { VendorLogo } from "@/components/VendorLogo";
-import { ActiveFilterChip, BoardResult, FilterPanel } from "@/components/catalog/CatalogListParts";
+import { ActiveFilters, type ActiveFilter, BoardResult, FilterPanel } from "@/components/catalog/CatalogListParts";
 import { FacetMenu } from "@/components/catalog/FacetMenu";
 import { BoardDetailPanel, type DetailState } from "@/components/BoardDetailPanel";
 import { SectionNav } from "@/components/SectionNav";
@@ -399,12 +399,16 @@ export function PinHubApp({
     setMobileDetailOpen(false);
   }
 
+  function applyFilters(update: (current: CatalogState) => Partial<CatalogState>) {
+    setCatalogState((current) => ({ ...current, ...update(current), page: 1 }));
+    resetResultView();
+  }
+
   function updateFilters(
     update: (current: CatalogState) => Partial<CatalogState>,
     { closeFilters = false } = {},
   ) {
-    setCatalogState((current) => ({ ...current, ...update(current), page: 1 }));
-    resetResultView();
+    applyFilters(update);
     if (closeFilters && mobileFiltersOpen) {
       setMobileFiltersOpen(false);
       // The panel (and the control just used) disappears below xl; hand focus
@@ -424,6 +428,61 @@ export function PinHubApp({
   function resetFilters() {
     setCatalogState(defaultCatalogState);
     resetResultView();
+  }
+
+  // Every filter in effect, whichever panel (or shared URL) set it.
+  const activeFilters: ActiveFilter[] = chipOrder.flatMap((key) =>
+    catalogState[key].map((value) => ({
+      key: `${key}-${value}`,
+      label: `${chipPrefixes[key]}${value}`,
+      onClear: () =>
+        applyFilters((current) => ({
+          [key]: current[key].filter((item) => item !== value),
+        })),
+    })),
+  );
+  if (catalogState.wirelessCapability !== "any") {
+    activeFilters.push({
+      key: "wireless-capability",
+      label: wirelessOptions[catalogState.wirelessCapability],
+      onClear: () => applyFilters(() => ({ wirelessCapability: "any" })),
+    });
+  }
+  if (catalogState.officialDocumentation !== "any") {
+    activeFilters.push({
+      key: "official-documentation",
+      label: catalogState.officialDocumentation === "has" ? "Official docs" : "No official docs",
+      onClear: () => applyFilters(() => ({ officialDocumentation: "any" })),
+    });
+  }
+  if (catalogState.pinoutOnly) {
+    activeFilters.push({
+      key: "pinout-only",
+      label: "In-app pin map",
+      onClear: () => applyFilters(() => ({ pinoutOnly: false })),
+    });
+  }
+  if (catalogState.favoritesOnly) {
+    activeFilters.push({
+      key: "favorites-only",
+      label: "Favorites",
+      onClear: () => applyFilters(() => ({ favoritesOnly: false })),
+    });
+  }
+
+  function toggleMobileFilters() {
+    setMobileFiltersOpen(!mobileFiltersOpen);
+    if (mobileFiltersOpen) return;
+    // The panel opens above the results while the toggle is sticky, so from
+    // partway down the list it would open off screen, active filters and all.
+    window.requestAnimationFrame(() => {
+      const panel = document.getElementById("mobile-filters");
+      const bar = commandBarRef.current;
+      if (!panel || !bar) return;
+      if (panel.getBoundingClientRect().top < bar.getBoundingClientRect().bottom) {
+        panel.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+      }
+    });
   }
 
   function changeQuery(nextQuery: string) {
@@ -617,7 +676,7 @@ export function PinHubApp({
           <button
             ref={filtersToggleRef}
             type="button"
-            onClick={() => setMobileFiltersOpen((value) => !value)}
+            onClick={toggleMobileFilters}
             aria-expanded={mobileFiltersOpen}
             aria-controls="mobile-filters"
             className={clsx(
@@ -680,69 +739,19 @@ export function PinHubApp({
             className="shrink-0"
           />
         </div>
-        {activeFilterCount > 0 ? (
-          <div className="border-t border-white/5">
-            <div className="mx-auto flex max-w-[1560px] flex-wrap items-center gap-1.5 px-4 py-2 sm:px-6 lg:px-8">
-              {chipOrder.flatMap((key) =>
-                catalogState[key].map((value) => (
-                  <ActiveFilterChip
-                    key={`${key}-${value}`}
-                    label={`${chipPrefixes[key]}${value}`}
-                    onClear={() =>
-                      updateFilters((current) => ({
-                        [key]: current[key].filter((item) => item !== value),
-                      }))
-                    }
-                  />
-                )),
-              )}
-              {catalogState.wirelessCapability !== "any" ? (
-                <ActiveFilterChip
-                  label={wirelessOptions[catalogState.wirelessCapability]}
-                  onClear={() => updateFilters(() => ({ wirelessCapability: "any" }))}
-                />
-              ) : null}
-              {catalogState.officialDocumentation !== "any" ? (
-                <ActiveFilterChip
-                  label={catalogState.officialDocumentation === "has" ? "Official docs" : "No official docs"}
-                  onClear={() => updateFilters(() => ({ officialDocumentation: "any" }))}
-                />
-              ) : null}
-              {catalogState.pinoutOnly ? (
-                <ActiveFilterChip
-                  label="In-app pin map"
-                  onClear={() => updateFilters(() => ({ pinoutOnly: false }))}
-                />
-              ) : null}
-              {catalogState.favoritesOnly ? (
-                <ActiveFilterChip
-                  label="Favorites"
-                  onClear={() => updateFilters(() => ({ favoritesOnly: false }))}
-                />
-              ) : null}
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="min-h-11 min-w-11 shrink-0 rounded-md px-2 text-xs text-zinc-400 underline-offset-4 transition hover:text-white hover:underline"
-              >
-                Reset
-              </button>
-            </div>
-          </div>
-        ) : null}
       </div>
 
       <div ref={workspaceRef} id="catalog-workspace" className="mx-auto grid max-w-[1560px] grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:px-8 xl:grid-cols-[15rem_minmax(0,1fr)_clamp(21rem,30vw,32rem)]">
         <aside
           id="mobile-filters"
           className={clsx(
-            "space-y-4 xl:sticky xl:top-[5.25rem] xl:max-h-[calc(100vh-6.25rem)] xl:self-start xl:overflow-y-auto xl:pb-2",
+            "scroll-mt-[var(--catalog-clearance,20rem)] space-y-4 xl:sticky xl:top-[5.25rem] xl:max-h-[calc(100vh-6.25rem)] xl:self-start xl:overflow-y-auto xl:pb-2",
             // Collapsed until the full desktop workspace fits; the sidebar is
             // always visible from xl up.
             mobileFiltersOpen ? "block" : "hidden xl:block",
           )}
         >
-          <FilterPanel title="Platform" icon={facetIcon(Cpu)} items={facetItems.platform} active={catalogState.platform[0] ?? all} counts={facetCounts.platform} onChange={(value) => selectFacet("platform", value)} />
+          <FilterPanel title="Platform" icon={facetIcon(Cpu)} items={facetItems.platform} active={catalogState.platform[0] ?? all} counts={facetCounts.platform} onChange={(value) => selectFacet("platform", value)} footer={<ActiveFilters filters={activeFilters} onReset={resetFilters} />} />
           <details className="surface-panel rounded-xl p-3" open={categoryOpen} onToggle={(event) => setCategoryOpen(event.currentTarget.open)}>
             <summary className="min-h-11 cursor-pointer text-sm font-semibold text-white">Catalog category</summary>
             <p className="mb-2 text-xs leading-5 text-zinc-400">A narrower catalog grouping. Platform above groups boards by hardware type.</p>
