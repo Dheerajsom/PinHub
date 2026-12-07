@@ -11,7 +11,7 @@
     "amount": 13000,
     "currency": "USD",
     "stock": "out-of-stock",
-    "checkedAt": "2026-09-07T12:03:13.976Z"
+    "checkedAt": "2026-12-07T20:53:28.723Z"
   },
   {
     "id": "arduino-abx00087",
@@ -22,10 +22,10 @@
     "retailer": "Arduino",
     "sellerType": "Manufacturer",
     "url": "https://store-usa.arduino.cc/products/uno-r4-wifi?variant=42871580917967",
-    "amount": 2200,
+    "amount": 2750,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-09-07T12:03:14.261Z"
+    "checkedAt": "2026-12-07T20:53:28.963Z"
   },
   {
     "id": "adafruit-6087",
@@ -38,8 +38,8 @@
     "url": "https://www.adafruit.com/product/6087",
     "amount": 700,
     "currency": "USD",
-    "stock": "in-stock",
-    "checkedAt": "2026-09-07T12:03:14.673Z"
+    "stock": "out-of-stock",
+    "checkedAt": "2026-12-07T20:53:29.165Z"
   },
   {
     "id": "adafruit-5336",
@@ -52,8 +52,8 @@
     "url": "https://www.adafruit.com/product/5336",
     "amount": 1995,
     "currency": "USD",
-    "stock": "in-stock",
-    "checkedAt": "2026-09-07T12:03:14.913Z"
+    "stock": "out-of-stock",
+    "checkedAt": "2026-12-07T20:53:29.327Z"
   },
   {
     "id": "arduino-abx00092",
@@ -67,7 +67,7 @@
     "amount": 1830,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-09-07T12:03:15.118Z"
+    "checkedAt": "2026-12-07T20:53:29.658Z"
   },
   {
     "id": "adafruit-6006",
@@ -80,8 +80,8 @@
     "url": "https://www.adafruit.com/product/6006",
     "amount": 625,
     "currency": "USD",
-    "stock": "in-stock",
-    "checkedAt": "2026-09-07T12:03:15.541Z"
+    "stock": "out-of-stock",
+    "checkedAt": "2026-12-07T20:53:29.827Z"
   },
   {
     "id": "adafruit-4884",
@@ -95,7 +95,7 @@
     "amount": 1195,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-09-07T12:03:15.776Z"
+    "checkedAt": "2026-12-07T20:53:29.994Z"
   },
   {
     "id": "arduino-abx00080",
@@ -109,7 +109,7 @@
     "amount": 2000,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-09-07T12:03:16.048Z"
+    "checkedAt": "2026-12-07T20:53:30.344Z"
   },
   {
     "id": "adafruit-5291",
@@ -123,7 +123,7 @@
     "amount": 1905,
     "currency": "USD",
     "stock": "out-of-stock",
-    "checkedAt": "2026-09-07T12:03:16.241Z"
+    "checkedAt": "2026-12-07T20:53:30.542Z"
   },
   {
     "id": "adafruit-5526",
@@ -136,8 +136,8 @@
     "url": "https://www.adafruit.com/product/5526",
     "amount": 600,
     "currency": "USD",
-    "stock": "in-stock",
-    "checkedAt": "2026-09-07T12:03:16.429Z"
+    "stock": "out-of-stock",
+    "checkedAt": "2026-12-07T20:53:30.924Z"
   },
   {
     "id": "adafruit-4864",
@@ -151,7 +151,7 @@
     "amount": 400,
     "currency": "USD",
     "stock": "out-of-stock",
-    "checkedAt": "2026-09-07T12:03:16.623Z"
+    "checkedAt": "2026-12-07T20:53:31.100Z"
   },
   {
     "id": "adafruit-4296",
@@ -165,7 +165,7 @@
     "amount": 12000,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:25.469Z"
+    "checkedAt": "2026-12-07T20:53:31.278Z"
   },
   {
     "id": "adafruit-3775",
@@ -179,7 +179,7 @@
     "amount": 5400,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:25.623Z"
+    "checkedAt": "2026-12-07T20:53:31.433Z"
   },
   {
     "id": "adafruit-3400",
@@ -193,7 +193,7 @@
     "amount": 1500,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:25.766Z"
+    "checkedAt": "2026-12-07T20:53:31.577Z"
   },
   {
     "id": "adafruit-4795",
@@ -207,7 +207,7 @@
     "amount": 6000,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:25.905Z"
+    "checkedAt": "2026-12-07T20:53:31.730Z"
   },
   {
     "id": "adafruit-4781",
@@ -220,8 +220,8 @@
     "url": "https://www.adafruit.com/product/4781",
     "amount": 1795,
     "currency": "USD",
-    "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:26.050Z"
+    "stock": "out-of-stock",
+    "checkedAt": "2026-12-07T20:53:31.892Z"
   },
   {
     "id": "adafruit-5337",
@@ -234,8 +234,8 @@
     "url": "https://www.adafruit.com/product/5337",
     "amount": 995,
     "currency": "USD",
-    "stock": "out-of-stock",
-    "checkedAt": "2026-11-10T22:07:26.181Z"
+    "stock": "in-stock",
+    "checkedAt": "2026-12-07T20:53:32.039Z"
   },
   {
     "id": "adafruit-4900",
@@ -249,7 +249,7 @@
     "amount": 995,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:26.327Z"
+    "checkedAt": "2026-12-07T20:53:32.190Z"
   },
   {
     "id": "adafruit-3857",
@@ -263,7 +263,7 @@
     "amount": 2295,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:26.485Z"
+    "checkedAt": "2026-12-07T20:53:32.345Z"
   },
   {
     "id": "adafruit-5400",
@@ -276,8 +276,8 @@
     "url": "https://www.adafruit.com/product/5400",
     "amount": 1995,
     "currency": "USD",
-    "stock": "out-of-stock",
-    "checkedAt": "2026-11-10T22:07:26.630Z"
+    "stock": "in-stock",
+    "checkedAt": "2026-12-07T20:53:32.508Z"
   },
   {
     "id": "adafruit-5477",
@@ -290,8 +290,8 @@
     "url": "https://www.adafruit.com/product/5477",
     "amount": 1750,
     "currency": "USD",
-    "stock": "out-of-stock",
-    "checkedAt": "2026-11-10T22:07:26.781Z"
+    "stock": "in-stock",
+    "checkedAt": "2026-12-07T20:53:32.672Z"
   },
   {
     "id": "arduino-a000066",
@@ -302,10 +302,10 @@
     "retailer": "Arduino",
     "sellerType": "Manufacturer",
     "url": "https://store-usa.arduino.cc/products/arduino-uno-rev3?variant=40391997587663",
-    "amount": 1932,
+    "amount": 2760,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:27.039Z"
+    "checkedAt": "2026-12-07T20:53:32.880Z"
   },
   {
     "id": "arduino-a000005",
@@ -316,10 +316,10 @@
     "retailer": "Arduino",
     "sellerType": "Manufacturer",
     "url": "https://store-usa.arduino.cc/products/arduino-nano?variant=39276934856911",
-    "amount": 1799,
+    "amount": 2570,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:27.270Z"
+    "checkedAt": "2026-12-07T20:53:33.108Z"
   },
   {
     "id": "arduino-a000067",
@@ -330,10 +330,10 @@
     "retailer": "Arduino",
     "sellerType": "Manufacturer",
     "url": "https://store-usa.arduino.cc/products/arduino-mega-2560-rev3?variant=40394302030031",
-    "amount": 3493,
+    "amount": 4990,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:27.484Z"
+    "checkedAt": "2026-12-07T20:53:33.325Z"
   },
   {
     "id": "arduino-abx00028",
@@ -347,7 +347,7 @@
     "amount": 1290,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:27.716Z"
+    "checkedAt": "2026-12-07T20:53:33.655Z"
   },
   {
     "id": "arduino-a000057",
@@ -358,10 +358,10 @@
     "retailer": "Arduino",
     "sellerType": "Manufacturer",
     "url": "https://store-usa.arduino.cc/products/arduino-leonardo-with-headers?variant=39277095977167",
-    "amount": 1309,
+    "amount": 2380,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:27.935Z"
+    "checkedAt": "2026-12-07T20:53:33.838Z"
   },
   {
     "id": "arduino-abx00027",
@@ -372,10 +372,10 @@
     "retailer": "Arduino",
     "sellerType": "Manufacturer",
     "url": "https://store-usa.arduino.cc/products/arduino-nano-33-iot?variant=39277105381583",
-    "amount": 1673,
+    "amount": 2390,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:28.148Z"
+    "checkedAt": "2026-12-07T20:53:34.056Z"
   },
   {
     "id": "arduino-abx00052",
@@ -389,7 +389,7 @@
     "amount": 2130,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:28.351Z"
+    "checkedAt": "2026-12-07T20:53:34.268Z"
   },
   {
     "id": "arduino-abx00069",
@@ -403,7 +403,7 @@
     "amount": 3870,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:28.546Z"
+    "checkedAt": "2026-12-07T20:53:34.450Z"
   },
   {
     "id": "arduino-a000053",
@@ -414,10 +414,10 @@
     "retailer": "Arduino",
     "sellerType": "Manufacturer",
     "url": "https://store-usa.arduino.cc/products/arduino-micro?variant=40394303013071",
-    "amount": 1254,
+    "amount": 2280,
     "currency": "USD",
     "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:28.783Z"
+    "checkedAt": "2026-12-07T20:53:34.645Z"
   },
   {
     "id": "arduino-abx00023",
@@ -428,9 +428,9 @@
     "retailer": "Arduino",
     "sellerType": "Manufacturer",
     "url": "https://store-usa.arduino.cc/products/arduino-mkr-wifi-1010?variant=39277104890063",
-    "amount": 2189,
+    "amount": 3980,
     "currency": "USD",
-    "stock": "in-stock",
-    "checkedAt": "2026-11-10T22:07:28.989Z"
+    "stock": "out-of-stock",
+    "checkedAt": "2026-12-07T20:53:34.837Z"
   }
 ]
