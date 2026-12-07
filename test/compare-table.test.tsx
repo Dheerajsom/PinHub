@@ -102,7 +102,10 @@ describe("CompareTable", () => {
     for (const row of [desktopRow, mobileRow]) {
       expect(within(row).getByRole("link", { name: `${formatPrice(price)} at ${price.retailer} (opens in a new tab)` }).getAttribute("href")).toBe(price.url);
       expect(within(row).getByText(price.variant)).toBeTruthy();
-      expect(within(row).getByText(formatPriceDate(price.checkedAt))).toBeTruthy();
+      // The visible label is relative ("3 min ago") or a date depending on the
+      // check's age, so assert the exact check time it is anchored to.
+      const time = row.querySelector(`time[datetime="${price.checkedAt}"]`);
+      expect([formatPriceDate(price.checkedAt), "just now"]).toContain(time?.textContent?.replace(/^\d+ (min|hr) ago$/, "just now"));
       expect(within(row).getByText("No price recorded")).toBeTruthy();
       expect(within(row).queryByText(/in stock/i)).toBeNull();
     }

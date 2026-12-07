@@ -3,7 +3,9 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createPriceFeed } from "@/lib/live-price-feed";
 import { boardPrices } from "@/lib/board-prices";
 
-const now = Date.parse("2026-09-10T02:00:00Z");
+// A day after the newest bundled check, so the mocked feed is always newer
+// than the bundled fallback however recently prices were refreshed.
+const now = Math.max(...boardPrices.map((price) => Date.parse(price.checkedAt))) + 86_400_000;
 function response(amount: number, source = "shared", checkedAt = new Date(Date.now()).toISOString()) {
   return Response.json({ source, snapshot: { schemaVersion: 1, generatedAt: checkedAt,
     prices: boardPrices.map((price, i) => ({ ...price, amount: i === 0 ? amount : price.amount, checkedAt })),
@@ -55,7 +57,7 @@ it("retains newer prices through network failures, older fallback responses and 
   const fetcher = vi.fn()
     .mockImplementationOnce(async () => response(12500))
     .mockRejectedValueOnce(new Error("offline"))
-    .mockImplementationOnce(async () => response(9999, "fallback", "2026-09-02T14:00:00.000Z"))
+    .mockImplementationOnce(async () => response(9999, "fallback", new Date(now - 7 * 86_400_000).toISOString()))
     .mockImplementationOnce(async () => Response.json({ source: "shared", snapshot: { schemaVersion: 99 } }));
   const feed = createPriceFeed(fetcher);
   cleanups.push(feed.subscribe(vi.fn()));
