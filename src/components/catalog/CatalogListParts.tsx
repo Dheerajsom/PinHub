@@ -35,8 +35,23 @@ export function ActiveFilters({ filters, onReset }: ActiveFiltersProps) {
     <div
       role="group"
       aria-label="Active filters"
-      className="mt-2 flex flex-wrap items-center gap-x-1.5 border-t border-white/10 pt-1"
+      className="mt-2 flex flex-wrap items-center gap-x-1.5 border-t border-white/10"
     >
+      <div className="flex w-full items-center justify-between pl-1">
+        <span className="text-xs font-semibold text-zinc-300">
+          Active filters <span className="ml-1 font-mono text-cyan-200">{filters.length}</span>
+        </span>
+        <button
+          type="button"
+          onClick={(event) => {
+            focusPanel(event.currentTarget);
+            onReset();
+          }}
+          className="min-h-11 min-w-11 rounded-lg px-1 text-xs text-zinc-400 underline-offset-4 transition hover:text-white hover:underline"
+        >
+          Reset
+        </button>
+      </div>
       {filters.map(({ key, label, onClear }, index) => (
         // The pill is small; the button around it keeps the 44 px target.
         <button
@@ -59,16 +74,6 @@ export function ActiveFilters({ filters, onReset }: ActiveFiltersProps) {
           </span>
         </button>
       ))}
-      <button
-        type="button"
-        onClick={(event) => {
-          focusPanel(event.currentTarget);
-          onReset();
-        }}
-        className="ml-auto min-h-11 min-w-11 rounded-lg px-1 text-xs text-zinc-400 underline-offset-4 transition hover:text-white hover:underline"
-      >
-        Reset
-      </button>
     </div>
   );
 }

@@ -388,10 +388,11 @@ describe("PinHubApp active filters", () => {
     const group = await screen.findByRole("group", { name: "Active filters" });
     expect(group.closest("section")!.textContent).toMatch(/^Platform/);
     expect(container.querySelector(".ph-commandbar")!.contains(group)).toBe(false);
+    expect(group.textContent).toMatch(/^Active filters 2/);
     expect(within(group).getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "Reset",
       "Microcontroller",
       "In-app pin map",
-      "Reset",
     ]);
   });
 
@@ -401,6 +402,7 @@ describe("PinHubApp active filters", () => {
     renderApp();
     const pinMap = await screen.findByRole("button", { name: "Remove In-app pin map filter" });
     fireEvent.click(pinMap);
+    expect(screen.getByRole("group", { name: "Active filters" }).textContent).toMatch(/^Active filters 1/);
     const category = screen.getByRole("button", { name: "Remove Microcontroller filter" });
     expect(document.activeElement).toBe(category);
     const platform = category.closest("section")!;

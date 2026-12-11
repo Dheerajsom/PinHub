@@ -18,9 +18,25 @@ async function expectTouchSize(locator: Locator, label: string) {
 for (const viewport of [
   { width: 360, height: 800 },
   { width: 390, height: 844 },
+  { width: 412, height: 915 },
 ]) {
   test.describe(`touch targets at ${viewport.width}x${viewport.height}`, () => {
     test.use({ viewport, isMobile: true, hasTouch: true, userAgent: devices["Pixel 5"].userAgent });
+
+    test("the filter count keeps the phone toolbar on the same rows", async ({ page }) => {
+      await page.goto("/?pinout=yes");
+      const bar = page.locator(".ph-commandbar");
+      const filters = bar.getByRole("button", { name: /^Filters/ });
+      await expect(filters).toHaveText(/Filters\s*1/);
+      const height = (await bar.boundingBox())!.height;
+      const sort = bar.getByRole("combobox");
+      expect((await sort.boundingBox())!.y).toBe((await filters.boundingBox())!.y);
+      await filters.tap();
+      await page.getByRole("button", { name: "Remove In-app pin map filter" }).tap();
+      await expect(filters).toHaveText("Filters");
+      expect((await bar.boundingBox())!.height).toBe(height);
+      expect((await sort.boundingBox())!.y).toBe((await filters.boundingBox())!.y);
+    });
 
     test("catalog header controls and Remove chips are at least 44 px tall", async ({ page }) => {
       await page.goto("/?pinout=yes");

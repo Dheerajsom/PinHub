@@ -291,7 +291,7 @@ else is a note on the specific pin).
   Interface, Logic level, Power input, Form factor, Wireless, Documentation,
   and Has-pin-map. Every option shows how many catalog boards it holds
   (counted with the filter predicate itself). Active filters render as
-  removable chips, plus a Reset link, at the foot of the Platform panel
+  removable chips below a count and Reset button at the foot of the Platform panel
   (`ActiveFilters`): small pills inside 44 px buttons, below the options so
   choosing a platform never moves the options under the pointer.
   - Long facets (Manufacturer, Processor family) use `FacetMenu`

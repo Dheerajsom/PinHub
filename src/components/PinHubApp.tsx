@@ -622,7 +622,7 @@ export function PinHubApp({
 
       <div ref={commandBarRef} data-sticky-header className="ph-commandbar sticky top-0 z-40 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.55)]">
         <div className="mx-auto flex max-w-[1560px] flex-wrap items-center gap-2 px-4 py-2.5 sm:px-6 lg:px-8">
-          <SectionNav current="/" />
+          <SectionNav current="/" className="max-[512px]:basis-full max-[512px]:justify-between" />
           <label className="ph-search-shell relative block w-full min-w-44 flex-1 rounded-xl shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] max-sm:order-first sm:w-auto">
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
@@ -680,7 +680,7 @@ export function PinHubApp({
             aria-expanded={mobileFiltersOpen}
             aria-controls="mobile-filters"
             className={clsx(
-              "flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition xl:hidden",
+              "flex min-h-11 min-w-23 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-1.5 py-1.5 text-xs font-medium transition min-[390px]:min-w-26 min-[390px]:px-3 xl:hidden",
               mobileFiltersOpen || activeFilterCount > 0
                 ? "border-cyan-300/70 bg-cyan-300/10 text-cyan-50"
                 : "border-white/10 text-zinc-300 hover:border-white/25 hover:text-white",
@@ -701,7 +701,7 @@ export function PinHubApp({
             }
             aria-pressed={showFavoritesOnly}
             className={clsx(
-              "fav-button inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs font-semibold leading-none",
+              "fav-button inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent px-1.5 py-1.5 text-xs font-semibold leading-none min-[390px]:px-3",
               showFavoritesOnly
                 ? "bg-amber-300 text-zinc-950"
                 : "bg-amber-400/10 text-amber-200 hover:bg-amber-400/20 hover:text-amber-50",
@@ -736,7 +736,7 @@ export function PinHubApp({
             onChange={(sort) =>
               setCatalogState((current) => ({ ...current, sort, page: 1 }))
             }
-            className="shrink-0"
+            className="max-sm:min-w-20 max-sm:flex-1 sm:shrink-0"
           />
         </div>
       </div>
