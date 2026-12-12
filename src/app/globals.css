@@ -922,7 +922,6 @@ button {
 :root:not([data-colorway]) .ph-site-header .ph-current {
   color: white;
   background: #87b8ff26;
-  box-shadow: inset 0 -2px #87b8ff;
 }
 :root:not([data-colorway]) .ph-header :is(.ph-section-link, .ph-chrome-button, a:has(.ph-brand)):focus-visible {
   outline-color: #a4ccff;
@@ -941,7 +940,6 @@ button {
 .ph-section-link.ph-current {
   color: var(--signal);
   background: var(--selection);
-  box-shadow: inset 0 -2px var(--signal);
 }
 .ph-navigation .ph-nav-link { color: var(--foreground); }
 @media (max-width: 440px) {
