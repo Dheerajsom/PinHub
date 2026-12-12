@@ -918,7 +918,10 @@ button {
 :root[data-colorway] .ph-header .ph-chrome-button:hover { background: var(--well); }
 :root:not([data-colorway]) .ph-site-header .ph-section-link { color: #dce7fa; }
 :root:not([data-colorway]) .ph-site-header .ph-price-nav { color: #8beaba; }
-:root:not([data-colorway]) .ph-site-header .ph-section-link:hover { background: #ffffff14; }
+:root:not([data-colorway]) .ph-site-header .ph-section-link:hover {
+  color: white;
+  background: #ffffff14;
+}
 :root:not([data-colorway]) .ph-site-header .ph-current {
   color: white;
   background: #87b8ff26;
