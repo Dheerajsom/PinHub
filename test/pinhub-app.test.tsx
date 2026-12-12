@@ -379,3 +379,35 @@ describe("PinHubApp regressions (2026-09-24 cleanup)", () => {
     ]);
   });
 });
+
+describe("PinHubApp active filters", () => {
+  it("lists them inside the Platform panel and adds nothing to the command bar", async () => {
+    setViewport(true);
+    history.replaceState(null, "", "/?category=Microcontroller&pinout=yes");
+    const { container } = renderApp();
+    const group = await screen.findByRole("group", { name: "Active filters" });
+    expect(group.closest("section")!.textContent).toMatch(/^Platform/);
+    expect(container.querySelector(".ph-commandbar")!.contains(group)).toBe(false);
+    expect(group.textContent).toMatch(/^Active filters 2/);
+    expect(within(group).getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "Reset",
+      "Microcontroller",
+      "In-app pin map",
+    ]);
+  });
+
+  it("keeps focus in the panel as filters are removed", async () => {
+    setViewport(true);
+    history.replaceState(null, "", "/?category=Microcontroller&pinout=yes");
+    renderApp();
+    const pinMap = await screen.findByRole("button", { name: "Remove In-app pin map filter" });
+    fireEvent.click(pinMap);
+    expect(screen.getByRole("group", { name: "Active filters" }).textContent).toMatch(/^Active filters 1/);
+    const category = screen.getByRole("button", { name: "Remove Microcontroller filter" });
+    expect(document.activeElement).toBe(category);
+    const platform = category.closest("section")!;
+    fireEvent.click(category);
+    expect(screen.queryByRole("group", { name: "Active filters" })).toBeNull();
+    expect(document.activeElement).toBe(within(platform).getAllByRole("button")[0]);
+  });
+});

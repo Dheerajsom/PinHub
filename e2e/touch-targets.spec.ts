@@ -18,12 +18,29 @@ async function expectTouchSize(locator: Locator, label: string) {
 for (const viewport of [
   { width: 360, height: 800 },
   { width: 390, height: 844 },
+  { width: 412, height: 915 },
 ]) {
   test.describe(`touch targets at ${viewport.width}x${viewport.height}`, () => {
     test.use({ viewport, isMobile: true, hasTouch: true, userAgent: devices["Pixel 5"].userAgent });
 
+    test("the filter count keeps the phone toolbar on the same rows", async ({ page }) => {
+      await page.goto("/?pinout=yes");
+      const bar = page.locator(".ph-commandbar");
+      const filters = bar.getByRole("button", { name: /^Filters/ });
+      await expect(filters).toHaveText(/Filters\s*1/);
+      const height = (await bar.boundingBox())!.height;
+      const sort = bar.getByRole("combobox");
+      expect((await sort.boundingBox())!.y).toBe((await filters.boundingBox())!.y);
+      await filters.tap();
+      await page.getByRole("button", { name: "Remove In-app pin map filter" }).tap();
+      await expect(filters).toHaveText("Filters");
+      expect((await bar.boundingBox())!.height).toBe(height);
+      expect((await sort.boundingBox())!.y).toBe((await filters.boundingBox())!.y);
+    });
+
     test("catalog header controls and Remove chips are at least 44 px tall", async ({ page }) => {
       await page.goto("/?pinout=yes");
+      await page.getByRole("button", { name: /^Filters\s*1$/ }).tap();
       const chip = page.getByRole("button", { name: /^Remove .* filter$/ }).first();
       await expect(chip).toBeVisible();
       await expectTouchSize(chip, "Remove filter chip");
@@ -58,3 +75,34 @@ for (const viewport of [
     });
   });
 }
+
+test("the Filters toggle brings the panel into view from partway down the list", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    userAgent: devices["Pixel 5"].userAgent,
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  await page.goto("/?platform=Linux+SBC");
+  // The URL filter is applied after hydration and replaces the rows.
+  await expect(page.getByRole("button", { name: /^Filters\s*1$/ })).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+  await page.getByRole("button", { name: /^Filters/ }).tap();
+  await expect(page.getByRole("group", { name: "Active filters" })).toBeInViewport({ ratio: 1 });
+  await context.close();
+});
+
+test("an active filter adds no row to the command bar", async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await page.goto("/?platform=Linux+SBC");
+  const bar = page.locator(".ph-commandbar");
+  const group = page.getByRole("group", { name: "Active filters" });
+  await expect(group).toBeInViewport();
+  const filtered = (await bar.boundingBox())!.height;
+  await group.getByRole("button", { name: "Reset" }).click();
+  await expect(group).toHaveCount(0);
+  expect((await bar.boundingBox())!.height).toBe(filtered);
+});

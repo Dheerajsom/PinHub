@@ -114,13 +114,18 @@ test.describe("touch landscape (844 × 390)", () => {
 
 test("controls whose text shrank to its intended size keep a 44 px target", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Favorites", exact: true }).click();
+  // The badge shows the URL filter is applied, so the page has hydrated.
+  await page.goto("/?favorites=yes");
+  await expect(page.getByRole("button", { name: /^Filters\s*1$/ })).toBeVisible();
+  // Reset lives with the active filters, inside the collapsed filter panel.
+  await page.getByRole("button", { name: /^Filters/ }).click();
   const reset = page.getByRole("button", { name: "Reset", exact: true });
   const box = (await reset.boundingBox())!;
   expect(Math.round(box.height)).toBeGreaterThanOrEqual(44);
   expect(Math.round(box.width)).toBeGreaterThanOrEqual(44);
   await page.goto("/prices");
   const notes = page.locator('a[href="#price-notes"]').first();
-  expect(Math.round((await notes.boundingBox())!.height)).toBeGreaterThanOrEqual(44);
+  // boundingBox() does not wait out the swap from the prerendered page.
+  await expect(notes).toBeVisible();
+  await expect.poll(async () => Math.round((await notes.boundingBox())?.height ?? 0)).toBeGreaterThanOrEqual(44);
 });
