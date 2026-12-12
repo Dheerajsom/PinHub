@@ -176,14 +176,14 @@ export function DiscoveryApp({
       <CircuitBackground />
       <SiteHeader current="/compare" width="wide" />
       <div className="relative mx-auto max-w-[1560px] px-4 pb-3 pt-5 sm:px-6 lg:px-8">
-        <h1 className="text-2xl font-semibold tracking-tight text-white">Compare boards</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-white">Compare boards</h1>
         <p className="mt-1 max-w-2xl text-sm leading-6 text-zinc-400">
           Narrow the catalog with filters, then add two to four boards to see their
           differences side by side.
         </p>
       </div>
 
-      <div className="sticky top-0 z-40 border-b border-white/10 bg-[#0c0e13] shadow-[0_12px_30px_-18px_rgba(0,0,0,0.95)]">
+      <div className="sticky top-0 z-40 border-b border-white/10 bg-[var(--panel)]">
         {/* Below sm the controls wrap into full-width rows, like the catalog
             command bar and SiteHeader: search; the section links; Filters,
             Favorites, and the match count; then the sort select on its own
@@ -207,9 +207,9 @@ export function DiscoveryApp({
                   event.currentTarget.blur();
                 }
               }}
-              placeholder="Search boards, vendors, interfaces, warnings…"
+              placeholder="Search boards, vendors, pins…"
               aria-label="Search boards"
-              className="h-11 w-full rounded-lg border border-white/10 bg-[#090b10] pl-10 pr-12 text-sm text-white outline-none transition focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+              className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-12 text-sm text-white outline-none transition focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
             />
             {state.query ? (
               <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center text-zinc-500 hover:text-white">
@@ -234,9 +234,9 @@ export function DiscoveryApp({
       </div>
 
       <div className="relative mx-auto grid max-w-[1560px] gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:px-8">
-        <aside className={clsx("space-y-3 lg:sticky lg:top-[5.25rem] lg:block lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto lg:pr-1", filtersOpen ? "block" : "hidden")}>
-          <div className="flex items-center justify-between px-1">
-            <span className="text-xs uppercase tracking-[0.16em] text-zinc-500">Filters</span>
+        <aside className={clsx("ph-filter-rail self-start lg:sticky lg:top-[5.25rem] lg:block lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto", filtersOpen ? "block" : "hidden")}>
+          <div className="flex min-h-11 items-center justify-between border-b border-[var(--panel-border)] bg-[var(--well)] px-3">
+            <span className="text-sm font-semibold text-zinc-300">Filters</span>
             {activeCount ? <button type="button" onClick={() => setState(discoveryDefaultState)} className="min-h-11 min-w-11 text-xs text-cyan-200 hover:text-white">Clear all</button> : null}
           </div>
           <Facet title="Platform" icon={<Cpu className="size-4" />} filterKey="platform" values={options.platform} selected={state.platform} onToggle={toggleFilter} />
@@ -329,7 +329,7 @@ export function DiscoveryApp({
           glow used to do that job; a raised neutral surface plus a lit top edge
           does it without spending the accent on a container. */}
       {compareIds.length ? (
-        <div className="compare-tray fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-xl border border-white/20 bg-[#212734] p-3 shadow-[0_20px_70px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.09)] sm:bottom-5">
+        <div className="compare-tray fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-xl border border-white/20 bg-[#212734] p-3 shadow-[0_10px_32px_#040e2533] sm:bottom-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <GitCompareArrows className="hidden size-5 shrink-0 text-cyan-200 sm:block" />
             <div className="min-w-0 flex-1">
@@ -395,7 +395,7 @@ function BoardCard({
   index: number;
 }) {
   return (
-    <article className="discovery-card group relative overflow-hidden rounded-xl border border-white/10 bg-[#14161d] p-4 shadow-[0_14px_34px_-24px_rgba(0,0,0,0.9)] transition hover:border-cyan-300/35 hover:bg-[#171b22]" style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}>
+    <article className="discovery-card surface-panel group relative flex flex-col overflow-hidden rounded-xl p-4 transition hover:border-cyan-300/35 hover:bg-[#171b22]" style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}>
       <div className="flex items-start gap-3">
         <VendorLogo vendor={board.vendor} size={30} />
         <div className="min-w-0 flex-1">
@@ -416,13 +416,13 @@ function BoardCard({
         <button type="button" onClick={() => onFavorite(board.id)} aria-label={favorite ? `Remove ${board.name} from favorites` : `Add ${board.name} to favorites`} aria-pressed={favorite} className="relative z-10 grid size-11 place-items-center rounded-md text-zinc-500 transition hover:bg-white/[0.06] hover:text-amber-200"><Star className={clsx("size-4", favorite && "fill-amber-300 text-amber-300")} /></button>
       </div>
       <p className="mt-3 line-clamp-2 text-sm leading-6 text-zinc-400">{board.description}</p>
-      <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
+      <dl className="my-3 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[var(--panel-border)] bg-[var(--panel-border)] text-[13px]">
         <CardSpec label="Processor" value={board.processor} />
         <CardSpec label="Logic" value={board.discovery.logicProfile} />
         <CardSpec label="Wireless" value={board.discovery.wireless.join(" · ") || "None listed"} />
         <CardSpec label="Connector" value={board.discovery.connectorEcosystems.join(" · ") || "Board-specific"} />
       </dl>
-      <div className="relative z-10 mt-3 flex items-center justify-between gap-3 border-t border-white/8 pt-3">
+      <div className="relative z-10 mt-auto flex items-center justify-between gap-3 border-t border-white/8 pt-3">
         <span className={clsx("inline-flex items-center gap-1.5 text-xs", board.warningCount ? "text-orange-200" : "text-zinc-500")}><ShieldAlert className="size-3.5" />{board.warningCount} wiring cautions</span>
         <button type="button" onClick={() => onCompare(board.id)} disabled={compareFull && !comparing} aria-pressed={comparing} className={clsx("inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition", comparing ? "border-cyan-300/60 bg-cyan-300/12 text-cyan-50" : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-cyan-300/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-35")}><GitCompareArrows className="size-3.5" />{comparing ? "Selected" : "Compare"}</button>
       </div>
@@ -431,5 +431,5 @@ function BoardCard({
 }
 
 function CardSpec({ label, value }: { label: string; value: string }) {
-  return <div className="surface-well min-w-0 rounded-md p-2"><dt className="text-[10px] uppercase tracking-[0.12em] text-zinc-600">{label}</dt><dd className="mt-1 truncate text-zinc-300" title={value}>{value}</dd></div>;
+  return <div className="min-w-0 bg-[var(--well)] p-2"><dt className="text-[11px] font-medium text-zinc-500">{label}</dt><dd className="mt-0.5 break-words text-zinc-300" title={value}>{value}</dd></div>;
 }

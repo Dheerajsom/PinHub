@@ -173,29 +173,29 @@ export function PinoutTable({
   flagNotes?: PinFlagNotes;
 }) {
   return (
-    <table className="w-full table-fixed border-collapse text-left text-sm">
+    <table className="ph-pin-table w-full table-fixed border-collapse text-left text-sm">
       <caption className="sr-only">
         Full pin list, synchronized with the board drawing.
       </caption>
       <thead>
         <tr className="border-b border-white/10">
-          <th scope="col" className="w-8 py-1.5 pr-1.5 text-left text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+          <th scope="col" className="w-8 py-1.5 pr-1.5 text-left text-[11px] font-semibold text-zinc-400">
             #
           </th>
-          <th scope="col" className="w-[30%] py-1.5 pr-2 text-left text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+          <th scope="col" className="w-[30%] py-1.5 pr-2 text-left text-[11px] font-semibold text-zinc-400">
             Signal
           </th>
-          <th scope="col" className="w-[4.75rem] py-1.5 pr-2 text-left text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+          <th scope="col" className="w-[4.75rem] py-1.5 pr-2 text-left text-[11px] font-semibold text-zinc-400">
             Role
           </th>
           {/* On a phone-width container the Net column would starve the notes
               column into single-character wraps; the probed net still reads
               out through the pin details and the ring highlight, so the
               column yields below 26rem. */}
-          <th scope="col" className="w-[4.25rem] py-1.5 pr-2 text-left text-[10px] uppercase tracking-[0.14em] text-zinc-500 @max-[26rem]:hidden">
+          <th scope="col" className="w-[4.25rem] py-1.5 pr-2 text-left text-[11px] font-semibold text-zinc-400 @max-[26rem]:hidden">
             Net
           </th>
-          <th scope="col" className="py-1.5 pr-1 text-left text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+          <th scope="col" className="py-1.5 pr-1 text-left text-[11px] font-semibold text-zinc-400">
             Also / notes
           </th>
         </tr>

@@ -1,6 +1,56 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("catalog workspace", () => {
+  test("Back leaves a single favorite visible below the sticky toolbar", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => {
+      localStorage.setItem("pinhub.favorites", JSON.stringify(["raspberry-pi-pico"]));
+    });
+    await page.goto("/?favorites=yes");
+    const row = page.getByRole("button", { name: "Show Raspberry Pi Pico details" });
+    await row.click();
+    await page.getByRole("link", { name: "Board page" }).click();
+    await expect(page).toHaveURL(/\/boards\/raspberry-pi-pico/);
+    await page.goBack();
+    await expect(row).toBeVisible();
+    await expect.poll(() => row.evaluate((button) =>
+      button.getBoundingClientRect().top >= document.querySelector("[data-sticky-header]")!.getBoundingClientRect().bottom,
+    )).toBe(true);
+  });
+
+  test("the sort label fits beside both counts on a compact phone", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.addInitScript(() => {
+      localStorage.setItem("pinhub.favorites", JSON.stringify(["raspberry-pi-5"]));
+    });
+    await page.goto("/?pinout=yes&sort=interfaceCount");
+    await expect(page.getByRole("button", { name: /^Favorites\s*1$/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Filters\s*1$/ })).toBeVisible();
+    const label = page.getByRole("combobox", { name: "Sort boards" }).locator("span");
+    await expect(label).toHaveText("Most interfaces");
+    await page.evaluate(() => document.fonts.ready);
+    expect(await label.evaluate((element) =>
+      element.scrollWidth <= element.clientWidth && element.scrollHeight <= element.clientHeight,
+    )).toBe(true);
+  });
+
+  test("the four shortcut names fit and the preview follows selection", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    const shortcuts = page.getByRole("region", { name: "Common boards" });
+    await expect(shortcuts.getByRole("button", { name: /^Inspect / })).toHaveCount(4);
+    await page.evaluate(() => document.fonts.ready);
+    const names = shortcuts.locator(".ph-shortcut-name");
+    await expect(names).toHaveCount(4);
+    expect(await names.evaluateAll((labels) =>
+      labels.filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent),
+    )).toEqual([]);
+    await shortcuts.getByRole("button", { name: "Inspect Arduino UNO Rev3" }).click();
+    const preview = page.locator(".ph-identity .ph-portrait img");
+    await expect(preview).toHaveAttribute("src", "/portraits/arduino-uno-rev3.webp");
+    await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  });
+
   test("keeps the catalog in its compact layout at 1024px", async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 900 });
     await page.goto("/");

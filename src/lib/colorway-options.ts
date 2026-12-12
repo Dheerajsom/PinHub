@@ -45,9 +45,9 @@ export const colorways: readonly ColorwayInfo[] = [
   {
     id: "workbench",
     name: "Workbench",
-    description: "Graphite bench, cyan probe light. The original.",
-    dark: { ground: "#090b0f", panel: "#14161d", ink: "#eef2f3", muted: "#9ca3af", accent: "#67e8f9", pad: "#2a2f3a" },
-    light: { ground: "#edf2f4", panel: "#ffffff", ink: "#17202a", muted: "#536269", accent: "#0e7490", pad: "#cfd9de" },
+    description: "Midnight blue, cool white panels and blue selection marks.",
+    dark: { ground: "#101622", panel: "#192232", ink: "#eef3ff", muted: "#9ca3af", accent: "#8ab2ff", pad: "#2a2f3a" },
+    light: { ground: "#f3f5fa", panel: "#ffffff", ink: "#142039", muted: "#56657c", accent: "#254fce", pad: "#cfd9de" },
   },
   {
     id: "fab-purple",

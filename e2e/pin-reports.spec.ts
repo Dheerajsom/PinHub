@@ -9,10 +9,10 @@ const issueFormUrl = "https://github.com/Dheerajsom/PinHub/issues/new";
 const pinReportName = "Report an error in pin 12 GPIO18 (opens GitHub in a new tab)";
 
 // Neutral utility ink: zinc-400 on charcoal, the slate override on paper.
-// Never the probe's cyan or the caution orange.
+// Never the selection blue or the caution orange.
 const reportInk = {
-  dark: "lab(65.6464 1.53494 -5.42429)",
-  light: "rgb(68, 84, 93)",
+  dark: "rgb(175, 186, 205)",
+  light: "rgb(67, 82, 106)",
 } as const;
 
 async function setTheme(page: Page, theme: "dark" | "light") {

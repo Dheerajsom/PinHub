@@ -159,7 +159,7 @@ function BoardWorkbenchView({
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Find a pin by name, number, or function…"
             aria-label="Search pins"
-            className="h-11 w-full rounded-md border border-white/10 bg-[#0a0c11] pl-10 pr-12 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+            className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-12 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
           />
           {query ? (
             <button

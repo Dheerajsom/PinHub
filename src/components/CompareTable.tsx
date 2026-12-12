@@ -142,9 +142,9 @@ export function CompareTable({ boards }: { boards: Board[] }) {
       </div>
 
       <div className="mt-4 md:hidden"><StackedComparison boards={boards} rows={visibleRows} onRemove={removeBoard} /></div>
-      <div className="comparison-scroll hidden overflow-x-auto rounded-xl border border-white/10 bg-[#11141a] shadow-2xl md:block" tabIndex={0} role="region" aria-label="Board comparison table, scrolls horizontally">
+      <div className="comparison-scroll hidden overflow-x-auto rounded-xl border border-white/10 bg-[var(--panel)] shadow-sm md:block" tabIndex={0} role="region" aria-label="Board comparison table, scrolls horizontally">
         <table className="w-full min-w-[920px] border-collapse text-left">
-          <thead><tr className="border-b border-white/10 bg-[#0c0f14]"><th scope="col" className="sticky left-0 z-20 w-44 bg-[#0c0f14] p-4 text-xs uppercase tracking-[0.14em] text-zinc-500">Attribute</th>{boards.map((board) => <th scope="col" key={board.id} className="min-w-56 p-4 align-top"><BoardHeader board={board} onRemove={removeBoard} /></th>)}</tr></thead>
+          <thead><tr className="border-b border-white/10 bg-[var(--well)]"><th scope="col" className="sticky left-0 z-20 w-44 bg-[var(--well)] p-4 text-xs uppercase tracking-[0.14em] text-zinc-500">Attribute</th>{boards.map((board) => <th scope="col" key={board.id} className="min-w-56 p-4 align-top"><BoardHeader board={board} onRemove={removeBoard} /></th>)}</tr></thead>
           <tbody>{visibleRows.map((row) => <DesktopRow key={row.label} row={row} boards={boards} />)}</tbody>
         </table>
       </div>
@@ -159,7 +159,7 @@ export function CompareTable({ boards }: { boards: Board[] }) {
 
 function DesktopRow({ row, boards }: { row: Row; boards: Board[] }) {
   const differs = uniqueValues(row.values) > 1;
-  return <tr className="border-b border-white/[0.07] last:border-0"><th scope="row" className="sticky left-0 z-10 whitespace-pre-line bg-[#11141a] p-4 text-xs font-medium uppercase tracking-[0.1em] text-zinc-500">{row.label}</th>{row.values.map((value, index) => <td key={boards[index]?.id} className={clsx("whitespace-pre-line p-4 text-sm leading-6 text-zinc-300", differs && "bg-cyan-300/[0.025]")}>{row.kind === "price" ? <BoardPriceReference boardId={boards[index].id} /> : value || missing}</td>)}</tr>;
+  return <tr className="border-b border-white/[0.07] last:border-0"><th scope="row" className="sticky left-0 z-10 whitespace-pre-line bg-[#11141a] p-4 text-[13px] font-semibold text-zinc-300">{row.label}</th>{row.values.map((value, index) => <td key={boards[index]?.id} className={clsx("whitespace-pre-line border-l border-[var(--panel-border)] p-4 text-sm leading-6 text-zinc-300", differs && "bg-[var(--selection)]")}>{row.kind === "price" ? <BoardPriceReference boardId={boards[index].id} /> : value || missing}</td>)}</tr>;
 }
 
 function BoardHeader({ board, onRemove }: { board: Board; onRemove: (id: string) => void }) {

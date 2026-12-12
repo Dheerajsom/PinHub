@@ -19,6 +19,7 @@ import { BoardPriceLink } from "@/components/BoardPriceLink";
 import { classifySource, isOfficialVerificationSource, verificationSourceFor } from "@/lib/source-trust";
 import { revisionNotesFor } from "@/lib/board-utilities";
 import { pinReportContextFor, pinReportUrl } from "@/lib/pin-report";
+import { BoardPortrait } from "@/components/board-visual/BoardPortrait";
 import { SpecTable } from "@/components/SpecTable";
 
 export type DetailState =
@@ -119,7 +120,7 @@ function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
   const verifySourceOfficial = isOfficialVerificationSource(board, verifySource);
   const revisionNotes = revisionNotesFor(board);
   return (
-    <aside className="min-w-0 space-y-4 xl:sticky xl:top-[5.25rem] xl:max-h-[calc(100vh-6.25rem)] xl:self-start xl:overflow-y-auto xl:pb-2 xl:pr-1">
+    <aside className="ph-inspector min-w-0 space-y-3 xl:sticky xl:top-[5.25rem] xl:max-h-[calc(100vh-6.25rem)] xl:self-start xl:overflow-y-auto xl:pb-2">
       {/* Stacked-layout escape hatch: the detail panel sits below the result
           list below the desktop workspace, so offer a quick way back up. */}
       <button
@@ -133,14 +134,15 @@ function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
       {/* Identity, the four specs people check first, and where to go next.
           No eyebrow or category chip: the panel's position says it is the
           selection, and the catalog row already names the category. */}
-      <section className="surface-panel rounded-xl p-5">
+      <section className="ph-identity surface-panel rounded-xl p-4">
+        <BoardPortrait id={board.id} />
         <h2 className="flex items-center gap-3 text-[22px] font-semibold leading-tight tracking-tight text-white">
-          <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[#0a0c11]">
+          <span className="grid size-7 shrink-0 place-items-center">
             <VendorLogo vendor={board.vendor} size={22} />
           </span>
           <span className="min-w-0 break-words">{board.name}</span>
         </h2>
-        <SpecTable board={board} className="mt-3 border-y border-white/10" />
+        <SpecTable board={board} className="mt-2 border-y border-white/10" />
         <div className="mt-4">
           <BoardActions board={board} showBoardPage />
         </div>

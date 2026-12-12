@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Brand } from "@/components/Brand";
 import { SettingsMenu } from "@/components/SettingsMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { repoUrl } from "@/lib/site";
@@ -16,33 +16,15 @@ export function CatalogHeader({
 }: CatalogHeaderProps) {
   return (
     <header className="ph-header relative overflow-hidden pt-[env(safe-area-inset-top)]">
-      <div className="relative mx-auto flex max-w-[1560px] items-center justify-between gap-x-4 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-white/10 bg-[#0e1118] sm:size-14">
-            <Image
-              src="/pinhub-logo.png"
-              alt=""
-              fill
-              sizes="(min-width: 640px) 56px, 48px"
-              className="object-contain p-1"
-              loading="eager"
-              aria-hidden="true"
-            />
-          </div>
-          <div className="min-w-0">
-            <h1 className="brand-title text-2xl leading-none text-white sm:text-3xl">
-              PinHub
-            </h1>
-            <p className="mt-1 truncate text-xs text-zinc-400 sm:text-[13px]">
-              Source-backed pinouts for dev boards, SBCs, and microcontrollers
-            </p>
-          </div>
+      <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-4 px-4 py-2 sm:px-6 sm:py-3 lg:px-8">
+        <div className="flex min-w-0 items-center gap-5">
+          <h1><Brand /></h1>
+          <p className="hidden max-w-72 border-l border-current/20 pl-5 text-[13px] leading-[1.35] xl:block">
+            Source-backed pinouts for dev boards, SBCs, and microcontrollers
+          </p>
         </div>
-
-        <div className="flex shrink-0 items-center gap-2.5">
-          {/* One recessed readout, read like the spec table's ruled rows:
-              mono figures an engineer might quote, mono labels beside them. */}
-          <dl className="surface-well hidden h-11 items-stretch rounded-xl md:flex lg:h-10">
+        <div className="flex shrink-0 items-center gap-0.5">
+          <dl className="mr-4 hidden items-center gap-5 md:flex">
             <Readout label="Boards" value={boardCount} />
             <Readout label="Interfaces" value={interfaceCount} />
             <Readout label="Sources" value={sourceCount} />
@@ -64,7 +46,7 @@ function GitHubButton() {
       rel="noopener noreferrer"
       aria-label="View PinHub source on GitHub (opens in a new tab)"
       title="View source on GitHub"
-      className="ph-chrome-button group relative inline-flex min-h-11 min-w-11 items-center gap-2 overflow-hidden rounded-xl px-2.5 text-sm font-medium text-zinc-200 transition hover:text-white active:scale-[0.97] sm:px-3"
+      className="ph-github ph-chrome-button group relative inline-flex min-h-11 min-w-11 items-center gap-2 overflow-hidden rounded-xl px-2.5 text-sm font-medium text-zinc-200 transition hover:text-white active:scale-[0.97] sm:px-3"
     >
       <svg
         viewBox="0 0 24 24"
@@ -81,11 +63,11 @@ function GitHubButton() {
 
 function Readout({ label, value }: { label: string; value: number }) {
   return (
-    <div className="flex flex-row-reverse items-baseline gap-1.5 self-center border-l border-[var(--panel-border)] px-3 first:border-l-0">
-      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+    <div className="flex flex-row-reverse items-baseline gap-1.5">
+      <dt className="text-xs">
         {label}
       </dt>
-      <dd className="font-mono text-sm font-semibold tabular-nums text-white">
+      <dd className="font-mono text-sm font-semibold tabular-nums">
         {value}
       </dd>
     </div>

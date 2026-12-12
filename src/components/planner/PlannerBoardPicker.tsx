@@ -65,7 +65,7 @@ export function PlannerBoardPicker({
   });
 
   return (
-    <section aria-labelledby={`${listId}-title`} className="surface-panel rounded-2xl p-5 sm:p-6">
+    <section aria-labelledby={`${listId}-title`} className="ph-planner-picker surface-panel rounded-2xl p-5 sm:p-6">
       <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-200">Pin planner</p>
       <h1 id={`${listId}-title`} className="mt-2 text-[1.75rem] font-semibold leading-tight tracking-tight text-white">
         Which board are you wiring?
@@ -94,7 +94,7 @@ export function PlannerBoardPicker({
           {...inputProps}
           aria-label="Search for your board"
           placeholder="Search by board, vendor, or chip…"
-          className="h-12 w-full rounded-md border border-white/10 bg-[#0a0c11] pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+          className="ph-search-input h-12 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
         />
       </div>
 
@@ -141,7 +141,7 @@ export function PlannerBoardPicker({
 
       {quickPicks.length ? (
         <div role="group" aria-labelledby={`${listId}-quick`} className="mt-6">
-          <h2 id={`${listId}-quick`} className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+          <h2 id={`${listId}-quick`} className="text-sm font-semibold text-zinc-300">
             Common boards · {auto.size} can auto-assign
           </h2>
           <div className="mt-2 grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))]">
