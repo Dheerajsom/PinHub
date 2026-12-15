@@ -60,6 +60,18 @@ test("light-theme nav links have no fill at rest", async ({ page }) => {
   }
 });
 
+test("Tools stays readable on the navy header in light mode", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("pinhub.theme", "light"));
+  await page.goto("/compare");
+  const tools = page.getByRole("button", { name: /^Tools/ });
+  await tools.click();
+  await expect(tools).toHaveAttribute("aria-expanded", "true");
+  await expect(tools).toHaveCSS("color", "rgb(255, 255, 255)");
+  await page.keyboard.press("Escape");
+  await expect(tools).toBeFocused();
+  await expect(tools).toHaveCSS("color", "rgb(255, 255, 255)");
+});
+
 test("button text follows its size utility", async ({ page }) => {
   await page.goto("/boards/raspberry-pi-pico");
   // `text-[11px]` on the Show pins chips used to render at 16 px.

@@ -62,9 +62,9 @@ export function ToolsMenu({ current }: { current: string }) {
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
         className={clsx(
-          "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium transition max-[440px]:px-2",
+          "ph-section-link inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium transition max-[440px]:px-2",
           currentTool
-            ? "bg-cyan-300/10 text-cyan-100 ring-1 ring-inset ring-cyan-300/35"
+            ? "ph-current"
             : "ph-nav-link text-zinc-500",
         )}
       >

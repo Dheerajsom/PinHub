@@ -129,7 +129,7 @@
 .pi-schedule th:nth-child(2) { width: 26%; }
 .pi-schedule th:last-child { width: 63px; }
 .pi-schedule tbody tr:nth-child(even) { background: var(--pi-well); }
-.pi-schedule tbody tr[data-selected] { box-shadow: inset 3px 0 var(--pi-accent); }
+.pi-schedule tbody tr[data-selected] { background: var(--selection); }
 .pi-pin-number { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid; border-radius: 4px; font-family: var(--font-mono), monospace; font-weight: 500; }
 .pi-schedule td strong { display: block; font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 500; }
 .pi-schedule td small, .pi-muted { color: var(--pi-muted); font-size: 10px; }
@@ -160,42 +160,60 @@
   --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SF Mono",
     "Cascadia Code", "Roboto Mono", monospace;
-  --font-display: "Audiowide", "Audiowide Fallback", var(--font-sans);
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", var(--font-sans);
   --font-technical: "Chivo Mono", "Chivo Mono Fallback", var(--font-mono);
 }
 
 :root {
   color-scheme: dark;
-  --background: #090b0f;
-  --foreground: #eef2f3;
-  --panel: #14161d;
-  --well: #0e1015;
-  --panel-border: rgba(255, 255, 255, 0.08);
+  --background: #101622;
+  --radius-md: 0.3rem;
+  --radius-lg: 0.45rem;
+  --radius-xl: 0.65rem;
+  --radius-2xl: 0.85rem;
+  --color-cyan-50: #f1f6ff;
+  --color-cyan-100: #dce8ff;
+  --color-cyan-200: #b4ceff;
+  --color-cyan-300: #8ab2ff;
+  --color-cyan-400: #6699ff;
+  --color-cyan-500: #487af8;
+  --color-cyan-600: #315edc;
+  --signal: rgb(var(--ph-accent-rgb));
+  --selection: color-mix(in srgb, var(--signal) 12%, var(--panel));
+  --brand-trace: var(--background);
+  --foreground: #eef3ff;
+  --panel: #192232;
+  --well: #121a29;
+  --panel-border: #ffffff21;
   /* Tailwind's stock zinc-500/600 values fall below WCAG AA on the dark
      workbench surfaces. Keep the same muted hierarchy while making labels,
      counts, and helper copy readable at small sizes. */
+  --color-zinc-400: #afbacd;
   --color-zinc-500: #9ca3af;
-  --color-zinc-600: #8b93a1;
+  --color-zinc-600: #9ca8bd;
   /* Theme inks as variables, so a colorway (see the end of this file) can
      retint every rule that uses them. Dark mode reads --ph-accent-rgb; light
      mode reads the ink values, which are the light theme's own. */
-  --ph-accent-rgb: 103 232 249;
-  --ph-accent-soft: #a5f3fc;
-  --ph-accent-ink-rgb: 8 145 178;
-  --ph-accent-ink: #0e7490;
-  --ph-accent-ink-strong: #075b6b;
-  --ph-ink-strong: #17202a;
-  --ph-ink-soft: #44545d;
-  --ph-ink-muted: #536269;
-  --ph-line-rgb: 31 48 58;
+  --ph-accent-rgb: 138 178 255;
+  --ph-accent-soft: #b4ceff;
+  --ph-accent-ink-rgb: 37 79 224;
+  --ph-accent-ink: #254fce;
+  --ph-accent-ink-strong: #173caa;
+  --ph-ink-strong: #142039;
+  --ph-ink-soft: #43526a;
+  --ph-ink-muted: #56657c;
+  --ph-line-rgb: 36 54 88;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #edf2f4;
+  --background: #f3f5fa;
+  --signal: var(--ph-accent-ink);
+  --selection: color-mix(in srgb, var(--signal) 7%, var(--panel));
+  --brand-trace: var(--panel);
   --foreground: var(--ph-ink-strong);
   --panel: #ffffff;
-  --well: #e7edf0;
+  --well: #f2f5fa;
   --panel-border: rgb(var(--ph-line-rgb) / 0.15);
 }
 
@@ -221,15 +239,34 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-.brand-title {
+
+h1, .brand-title, .ph-brand, .ph-row h2, .ph-identity h2,
+.ph-common h2, .discovery-card a, #pins-heading {
   font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
+.ph-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -.055em;
+  color: var(--foreground);
+}
+.ph-brand svg { color: var(--signal); }
+.ph-site-header { z-index: 45; }
+.ph-site-header .ph-brand { font-size: 25px; }
+.ph-site-header .ph-brand svg { width: 32px; }
+footer { background: var(--panel); }
+
 
 /* Match button and link labels despite the global form-control font reset. */
 .board-actions button, .board-actions a { font-size: 0.8125rem; }
 .board-actions > div > a { font-weight: 500; }
 
-/* Prices read like a parts list: the amber price column anchors each row.
+/* Prices read like a parts list: the green price column anchors each row.
    On a phone the same content becomes a two-column purchasing card. */
 .price-grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -252,6 +289,16 @@ body {
 @media (min-width: 1024px) {
   .price-grid { grid-template-columns: minmax(0, 1fr) 9rem 12rem 8rem 8rem; gap: 1.25rem; }
   .price-board, .price-actions, .price-checked { grid-column: auto; }
+}
+@media (min-width: 1200px) {
+  .price-grid { grid-template-columns: minmax(0, 1fr) 11rem 13rem 9rem 15rem; }
+  .price-grid .price-actions { flex-direction: row; }
+}
+@media screen {
+  .price-grid[aria-hidden] { background: var(--well); }
+  li.price-grid:hover { background-color: var(--well); }
+  .price-board h2 a { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
+  .price-filters { border-top: 3px solid var(--signal); }
 }
 
 /* ---------------------------------------------------------------------------
@@ -280,10 +327,7 @@ body {
   .surface-panel {
     background-color: var(--panel);
     border: 1px solid var(--panel-border);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.045),
-      0 1px 2px rgba(0, 0, 0, 0.4),
-      0 14px 34px -22px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 1px 2px #050d2314;
   }
 
   .surface-well {
@@ -311,10 +355,7 @@ body {
 }
 
 /* Bright-bench theme: the same marks and probe on drafting paper. */
-:root[data-theme="light"] .ph-backdrop-base {
-  background:
-    linear-gradient(90deg, #dce6e9 0%, #edf3f4 22%, #f7fafb 50%, #edf3f4 78%, #dce6e9 100%);
-}
+:root[data-theme="light"] .ph-backdrop-base { background: var(--background); }
 
 :root[data-theme="light"] .ph-logo {
   filter: grayscale(1) contrast(0.9);
@@ -549,11 +590,7 @@ button {
    reveals a field of bus bytes: I2C writes to common parts, with the address
    bytes in the I2C role ink, and a hidden ASCII message in bright white.
    --------------------------------------------------------------------------- */
-.ph-backdrop-base {
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 40%, #0b0e13 0%, transparent 70%),
-    linear-gradient(90deg, #06080b 0%, #090c10 18%, #090b0f 50%, #090c10 82%, #06080b 100%);
-}
+.ph-backdrop-base { background: var(--background); }
 
 .ph-logo-field {
   position: absolute;
@@ -694,8 +731,26 @@ button {
 /* The dark well the board illustration sits on, so the PCB reads as an object
    on a bench rather than as a shape floating on the panel. */
 .bv-stage-wrap {
-  background-color: #0a0c11;
+  background-color: #0e1624;
+  background-image: radial-gradient(circle, #aec5ef24 .7px, transparent 1px);
+  background-size: 14px 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ph-pin-table thead { background: var(--well); }
+.ph-pin-table :is(td, th):first-child { padding-left: 5px; }
+.ph-pin-table tbody tr:has([aria-pressed="true"]) {
+  background-color: var(--selection);
+}
+.ph-pin-table th[scope="col"] { padding-block: 9px; }
+.ph-planner-picker { border-top: 3px solid var(--signal); }
+@media (min-width: 72rem) {
+  .ph-planner-picker {
+    background-image: url("/portraits/raspberry-pi-pico.webp");
+    background-repeat: no-repeat;
+    background-position: right 5% top 44px;
+    background-size: min(25%, 300px) auto;
+  }
 }
 
 .bv-stage {
@@ -833,33 +888,10 @@ button {
   animation: compare-tray-in 260ms both cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---------------------------------------------------------------------------
-   Redesign V1 — bench instrument, alive.
-   Catalog stays first; this layer adds invitation (quick-start, search glow),
-   retention (shortcuts, live status), and premium finish (depth, staggered
-   card entrance, protocol-tinted chips). All motion is enhancement-only and
-   disabled under prefers-reduced-motion. No glass/blur — opaque panels stay.
-   --------------------------------------------------------------------------- */
-@keyframes ph-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @keyframes ph-star-pop {
   0% { transform: scale(0.7) rotate(-14deg); }
   55% { transform: scale(1.18) rotate(6deg); }
   100% { transform: scale(1) rotate(0deg); }
-}
-
-.ph-card-in {
-  animation: ph-rise 380ms both cubic-bezier(0.22, 1, 0.36, 1);
-  animation-delay: var(--ph-delay, 0ms);
 }
 
 /* Theme-aware chrome. These use var(--panel)/var(--well) directly so both
@@ -867,76 +899,77 @@ button {
    date (opacity variants like bg-[#0c0e13]/95 and gradient stops never
    matched the allowlist, which is what left dark slabs in light mode). */
 .ph-header {
-  background-color: var(--panel);
-  border-bottom: 1px solid var(--panel-border);
+  --brand-trace: #142039;
+  background: #142039;
+  color: #b9c7de;
+  border-bottom: 1px solid #ffffff1f;
 }
-
-.ph-commandbar {
-  background-color: var(--panel);
-  border-bottom: 1px solid var(--panel-border);
-}
-
-.ph-search-shell {
-  background-color: var(--well);
-  border: 1px solid var(--panel-border);
-  transition:
-    border-color 0.18s ease,
-    box-shadow 0.22s ease,
-    background-color 0.18s ease;
-}
-
-.ph-search-shell:focus-within {
-  border-color: rgb(var(--ph-accent-rgb) / 0.65);
-  box-shadow:
-    0 0 0 1px rgb(var(--ph-accent-rgb) / 0.35),
-    inset 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-:root[data-theme="light"] .ph-search-shell:focus-within {
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.6);
-  box-shadow:
-    0 0 0 1px rgb(var(--ph-accent-ink-rgb) / 0.25),
-    inset 0 1px 2px rgba(23, 32, 42, 0.06);
-}
-
-.ph-search-input {
+.ph-header .ph-brand, .ph-header dd { color: white; }
+.ph-header .ph-brand svg { color: #87b8ff; }
+:root[data-colorway] .ph-header {
+  --brand-trace: var(--panel);
+  background: var(--panel);
+  border-color: var(--panel-border);
   color: var(--foreground);
 }
-
-.ph-search-input::placeholder {
-  color: #6b7a83;
+:root[data-colorway] .ph-header :is(.ph-brand, dd, .ph-chrome-button) { color: var(--foreground); }
+:root[data-colorway] .ph-header .ph-brand svg { color: var(--signal); }
+:root[data-colorway] .ph-header .ph-chrome-button:hover { background: var(--well); }
+:root:not([data-colorway]) .ph-site-header .ph-section-link { color: #dce7fa; }
+:root:not([data-colorway]) .ph-site-header .ph-price-nav { color: #8beaba; }
+:root:not([data-colorway]) .ph-site-header .ph-section-link:hover {
+  color: white;
+  background: #ffffff14;
 }
-
-:root[data-theme="light"] .ph-search-input::placeholder {
-  color: #75848d;
+:root:not([data-colorway]) .ph-site-header .ph-current {
+  color: white;
+  background: #87b8ff26;
 }
-
-.ph-chrome-button {
-  background-color: var(--panel);
+:root:not([data-colorway]) .ph-header :is(.ph-section-link, .ph-chrome-button, a:has(.ph-brand)):focus-visible {
+  outline-color: #a4ccff;
+}
+.ph-commandbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--panel-border);
+}
+.ph-navigation .ph-section-link {
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  font-weight: 550;
+  gap: 8px;
+}
+.ph-section-link svg:first-child { width: 17px; height: 17px; }
+.ph-section-link.ph-current {
+  color: var(--signal);
+  background: var(--selection);
+}
+.ph-navigation .ph-nav-link { color: var(--foreground); }
+@media (max-width: 440px) {
+  .ph-navigation .ph-section-link { gap: 4px; font-size: 12px; }
+}
+.ph-search-shell {
+  background: var(--well);
   border: 1px solid var(--panel-border);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 1px 2px rgba(0, 0, 0, 0.4);
-  transition:
-    border-color 0.15s ease,
-    color 0.15s ease,
-    background-color 0.15s ease,
-    transform 0.1s ease;
+  transition: border-color .15s, box-shadow .15s;
 }
-
-:root[data-theme="light"] .ph-chrome-button {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 1px 2px rgba(23, 32, 42, 0.12);
+.ph-search-shell:focus-within {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 18%, transparent);
 }
+.ph-search-input { color: var(--foreground); text-overflow: ellipsis; }
+.ph-search-input::placeholder { color: var(--color-zinc-500); }
+:root[data-theme="light"] .ph-search-input::placeholder { color: var(--ph-ink-muted); }
 
-.ph-chrome-button:hover {
-  border-color: rgb(var(--ph-accent-rgb) / 0.6);
+.ph-chrome-button svg { width: 19px; height: 19px; }
+.ph-chrome-button:hover { background: var(--well); }
+:root .ph-header .ph-chrome-button {
+  color: #e1ebfc;
+  border-radius: var(--radius-lg);
 }
-
-:root[data-theme="light"] .ph-chrome-button:hover {
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.55);
-  background-color: #f2f7f9;
+:root .ph-header .ph-chrome-button:hover { background: #ffffff1a; }
+.ph-header .ph-github { margin-left: 5px; background: #ffffff0c; border: 1px solid #ffffff30; }
+@media (max-width: 639px) {
+  .ph-header .ph-github { margin-left: 0; background: transparent; border: 0; }
 }
 
 /* Verify + warning surfaces. Solid theme-aware fills replace the old
@@ -1106,18 +1139,17 @@ button {
 
 .ph-tools-item[aria-current="page"] {
   background-color: rgb(var(--ph-accent-rgb) / 0.08);
-  box-shadow: inset 2px 0 0 rgb(var(--ph-accent-rgb) / 0.7);
 }
 
 :root[data-theme="light"] .ph-tools-item[aria-current="page"] {
   background-color: rgb(var(--ph-accent-ink-rgb) / 0.08);
-  box-shadow: inset 2px 0 0 rgb(var(--ph-accent-ink-rgb) / 0.75);
 }
 
 /* Board finder. A needed count is a selection, so it takes the cyan edge;
    option and summary hovers live here for the light theme's sake (see the
    nav note above), and the one primary action per result is solid cyan. */
 .ph-find-needed {
+  background-color: var(--selection);
   box-shadow: inset 0 0 0 1px rgb(var(--ph-accent-rgb) / 0.45);
 }
 
@@ -1152,7 +1184,7 @@ button {
 }
 
 :root[data-theme="light"] .ph-find-open:hover {
-  background-color: #155e75;
+  background-color: var(--ph-accent-ink-strong);
 }
 
 .ph-tools-panel {
@@ -1626,44 +1658,6 @@ button {
   color: var(--ph-ink-muted);
 }
 
-.ph-row {
-  background-color: #14161d;
-  transition:
-    border-color 0.16s ease,
-    background-color 0.16s ease,
-    transform 0.16s ease,
-    box-shadow 0.2s ease;
-}
-
-.ph-row:hover {
-  background-color: #191d26;
-}
-
-:root[data-theme="light"] .ph-row {
-  background-color: var(--panel);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 1px 2px rgba(23, 32, 42, 0.08),
-    0 12px 28px -22px rgba(23, 32, 42, 0.35);
-}
-
-:root[data-theme="light"] .ph-row:hover {
-  background-color: #f0f5f7;
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.35);
-}
-
-.ph-row-selected {
-  background-color: #1b2029;
-}
-
-:root[data-theme="light"] .ph-row-selected {
-  background: #f0f8fb;
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 1px 2px rgba(23, 32, 42, 0.1);
-}
-
 .ph-quick-chip {
   transition:
     border-color 0.15s ease,
@@ -1671,8 +1665,6 @@ button {
     color 0.15s ease,
     transform 0.15s ease;
 }
-
-
 
 .ph-quick-chip:active {
   transform: translateY(0) scale(0.98);
@@ -1702,14 +1694,12 @@ button {
 
 /* ---------------------------------------------------------------------------
    Protocol-tinted interface chips. Hues match the pin-role system so a bus
-   reads the same color in the row, the legend, and the pin map. Dark pills
-   carry light ink in both themes (they read as silkscreen); light mode only
-   firms up the border so they don't look washed on paper.
+   reads the same color in the row, the legend, and the pin map.
    --------------------------------------------------------------------------- */
 .ph-iface {
   border: 1px solid;
-  border-radius: 6px;
-  padding: 2px 6px;
+  border-radius: 4px;
+  padding: 1px 6px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
@@ -1731,14 +1721,20 @@ button {
 .ph-iface[data-tone="default"] { color: #e4e4e7; background-color: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); }
 
 :root[data-theme="light"] .ph-iface {
-  border-color: rgba(23, 32, 42, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #374962;
+  background: #eef1f6;
+  border-color: transparent;
 }
-
-:root[data-theme="light"] .ph-iface[data-tone="default"] {
-  color: #334155;
-  background-color: #e2e8f0;
-}
+:root[data-theme="light"] .ph-iface[data-tone="gpio"] { background: #d8f5e9; color: #07654a; }
+:root[data-theme="light"] .ph-iface[data-tone="i2c"] { background: #d4f4fa; color: #075b71; }
+:root[data-theme="light"] .ph-iface[data-tone="spi"] { background: #fff0ca; color: #744100; }
+:root[data-theme="light"] .ph-iface[data-tone="uart"] { background: #ddedff; color: #114f8e; }
+:root[data-theme="light"] .ph-iface[data-tone="pwm"] { background: #f8e3ff; color: #7c3185; }
+:root[data-theme="light"] .ph-iface:is([data-tone="usb"], [data-tone="bluetooth"]) { background: #e2e6ff; color: #37459c; }
+:root[data-theme="light"] .ph-iface:is([data-tone="ethernet"], [data-tone="wifi"]) { background: #d6f6f4; color: #0b5d5b; }
+:root[data-theme="light"] .ph-iface[data-tone="adc"] { background: #ede5ff; color: #5932a8; }
+:root[data-theme="light"] .ph-iface[data-tone="dac"] { background: #ffe2ec; color: #98264d; }
+:root[data-theme="light"] .ph-iface[data-tone="can"] { background: #ffeadb; color: #88330b; }
 
 /* Alpha-suffixed and state-variant colour utilities, light theme.
    The light theme overrides colour utilities by class name, and an opacity
@@ -1991,16 +1987,6 @@ button {
   border-color: rgb(var(--ph-line-rgb) / 0.16);
 }
 
-/* Bright-bench depth for the new chrome: soft cool shadows instead of the
-   charcoal drops, and a paper-friendly inset for the search well. */
-:root[data-theme="light"] .ph-commandbar {
-  box-shadow: 0 12px 28px -20px rgba(23, 32, 42, 0.35);
-}
-
-:root[data-theme="light"] .ph-search-shell {
-  box-shadow: inset 0 1px 2px rgba(23, 32, 42, 0.08);
-}
-
 /* Dark-only hover fills: hover:bg-[#hex] variants never matched the light
    hex allowlist, so hovering flashed a card dark on paper. Pin them back. */
 :root[data-theme="light"] :is(
@@ -2008,15 +1994,6 @@ button {
   .hover\:bg-\[\#191c24\]:hover, .hover\:bg-\[\#1c2029\]:hover
 ) {
   background-color: #e9eff2;
-}
-
-/* Charcoal drop shadows read as mud on paper; light mode gets its own soft,
-   cool-tinted depth for raised panels. */
-:root[data-theme="light"] .surface-panel {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 1px 2px rgba(23, 32, 42, 0.08),
-    0 14px 30px -24px rgba(23, 32, 42, 0.35);
 }
 
 @media print {
@@ -2112,7 +2089,6 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .discovery-card,
   .compare-tray,
-  .ph-card-in,
   .ph-fav-active svg {
     animation: none;
     transition: none;
@@ -2357,7 +2333,7 @@ button {
   --link-text: #e4e4e7;
   --link-muted: #9ca3af;
   --link-accent: rgb(var(--ph-accent-rgb));
-  --link-input: #0a0c11;
+  --link-input: var(--well);
 }
 :root[data-theme="light"] .ph-link {
   --link-uart: #0369a1;
@@ -2368,11 +2344,12 @@ button {
   --link-caution-rule: rgba(194, 65, 12, 0.35);
   --link-text: var(--ph-ink-strong);
   --link-muted: #4b5563;
-  --link-accent: #087480;
-  --link-input: #ffffff;
+  --link-accent: var(--signal);
+  --link-input: var(--well);
 }
 .ph-link :is(button, a, select, input):focus-visible { outline: 2px solid var(--link-accent); outline-offset: 2px; }
 
+.ph-link-ends > .surface-panel { border-top: 3px solid var(--signal); }
 .ph-link-ends { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 768px) {
   .ph-link-ends { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
@@ -2381,8 +2358,8 @@ button {
 .ph-link-side {
   display: inline-grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px;
   border: 1px solid var(--panel-border); border-radius: 5px;
-  font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 600; color: var(--link-text);
-  background: var(--well);
+  font-family: var(--font-mono), monospace; font-size: 13px; font-weight: 600; color: var(--signal);
+  background: var(--selection);
 }
 .ph-link-input { border: 1px solid var(--panel-border); background: var(--link-input); color: var(--link-text); }
 .ph-link-input::placeholder { color: var(--link-muted); }
@@ -2458,8 +2435,8 @@ button {
 .ph-link-wire[data-kind="ground"] { --wire: var(--link-ground); }
 .ph-link-wire-button { width: 100%; min-height: 64px; padding: 10px 16px; text-align: left; transition: background-color 150ms; }
 .ph-link-wire-button:hover { background: rgba(255, 255, 255, 0.03); }
-:root[data-theme="light"] .ph-link-wire-button:hover { background: rgb(var(--ph-line-rgb) / 0.04); }
-.ph-link-wire[data-active] .ph-link-wire-button { background: var(--well); box-shadow: inset 3px 0 var(--wire); }
+:where(:root[data-theme="light"]) .ph-link-wire-button:hover { background: rgb(var(--ph-line-rgb) / 0.04); }
+.ph-link-wire[data-active] .ph-link-wire-button { background: var(--selection); }
 
 .ph-link-end { display: grid; gap: 3px; min-width: 0; justify-items: start; }
 .ph-link-end[data-align="end"] { justify-items: end; text-align: right; }
@@ -2548,7 +2525,7 @@ button {
 .ph-check {
   --check-text: #e4e4e7;
   --check-muted: #9ca3af;
-  --check-faint: #7b8494;
+  --check-faint: #99a6b9;
   --check-accent: rgb(var(--ph-accent-rgb));
   --check-accent-wash: rgb(var(--ph-accent-rgb) / 0.14);
   --check-fix: #fb923c;
@@ -2564,8 +2541,8 @@ button {
   --check-missing: #a1a1aa;
   --check-on-fix: #1a0d05;
   --check-on-clear: #04130d;
-  --check-code-bg: #0b0d12;
-  --check-input: #0a0c11;
+  --check-code-bg: var(--well);
+  --check-input: var(--well);
   --check-line: 22px;
   --check-font: 13px;
 }
@@ -2573,8 +2550,8 @@ button {
   --check-text: var(--ph-ink-strong);
   --check-muted: #4b5563;
   --check-faint: #5f6875;
-  --check-accent: #087480;
-  --check-accent-wash: rgba(8, 116, 128, 0.12);
+  --check-accent: var(--signal);
+  --check-accent-wash: var(--selection);
   --check-fix: #c2410c;
   --check-fix-ink: #9a3412;
   --check-fix-wash: rgba(234, 88, 12, 0.13);
@@ -2589,7 +2566,7 @@ button {
   --check-on-fix: #ffffff;
   --check-on-clear: #ffffff;
   --check-code-bg: #fbfcfd;
-  --check-input: #ffffff;
+  --check-input: var(--well);
 }
 /* iOS zooms into inputs under 16px, so touch screens get a larger code face. */
 @media (pointer: coarse) {
@@ -2597,7 +2574,12 @@ button {
 }
 .ph-check :is(button, a, input, [tabindex]):focus-visible { outline: 2px solid var(--check-accent); outline-offset: 2px; }
 
-.ph-check-title { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; color: var(--check-text); }
+.ph-check-bar h2, .ph-check-board h2 { font-size: 15px; }
+.ph-check-gutter { background-color: var(--well); }
+.ph-check-bar .ph-sort-trigger { background: var(--well); }
+.ph-check-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ph-check-header p:last-child { padding: 8px 12px; border-radius: var(--radius-lg); background: var(--panel); border: 1px solid var(--panel-border); }
+.ph-check-title { font-size: 30px; line-height: 1.15; color: var(--check-text); }
 
 .ph-check-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "editor" "report" "sheet"; }
 @container (min-width: 60rem) {
@@ -2611,7 +2593,7 @@ button {
 
 /* Editor */
 /* The code area clips its layers; the toolbar does not, so the language menu can open past the panel. */
-.ph-check-editor { min-width: 0; border-radius: 14px; }
+.ph-check-editor { min-width: 0; border-radius: var(--radius-xl); border-top: 3px solid var(--signal); }
 .ph-check-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--panel-border); }
 .ph-check-icon-button {
   display: inline-grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0;
@@ -2779,7 +2761,7 @@ button {
   display: block; width: 100%; min-height: 44px; padding: 11px 14px; text-align: left; border-radius: 10px;
   border: 1px solid var(--panel-border); background: var(--well); transition: border-color 150ms;
 }
-.ph-check-example:hover { border-color: var(--check-accent); }
+.ph-check-example:hover { border-color: var(--check-accent); background: var(--selection); }
 .ph-check-action {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 8px;
   border: 1px solid var(--panel-border); background: var(--panel); font-size: 13px; font-weight: 500; color: var(--check-text);
@@ -2821,28 +2803,15 @@ button {
    Workbench is the default and sets no attribute.
    --------------------------------------------------------------------------- */
 
-/* Shared: catalog rows, caution wells, and dark one-off panel fills follow
+/* Shared: caution wells and dark one-off panel fills follow
    the colorway surfaces. */
-:root[data-colorway]:not([data-theme="light"]) .ph-row { background-color: var(--panel); }
-:root[data-colorway]:not([data-theme="light"]) .ph-row:hover {
-  background-color: color-mix(in oklab, var(--color-cyan-300) 5%, var(--panel));
-}
-:root[data-colorway]:not([data-theme="light"]) .ph-row-selected {
-  background-color: color-mix(in oklab, var(--color-cyan-300) 8%, var(--panel));
-}
-:root[data-colorway][data-theme="light"] .ph-row:hover {
-  background-color: color-mix(in oklab, var(--ph-accent-ink) 4%, var(--panel));
-}
-:root[data-colorway][data-theme="light"] .ph-row-selected {
-  background: color-mix(in oklab, var(--ph-accent-ink) 6%, var(--panel));
-}
 :root[data-colorway][data-theme="light"] .ph-find-open:hover {
   background-color: var(--ph-accent-ink-strong);
 }
 :root[data-colorway]:not([data-theme="light"]) :is(.ph-cautions, .ph-cautions-verify, .ph-cautions-report) {
   background-color: var(--well);
 }
-:root[data-colorway]:not([data-theme="light"]) :is(
+:root:not([data-theme="light"]) :is(
   .bg-\[\#080a0e\], .bg-\[\#090b10\], .bg-\[\#0a0c11\], .bg-\[\#0a0d12\],
   .bg-\[\#0b0e13\], .bg-\[\#0c0e13\], .bg-\[\#0c0f14\], .bg-\[\#0e1118\],
   .bg-\[\#0f1218\], .bg-\[\#101319\], .bg-\[\#10131a\], .bg-\[\#11141a\],
@@ -2984,6 +2953,17 @@ button {
 
 /* Silkscreen: matte black mask, white legend. The high-contrast colorway:
    pure ground, brighter secondary text, firmer borders, wider focus. */
+:root[data-colorway="silkscreen"] {
+  --color-cyan-50: #ecfeff;
+  --color-cyan-100: #cffafe;
+  --color-cyan-200: #a5f3fc;
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
+  --ph-accent-rgb: 103 232 249;
+  --ph-accent-soft: #a5f3fc;
+}
 :root[data-colorway="silkscreen"]:not([data-theme="light"]) {
   --background: #000000;
   --foreground: #ffffff;

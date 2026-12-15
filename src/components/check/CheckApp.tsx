@@ -325,13 +325,15 @@ export function CheckApp({
 
   return (
     <div className="ph-check @container">
-      <header className="mb-5 max-w-3xl">
-        <h1 className="ph-check-title">Code check</h1>
-        <p className="mt-2 text-[15px] leading-7 text-zinc-300">
-          Paste a sketch or script and pick the board it runs on. PinHub checks each pin reference it recognizes
-          against that board&apos;s source-backed pin record and lists the values it could not follow.
-        </p>
-        <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-zinc-400">
+      <header className="ph-check-header mb-5">
+        <div className="max-w-3xl">
+          <h1 className="ph-check-title">Code check</h1>
+          <p className="mt-2 text-[15px] leading-7 text-zinc-300">
+            Paste a sketch or script and pick the board it runs on. PinHub checks each pin reference it recognizes
+            against that board&apos;s source-backed pin record and lists the values it could not follow.
+          </p>
+        </div>
+        <p className="inline-flex items-center gap-1.5 text-xs text-zinc-400">
           <Lock className="size-3.5" aria-hidden="true" />
           Checked in your browser. Your code is never uploaded.
         </p>

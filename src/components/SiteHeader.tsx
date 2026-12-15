@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Brand } from "@/components/Brand";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { clsx } from "clsx";
@@ -30,10 +30,10 @@ const widths = {
  */
 export function SiteHeader({ current = "", width = "default", actions }: SiteHeaderProps) {
   return (
-    <header className="ph-site-header relative border-b border-white/10 bg-[#0a0d12] pt-[env(safe-area-inset-top)]">
+    <header className="ph-header ph-site-header relative pt-[env(safe-area-inset-top)]">
       <div
         className={clsx(
-          "mx-auto flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8",
+          "mx-auto flex flex-wrap items-center gap-x-6 gap-y-0 px-4 py-2.5 sm:px-6 lg:px-8",
           widths[width],
         )}
       >
@@ -42,20 +42,13 @@ export function SiteHeader({ current = "", width = "default", actions }: SiteHea
           aria-label="PinHub catalog home"
           className="group flex min-h-11 shrink-0 items-center gap-2 rounded-lg"
         >
-          <Image
-            src="/pinhub-logo.png"
-            alt=""
-            width={28}
-            height={28}
-            className="rounded-md transition group-hover:scale-105"
-          />
-          <span className="brand-title text-xl leading-none text-white">PinHub</span>
+          <Brand />
         </Link>
         {/* Below sm the nav takes its own full-width row so all three
             sections stay tappable at 360 px without crowding the brand. */}
         <SectionNav
           current={current}
-          className="max-sm:order-last max-sm:w-full max-sm:justify-between"
+          className="max-md:order-last max-md:w-full max-md:justify-between"
         />
         <div className="ml-auto flex shrink-0 items-center gap-2">
           {actions}

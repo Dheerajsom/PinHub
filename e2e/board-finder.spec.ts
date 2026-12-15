@@ -77,6 +77,6 @@ test("light theme keeps the primary action readable", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("pinhub.theme", "light"));
   await page.goto("/find?plan=uart1");
   const open = page.getByRole("link", { name: /Open this plan/ }).first();
-  await expect(open).toHaveCSS("background-color", "rgb(14, 116, 144)");
+  await expect(open).toHaveCSS("background-color", "rgb(37, 79, 206)");
   await expect(open).toHaveCSS("color", "rgb(255, 255, 255)");
 });

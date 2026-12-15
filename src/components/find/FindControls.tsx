@@ -92,7 +92,7 @@ export function FindControls({ query, children }: { query: FinderQuery; children
           ) : null}
         </div>
 
-        <div className="mt-3 grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))]">
+        <div className="mt-3 grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))] xl:grid-cols-4">
           {planPeripherals.map((peripheral) => {
             const count = shown.requirements[peripheral] ?? 0;
             return (
@@ -106,7 +106,7 @@ export function FindControls({ query, children }: { query: FinderQuery; children
                 )}
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 font-mono text-[13px] font-semibold text-zinc-100">
+                  <div className="flex items-center gap-1.5 font-mono text-sm font-semibold text-zinc-100">
                     <span
                       className="size-2 shrink-0 rounded-full"
                       style={{ backgroundColor: roleColors[peripheralRole[peripheral]].edge }}
@@ -114,7 +114,7 @@ export function FindControls({ query, children }: { query: FinderQuery; children
                     />
                     {peripheral}
                   </div>
-                  <div className="text-[10px] leading-4 text-zinc-500">{peripheralHint[peripheral]}</div>
+                  <div className="text-[11px] leading-4 text-zinc-500">{peripheralHint[peripheral]}</div>
                 </div>
                 <div className="flex shrink-0 items-center">
                   <button
@@ -144,10 +144,10 @@ export function FindControls({ query, children }: { query: FinderQuery; children
           })}
         </div>
 
-        <div className="mt-4 grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))]">
+        <div className="mt-4 grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))] lg:grid-cols-3">
           {finderFilterKeys.map((key) => (
             <div key={key} role="group" aria-label={filterTitles[key]} className="min-w-0">
-              <p className="mb-1.5 text-[10px] uppercase tracking-[0.16em] text-zinc-500">{filterTitles[key]}</p>
+              <p className="mb-1.5 text-[13px] font-semibold text-zinc-300">{filterTitles[key]}</p>
               <div className="flex flex-wrap gap-1.5">
                 {[{ value: undefined, label: "Any" }, ...finderFilters[key]].map((option) => {
                   const active = shown.filters[key] === option.value;
@@ -175,7 +175,7 @@ export function FindControls({ query, children }: { query: FinderQuery; children
 
         {!total ? (
           <div className="mt-4 border-t border-white/10 pt-3">
-            <p className="mb-1.5 text-[10px] uppercase tracking-[0.16em] text-zinc-500">Start from an example</p>
+            <p className="mb-1.5 text-[13px] font-semibold text-zinc-300">Start from an example</p>
             <div className="flex flex-wrap gap-1.5">
               {examples.map((example) => (
                 <button

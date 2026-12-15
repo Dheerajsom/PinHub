@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Audiowide, Chivo_Mono, Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, Chivo_Mono, Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import { Footer } from "@/components/Footer";
 import Script from "next/script";
 import { colorwayBootScript } from "@/lib/colorway-options";
 import "./globals.css";
+import "./catalog.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,10 +18,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const audiowide = Audiowide({
+const display = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: "400",
 });
 
 // The pinout drawing's annotation face. Chivo Mono's squared terminals and
@@ -85,8 +85,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#edf2f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#090b0f" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f5fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#101622" },
   ],
   colorScheme: "dark light",
   // Cover the full screen (under notches/home indicators) so the dark theme
@@ -106,7 +106,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${audiowide.variable} ${chivoMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${chivoMono.variable}`}
     >
       <body>
         <Script id="pinhub-theme" strategy="beforeInteractive">

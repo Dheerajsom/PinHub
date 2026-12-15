@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/pinhub-logo.png" alt="PinHub" width="280" />
+  <img src="docs/pinhub-wordmark.png" alt="PinHub" width="280" />
 </p>
 
 PinHub is a searchable, source-backed pinout catalog for development boards,

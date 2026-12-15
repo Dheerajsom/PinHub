@@ -52,7 +52,7 @@ export function PricesApp({ listings: initialListings, now, initialSource = "fal
 
   return (
     <div className="mx-auto max-w-[1560px] px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mb-5 flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
+      <div className="mb-5 flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
         <h1 className="brand-title text-2xl leading-tight text-white sm:text-3xl">Prices &amp; availability</h1>
         <div className="ph-price-rule pl-3 text-xs leading-5 text-zinc-400">
           <div className="font-medium text-zinc-200">US stores · USD · one board · shipping and tax excluded</div>
@@ -103,7 +103,7 @@ export function PricesApp({ listings: initialListings, now, initialSource = "fal
       {filters.inStock ? <p className="mb-3 text-xs text-zinc-400">Showing listings checked in stock less than two hours ago. Current availability can change.</p> : null}
 
       <section aria-label="Board price listings" className="surface-panel overflow-hidden rounded-xl">
-        <div aria-hidden="true" className="price-grid hidden border-b border-white/10 px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-zinc-400 lg:grid">
+        <div aria-hidden="true" className="price-grid hidden border-b border-white/10 px-5 py-3 text-[13px] font-semibold text-zinc-400 lg:grid">
           <span>Board / exact variant</span><span>Listed price</span><span>Seller / availability</span><span>Last checked</span><span>Explore</span>
         </div>
         {matches.length ? <ul className="divide-y divide-white/10">
@@ -132,14 +132,14 @@ function PriceRow({ listing, now }: { listing: PriceListing; now: number }) {
   const freshness = priceFreshness(listing, now);
   const recentStock = hasRecentStockCheck(listing, now);
   return (
-    <li id={listing.id} className="price-grid grid scroll-mt-24 gap-x-4 gap-y-4 p-4 transition hover:bg-white/[0.02] sm:p-5">
+    <li id={listing.id} className="price-grid grid scroll-mt-24 gap-x-4 gap-y-4 px-4 py-3 transition sm:px-5">
       <div className="price-board min-w-0">
-        <div className="mb-1 flex items-center gap-2 text-[11px] uppercase tracking-wider text-zinc-400"><VendorLogo vendor={listing.vendor} size={16} />{listing.vendor} / {listing.category === "SBC" ? "SBC" : "MCU"}</div>
+        <div className="flex items-center gap-2 text-xs text-zinc-400"><VendorLogo vendor={listing.vendor} size={16} />{listing.vendor} / {listing.category === "SBC" ? "SBC" : "MCU"}</div>
         <h2><Link href={`/boards/${listing.boardId}`} className="inline-flex min-h-11 items-center text-base font-semibold leading-6 text-white hover:text-cyan-200">{listing.name}</Link></h2>
         <p className="text-xs leading-5 text-zinc-400">{listing.variant}</p>
       </div>
       <div className="price-amount ph-price-rule min-w-0 pl-3">
-        <div className="text-[10px] uppercase tracking-wider text-zinc-400">{freshness === "fresh" ? "Listed price" : "Reference price"}</div>
+        <div className="text-xs text-zinc-400">{freshness === "fresh" ? "Listed price" : "Reference price"}</div>
         <div className="mt-1 ph-price-ink font-mono text-2xl font-medium tabular-nums tracking-tight">{formatPrice(listing)}</div>
         {listing.stock === "out-of-stock" && recentStock ? <div className="mt-1 text-[11px] text-zinc-400">Unavailable at check</div> : null}
       </div>

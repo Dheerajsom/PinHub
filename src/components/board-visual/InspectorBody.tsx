@@ -146,7 +146,7 @@ export function InspectorBody({
               onChange={(event) => setExplorerQuery(event.target.value)}
               placeholder="Find a pin, position, group, or connector…"
               aria-label="Search pins, groups, or connector"
-              className="h-11 w-full rounded-md border border-white/10 bg-[#0a0c11] pl-10 pr-11 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+              className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-11 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
             />
             {explorerQuery ? (
               <button
@@ -163,7 +163,7 @@ export function InspectorBody({
 
         <div className={clsx("space-y-2", query === undefined ? "mt-3" : "mt-0")}>
           <div className="flex items-center justify-between gap-2">
-            <span id={showPinsId} className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+            <span id={showPinsId} className="text-[13px] font-semibold text-zinc-300">
               Show pins
             </span>
             {filtering ? (
@@ -275,7 +275,7 @@ export function InspectorBody({
 
       <div className="min-w-0">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-xs uppercase tracking-[0.16em] text-zinc-500">
+          <h4 className="text-sm font-semibold text-zinc-300">
             {filteredAnchors.length === geometry.anchors.length
               ? `All ${geometry.anchors.length} pins`
               : `Showing ${filteredAnchors.length} of ${geometry.anchors.length} pins`}

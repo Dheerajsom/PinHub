@@ -30,6 +30,7 @@ import { buildBoardGeometry } from "@/lib/board-visual-geometry";
 import { VendorLogo } from "@/components/VendorLogo";
 import { BoardActions } from "@/components/BoardActions";
 import { BoardPriceLink } from "@/components/BoardPriceLink";
+import { BoardPortrait } from "@/components/board-visual/BoardPortrait";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WiringCautions } from "@/components/WiringCautions";
 import { InterfaceChip } from "@/components/InterfaceChip";
@@ -118,7 +119,7 @@ export default async function BoardPage({
             first, laid out as a ruled key/value table like a datasheet's
             front page rather than as four floating tiles. */}
         <section className="surface-panel overflow-hidden rounded-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_24rem]">
+          <div className="ph-board-heading">
             <div className="min-w-0 p-5 sm:p-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-200">
                 {classification}
@@ -146,6 +147,7 @@ export default async function BoardPage({
                 <BoardActions board={board} />
               </div>
             </div>
+            <BoardPortrait id={board.id} />
             <SpecTable
               board={board}
               className="border-t border-white/10 bg-[#0e1118] px-5 py-1 lg:border-l lg:border-t-0"

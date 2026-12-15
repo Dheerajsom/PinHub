@@ -11,8 +11,8 @@ import {
   type ReactNode,
 } from "react";
 import {
-  ArrowRight,
   BookCheck,
+  ChevronDown,
   CircuitBoard,
   Cpu,
   Database,
@@ -34,6 +34,7 @@ import { createBoardSearchIndex, shownMatchReason } from "@/lib/board-search";
 import { createBoardDetailLoader } from "@/lib/board-detail-loader";
 import { useFavorites } from "@/lib/favorites";
 import { CircuitBackground } from "@/components/CircuitBackground";
+import { BoardPortrait } from "@/components/board-visual/BoardPortrait";
 import { VendorLogo } from "@/components/VendorLogo";
 import { ActiveFilters, type ActiveFilter, BoardResult, FilterPanel } from "@/components/catalog/CatalogListParts";
 import { FacetMenu } from "@/components/catalog/FacetMenu";
@@ -612,7 +613,7 @@ export function PinHubApp({
   );
 
   return (
-    <main className="relative isolate min-h-screen">
+    <main className="ph-catalog relative isolate">
       <CircuitBackground />
       <CatalogHeader
         boardCount={catalog.length}
@@ -620,10 +621,10 @@ export function PinHubApp({
         sourceCount={sourceCount}
       />
 
-      <div ref={commandBarRef} data-sticky-header className="ph-commandbar sticky top-0 z-40 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.55)]">
+      <div ref={commandBarRef} data-sticky-header className="ph-commandbar sticky top-0 z-40">
         <div className="mx-auto flex max-w-[1560px] flex-wrap items-center gap-2 px-4 py-2.5 sm:px-6 lg:px-8">
-          <SectionNav current="/" className="max-[512px]:basis-full max-[512px]:justify-between" />
-          <label className="ph-search-shell relative block w-full min-w-44 flex-1 rounded-xl shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] max-sm:order-first sm:w-auto">
+          <SectionNav current="/" className="max-[1200px]:basis-full max-[1200px]:justify-between" />
+          <label className="ph-search-shell relative block w-full min-w-44 flex-1 rounded-lg max-[768px]:basis-full sm:w-auto">
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
               aria-hidden="true"
@@ -650,10 +651,10 @@ export function PinHubApp({
                   );
                 }
               }}
-              placeholder="Search boards, vendors, interfaces, warnings…"
+              placeholder="Search boards, vendors, specs…"
               aria-label="Search boards"
               aria-controls="board-results"
-              className="ph-search-input min-h-11 w-full rounded-xl border-0 bg-transparent pl-10 pr-12 text-sm outline-none"
+              className="ph-search-input min-h-11 w-full rounded-lg border-0 bg-transparent pl-10 pr-12 text-sm outline-none"
             />
             {query ? (
               <button
@@ -736,16 +737,16 @@ export function PinHubApp({
             onChange={(sort) =>
               setCatalogState((current) => ({ ...current, sort, page: 1 }))
             }
-            className="max-sm:min-w-20 max-sm:flex-1 sm:shrink-0"
+            className="max-[768px]:min-w-20 max-[768px]:flex-1 sm:shrink-0"
           />
         </div>
       </div>
 
-      <div ref={workspaceRef} id="catalog-workspace" className="mx-auto grid max-w-[1560px] grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:px-8 xl:grid-cols-[15rem_minmax(0,1fr)_clamp(21rem,30vw,32rem)]">
+      <div ref={workspaceRef} id="catalog-workspace" className="mx-auto grid max-w-[1560px] grid-cols-1 gap-4 px-4 py-4 sm:px-6 lg:px-8 xl:grid-cols-[14.5rem_minmax(0,1fr)_clamp(22rem,30vw,30rem)] xl:gap-5 xl:py-5">
         <aside
           id="mobile-filters"
           className={clsx(
-            "scroll-mt-[var(--catalog-clearance,20rem)] space-y-4 xl:sticky xl:top-[5.25rem] xl:max-h-[calc(100vh-6.25rem)] xl:self-start xl:overflow-y-auto xl:pb-2",
+            "ph-filter-rail min-w-0 scroll-mt-[var(--catalog-clearance,20rem)] xl:sticky xl:top-[5.25rem] xl:max-h-[calc(100vh-6.25rem)] xl:self-start xl:overflow-y-auto xl:pb-2",
             // Collapsed until the full desktop workspace fits; the sidebar is
             // always visible from xl up.
             mobileFiltersOpen ? "block" : "hidden xl:block",
@@ -753,7 +754,11 @@ export function PinHubApp({
         >
           <FilterPanel title="Platform" icon={facetIcon(Cpu)} items={facetItems.platform} active={catalogState.platform[0] ?? all} counts={facetCounts.platform} onChange={(value) => selectFacet("platform", value)} footer={<ActiveFilters filters={activeFilters} onReset={resetFilters} />} />
           <details className="surface-panel rounded-xl p-3" open={categoryOpen} onToggle={(event) => setCategoryOpen(event.currentTarget.open)}>
-            <summary className="min-h-11 cursor-pointer text-sm font-semibold text-white">Catalog category</summary>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-1 text-sm font-semibold text-white">
+              {facetIcon(Layers3)}
+              Catalog category
+              <ChevronDown aria-hidden="true" className="ml-auto size-4" />
+            </summary>
             <p className="mb-2 text-xs leading-5 text-zinc-400">A narrower catalog grouping. Platform above groups boards by hardware type.</p>
             <FilterPanel
               title="Catalog category"
@@ -856,7 +861,7 @@ export function PinHubApp({
               }}
             />
           ) : null}
-          <div className="grid grid-cols-1 gap-2.5">
+          <div className="ph-results grid grid-cols-1">
             {visibleBoards.map((board) => (
               <Fragment key={board.id}>
                 <BoardResult
@@ -1037,44 +1042,32 @@ function CommonBoards({
   return (
     <section
       aria-labelledby="common-boards-heading"
-      className="surface-panel ph-card-in mb-3 overflow-hidden rounded-xl"
+      className="ph-common"
     >
-      <h2
-        id="common-boards-heading"
-        className="border-b border-white/5 px-3.5 py-2.5 text-[13px] font-semibold tracking-tight text-white"
-      >
-        Common boards
-      </h2>
-      <div className="flex gap-1.5 overflow-x-auto p-2.5 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible min-[1500px]:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+      <h2 id="common-boards-heading">Common boards</h2>
+      <div className="ph-shortcuts">
         {boards.map((board) => (
           <button
             key={board.id}
             type="button"
             onClick={() => onOpen(board.id)}
             aria-label={`Inspect ${board.name}`}
-            className="ph-quick-chip group flex min-h-14 min-w-56 shrink-0 items-center gap-3 rounded-lg border border-white/10 bg-[#0a0c11] px-3 py-2.5 text-left hover:border-cyan-300/40 hover:bg-cyan-300/[0.07] sm:min-w-0"
+            title={`${board.name} · ${board.vendor} · ${board.logicLevel}`}
+            className="ph-shortcut"
           >
-            <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-md border border-white/10 bg-[#11141a]">
-              <VendorLogo vendor={board.vendor} size={18} />
+            <BoardPortrait id={board.id} />
+            <span className="ph-shortcut-name">
+              {board.id === "esp32-devkit-v1" ? "ESP32 DevKit V1" : board.name}
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[13px] font-semibold text-zinc-100">
-                {board.name}
-              </span>
-              <span className="mt-0.5 block truncate font-mono text-[11px] text-zinc-500">
-                {board.vendor} · {board.logicLevel}
-              </span>
+            <span className="ph-shortcut-spec">
+              {board.vendor} · {board.logicLevel.replace(/ (operating voltage|GPIO)$/, "")}
             </span>
-            <ArrowRight
-              className="size-4 shrink-0 text-zinc-600 transition group-hover:translate-x-0.5 group-hover:text-cyan-200"
-              aria-hidden="true"
-            />
           </button>
         ))}
       </div>
-      <div className="flex items-center gap-1.5 overflow-x-auto border-t border-white/5 px-3.5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="ph-queries">
         <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-zinc-500">
-          <Search className="size-3.5 text-cyan-300/70" aria-hidden="true" />
+          <Search className="size-3.5" aria-hidden="true" />
           Try
         </span>
         {quickQueries.map((suggestion) => (
@@ -1082,9 +1075,9 @@ function CommonBoards({
             key={suggestion}
             type="button"
             onClick={() => onQuery(suggestion)}
-            className="ph-quick-chip min-h-11 shrink-0 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-zinc-400 hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100"
+            className="ph-quick-chip"
           >
-            {suggestion}
+            <span>{suggestion}</span>
           </button>
         ))}
       </div>

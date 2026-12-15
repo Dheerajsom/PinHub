@@ -28,11 +28,11 @@ function SpecRow({
   caution?: string | null;
 }) {
   return (
-    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 py-2.5">
-      <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+    <div className="grid grid-cols-[5rem_minmax(0,1fr)] gap-3 py-2">
+      <dt className="pt-0.5 text-[13px] font-medium text-zinc-500">
         {label}
       </dt>
-      <dd className="min-w-0 break-words text-sm leading-6 text-zinc-200">
+      <dd className="min-w-0 break-words text-sm leading-5 text-zinc-200">
         {value}
         {caution ? (
           <span className="mt-0.5 block text-xs font-medium text-amber-200">{caution}</span>

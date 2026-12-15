@@ -1,5 +1,5 @@
 import { memo, type ReactNode } from "react";
-import { Star, X } from "lucide-react";
+import { Star, TriangleAlert, X } from "lucide-react";
 import { clsx } from "clsx";
 import type { BoardSummary } from "@/lib/board-summary";
 import {
@@ -105,11 +105,11 @@ export function FilterPanel({
 }: FilterPanelProps) {
   return (
     <section className="surface-panel rounded-xl p-3">
-      <div className="mb-2 flex items-center gap-2 px-1">
-        <span className="grid size-7 shrink-0 place-items-center rounded-md border border-white/10 bg-[#0a0c11]">
+      <div className="ph-filter-heading mb-2 flex items-center gap-2 px-1">
+        <span className="grid shrink-0 place-items-center">
           {icon}
         </span>
-        <span className="text-[13px] font-semibold tracking-tight text-white">
+        <span className="text-sm font-semibold tracking-tight text-white">
           {title}
         </span>
       </div>
@@ -148,7 +148,7 @@ export function FilterPanel({
                 type="button"
                 onClick={() => onChange(item)}
                 className={clsx(
-                  "flex min-h-11 items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[13px] transition lg:py-[7px]",
+                  "ph-option flex min-h-11 items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[13px] transition",
                   isActive
                     ? "border-cyan-300/60 bg-cyan-300/10 font-medium text-cyan-50 shadow-[inset_0_1px_0_rgba(103,232,249,0.12)]"
                     : "ph-filter-option border-transparent text-zinc-400 hover:text-white",
@@ -218,10 +218,8 @@ export const BoardResult = memo(function BoardResult({
     <article
       id={`board-result-${board.id}`}
       className={clsx(
-        "ph-row ph-card-in group relative scroll-mt-[var(--catalog-clearance,20rem)] rounded-xl border [contain-intrinsic-block-size:9rem] [content-visibility:auto]",
-        selected
-          ? "ph-row-selected border-cyan-300/40 shadow-[0_1px_2px_rgba(0,0,0,0.4)]"
-          : "border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.4),0_12px_30px_-20px_rgba(0,0,0,0.85)] hover:border-cyan-300/25",
+        "ph-row group relative scroll-mt-[var(--catalog-clearance,20rem)] [contain-intrinsic-block-size:9rem] [content-visibility:auto]",
+        selected && "ph-row-selected",
       )}
     >
       <button
@@ -261,9 +259,9 @@ export const BoardResult = memo(function BoardResult({
               "aria-expanded": detailOpen,
               "aria-controls": detailOpen ? "mobile-board-detail" : undefined,
             })}
-        className="absolute inset-0 z-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0e13]"
+        className="absolute inset-0 z-0 outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0e13]"
       />
-      <div className="pointer-events-none relative z-10 p-4">
+      <div className="pointer-events-none relative z-10 px-4 py-3.5">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 pr-12">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[#0a0c11] text-sm font-bold text-zinc-300">
@@ -274,12 +272,12 @@ export const BoardResult = memo(function BoardResult({
             </span>
             <div className="min-w-0">
               <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                <h2 className="truncate text-[15px] font-semibold tracking-tight text-white">{board.name}</h2>
+                <h2 className="break-words text-[17px] font-semibold tracking-tight text-white">{board.name}</h2>
                 {!board.hasPinout ? <span className="text-[10px] text-zinc-400">No in-app map</span> : null}
-                {board.warningCount ? <span className="text-[11px] text-orange-200">{board.warningCount}<span className="sr-only"> wiring</span> {board.warningCount === 1 ? "caution" : "cautions"}</span> : null}
+                {board.warningCount ? <span className="ph-row-warning inline-flex items-center gap-1 text-[11px] text-orange-200"><TriangleAlert className="size-3" aria-hidden="true" />{board.warningCount}<span className="sr-only"> wiring</span> {board.warningCount === 1 ? "caution" : "cautions"}</span> : null}
               </div>
-              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="font-mono text-[11px] text-zinc-500">
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="text-xs text-zinc-500">
                   {board.vendor} · {board.category} · {board.logicLevel}
                 </span>
                 {matchedBy ? (
@@ -299,14 +297,14 @@ export const BoardResult = memo(function BoardResult({
 
         <p
           className={clsx(
-            "mt-2 line-clamp-2 text-[13px] leading-6 transition",
+            "mt-2 line-clamp-2 text-[13px] leading-5 transition",
             selected ? "text-zinc-200" : "text-zinc-400",
           )}
         >
           {board.description}
         </p>
 
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+        <div className="mt-2.5 flex flex-wrap items-center gap-1">
           {board.interfaces.slice(0, 7).map((item) => (
             <InterfaceChip key={item} name={item} />
           ))}

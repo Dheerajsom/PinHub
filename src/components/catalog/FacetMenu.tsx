@@ -214,11 +214,11 @@ export function FacetMenu({
 
   return (
     <section ref={rootRef} className="surface-panel rounded-xl p-3">
-      <div id={titleId} className="mb-2 flex items-center gap-2 px-1">
-        <span className="grid size-7 shrink-0 place-items-center rounded-md border border-white/10 bg-[#0a0c11]">
+      <div id={titleId} className="ph-filter-heading mb-2 flex items-center gap-2 px-1">
+        <span className="grid shrink-0 place-items-center">
           {icon}
         </span>
-        <span className="text-[13px] font-semibold tracking-tight text-white">
+        <span className="text-sm font-semibold tracking-tight text-white">
           {title}
         </span>
       </div>
