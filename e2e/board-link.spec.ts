@@ -51,6 +51,23 @@ test("frames a Nucleo-144 on the linked connector beside the Pi header", async (
 
 test.describe("board link on a phone", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 360, height: 800 } });
+  test("the selected wire keeps its fill after a light theme tap", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("pinhub.theme", "light"));
+    await page.goto("/link?a=raspberry-pi-5&b=arduino-uno-rev3&bus=uart");
+    const wire = page.getByRole("button", { name: /^Wire 2/ });
+    await wire.tap();
+    await expect(wire).toHaveAttribute("aria-pressed", "true");
+    const fill = await wire.evaluate((button) => {
+      const sample = document.createElement("span");
+      sample.style.backgroundColor = "var(--selection)";
+      button.append(sample);
+      const color = getComputedStyle(sample).backgroundColor;
+      sample.remove();
+      return color;
+    });
+    await expect(wire).toHaveCSS("background-color", fill);
+  });
+
   test("shows long board names in full", async ({ page }) => {
     await page.goto("/link?a=libre-computer-le-potato&b=adafruit-grand-central-m4-express&bus=uart");
     const name = page.getByText("Adafruit Grand Central M4 Express", { exact: true }).first();

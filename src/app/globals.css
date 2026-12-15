@@ -129,7 +129,7 @@
 .pi-schedule th:nth-child(2) { width: 26%; }
 .pi-schedule th:last-child { width: 63px; }
 .pi-schedule tbody tr:nth-child(even) { background: var(--pi-well); }
-.pi-schedule tbody tr[data-selected] { box-shadow: inset 3px 0 var(--pi-accent); }
+.pi-schedule tbody tr[data-selected] { background: var(--selection); }
 .pi-pin-number { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid; border-radius: 4px; font-family: var(--font-mono), monospace; font-weight: 500; }
 .pi-schedule td strong { display: block; font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 500; }
 .pi-schedule td small, .pi-muted { color: var(--pi-muted); font-size: 10px; }
@@ -740,7 +740,6 @@ button {
 .ph-pin-table thead { background: var(--well); }
 .ph-pin-table :is(td, th):first-child { padding-left: 5px; }
 .ph-pin-table tbody tr:has([aria-pressed="true"]) {
-  box-shadow: inset 3px 0 var(--signal);
   background-color: var(--selection);
 }
 .ph-pin-table th[scope="col"] { padding-block: 9px; }
@@ -1140,12 +1139,10 @@ button {
 
 .ph-tools-item[aria-current="page"] {
   background-color: rgb(var(--ph-accent-rgb) / 0.08);
-  box-shadow: inset 2px 0 0 rgb(var(--ph-accent-rgb) / 0.7);
 }
 
 :root[data-theme="light"] .ph-tools-item[aria-current="page"] {
   background-color: rgb(var(--ph-accent-ink-rgb) / 0.08);
-  box-shadow: inset 2px 0 0 rgb(var(--ph-accent-ink-rgb) / 0.75);
 }
 
 /* Board finder. A needed count is a selection, so it takes the cyan edge;
@@ -2438,8 +2435,8 @@ button {
 .ph-link-wire[data-kind="ground"] { --wire: var(--link-ground); }
 .ph-link-wire-button { width: 100%; min-height: 64px; padding: 10px 16px; text-align: left; transition: background-color 150ms; }
 .ph-link-wire-button:hover { background: rgba(255, 255, 255, 0.03); }
-:root[data-theme="light"] .ph-link-wire-button:hover { background: rgb(var(--ph-line-rgb) / 0.04); }
-.ph-link-wire[data-active] .ph-link-wire-button { background: var(--well); box-shadow: inset 3px 0 var(--wire); }
+:where(:root[data-theme="light"]) .ph-link-wire-button:hover { background: rgb(var(--ph-line-rgb) / 0.04); }
+.ph-link-wire[data-active] .ph-link-wire-button { background: var(--selection); }
 
 .ph-link-end { display: grid; gap: 3px; min-width: 0; justify-items: start; }
 .ph-link-end[data-align="end"] { justify-items: end; text-align: right; }

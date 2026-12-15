@@ -57,10 +57,7 @@
 .ph-row + .ph-row { border-top: 1px solid var(--panel-border); }
 .ph-row > button:first-child { border-radius: inherit; }
 .ph-row:hover { background-color: var(--well); }
-.ph-row.ph-row-selected {
-  background: var(--selection);
-  box-shadow: inset 3px 0 var(--signal);
-}
+.ph-row.ph-row-selected { background-color: var(--selection); }
 .ph-row-warning { margin-left: 3px; }
 .ph-row > button:first-child:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; box-shadow: none; }
 #mobile-board-detail { padding: 0 6px 8px; background-color: var(--background); }

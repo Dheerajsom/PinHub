@@ -217,13 +217,15 @@ export function PinoutTable({
           return (
             <Fragment key={anchor.key}>
               {showGroupHeader ? (
-                <tr>
+                <tr className="border-t border-white/10">
+                  {/* Spanning a hidden Net column creates a phantom column on phones. */}
                   <th
-                    colSpan={5}
-                    className="border-t border-white/10 pb-1.5 pt-5 text-left text-[10px] uppercase tracking-[0.14em] text-zinc-400"
+                    colSpan={4}
+                    className="pb-1.5 pt-5 text-left text-[10px] uppercase tracking-[0.14em] text-zinc-400"
                   >
                     {anchor.group}
                   </th>
+                  <td aria-hidden="true" className="@max-[26rem]:hidden" />
                 </tr>
               ) : null}
               <tr

@@ -1,6 +1,39 @@
 import { expect, test } from "@playwright/test";
 
+test("pin notes use the remaining table width when Net is hidden", async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await page.goto("/boards/arduino-uno-rev3");
+  const table = page.locator(".ph-pin-table").first();
+  await expect(table.locator("thead th").filter({ hasText: /^Net$/ })).toBeHidden();
+  const notes = table.getByRole("columnheader", { name: "Also / notes" });
+  await expect(notes).toBeVisible();
+  expect(await notes.evaluate((cell) =>
+    cell.closest("table")!.getBoundingClientRect().right - cell.getBoundingClientRect().right,
+  )).toBeLessThanOrEqual(1);
+});
+
 test.describe("catalog workspace", () => {
+  test("the row highlight follows board selection without a side stripe", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const first = page.locator("#board-result-raspberry-pi-5");
+    const second = page.locator("#board-result-raspberry-pi-4-model-b");
+    await first.getByRole("button", { name: "Select Raspberry Pi 5" }).click();
+    await page.mouse.move(0, 0);
+    await expect(first).toHaveClass(/ph-row-selected/);
+    const selected = await first.evaluate(async (row) => {
+      await Promise.all(row.getAnimations().map((animation) => animation.finished));
+      return getComputedStyle(row).backgroundColor;
+    });
+    await second.getByRole("button", { name: "Select Raspberry Pi 4 Model B" }).click();
+    await page.mouse.move(0, 0);
+    await expect(second).toHaveClass(/ph-row-selected/);
+    await expect(first).not.toHaveClass(/ph-row-selected/);
+    await expect(second).toHaveCSS("box-shadow", "none");
+    await expect(second).toHaveCSS("background-color", selected);
+    await expect(first).not.toHaveCSS("background-color", selected);
+  });
+
   test("Back leaves a single favorite visible below the sticky toolbar", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(() => {
