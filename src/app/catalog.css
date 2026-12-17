@@ -76,22 +76,31 @@
 .ph-portrait {
   display: block;
   position: relative;
+  pointer-events: none;
   background-color: var(--well);
   background-image: radial-gradient(circle, color-mix(in srgb, var(--foreground) 15%, transparent) .8px, transparent 1px);
   background-size: 12px 12px;
   background-position: center;
   overflow: hidden;
 }
-.ph-portrait > :is(img,svg) {
+.ph-portrait > svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  padding: 14px;
-  object-fit: contain;
-  filter: drop-shadow(0 5px 3px #0a142038);
+  padding: 6px;
+  filter: drop-shadow(0 4px 3px #06121f4d);
+}
+.ph-portrait .ph-components {
+  filter: drop-shadow(1px 2px 1px #07131b70);
+}
+.ph-identity {
+  container-type: inline-size;
 }
 .ph-identity > .ph-portrait {
   margin: 0 0 14px;
-  height: clamp(138px, 18vh, 194px);
+  width: 100%;
+  height: clamp(120px, 48cqi, 194px);
   border-radius: var(--radius-lg);
 }
 .ph-identity > .ph-portrait::after, .ph-board-heading > .ph-portrait::after {
@@ -108,12 +117,24 @@
   clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 0,1px 1px,1px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) 1px,1px 1px);
 }
 .ph-board-heading { display: grid; grid-template-columns: minmax(0,1fr); }
-.ph-board-heading > .ph-portrait { display: none; }
+.ph-board-heading > .ph-portrait {
+  grid-row: 1;
+  width: calc(100% - 40px);
+  max-width: 420px;
+  max-height: 160px;
+  margin: 16px auto 0;
+  border-radius: var(--radius-lg);
+}
 @media (min-width: 1024px) {
   .ph-board-heading { grid-template-columns: minmax(0,1fr) 22rem; }
   .ph-board-heading:has(.ph-portrait) { grid-template-columns: minmax(0,1fr) 26% 22rem; }
-  .ph-board-heading > .ph-portrait { display: block; margin: 20px; }
-  .ph-board-heading > .ph-portrait svg { position: absolute; inset: 0; }
+  .ph-board-heading > .ph-portrait {
+    grid-row: auto;
+    align-self: center;
+    width: calc(100% - 24px);
+    max-height: 260px;
+    margin: 16px 20px 16px 4px;
+  }
 }
 .ph-common h2 { margin-bottom: 10px; font-size: 20px; line-height: 1.25; }
 .ph-shortcuts {
@@ -132,10 +153,11 @@
 }
 .ph-shortcut:hover { border-color: var(--signal); }
 .ph-shortcut .ph-portrait {
+  width: 100%;
   height: clamp(88px, 7vw, 110px);
   border-bottom: 1px solid var(--panel-border);
 }
-.ph-shortcut .ph-portrait img { padding: 10px 12px; }
+.ph-shortcut .ph-portrait svg { padding: 5px; }
 .ph-shortcut-name, .ph-shortcut-spec {
   display: block;
   padding-inline: 8px;
@@ -194,7 +216,6 @@
   .ph-row h2 { font-size: 16px; }
   .ph-row .ph-iface { padding-inline: 4px; }
   .ph-row-warning { margin-left: 0; }
-  .ph-inspector .ph-identity > .ph-portrait { height: 120px; }
 }
 @media print {
   .ph-portrait, .ph-board-heading > .ph-portrait { display: none; }
