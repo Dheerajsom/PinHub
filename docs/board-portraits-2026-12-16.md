@@ -307,3 +307,34 @@ because the skill and sweep script were unavailable.
 - `npm --prefix cli run check:boards` verified 191 generated records.
 - With port 3100 clear, `CI=1 npx playwright test --retries=0` passed all
   214 tests in 2.2 minutes, including the first-view and long-board checks.
+
+## Follow-up · 17 December 2026
+
+A review found that removing the WebPs left one reference behind. From
+72rem up, the planner's board picker used
+`/portraits/raspberry-pi-pico.webp` as a CSS background, so the request
+returned 404 and the art vanished without an error.
+
+- The picker now draws the same inline Pico through `PortraitArt`, which
+  shares the framing of `BoardPortrait`. It stays hidden, without pointer
+  input, and out of print. Below 72rem it is not displayed, as before.
+- New Vitest cases fail without the fix. One checks that every root-relative
+  `url()` in `src/**/*.css` exists in `public/`. The other checks that the
+  picker renders the hidden inline drawing with no portrait request.
+- At 1440 × 900 in both themes the drawing measured 300 × 131 px. It sits
+  157 px clear of the 42rem text column and ends above the quick picks. No
+  `/portraits/` request and no console errors. At 1024 px it is not displayed.
+- `npm run lint`, `npm run typecheck`, `npm test` (2,887 tests),
+  `npm run build` and `CI=1 npx playwright test --retries=0` (214 tests)
+  passed.
+- The mobile-mojo gate ran on the production build at 360 × 800,
+  390 × 844, 412 × 915 and 844 × 390, in both themes, and found no new
+  defects. The planner art was not displayed at any phone size. Planner
+  search, picking a result and picking a quick pick all reached the
+  workspace. The Pico portrait rendered unclipped in the catalog inspector
+  and on its board page. No page overflowed, no console errors appeared and
+  nothing requested `/portraits/`. Emulation cannot check real-device safe
+  areas.
+- Not fixed, because this change didn't touch them: pin pads on the board
+  page's pin map measure 18 × 18 px, and the planner's inline "Board finder"
+  link is 43 px tall, 1 px under the 44 px target.

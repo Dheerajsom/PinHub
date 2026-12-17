@@ -7,6 +7,7 @@ import { Search } from "lucide-react";
 import type { BoardSummary } from "@/lib/board-summary";
 import { createBoardSearchIndex } from "@/lib/board-search";
 import { VendorLogo } from "@/components/VendorLogo";
+import { PortraitArt } from "@/components/board-visual/BoardPortrait";
 import { useSlashToFocus } from "@/components/catalog/useSlashToFocus";
 import { useBoardCombobox } from "@/components/catalog/useBoardCombobox";
 
@@ -65,7 +66,8 @@ export function PlannerBoardPicker({
   });
 
   return (
-    <section aria-labelledby={`${listId}-title`} className="ph-planner-picker surface-panel rounded-2xl p-5 sm:p-6">
+    <section aria-labelledby={`${listId}-title`} className="ph-planner-picker surface-panel relative rounded-2xl p-5 sm:p-6">
+      <PortraitArt id="raspberry-pi-pico" className="ph-planner-art" />
       <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-200">Pin planner</p>
       <h1 id={`${listId}-title`} className="mt-2 text-[1.75rem] font-semibold leading-tight tracking-tight text-white">
         Which board are you wiring?

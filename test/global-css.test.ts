@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -63,6 +63,21 @@ describe("global stylesheet", () => {
     expect(match, "a coarse-pointer rule sets text fields to 16px").not.toBeNull();
     // Inside a layer it would lose to the `text-sm` utilities it has to beat.
     expect(layerRanges(text).some(([from, to]) => match!.index > from && match!.index < to)).toBe(false);
+  });
+
+  it("points every stylesheet url() at a file that ships in public/", () => {
+    // Removing the portrait WebPs left the planner picker requesting
+    // /portraits/raspberry-pi-pico.webp, a silent 404 with no art.
+    const sourceDir = join(process.cwd(), "src");
+    const missing = (readdirSync(sourceDir, { recursive: true }) as string[])
+      .filter((file) => file.endsWith(".css"))
+      .flatMap((file) =>
+        [...readFileSync(join(sourceDir, file), "utf8").matchAll(/url\(\s*["']?(\/[^"')\s]+)/g)]
+          .map((found) => found[1].split(/[?#]/)[0])
+          .filter((path) => !existsSync(join(process.cwd(), "public", path)))
+          .map((path) => `${file}: ${path}`),
+      );
+    expect(missing).toEqual([]);
   });
 
   it("keeps the guard on field classes that set their own smaller size", () => {
