@@ -10,7 +10,7 @@
 
 import type { Board, Pin } from "@/lib/boards";
 import { boardPortrait, type BoardPortrait } from "@/lib/board-portraits";
-import { raspberryPiGeometry } from "@/lib/raspberry-pi-models";
+import { raspberryPiGeometry, raspberryPiModel } from "@/lib/raspberry-pi-models";
 import { familyArtFor, type FamilyArt } from "@/lib/board-family-art";
 import {
   stackedFontSize,
@@ -159,6 +159,11 @@ function edgeRows(board: Board, visual: BoardVisual): { left: Pin[]; right: Pin[
   return { left: p?.pins?.left ?? [], right: p?.pins?.right ?? [] };
 }
 
+// Pi maps already have their own artwork and dimensions, including Pico.
+function mapPortrait(id: string) {
+  return raspberryPiModel(id) ? undefined : boardPortrait(id);
+}
+
 function buildEdgeDual(board: Board, visual: BoardVisual): Omit<BoardGeometry, "kind"> {
   const { left, right } = edgeRows(board, visual);
   const n = Math.max(left.length, right.length, 1);
@@ -166,7 +171,7 @@ function buildEdgeDual(board: Board, visual: BoardVisual): Omit<BoardGeometry, "
   const headerLen = (n - 1) * pitch;
   const padPad = 70;
   const bodyH = headerLen + padPad * 2;
-  const portrait = boardPortrait(board.id);
+  const portrait = mapPortrait(board.id);
   const bodyW = portrait ? bodyH / portrait.aspect : Math.max(bodyH * visual.aspect, 220);
 
   const leftRail = railFor(left, MIN_LABEL_SIDE);
@@ -1152,7 +1157,7 @@ export function buildBoardGeometry(
     if (columns) return { kind: "edge-dual", ...columns, ...(visual.headerKind === "shield-split" ? { orderNote: SHIELD_ORDER_NOTE } : {}) };
     return { kind: visual.headerKind, ...builders[visual.headerKind](board, visual), plain: true };
   }
-  const portrait = boardPortrait(board.id);
+  const portrait = mapPortrait(board.id);
   if (visual.headerKind === "header2x" && portrait?.topHeader && board.pinout.pins) {
     return portraitHeaderGeometry(board, visual, board.pinout.pins, portrait.aspect, portrait.topHeader);
   }

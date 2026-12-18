@@ -223,7 +223,7 @@ Two presentations of one dataset, behind a persisted segmented control:
   (`firstRowMm` in `board-visuals.ts`). Nucleo-64 boards share the UM1724
   header frame, with per-board ST-LINK sections. A dashed perforation is
   drawn only where the ST-LINK section breaks off.
-- **Hardware landmarks.** Each non-Pi model has an explicit entry in
+- **Hardware landmarks.** Each model has an explicit entry in
   `src/lib/board-portraits.ts`. Shared footprints use the same drawing when
   their visible landmarks coincide. Port shells, radio cans, screens, buttons
   and heat sinks are simplified. The linked model documentation remains the
@@ -817,3 +817,28 @@ previews a colorway; there is no Save step.
   takes the pin map tabs' cyan selection fill. Destructive buttons stay
   neutral: no colour here means "danger", since orange is reserved for
   hardware caution. Every colour has a light-theme rule.
+
+## 24. Identification portraits (2026-12-16)
+
+- Use one inline `ProductDrawing` for Common boards, the inspector and the board
+  heading. Register each board in `src/lib/board-portraits.ts`. Keep the first
+  render independent of image requests, pin maps and full catalog records.
+- Draw the component side straight on, or the closed case from above. Orient
+  long modules with USB to the left. Use the real aspect ratio, the same
+  upper-left light, a shallow board edge, matte solder mask, graphite packages,
+  brushed metal shells and a soft contact shadow on the theme's dotted well.
+  The board's material colours stay constant across themes.
+- Use the manufacturer's photograph or mechanical view for the specific
+  revision. Record the source, orientation and omissions in the
+  [portrait audit](board-portraits-2026-12-16.md). Distinguish port families,
+  stacked sockets, exposed lands and fitted headers. Only draw individual
+  contacts for documented counts. Omit uncertain parts, decorative traces,
+  unverified marks, vendor names and logos. Plain part numbers may identify
+  confirmed packages.
+- The header cell follows the drawing's aspect ratio. Keep the drawing centred,
+  fully visible and undistorted. Check the **painted board** at 70% or more of
+  the cell width for long modules. Size inspector art against the container.
+- Hide identity art from assistive technology and pointer input. No controls,
+  pin keys, pin numbers or electrical assignments belong in it. The workbench
+  registers its own positions to the sourced pinout. Check both themes, the
+  catalog and the board page when adding a footprint.

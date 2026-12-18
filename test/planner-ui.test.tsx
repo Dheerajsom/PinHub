@@ -88,6 +88,15 @@ describe("PlannerBoardPicker", () => {
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "zzzzqqqq" } });
     expect(screen.getByText("No board matches that.")).toBeTruthy();
   });
+
+  it("draws the Pico inline as hidden decoration, with no image request", () => {
+    const { container } = render(<PlannerBoardPicker catalog={catalog} autoAssignIds={autoAssignIds} onPick={() => {}} />);
+    const art = container.querySelector(".ph-planner-picker > svg.ph-planner-art");
+    expect(art?.getAttribute("aria-hidden")).toBe("true");
+    expect(art?.querySelector('[data-product-artwork="raspberry-pi-pico"]')).not.toBeNull();
+    expect(art?.querySelector("image, img")).toBeNull();
+    expect(container.innerHTML).not.toContain("/portraits/");
+  });
 });
 
 describe("PlannerWorkspace", () => {

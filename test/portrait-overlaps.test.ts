@@ -4,8 +4,8 @@ import { boardPortrait, type Part, type PartKind } from "@/lib/board-portraits";
 
 // A port drawn over a header, hole, switch or package hides a real feature,
 // as the Nucleo-144 RJ45 once hid the end of a Zio header.
-const ports = new Set<PartKind>(["usb", "usb-c", "ethernet", "hdmi", "jack", "microsd", "socket", "jst", "jst-sh", "rf-socket", "ribbon"]);
-const fixtures = new Set<PartKind>(["header", "header-2x", "hole", "button", "button-blue", "chip", "bga", "memory", "shield", "dip", "crystal", "screen", "lcd", "antenna", "sink"]);
+const ports = new Set<PartKind>(["micro-usb", "usb-a2", "usb-a3", "usb-b", "mini-hdmi", "micro-hdmi", "displayport", "hdmi-dp", "usb", "usb-c", "ethernet", "hdmi", "jack", "microsd", "socket", "jst", "jst-sh", "rf-socket", "ribbon"]);
+const fixtures = new Set<PartKind>(["posts-2x", "spreader", "header", "header-2x", "hole", "button", "button-blue", "chip", "bga", "memory", "shield", "dip", "crystal", "screen", "lcd", "antenna", "sink"]);
 // The XIAO ESP32S3 Sense camera sits on a daughterboard stacked above the module.
 const stacked = new Set(["seeed-xiao-esp32s3-sense"]);
 

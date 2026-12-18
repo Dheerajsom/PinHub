@@ -79,9 +79,25 @@ test.describe("catalog workspace", () => {
       labels.filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent),
     )).toEqual([]);
     await shortcuts.getByRole("button", { name: "Inspect Arduino UNO Rev3" }).click();
-    const preview = page.locator(".ph-identity .ph-portrait img");
-    await expect(preview).toHaveAttribute("src", "/portraits/arduino-uno-rev3.webp");
-    await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    const preview = page.locator(".ph-identity .ph-portrait svg [data-product-artwork]");
+    await expect(preview).toHaveAttribute("data-product-artwork", "arduino-uno-rev3");
+    await expect(preview).toBeVisible();
+  });
+
+  test("fits the long Teensy drawing in the first screen of its board page", async ({ page }) => {
+    await page.goto("/boards/teensy-41");
+    const cell = page.locator(".ph-board-heading > .ph-portrait");
+    const board = cell.locator('[data-product-artwork="teensy-41"]');
+    for (const width of [1024, 1440, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(board).toBeInViewport({ ratio: 1 });
+      // Measure painted geometry. The SVG viewport itself always spans the cell.
+      const box = (await board.boundingBox())!;
+      const frame = (await cell.boundingBox())!;
+      expect(box.width / frame.width).toBeGreaterThanOrEqual(0.7);
+      expect(box.height / frame.height).toBeGreaterThan(0.5);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    }
   });
 
   test("keeps the catalog in its compact layout at 1024px", async ({ page }) => {

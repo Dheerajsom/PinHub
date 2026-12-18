@@ -744,13 +744,23 @@ button {
 }
 .ph-pin-table th[scope="col"] { padding-block: 9px; }
 .ph-planner-picker { border-top: 3px solid var(--signal); }
+/* Identification art beside the picker's heading, clear of its 42rem text
+   column. Only wide panels have the room, and it never takes pointer input. */
+.ph-planner-art { display: none; }
 @media (min-width: 72rem) {
-  .ph-planner-picker {
-    background-image: url("/portraits/raspberry-pi-pico.webp");
-    background-repeat: no-repeat;
-    background-position: right 5% top 44px;
-    background-size: min(25%, 300px) auto;
+  .ph-planner-art {
+    display: block;
+    position: absolute;
+    top: 44px;
+    right: 5%;
+    width: min(25%, 300px);
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 3px #06121f4d);
   }
+}
+@media print {
+  .ph-planner-art { display: none; }
 }
 
 .bv-stage {

@@ -13,6 +13,17 @@ export type PartKind =
   | "dpad"
   | "joystick"
   | "shield"
+  | "posts-2x"
+  | "keys"
+  | "spreader"
+  | "usb-a2"
+  | "usb-a3"
+  | "usb-b"
+  | "micro-usb"
+  | "mini-hdmi"
+  | "micro-hdmi"
+  | "displayport"
+  | "hdmi-dp"
   | "usb"
   | "usb-c"
   | "hdmi"
@@ -28,8 +39,6 @@ export type PartKind =
   | "button"
   /** A tactile switch with a blue cap, as on ST's USER buttons. */
   | "button-blue"
-  /** Silkscreen lettering; the part's mark is the text. */
-  | "silk"
   | "crystal"
   | "capacitor"
   | "led"
@@ -63,7 +72,7 @@ export type BoardPortrait = {
   parts: Part[];
   /** Component-side top header, pin 1 on the inner row at the left.
    * Dimensions locate the centre of pin 2 in millimetres from the top left. */
-  topHeader?: { boardWidth: number; firstX: number; outerY: number };
+  topHeader?: { boardWidth: number; firstX: number; outerY: number; columns: number };
   /** Breakable debugger section: the perforation's distance from the top, as a percentage. */
   snapOff?: number;
 };
@@ -75,7 +84,7 @@ const black = "#323a40",
 const green = "#397953",
   white = "#e2e6df",
   purple = "#704588";
-const usb: Part = ["usb", -1, 31, 15, 38];
+const usb: Part = ["micro-usb", -1, 31, 15, 38];
 const processor: Part = ["chip", 44, 34, 19, 32];
 const radio: Part = ["shield", 60, 20, 32, 60];
 // The LiPo socket sits beside USB, in the pitches the short header leaves free.
@@ -90,12 +99,13 @@ function moduleBoard(
   aspect: number,
   color: string,
   parts: Part[],
-  rows: Part[] = [
-    ["pads", 5, 4, 90, 9],
-    ["pads", 5, 87, 90, 9],
-  ],
+  rows: number | Part[],
 ): BoardPortrait {
-  return board(aspect, color, [...rows, ...parts]);
+  const pads: Part[] = typeof rows === "number" ? [
+    ["pads", 4, 3, 92, 10, rows],
+    ["pads", 4, 87, 92, 10, rows],
+  ] : rows;
+  return board(aspect, color, [...pads, ...parts]);
 }
 // 16-pin and 12-pin rows; the short row ends level with the long one.
 function feather(color: string, port: Part, ...parts: Part[]) {
@@ -112,7 +122,7 @@ function feather(color: string, port: Part, ...parts: Part[]) {
 // ESP32 Feathers carry a module whose PCB antenna overhangs the far end.
 const featherModule: Part[] = [["shield", 58, 22, 26, 56], ["antenna", 85, 22, 12, 56]];
 function nano(...parts: Part[]) {
-  return moduleBoard(2.5, blue, [usb, ...parts]);
+  return moduleBoard(2.5, teal, [usb, ...parts], 15);
 }
 const xiaoUsb: Part = ["usb-c", -3, 25, 42, 50];
 const xiaoEndButtons: Part[] = [["button", 86, 18, 11, 16], ["button", 86, 66, 11, 16]];
@@ -120,23 +130,23 @@ const xiaoUsbButtons: Part[] = [["button", 18, 14, 10, 10], ["button", 18, 76, 1
 function xiao(...parts: Part[]) {
   return moduleBoard(1.18, black, [
     xiaoUsb, ["shield", 40, 16, 44, 68], ...parts,
-  ]);
+  ], 7);
 }
 function qtPy(color: string, reset: Part, boot: Part, pixel: Part) {
   return moduleBoard(1.15, color, [
     ["usb-c", -3, 24, 40, 51], ["jst-sh", 77, 40, 24, 40],
     ["chip", 45, 40, 12, 13], reset, boot, pixel,
-  ]);
+  ], 7);
 }
-function devkit(aspect: number, ports: number, mini = false, color = black) {
+function devkit(aspect: number, pins: number, ports: 1 | 2, mini = false, port: "micro-usb" | "usb-c" = "micro-usb") {
   const jacks: Part[] =
     ports === 2
       ? [
-          ["usb", -1, 17, 12, 25],
-          ["usb", -1, 58, 12, 25],
+          [port, -1, 17, 12, 25],
+          [port, -1, 58, 12, 25],
         ]
       : [usb];
-  return moduleBoard(aspect, color, [
+  return moduleBoard(aspect, black, [
     ...jacks,
     ["button", 18, 18, 7, 13],
     ["button", 18, 69, 7, 13],
@@ -144,7 +154,7 @@ function devkit(aspect: number, ports: number, mini = false, color = black) {
     ["led", 28, 19, 4, 6],
     ["shield", mini ? 61 : 54, 20, mini ? 25 : 33, 60],
     ["antenna", 88, 22, 11, 55],
-  ]);
+  ], pins);
 }
 function shieldBoard(aspect: number, color: string, ports: Part[], components: Part[], mega = false) {
   // Edge ports are given in UNO proportions; a Mega-size board (101.6 mm
@@ -172,8 +182,8 @@ function shieldBoard(aspect: number, color: string, ports: Part[], components: P
   );
 }
 const barrel: Part = ["jack", -1, 73, 18, 19];
-const usbB: Part = ["usb", -2, 12, 23, 22];
-const smallUsb: Part = ["usb", -1, 17, 13, 13];
+const usbB: Part = ["usb-b", -2, 12, 23, 22];
+const smallUsb: Part = ["micro-usb", -1, 17, 13, 13];
 const smallUsbC: Part = ["usb-c", -1, 17, 13, 13];
 // STM32 Nucleo boards, ST-LINK end at the top. Every Nucleo-64 carries its
 // headers at the same places so that shields fit, so they are shared. The
@@ -204,13 +214,12 @@ function nucleo64(layout: Nucleo64): BoardPortrait {
     // left, CN2 jumpers beside crystal X1, and a perforated ST-LINK section.
     mb1136: [
       ["usb", 61, -1, 12, 10],
-      ["chip", 44, 13, 10, 9, ""],
+      ["chip", 44, 13, 10, 9],
       ["crystal", 33, 15, 4.5, 12],
       ["header", 10, 9.5, 3, 19, 6],
       ["header-2x", 29.5, 4, 4.5, 9.5, 2],
       ["header", 45, 2, 6, 3, 2],
       ["led", 84, 5, 3, 4.5],
-      ["silk", 16, 23.5, 15, 4, "ST-LINK"],
       ["header", 60, 40.4, 9.7, 3.4, 3],
       ["header", 44.6, 47.7, 8, 3.4, 2],
       ["led", 61.5, 51, 3, 2],
@@ -225,7 +234,6 @@ function nucleo64(layout: Nucleo64): BoardPortrait {
       ["header", 10, 9.5, 3, 15, 5],
       ["header-2x", 66, 8, 7, 13, 4],
       ["led", 84, 5, 3, 4.5],
-      ["silk", 16, 23.5, 18, 4, "STLINK-V3E"],
       ["header", 44.6, 47.7, 8, 3.4, 2],
       ["chip", 38, 61.8, 18, 15.3],
     ],
@@ -234,12 +242,11 @@ function nucleo64(layout: Nucleo64): BoardPortrait {
     // JP5 power selector and JP6 IDD, and an LQFP48 target.
     mb1717: [
       ["usb", 61.5, -1, 9, 7],
-      ["chip", 44.3, 13.6, 10.3, 8.8, ""],
+      ["chip", 44.3, 13.6, 10.3, 8.8],
       ["header", 13, 10.5, 3, 16, 5],
       ["header-2x", 30.5, 3, 4.5, 10.5, 2],
       ["header", 45, 2.5, 6, 3, 2],
       ["led", 76.5, 6, 3, 3],
-      ["silk", 17, 21.5, 15, 4, "ST-LINK"],
       ["header-2x", 58, 40, 13.8, 6.5, 4],
       ["header", 46.5, 47, 6, 3, 2],
       ["chip", 44.3, 61.3, 10.3, 8.8],
@@ -278,7 +285,6 @@ const nucleo144: BoardPortrait = board(70 / 133.34, white, [
   ["led", 80.5, 2, 3, 2.5],
   ["header-2x", 4.5, 6.1, 9.5, 9.3, 5],
   ["bga", 34.2, 6.1, 14.6, 7.5],
-  ["silk", 50.5, 6.2, 17, 2.2, "ST-LINK V3"],
   ["header-2x", 79.1, 7.6, 7.1, 7.5, 4],
   ["hole", 13.3, 19.8, 4.7, 2.5],
   ["hole", 82.2, 20.7, 4.7, 2.5],
@@ -295,10 +301,10 @@ const nucleo144: BoardPortrait = board(70 / 133.34, white, [
   ["header-2x", 79, 43.9, 7.3, 32.4, 17],
   ["chip", 35.3, 38.9, 29.3, 15.4],
   ["hole", 60.4, 58.8, 4.7, 2.5],
-  ["chip", 49, 66.2, 8, 4.3, ""],
+  ["chip", 49, 66.2, 8, 4.3],
   ["hole", 15.2, 77, 4.7, 2.5],
   ["hole", 79.9, 77, 4.7, 2.5],
-  ["chip", 50, 79, 15.5, 5.5, ""],
+  ["chip", 50, 79, 15.5, 5.5],
   ["button-blue", 6.7, 92.9, 9, 4.6],
   ["usb", 23.5, 95.3, 12, 5],
   ["ethernet", 51.5, 91.4, 23.7, 10.5],
@@ -310,7 +316,7 @@ const nucleo144: BoardPortrait = board(70 / 133.34, white, [
 // end, per ST's NUCLEO-F303K8 pinout photo.
 const nucleo32: BoardPortrait = moduleBoard(50.6 / 18.6, white, [
   ["usb", -1, 29, 11, 40],
-  ["chip", 30, 37, 9, 26, ""],
+  ["chip", 30, 37, 9, 26],
   ["chip", 52, 26, 15, 48],
   ["button", 92, 34, 8, 32],
 ], [
@@ -337,10 +343,10 @@ function fpga(aspect: number, color: string, extras: Part[]) {
   return board(aspect, color, [["chip", 42, 35, 21, 28], ...extras]);
 }
 const pmods: Part[] = [
-  ["header", 8, 1, 17, 9],
-  ["header", 29, 1, 17, 9],
-  ["header", 52, 1, 17, 9],
-  ["header", 75, 1, 17, 9],
+  ["header-2x", 8, 1, 17, 9, 6],
+  ["header-2x", 29, 1, 17, 9, 6],
+  ["header-2x", 52, 1, 17, 9, 6],
+  ["header-2x", 75, 1, 17, 9, 6],
 ];
 function lattice(color: string) {
   return fpga(1, color, [
@@ -369,6 +375,102 @@ function models(ids: string[], portrait: BoardPortrait) {
   for (const id of ids) portraitModels[id] = portrait;
 }
 
+// Component side, GPIO along the north edge. See docs/board-portraits-2026-12-16.md
+// for the photographed revisions. A stacked Type A housing has two openings.
+const piGreen = "#138258";
+const piHoles: Part[] = [
+  ["hole", 1, 2, 6, 9], ["hole", 69.5, 2, 6, 9],
+  ["hole", 1, 89, 6, 9], ["hole", 69.5, 89, 6, 9],
+];
+const piFrame: Part[] = [...piHoles, ["posts-2x", 8, 1.5, 60, 9.5, 20]];
+const piPower: Part = ["usb-c", 7.5, 87, 11, 16];
+const piDisplay: Part = ["ribbon", 1, 33, 5, 38];
+const piUsb3: Part = ["usb-a3", 83, 35, 19, 25, 2];
+const piUsb2: Part = ["usb-a2", 83, 3, 19, 25, 2];
+const piLan: Part = ["ethernet", 77, 68, 25, 29];
+const piRadio: Part = ["shield", 9, 14, 12, 22];
+
+function classicPi(compact: boolean, chip?: string, wirelessPlus = false) {
+  // A+ uses the same connector centres on a 65 mm rather than 85 mm PCB.
+  const scale = compact ? 85 / 65 : 1;
+  const parts: Part[] = [
+    ...piFrame, piDisplay,
+    ["micro-usb", 8, 90, 9.5, 13], ["hdmi", 29, 82, 18, 21],
+    ["ribbon", 51, 59, 5, 39], ["jack", 59, 76, 8, 27],
+    [wirelessPlus ? "spreader" : "bga", 23, 30, 18, 27, chip],
+  ];
+  if (wirelessPlus) {
+    parts.push(piRadio);
+    if (!compact) parts.push(["posts-2x", 66, 14, 6, 9, 2]);
+  }
+  if (compact) {
+    parts.push(["usb-a2", 59, 30, 19, 26, 1]);
+  } else {
+    parts.push(piUsb2, ["usb-a2", 83, 35, 19, 25, 2], piLan, ["chip", 61, 36, 11, 17]);
+  }
+  return board((compact ? 65 : 85) / 56, piGreen, parts.map(
+    ([kind, x, y, w, h, detail]) => [kind, x * scale, y, w * scale, h, detail],
+  ));
+}
+models(["raspberry-pi-1-model-a-plus"], classicPi(true, "BCM2835"));
+models(["raspberry-pi-1-model-b-plus"], classicPi(false, "BCM2835"));
+// Multiple CPU revisions share these outlines. Don't print one universal mark.
+models(["raspberry-pi-2-model-b", "raspberry-pi-3-model-b"], classicPi(false));
+models(["raspberry-pi-3-model-a-plus"], classicPi(true, "BCM2837B0", true));
+models(["raspberry-pi-3-model-b-plus"], classicPi(false, "BCM2837B0", true));
+models(["raspberry-pi-4-model-b"], board(85 / 56, piGreen, [
+  ...piFrame, piRadio, piPower, piDisplay, ["posts-2x", 66, 14, 6, 9, 2],
+  ["spreader", 25, 29, 18, 27, "BCM2711"], ["memory", 46, 24, 13, 26],
+  ["ethernet", 77, 2, 25, 29], piUsb3, ["usb-a2", 83, 68, 19, 25, 2],
+  ["micro-hdmi", 29, 88, 9, 15], ["micro-hdmi", 45, 88, 9, 15],
+  ["ribbon", 54.5, 59, 5, 39], ["jack", 63, 76, 6, 27],
+]));
+models(["raspberry-pi-5"], board(85 / 56, piGreen, [
+  ...piFrame, piRadio, piPower, piUsb2, piUsb3, piLan,
+  ["posts-2x", 68, 78, 6, 9, 2], ["jst-sh", 77, 1, 4, 9],
+  ["spreader", 30, 44, 20, 31, "BCM2712"], ["memory", 31, 21, 18, 18],
+  ["bga", 62, 27, 14, 21, "RP1"], ["ribbon", 1, 37, 4, 20],
+  ["micro-hdmi", 26, 88, 8, 15], ["micro-hdmi", 42, 88, 8, 15],
+  ["ribbon", 56, 71, 4, 28], ["ribbon", 63, 71, 4, 28], ["button", -1, 73, 4, 6],
+]));
+function piZero(wireless: boolean, second = false) {
+  const parts: Part[] = [
+    ["hole", 2, 4, 7, 15], ["hole", 91, 4, 7, 15],
+    ["hole", 2, 81, 7, 15], ["hole", 91, 81, 7, 15],
+    ["pads", 11, 3, 78, 8, 20], ["pads", 11, 12, 78, 8, 20],
+    ["microsd", -1, 28, 19, 41], ["mini-hdmi", 10, 71, 18, 32],
+    ["micro-usb", 58, 82, 12, 21], ["micro-usb", 78, 82, 12, 21],
+    ["ribbon", 94, 23, 6, 52], ["bga", 31, 29, 21, 44, second ? "RP3A0" : "BCM2835"],
+  ];
+  if (wireless) parts.push(second ? ["shield", 55, 29, 20, 40] : ["chip", 57, 34, 9, 19]);
+  return board(65 / 30, piGreen, parts);
+}
+models(["raspberry-pi-zero"], piZero(false)); // v1.3 with CSI
+models(["raspberry-pi-zero-w"], piZero(true));
+models(["raspberry-pi-zero-2-w"], piZero(true, true));
+
+function pico(chip: string, wireless: boolean) {
+  const parts: Part[] = [
+    ["micro-usb", -2, 31, 12, 38], ["button", 18, 59, 8, 15],
+    ["led", 7, 72, 2, 5], ["chip", 18, 30, 5, 15],
+    ["chip", wireless ? 39 : 45, 33, 14, 34, chip],
+    ["hole", 2, 16, 5, 12], ["hole", 2, 72, 5, 12],
+    ["hole", 93, 16, 5, 12], ["hole", 93, 72, 5, 12],
+  ];
+  if (wireless) parts.push(["shield", 65, 23, 20, 54], ["test-pads", 59, 17, 5, 36, 3]);
+  else parts.push(["test-pads", 95, 32, 5, 36, 3], ["crystal", 65, 54, 4, 15]);
+  return moduleBoard(51 / 21, piGreen, parts, [["pads", 0, 1, 100, 12, 20], ["pads", 0, 87, 100, 12, 20]]);
+}
+models(["raspberry-pi-pico"], pico("RP2040", false));
+models(["raspberry-pi-pico-w"], pico("RP2040", true));
+models(["raspberry-pi-pico-2"], pico("RP2350", false));
+models(["raspberry-pi-pico-2-w"], pico("RP2350", true));
+
+// Top of the closed keyboard computer. Rear I/O and internal parts aren't visible.
+models(["raspberry-pi-400"], board(286 / 122, "#f5f4f3", [["keys", 2, 8, 96, 88, 78]], "case"));
+models(["raspberry-pi-500"], board(286 / 122, "#f5f4f3", [["keys", 2, 8, 96, 88, 78]], "case"));
+models(["raspberry-pi-500-plus"], board(312 / 123.06, "#f5f4f3", [["keys", 1, 4, 98, 93, 84]], "case"));
+
 // See the catalog's model-specific product pages and pinout drawings. Layouts
 // shared below retain only features common to the named physical variants.
 models(
@@ -378,11 +480,14 @@ models(
     teal,
     [usbB, barrel],
     [
-      ["dip", 39, 57, 46, 16],
-      ["chip", 22, 25, 11, 15],
-      ["button", 3, 3, 7, 9], ["crystal", 34, 29, 9, 6],
-      ["capacitor", 23, 65, 7, 9], ["capacitor", 23, 76, 7, 9],
-      ["header-2x", 21.5, 12, 9, 8, 3], ["header-2x", 86, 46, 10, 9, 3],
+      ["dip", 41, 61, 51, 17, "ATmega328P"],
+      ["chip", 25, 30, 8, 11, "ATmega16U2"],
+      ["button", 3, 3, 7, 9], ["crystal", 21, 46, 16, 9],
+      ["hole", 93, 30, 5, 6], ["hole", 93, 83, 5, 6],
+      ["led", 38, 19, 3, 2], ["led", 38, 30, 3, 2], ["led", 38, 35, 3, 2],
+      ["led", 79, 40, 3, 2],
+      ["capacitor", 23, 77, 8, 10], ["capacitor", 33, 77, 8, 10],
+      ["header-2x", 22, 12, 10, 9, 3], ["header-2x", 91, 41, 7, 14, 3],
     ],
   ),
 );
@@ -394,9 +499,9 @@ models(
     teal,
     [smallUsbC, barrel],
     [
-      ["shield", 21, 18, 19, 25],
-      ["matrix", 51, 36, 34, 33, 12],
-      ["chip", 32, 62, 15, 17],
+      ["shield", 19, 50, 18, 24],
+      ["matrix", 49, 49, 35, 31, 12],
+      ["chip", 64, 24, 16, 20],
     ],
   ),
 );
@@ -414,7 +519,7 @@ models(
   ),
 );
 models(["arduino-leonardo"], shieldBoard(1.29, teal, [smallUsb, barrel], [processor]));
-models(["arduino-zero"], shieldBoard(1.29, teal, [smallUsb, ["usb", -1, 40, 13, 13], barrel], [processor]));
+models(["arduino-zero"], shieldBoard(1.29, teal, [smallUsb, ["micro-usb", -1, 40, 13, 13], barrel], [processor]));
 models(["arduino-mega-2560-rev3"], shieldBoard(1.9, teal, [usbB, barrel], [
   ["chip", 45, 36, 15, 27, "ATmega2560"], ["chip", 18, 26, 6, 11],
   ["button", 2, 1, 6, 10], ["crystal", 17, 43, 9, 6],
@@ -433,24 +538,24 @@ models(
 );
 models(
   ["arduino-due"],
-  shieldBoard(1.9, teal, [smallUsb, ["usb", -1, 41, 12, 13], barrel], [processor], true),
+  shieldBoard(1.9, teal, [smallUsb, ["micro-usb", -1, 41, 12, 13], barrel], [processor], true),
 );
-models(["arduino-nano"], nano(processor, ["button", 74, 36, 13, 27]));
+models(["arduino-nano"], moduleBoard(2.5, teal, [["usb", -1, 30, 17, 40], processor, ["button", 29, 37, 9, 24], ["header-2x", 82, 27, 13, 46, 3]], 15));
 models(
   ["arduino-nano-every"],
   moduleBoard(2.5, teal, [
     usb, ["button", 21, 40, 9, 21], ["chip", 39, 26, 8, 18],
     ["chip", 64, 33, 16, 36, "ATmega4809"], ["led", 33, 61, 4, 7], ["led", 39, 61, 4, 7],
-  ]),
+  ], 15),
 );
 models(
   ["arduino-nano-r4"],
-  moduleBoard(2.5, blue, [usbC, ["chip", 34, 22, 26, 55], ["button", 68, 36, 8, 20], ["jst", 84, 26, 15, 48]]),
+  moduleBoard(2.5, blue, [usbC, ["chip", 34, 22, 26, 55], ["button", 68, 36, 8, 20], ["jst", 84, 26, 15, 48]], 15),
 );
 models(["arduino-nano-33-iot", "arduino-nano-rp2040-connect"], nano(["chip", 29, 34, 16, 32], radio));
 models(
   ["arduino-nano-33-ble", "arduino-nano-33-ble-sense", "arduino-nano-33-ble-sense-rev2"],
-  nano(["button", 40, 40, 9, 20], radio),
+  nano(["button", 24, 40, 9, 20], radio),
 );
 models(
   ["arduino-nano-esp32"],
@@ -459,18 +564,18 @@ models(
     ["button", 26, 35, 9, 21],
     ["shield", 43, 24, 32, 51],
     ["antenna", 78, 25, 16, 48],
-  ]),
+  ], 15),
 );
-models(["arduino-nano-matter"], moduleBoard(2.5, blue, [usbC, ["chip", 38, 32, 16, 35], ["shield", 68, 28, 22, 43]]));
-models(["arduino-micro"], moduleBoard(2.66, teal, [usb, processor, ["button", 79, 31, 12, 34]]));
-models(["arduino-pro-mini"], moduleBoard(1.83, blue, [processor, ["button", 76, 37, 13, 26]]));
+models(["arduino-nano-matter"], moduleBoard(2.5, blue, [usbC, ["chip", 38, 32, 16, 35], ["shield", 68, 28, 22, 43]], 15));
+models(["arduino-micro"], moduleBoard(2.66, teal, [usb, processor, ["button", 79, 31, 12, 34]], 17));
+models(["arduino-pro-mini"], moduleBoard(1.83, blue, [processor, ["button", 76, 37, 13, 26]], 12));
 models(["arduino-mkr-zero"], moduleBoard(2.46, teal, [
   usb, ["jst", 14, 17, 14, 22], ["button", 30, 44, 8, 18],
   ["chip", 54, 36, 13, 31, "SAMD21"], ["microsd", 78, 22, 22, 55],
-]));
+], 14));
 models(
   ["arduino-mkr-wifi-1010", "arduino-mkr-1000-wifi"],
-  moduleBoard(2.46, teal, [usb, ["chip", 34, 32, 16, 35], radio]),
+  moduleBoard(2.46, teal, [usb, ["chip", 34, 32, 16, 35], radio], 14),
 );
 models(
   ["arduino-mkr-wan-1310"],
@@ -479,16 +584,16 @@ models(
     ["chip", 33, 36, 13, 28],
     ["shield", 59, 26, 24, 52],
     ["button", 84, 48, 7, 14],
-  ]),
+  ], 14),
 );
-models(["arduino-portenta-h7"], moduleBoard(2.45, black, [usbC, processor, ["chip", 72, 31, 17, 37]]));
+models(["arduino-portenta-h7"], moduleBoard(2.45, black, [usbC, processor, ["chip", 72, 31, 17, 37]], 14));
 models(
   ["arduino-nicla-sense-me"],
   moduleBoard(1, black, [
-    ["usb", -2, 40, 25, 28],
+    ["micro-usb", -2, 40, 25, 28],
     ["shield", 60, 16, 25, 28],
     ["chip", 44, 54, 22, 22],
-  ]),
+  ], 8),
 );
 
 models(["adafruit-feather-rp2040"], feather(black, usbC, ["chip", 40, 33, 18, 38, "RP2040"], ["chip", 68, 37, 10, 24], ["button", 22, 61, 7, 13], ["jst-sh", 86, 30, 12, 40]));
@@ -496,13 +601,13 @@ models(["adafruit-feather-rp2350"], feather(black, usbC, ["chip", 42, 32, 17, 38
 models(["adafruit-feather-m0-express", "adafruit-feather-m4-express"], feather(black, usb, ["chip", 39, 34, 16, 35], ["chip", 57, 31, 7, 23], ["proto", 68, 27, 24, 49], ["button", 23, 61, 7, 13]));
 models(
   ["adafruit-feather-esp32-v2", "adafruit-feather-esp32-s2", "adafruit-esp32-s3-feather"],
-  feather(black, usbC, ["jst-sh", 30, 30, 9, 26], ...featherModule),
+  feather(black, usbC, ["jst-sh", 31, 30, 9, 26], ...featherModule),
 );
 models(["adafruit-feather-nrf52840-express"], feather(blue, usb, radio));
-models(["adafruit-kb2040"], moduleBoard(1.85, black, [usbC, processor, ["jst", 82, 33, 17, 34]]));
+models(["adafruit-kb2040"], moduleBoard(1.85, purple, [usbC, processor, ["jst-sh", 82, 33, 17, 34]], 13));
 models(
   ["adafruit-itsybitsy-m4", "adafruit-itsybitsy-rp2040"],
-  moduleBoard(1.96, black, [usb, processor, ["chip", 70, 32, 12, 21]]),
+  moduleBoard(1.96, black, [usb, processor, ["chip", 70, 32, 12, 21]], 14),
 );
 models(
   ["adafruit-qt-py-esp32-s2", "adafruit-qt-py-esp32-c3", "adafruit-qt-py-esp32-s3"],
@@ -512,7 +617,7 @@ models(["adafruit-qt-py-rp2040"], qtPy(black, ["button", 79, 20, 16, 17], ["butt
 models(["adafruit-metro-m4-express"], shieldBoard(1.29, purple, [smallUsb, barrel], [processor]));
 models(
   ["adafruit-metro-esp32-s3"],
-  shieldBoard(1.29, black, [smallUsbC, barrel], [radio, ["socket", 29, 55, 19, 21]]),
+  shieldBoard(1.29, black, [smallUsbC, barrel], [["shield", 18, 46, 21, 29], ["microsd", 73, 55, 19, 21]]),
 );
 models(["adafruit-grand-central-m4-express"], shieldBoard(1.9, black, [smallUsb, barrel], [processor], true));
 // Component-side layouts from the front pinout sheets linked by Seeed.
@@ -520,7 +625,7 @@ models(["adafruit-grand-central-m4-express"], shieldBoard(1.9, black, [smallUsb,
 models(["seeed-xiao-samd21"], moduleBoard(1.18, black, [
   xiaoUsb, ["shield", 41, 16, 55, 68], ["test-pads", 17, 17, 12, 5, 2],
   ["led", 10, 77, 5, 5], ["led", 20, 77, 5, 5], ["led", 30, 77, 5, 5],
-]));
+], 7));
 models(["seeed-xiao-rp2040", "seeed-xiao-rp2350", "seeed-xiao-ra4m1"], xiao(
   ...xiaoEndButtons, ["led", 87, 44, 11, 12], ["led", 29, 17, 5, 5],
 ));
@@ -543,27 +648,31 @@ models(["seeed-xiao-mg24"], xiao(
 models(["seeed-xiao-nrf54l15", "seeed-xiao-nrf54lm20a"], moduleBoard(1.18, black, [
   xiaoUsb, ["shield", 39.5, 16, 33.5, 68], ["button", 75, 19, 10, 15], ["button", 75, 64, 10, 15],
   ["rf-socket", 87, 65, 11, 14], ["led", 18, 16, 5, 5],
-]));
+], 7));
 models(["seeed-xiao-esp32s3-sense"], moduleBoard(1.18, black, [
   xiaoUsb, ["camera", 22, 24, 43, 52], ["ribbon", 88, 10, 11, 80], ["ribbon", 65, 28, 9, 44],
-]));
-models(["esp32-devkit-v1", "esp32-devkitc", "nodemcu-devkit-v1"], devkit(1.94, 1));
-models(
-  ["esp32-s3-devkitc-1", "esp32-c6-devkitc-1", "esp32-c61-devkitc-1", "esp32-c5-devkitc-1"],
-  devkit(2.45, 2),
-);
-models(["esp32-s3-devkitm-1", "esp32-c6-devkitm-1", "esp32-h2-devkitm-1"], devkit(2.2, 2, true));
-models(["esp32-c3-devkitm-1", "esp32-s2-devkitm-1", "esp8684-devkitm-1"], devkit(1.93, 1, true));
-models(["esp32-c3-devkitc-02", "esp32-s2-saola-1"], devkit(2.02, 1));
+], 7));
+// DOIT-style carrier, 30-pin version only. No assumed bridge, LEDs or switches.
+models(["esp32-devkit-v1"], moduleBoard(1.94, black, [
+  ["micro-usb", -1, 36, 12, 28], ["shield", 52, 20, 35, 60, "ESP32-WROOM-32"], ["antenna", 88, 20, 11, 60],
+], [["pads", 5, 3, 90, 10, 15], ["pads", 5, 87, 90, 10, 15]]));
+models(["esp32-devkitc"], devkit(1.94, 19, 1));
+models(["nodemcu-devkit-v1"], devkit(1.94, 15, 1));
+models(["esp32-s3-devkitc-1"], devkit(2.45, 22, 2));
+models(["esp32-c6-devkitc-1", "esp32-c61-devkitc-1", "esp32-c5-devkitc-1"], devkit(2.45, 16, 2, false, "usb-c"));
+models(["esp32-s3-devkitm-1"], devkit(2.2, 22, 2, true));
+models(["esp32-c6-devkitm-1", "esp32-h2-devkitm-1"], devkit(2.2, 15, 2, true, "usb-c"));
+models(["esp32-c3-devkitm-1", "esp8684-devkitm-1"], devkit(1.93, 15, 1, true));
+models(["esp32-s2-devkitm-1"], devkit(1.93, 21, 1, true));
+models(["esp32-c3-devkitc-02"], devkit(2.02, 15, 1));
+models(["esp32-s2-saola-1"], devkit(2.02, 21, 1));
 models(
   ["esp32-p4-function-ev-board"],
   board(1.37, black, [
-    ["usb", -1, 21, 11, 17],
-    ["usb", -1, 44, 11, 17],
-    ["socket", 80, 72, 21, 26],
+    ["usb-c", 28, 90, 9, 11], ["usb-c", 42, 90, 9, 11], ["usb-c", 55, 90, 9, 11],
+    ["ethernet", 78, 72, 21, 29], ["usb-a2", 5, 75, 15, 26, 1],
     processor,
-    ["jst", 38, 4, 28, 8],
-    ["header-2x", 8, 82, 53, 10, 20],
+    ["header-2x", 8, 3, 67, 10, 20],
   ]),
 );
 
@@ -618,26 +727,27 @@ models(
 );
 models(
   ["stm32f103-blue-pill"],
-  moduleBoard(2.31, blue, [usb, ["chip", 44, 34, 19, 32, "STM32F103"], ["header-2x", 72, 22, 14, 22, 3], ["button", 69, 61, 10, 16], ["crystal", 27, 35, 9, 28], ["header", 95, 30, 4, 40, 4]]),
+  moduleBoard(2.31, blue, [usb, ["chip", 44, 34, 19, 32, "STM32F103"], ["header-2x", 72, 22, 14, 22, 3], ["button", 69, 61, 10, 16], ["crystal", 27, 35, 9, 28], ["header", 95, 30, 4, 40, 4]], 20),
 );
 models(
   ["weact-black-pill-stm32f411"],
-  moduleBoard(2.55, black, [usbC, ["chip", 44, 34, 19, 32, "STM32F411"], ["button", 23, 21, 7, 15], ["button", 23, 63, 7, 15], ["crystal", 33, 40, 6, 17], ["header", 95, 30, 4, 40, 4]]),
+  moduleBoard(2.55, black, [usbC, ["chip", 44, 34, 19, 32, "STM32F411"], ["button", 23, 21, 7, 15], ["button", 23, 63, 7, 15], ["crystal", 33, 40, 6, 17], ["header", 95, 30, 4, 40, 4]], 20),
 );
 models(["nordic-nrf52840-dk", "nordic-nrf52-dk", "nordic-nrf5340-dk"], nordic(1.87));
 models(["nordic-nrf9160-dk"], nordic(2.36, true));
 
-models(["teensy-40"], moduleBoard(2, green, [usb, processor, ["button", 78, 35, 11, 25]]));
-models(["teensy-32"], moduleBoard(2, green, [usb, ["chip", 45, 21, 29, 56], ["button", 83, 34, 11, 28]]));
-models(["teensy-lc"], moduleBoard(2, green, [usb, ["chip", 56, 30, 21, 42], ["button", 84, 37, 9, 24]]));
+models(["teensy-40"], moduleBoard(2, green, [usb, processor, ["button", 78, 35, 11, 25]], 14));
+models(["teensy-32"], moduleBoard(2, green, [usb, ["chip", 45, 21, 29, 56], ["button", 83, 34, 11, 28]], 14));
+models(["teensy-lc"], moduleBoard(2, green, [usb, ["chip", 56, 30, 21, 42], ["button", 84, 37, 9, 24]], 14));
 models(
   ["teensy-41"],
   moduleBoard(3.38, green, [
-    usb,
-    ["chip", 32, 27, 16, 46],
-    ["button", 71, 22, 8, 19],
-    ["microsd", 83, 28, 17, 46],
-  ]),
+    ["micro-usb", -1, 30, 10, 40],
+    ["bga", 38, 17, 20, 66, "i.MX RT1062"],
+    ["button", 67, 38, 8, 24], ["microsd", 81, 17, 20, 66],
+    ["test-pads", 13, 68, 20, 13, 5], ["test-pads", 22, 15, 8, 12, 2],
+    ["test-pads", 22, 28, 8, 12, 2], ["test-pads", 22, 41, 8, 12, 2],
+  ], 24),
 );
 models(
   ["sparkfun-redboard-qwiic"],
@@ -652,7 +762,7 @@ models(
   shieldBoard(
     1.96,
     red,
-    [smallUsb],
+    [smallUsbC, barrel],
     [
       ["shield", 24, 32, 21, 28],
       ["chip", 65, 50, 11, 16],
@@ -666,27 +776,29 @@ models(
 models(["sparkfun-pro-micro"], moduleBoard(1.85, red, [
   usb, ["chip", 23, 35, 9, 22], ["chip", 47, 34, 19, 34, "ATmega32U4"],
   ["crystal", 81, 37, 12, 25], ["led", 15, 21, 5, 7], ["led", 20, 71, 5, 7],
-]));
+], 12));
 models(["sparkfun-pro-micro-rp2040"], moduleBoard(1.85, red, [
   ["usb-c", -2, 27, 22, 47], ["memory", 27, 33, 15, 32], ["bga", 49, 34, 20, 34, "RP2040"],
   ["crystal", 70, 54, 7, 12], ["jst-sh", 81, 32, 19, 37],
   ["button", 86, 15, 9, 13], ["button", 86, 73, 9, 13], ["led", 54, 18, 6, 10],
-]));
+], 12));
 models(
   ["sparkfun-esp32-thing"],
-  moduleBoard(2.3, red, [usb, ["jst", 14.5, 16, 15, 22], processor, ["antenna", 83, 20, 13, 57]]),
+  // Vendor guide and catalog disagree on row length. Leave both strips uncounted.
+  moduleBoard(2.3, red, [usb, ["jst", 14.5, 16, 15, 22], processor, ["antenna", 83, 20, 13, 57]], [
+    ["pads", 4, 3, 92, 10], ["pads", 4, 87, 92, 10],
+  ]),
 );
 models(["sparkfun-thing-plus-rp2040"], feather(red, usbC, processor, ["microsd", 74, 26, 20, 46]));
 models(["sparkfun-thing-plus-esp32-wroom-usbc"], feather(red, usbC, ["shield", 56, 22, 28, 56], ["antenna", 85, 22, 12, 56]));
 models(["particle-argon", "particle-boron"], feather("#365966", usb, radio, ["button", 33, 51, 8, 14]));
 models(
   ["particle-photon-2"],
-  moduleBoard(2.23, black, [
-    usb,
+  feather(black, usb,
     ["button", 26, 30, 7, 15],
     ["shield", 47, 25, 25, 50],
-    ["antenna", 78, 25, 14, 46],
-  ]),
+    ["rf-socket", 78, 44, 6, 13],
+  ),
 );
 // LOLIN D1 mini V4.0, USB end at left in portrait coordinates.
 // https://www.wemos.cc/en/latest/d1/d1_mini.html
@@ -695,8 +807,8 @@ models(["lolin-d1-mini"], moduleBoard(34.2 / 25.6, blue, [
   ["chip", 50, 48, 16, 23, "ESP8266EX"], ["chip", 50, 19, 15, 20],
   ["chip", 25, 46, 16, 34, "CH340"], ["crystal", 52, 76, 10, 9],
   ["antenna", 82, 17, 17, 62], ["hole", 90, 2, 9, 12], ["hole", 90, 86, 9, 12],
-]));
-models(["lolin-s2-mini"], moduleBoard(1.34, purple, [usbC, processor, ["antenna", 76, 25, 18, 52]]));
+], 8));
+models(["lolin-s2-mini"], moduleBoard(1.34, purple, [usbC, processor, ["antenna", 76, 25, 18, 52]], 8));
 models(
   ["lilygo-t-display-s3"],
   board(2.64, black, [usbC, ["screen", 14.5, 6, 80.5, 83], ["button", 5, 78, 5, 12]]),
@@ -708,28 +820,28 @@ models(
     ["chip", 48, 35, 23, 30],
     ["button", 77, 20, 13, 17],
     ["button", 77, 64, 13, 17],
-  ]),
+  ], 9),
 );
 models(
   ["waveshare-rp2350-plus"],
-  moduleBoard(2.43, blue, [usbC, processor, ["button", 21, 23, 8, 15], ["button", 21, 62, 8, 15]]),
+  moduleBoard(2.43, blue, [usbC, processor, ["button", 21, 23, 8, 15], ["button", 21, 62, 8, 15]], 20),
 );
-models(["milkv-duo"], moduleBoard(2.43, green, [usbC, processor, ["chip", 72, 28, 11, 40]]));
+models(["milkv-duo"], moduleBoard(2.43, green, [usbC, processor, ["ribbon", 69, 22, 8, 55]], 20));
 models(
   ["milkv-duo-s-v12"],
   board(1.19, green, [
-    ["header", 6, 3, 86, 7],
-    ["header", 6, 90, 86, 7],
-    ["socket", -1, 16, 30, 36],
-    ["usb", -1, 62, 22, 23],
-    ["chip", 51, 34, 22, 25],
-    ["jst", 70, 12, 22, 9],
+    ["header-2x", 9, 3, 82, 12, 13],
+    ["header-2x", 9, 85, 82, 12, 13],
+    ["ethernet", 72, 20, 29, 34],
+    ["usb-c", -1, 40, 14, 20],
+    ["chip", 44, 34, 22, 25],
+
   ]),
 );
 models(
   ["silabs-xg24-explorer-kit"],
-  moduleBoard(1.9, black, [
-    usb,
+  board(1.9, black, [
+    usbC,
     processor,
     ["header", 53, 21, 36, 8],
     ["header", 53, 72, 36, 8],
@@ -782,17 +894,16 @@ models(
   ]),
 );
 
-models(["banana-pi-bpi-m5"], sbc(1.52, blue, [soc, memory, ...twinUsb, ethernet, hdmi]));
-models(
-  ["banana-pi-bpi-m2-zero"],
-  sbc(2.17, blue, [
-    soc,
-    ["usb", 17, 85, 16, 16],
-    ["usb", 58, 89, 11, 12],
-    ["usb", 77, 89, 11, 12],
-    ["ribbon", 92, 25, 6, 43],
-  ]),
-);
+models(["banana-pi-bpi-m5"], sbc(1.52, blue, [
+  soc, memory, ["usb-a3", 82, 8, 19, 21, 2], ["usb-a3", 82, 37, 19, 21, 2],
+  ethernet, ["usb-c", 8, 88, 11, 14], ["hdmi", 27, 85, 18, 17], ["jack", 57, 81, 8, 21],
+]));
+models(["banana-pi-bpi-m2-zero"], board(65 / 30, blue, [
+  ["header-2x", 11, 3, 78, 16, 20], ["microsd", -1, 25, 19, 41],
+  ["shield", 22, 27, 18, 39], ["bga", 47, 25, 21, 45], ["memory", 72, 25, 14, 45],
+  ["mini-hdmi", 11, 75, 16, 27], ["micro-usb", 58, 81, 11, 21],
+  ["micro-usb", 77, 81, 11, 21], ["ribbon", 92, 25, 6, 47],
+]));
 // Orange Pi Zero 2W user manual §§1.4–1.5, rotated with GPIO at the top.
 models(["orange-pi-zero-2w"], {
   ...board(65 / 30, blue, [
@@ -801,32 +912,31 @@ models(["orange-pi-zero-2w"], {
     ["microsd", -1, 25, 15, 38], ["memory", 18, 27, 17, 43],
     ["bga", 37, 25, 21, 45, "H618"], ["chip", 59, 48, 7, 15],
     ["shield", 72, 27, 18, 39], ["ribbon", 94, 25, 6, 45],
-    ["hdmi", 10, 75, 18, 27], ["usb-c", 58, 75, 14, 27], ["usb-c", 77.5, 75, 14, 27],
+    ["mini-hdmi", 10, 75, 18, 27], ["usb-c", 58, 75, 14, 27], ["usb-c", 77.5, 75, 14, 27],
   ]),
-  topHeader: { boardWidth: 65, firstX: 8.4, outerY: 2.2 },
+  topHeader: { boardWidth: 65, firstX: 8.4, outerY: 2.2, columns: 20 },
 });
-models(
-  ["radxa-zero-3w"],
-  sbc(2.17, green, [soc, memory, ["hdmi", 16, 84, 14, 17], ["usb-c", 58, 86, 12, 15], ["usb-c", 79, 86, 12, 15]]),
-);
-models(
-  ["radxa-zero-3e"],
-  sbc(2.17, green, [
-    ["socket", -1, 28, 24, 56],
-    soc,
-    memory,
-    ["usb", 58, 86, 12, 15],
-    ["usb", 79, 86, 12, 15],
-  ]),
-);
-models(
-  ["radxa-rock-3a"],
-  sbc(1.54, green, [soc, memory, ...twinUsb, ethernet, hdmi, ["usb", 7, 85, 12, 16]]),
-);
-models(
-  ["radxa-rock-5b"],
-  sbc(1.39, green, [["shield", 27, 31, 25, 30], memory, ...twinUsb, ethernet, hdmi, ["usb", 12, 84, 14, 17]]),
-);
+function radxaZero(ethernet: boolean) {
+  return board(65 / 30, green, [
+    ["header-2x", 11, 3, 78, 16, 20],
+    ["bga", 37, 28, 19, 39], ["memory", 58, 29, 11, 36],
+    ["micro-hdmi", 18, 81, 12, 20], ["usb-c", 53, 83, 14, 18], ["usb-c", 77, 83, 14, 18],
+    ethernet ? ["ethernet", -1, 22, 18, 55] : ["shield", 10, 30, 16, 33],
+  ]);
+}
+models(["radxa-zero-3w"], radxaZero(false));
+models(["radxa-zero-3e"], radxaZero(true));
+models(["radxa-rock-3a"], sbc(1.54, green, [
+  ["bga", 45, 22, 21, 31, "RK3568"], ["memory", 18, 21, 15, 26],
+  ...twinUsb, ethernet, ["usb-c", 7, 85, 12, 16], ["hdmi", 27, 85, 19, 17],
+  ["jack", 55, 80, 7, 22], ["ribbon", 0, 30, 5, 38],
+]));
+models(["radxa-rock-5b"], board(1.39, green, [
+  ["header-2x", 5, 2, 51, 7, 20], ["spreader", 24, 28, 21, 29, "RK3588"],
+  ["memory", 8, 31, 13, 22], ["usb-c", 8, 90, 9, 12], ["jack", 20, 83, 6, 19],
+  ["hdmi", 28, 84, 15, 18], ["ethernet", 46, 80, 16, 22],
+  ["usb-a3", 66, 82, 13, 20, 2], ["usb-a2", 82, 82, 13, 20, 2],
+]));
 // Orange Pi 3B user manual, component side and 40-pin interface diagram.
 models(["orange-pi-3b"], {
   ...board(85 / 56, blue, [
@@ -838,7 +948,7 @@ models(["orange-pi-3b"], {
     ["usb-c", 7, 88, 11, 15], ["hdmi", 30, 85, 19, 19],
     ["jack", 63, 81, 7, 22], ["ribbon", 48, 77, 15, 6], ["jst", 21, 83, 7, 11],
   ]),
-  topHeader: { boardWidth: 85, firstX: 7.9, outerY: 2.2 },
+  topHeader: { boardWidth: 85, firstX: 7.9, outerY: 2.2, columns: 20 },
 });
 // Orange Pi 5 V1.3.2, component side. The 5 Plus has a different PCB.
 // Manufacturer's top view and pin definition:
@@ -866,7 +976,7 @@ models(["orange-pi-5"], {
     ["ribbon", 61.5, 91.5, 20, 8.5], ["ribbon", 84.2, 92.8, 8.6, 5],
     ["ribbon", 66.7, 63.5, 9, 4.8], ["jst", 81.7, 71, 4.3, 12.3],
   ]),
-  topHeader: { boardWidth: 100, firstX: 11.2, outerY: 1.5 },
+  topHeader: { boardWidth: 100, firstX: 11.2, outerY: 1.5, columns: 13 },
 });
 // Orange Pi 5 Plus user manual §§1.5, 3.16. With the 40-pin header at
 // the top, the HDMI connectors and twin Ethernet jacks face left.
@@ -882,14 +992,17 @@ models(["orange-pi-5-plus"], {
     ["usb-c", 0, 98.5, 11, 4], ["socket", 81, 69, 21, 15],
     ["jack", 89, 16, 12, 7], ["jst", 60, 8, 9, 5], ["ribbon", 28, 88, 40, 5],
   ]),
-  topHeader: { boardWidth: 75, firstX: 22.5, outerY: 2.1 },
+  topHeader: { boardWidth: 75, firstX: 22.5, outerY: 2.1, columns: 20 },
 });
-models(["libre-computer-le-potato"], sbc(1.52, white, [soc, memory, ...twinUsb, ethernet, hdmi]));
-models(
-  ["libre-computer-alta", "libre-computer-solitude"],
-  sbc(1.52, white, [["sink", 23, 29, 32, 39], ...twinUsb, ethernet, hdmi, ["usb", 9, 87, 12, 14]]),
-);
-models(["libre-computer-tritium-h5"], sbc(1.52, white, [soc, memory, ...twinUsb, ethernet, hdmi]));
+function libre(usb: "usb-a2" | "usb-a3", ...chips: Part[]) {
+  return sbc(1.52, white, [
+    ...chips, [usb, 82, 8, 19, 21, 2], [usb, 82, 37, 19, 21, 2], ethernet, hdmi,
+    [usb === "usb-a3" ? "usb-c" : "micro-usb", 9, 87, 12, 14],
+  ]);
+}
+models(["libre-computer-le-potato", "libre-computer-tritium-h5"], libre("usb-a2", soc, memory));
+models(["libre-computer-alta"], libre("usb-a3", soc, memory));
+models(["libre-computer-solitude"], libre("usb-a3", ["sink", 23, 29, 32, 39]));
 models(["odroid-c4"], sbc(1.52, red, [["sink", 21, 26, 47, 54], ...twinUsb, ethernet, hdmi]));
 models(
   ["odroid-m1"],
@@ -899,28 +1012,34 @@ models(
   ["odroid-n2-plus"],
   sbc(1.78, blue, [soc, memory, ...twinUsb, ethernet, hdmi, ["jack", 7, 78, 12, 22]]),
 );
-models(
-  ["pine64-rockpro64"],
-  sbc(1.68, blue, [soc, memory, ["header", 9, 75, 45, 9], ...twinUsb, ethernet, hdmi]),
-);
-models(["pine64-quartz64-model-b"], sbc(1.52, black, [soc, memory, ...twinUsb, ethernet, hdmi]));
-models(
-  ["khadas-vim4"],
-  sbc(1.44, black, [soc, memory, ["socket", 2, 70, 17, 19], ["socket", 78, 73, 20, 25], hdmi]),
-);
-models(
-  ["starfive-visionfive-2"],
-  sbc(1.41, black, [
-    soc,
-    memory,
-    ["socket", 79, 5, 21, 20],
-    ["socket", 79, 29, 21, 20],
-    ["socket", 79, 54, 21, 20],
-    ["socket", 79, 78, 21, 20],
-    hdmi,
-  ]),
-);
-models(["beagley-ai"], sbc(1.52, black, [["shield", 28, 36, 22, 29], memory, ...twinUsb, ethernet, hdmi]));
+models(["pine64-rockpro64"], board(1.68, "#223f49", [
+  ["header-2x", 32, 2, 43, 7, 20], ["spreader", 39, 27, 19, 32, "RK3399"],
+  ["hdmi", -1, 16, 13, 17], ["ethernet", -1, 39, 17, 23], ["jack", -1, 74, 12, 14],
+  ["socket", 89, 13, 12, 16], ["usb-a2", 89, 34, 12, 19, 2], ["jack", 90, 76, 11, 11],
+  ["ribbon", 12, 7, 15, 5], ["ribbon", 12, 16, 15, 5], ["socket", 36, 90, 30, 9],
+]));
+models(["pine64-quartz64-model-b"], sbc(1.52, black, [
+  soc, memory, ...twinUsb, ethernet, hdmi, ["usb-c", 9, 87, 11, 15],
+]));
+models(["khadas-vim4"], board(1.44, black, [
+  ["header-2x", 35, 88, 60, 9, 20], ["bga", 48, 35, 20, 27, "A311D2"],
+  ["shield", 4, 37, 17, 25], ["usb-a3", 1, -1, 17, 22, 1], ["ethernet", 23, -1, 18, 24],
+  ["hdmi", 45, -1, 17, 17], ["usb-c", 67, -1, 10, 14], ["usb-a2", 82, -1, 16, 22, 1],
+  ["micro-hdmi", 13, 90, 9, 12],
+]));
+models(["starfive-visionfive-2"], board(1.41, black, [
+  ["header-2x", 7, 2, 52, 8, 20], ["spreader", 34, 36, 19, 26, "JH7110"],
+  ["memory", 35, 13, 19, 16], ["ribbon", 1, 13, 5, 21], ["ribbon", 1, 40, 5, 21],
+  ["ribbon", 94, 16, 5, 24], ["usb-c", 83, -1, 10, 12],
+  ["socket", 12, 76, 15, 26], ["socket", 31, 76, 15, 26], ["hdmi", 50, 74, 9, 28],
+  ["ethernet", 62, 74, 17, 28], ["ethernet", 82, 74, 17, 28],
+]));
+models(["beagley-ai"], sbc(1.52, black, [
+  ["shield", 9, 22, 17, 24], ["memory", 29, 22, 12, 24], ["spreader", 49, 21, 19, 28, "AM67A"],
+  ["usb-a3", 82, 4, 19, 25, 2], ["usb-a3", 82, 36, 19, 25, 2], ethernet,
+  ["usb-c", 9, 87, 11, 15], ["micro-hdmi", 30, 87, 9, 15],
+  ["ribbon", 48, 73, 5, 26], ["ribbon", 59, 73, 5, 26],
+]));
 models(
   ["beaglebone-black"],
   board(
@@ -949,41 +1068,37 @@ models(
       soc,
       memory,
       ["ethernet", -1, 27, 23, 33],
-      ["socket", -1, 67, 17, 17],
+      ["usb-a2", -1, 67, 17, 17, 1],
       ["jst", 88, 34, 11, 18],
       ["jst", 88, 58, 11, 18],
     ],
     "beagle",
   ),
 );
-models(
-  ["beaglebone-ai-64"],
-  board(
-    1.21,
-    black,
-    [
-      // P8 and P9 are 2 x 23 at 2.54 mm: 58.4 mm of the 102.5 mm board.
-      ["header-2x", 19, 3, 57, 11, 23],
-      ["header-2x", 19, 86, 57, 11, 23],
-      ["sink", 26, 25, 47, 48],
-      ethernet,
-      ["socket", 82, 17, 19, 24],
-    ],
-    "beagle",
-  ),
-);
+// Connector face of the carrier. The processor is on the other side.
+models(["beaglebone-ai-64"], board(1.21, white, [
+  ["header-2x", 31, 2, 57, 10, 23], ["header-2x", 25, 55, 57, 10, 23],
+  ["usb-c", 10, 89, 10, 13], ["jack", 24, 82, 10, 20], ["socket", 38, 86, 13, 16],
+  ["usb-a3", 57, 80, 15, 22, 2], ["ethernet", 76, 78, 18, 24],
+], "beagle"));
 models(
   ["google-coral-dev-board"],
   sbc(1.51, green, [["fan", 19, 21, 45, 61], ["socket", 81, 15, 20, 25], ethernet, hdmi]),
 );
-models(
-  ["nvidia-jetson-nano-dev-kit"],
-  sbc(1.27, green, [["sink", 12, 19, 57, 64], ...twinUsb, ethernet, hdmi]),
-);
-models(
-  ["jetson-orin-nano-dev-kit", "nvidia-jetson-xavier-nx-dev-kit"],
-  sbc(1.27, black, [["fan", 13, 18, 55, 65], ...twinUsb, ethernet, hdmi]),
-);
+// NVIDIA SP-11324-001 fig. 1-4 and DA_09402_004 B01. The older carriers
+// stack HDMI and DisplayPort. Orin Nano exposes DisplayPort alone.
+function jetson(cooling: "fan" | "sink", orin = false) {
+  return board(1.27, cooling === "sink" ? green : black, [
+    ["posts-2x", 93, 9, 5, 64, 20], [cooling, 17, 6, 63, 65],
+    ["ribbon", 1, 14, 5, 22], ["ribbon", 1, 45, 5, 22],
+    ["jack", 1, 84, 10, 17], [orin ? "displayport" : "hdmi-dp", 14, 81, 17, 20],
+    ["usb-a3", 35, 77, 15, 24, 2], ["usb-a3", 52, 77, 15, 24, 2],
+    ["ethernet", 69, 74, 17, 27], [orin ? "usb-c" : "micro-usb", 88, 87, 10, 14],
+  ]);
+}
+models(["nvidia-jetson-nano-dev-kit"], jetson("sink"));
+models(["nvidia-jetson-xavier-nx-dev-kit"], jetson("fan"));
+models(["jetson-orin-nano-dev-kit"], jetson("fan", true));
 models(
   ["nvidia-jetson-agx-orin-devkit"],
   board(
@@ -1068,7 +1183,7 @@ models(
     ["header", 87, 22, 12, 56, 6],
   ]),
 );
-models(["digilent-cmod-a7-35t"], moduleBoard(3.93, blue, [usb, processor, ["header", 89, 19, 10, 62, 6]]));
+models(["digilent-cmod-a7-35t"], moduleBoard(3.93, blue, [usb, processor, ["header-2x", 89, 19, 10, 62, 6]], 24));
 const navigationButtons: Part[] = [
   ["button", 71, 55, 4, 6],
   ["button", 71, 63, 4, 6],
@@ -1077,10 +1192,10 @@ const navigationButtons: Part[] = [
   ["button", 77, 63, 4, 6],
 ];
 const sidePmods: Part[] = [
-  ["header", -1, 22, 9, 20, 6],
-  ["header", -1, 53, 9, 20, 6],
-  ["header", 92, 22, 9, 20, 6],
-  ["header", 92, 53, 9, 20, 6],
+  ["header-2x", -1, 22, 9, 20, 6],
+  ["header-2x", -1, 53, 9, 20, 6],
+  ["header-2x", 92, 22, 9, 20, 6],
+  ["header-2x", 92, 53, 9, 20, 6],
 ];
 models(
   ["digilent-nexys-a7-100t"],
@@ -1132,12 +1247,12 @@ models(
     ["usb", 77, -1, 13, 13],
     ["socket", -1, 69, 14, 15],
     ["switches", 18, 68, 21, 13, 4],
-    ["header", -1, 44, 9, 18, 6],
-    ["header", 92, 65, 9, 20, 6],
-    ["header", 15, 86, 13, 15, 6],
-    ["header", 33, 86, 13, 15, 6],
-    ["header", 53, 86, 13, 15, 6],
-    ["header", 71, 86, 13, 15, 6],
+    ["header-2x", -1, 44, 9, 18, 6],
+    ["header-2x", 92, 65, 9, 20, 6],
+    ["header-2x", 15, 86, 13, 15, 6],
+    ["header-2x", 33, 86, 13, 15, 6],
+    ["header-2x", 53, 86, 13, 15, 6],
+    ["header-2x", 71, 86, 13, 15, 6],
   ]),
 );
 models(
