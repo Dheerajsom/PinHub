@@ -24,6 +24,16 @@ describe("vendor marks", () => {
     }
   });
 
+  it("files each maker under one name, so the Manufacturer filter never splits it", () => {
+    // "BeagleBoard" and "BeagleBoard.org" used to be separate filter entries.
+    const namesBySite = new Map<string, string[]>();
+    for (const vendor of new Set(boards.map((board) => board.vendor))) {
+      const site = vendorDomains[vendor] ?? vendor.toLowerCase();
+      namesBySite.set(site, [...(namesBySite.get(site) ?? []), vendor]);
+    }
+    expect([...namesBySite.values()].filter((names) => names.length > 1)).toEqual([]);
+  });
+
   it("no longer points at the four sites the favicon service answers 404 for", () => {
     const domains = Object.values(vendorDomains);
     for (const broken of ["wemos.cc", "microbit.org", "nodemcu.com", "weactstudio.cn", "orangepi.org"]) {

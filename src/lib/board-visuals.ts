@@ -706,7 +706,6 @@ const vendorAccents: Record<string, string> = {
   "BBC micro:bit": "#0d9488",
   "Micro:bit Educational Foundation": "#0d9488",
   BeagleBoard: "#7e22ce",
-  "BeagleBoard.org": "#7e22ce",
   Digilent: "#b45309",
   "NXP Semiconductors": "#0066a1",
   Terasic: "#166534",

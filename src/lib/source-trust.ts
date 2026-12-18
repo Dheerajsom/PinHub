@@ -35,7 +35,6 @@ const vendorDomains: Record<string, string[]> = {
   Terasic: ["terasic.com", "terasic.com.tw"],
   Pine64: ["pine64.org"],
   LOLIN: ["wemos.cc"],
-  "BeagleBoard.org": ["beagleboard.org"],
   BeagleBoard: ["beagleboard.org"],
   "Banana Pi": ["banana-pi.org"],
   Waveshare: ["waveshare.com"],

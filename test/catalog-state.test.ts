@@ -40,6 +40,14 @@ describe("catalog URL state", () => {
     expect(parseCatalogState("?page=9999").page).toBe(100);
   });
 
+  it("keeps links shared under a renamed manufacturer working", () => {
+    expect(parseCatalogState("?vendor=BeagleBoard.org").vendor).toEqual(["BeagleBoard"]);
+    expect(parseCatalogState("?manufacturer=BeagleBoard.org&vendor=BeagleBoard").vendor).toEqual([
+      "BeagleBoard",
+    ]);
+    expect(parseCatalogState("?vendor=constructor").vendor).toEqual(["constructor"]);
+  });
+
   it("round-trips vendor, processor family, wireless, and documentation filters", () => {
     const state = {
       ...defaultCatalogState,

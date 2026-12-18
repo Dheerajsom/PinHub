@@ -21,7 +21,6 @@ export const vendorDomains: Record<string, string> = {
   "Texas Instruments": "ti.com",
   "WeAct Studio": "weactstudio.com",
   BeagleBoard: "beagleboard.org",
-  "BeagleBoard.org": "beagleboard.org",
   Digilent: "digilent.com",
   Espressif: "espressif.com",
   "Google Coral": "coral.ai",

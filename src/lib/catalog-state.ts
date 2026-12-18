@@ -191,6 +191,9 @@ const officialDocumentationValues = new Set<OfficialDocumentationFilter>([
   "none",
 ]);
 
+// Vendor names the catalog used to carry, so links shared under them still match.
+const renamedVendors = new Map([["BeagleBoard.org", "BeagleBoard"]]);
+
 function parseWirelessCapability(value: string | null): WirelessCapability {
   if (value === "yes" || value === "true") return "has";
   if (value === "no" || value === "false") return "none";
@@ -259,7 +262,9 @@ export function parseCatalogState(
   for (const key of arrayKeys) {
     const values =
       key === "vendor"
-        ? [...params.getAll("vendor"), ...params.getAll("manufacturer")]
+        ? [...params.getAll("vendor"), ...params.getAll("manufacturer")].map(
+            (vendor) => renamedVendors.get(vendor) ?? vendor,
+          )
         : key === "family"
           ? [
               ...params.getAll("family"),
