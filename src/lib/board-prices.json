@@ -364,18 +364,18 @@
     "checkedAt": "2026-12-07T20:53:33.838Z"
   },
   {
-    "id": "arduino-abx00027",
+    "id": "arduino-abx00032",
     "primary": true,
     "boardId": "arduino-nano-33-iot",
-    "variant": "ABX00027",
-    "sku": "ABX00027",
+    "variant": "With headers · ABX00032",
+    "sku": "ABX00032",
     "retailer": "Arduino",
     "sellerType": "Manufacturer",
-    "url": "https://store-usa.arduino.cc/products/arduino-nano-33-iot?variant=39277105381583",
-    "amount": 2390,
+    "url": "https://store-usa.arduino.cc/products/arduino-nano-33-iot-with-headers?variant=39277116293327",
+    "amount": 2490,
     "currency": "USD",
-    "stock": "in-stock",
-    "checkedAt": "2026-12-07T20:53:34.056Z"
+    "stock": "out-of-stock",
+    "checkedAt": "2026-12-18T16:15:27.455Z"
   },
   {
     "id": "arduino-abx00052",
@@ -392,20 +392,6 @@
     "checkedAt": "2026-12-07T20:53:34.268Z"
   },
   {
-    "id": "arduino-abx00069",
-    "primary": true,
-    "boardId": "arduino-nano-33-ble-sense-rev2",
-    "variant": "Rev2 · ABX00069",
-    "sku": "ABX00069",
-    "retailer": "Arduino",
-    "sellerType": "Manufacturer",
-    "url": "https://store-usa.arduino.cc/products/nano-33-ble-sense-rev2?variant=42535093502159",
-    "amount": 3870,
-    "currency": "USD",
-    "stock": "in-stock",
-    "checkedAt": "2026-12-07T20:53:34.450Z"
-  },
-  {
     "id": "arduino-a000053",
     "primary": true,
     "boardId": "arduino-micro",
@@ -418,19 +404,5 @@
     "currency": "USD",
     "stock": "in-stock",
     "checkedAt": "2026-12-07T20:53:34.645Z"
-  },
-  {
-    "id": "arduino-abx00023",
-    "primary": true,
-    "boardId": "arduino-mkr-wifi-1010",
-    "variant": "ABX00023",
-    "sku": "ABX00023",
-    "retailer": "Arduino",
-    "sellerType": "Manufacturer",
-    "url": "https://store-usa.arduino.cc/products/arduino-mkr-wifi-1010?variant=39277104890063",
-    "amount": 3980,
-    "currency": "USD",
-    "stock": "out-of-stock",
-    "checkedAt": "2026-12-07T20:53:34.837Z"
   }
 ]
