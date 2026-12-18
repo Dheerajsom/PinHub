@@ -16,6 +16,12 @@ export type RefreshResult = {
 export type RefreshOptions = {
   dryRun?: boolean;
   acceptedPrices?: ReadonlyMap<string, number>;
+  /**
+   * Curated, human-reviewed amounts by listing id. A price that returns to
+   * within 50% of its reviewed amount is accepted even when it jumped from the
+   * last observation, so a temporary sale ending cannot lock a listing out.
+   */
+  reviewedPrices?: ReadonlyMap<string, number>;
   fetcher?: typeof fetch;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
@@ -111,6 +117,33 @@ class HttpError extends Error {
   constructor(readonly status: number) { super(`HTTP ${status}`); }
 }
 
+/** Network failures (DNS, reset, TLS) after every retry; still transient. */
+class RetailerNetworkError extends Error {
+  override name = "RetailerNetworkError";
+}
+
+/** Where a redirect points, reduced to host and path for logs. */
+function redirectTarget(location: string | null, base: string): string {
+  if (!location) return "no location";
+  try {
+    const target = new URL(location, base);
+    return `${target.host}${target.pathname}`.slice(0, 200);
+  } catch { return "an invalid location"; }
+}
+
+export function isTransientRetailerError(error: unknown): boolean {
+  if (error instanceof HttpError) return error.status === 429 || error.status >= 500;
+  return error instanceof TypeError || error instanceof RetailerNetworkError
+    || (error instanceof Error && ["TimeoutError", "AbortError"].includes(error.name));
+}
+
+/** Undici reports every network failure as "fetch failed"; keep its cause. */
+function describeFetchError(error: unknown): unknown {
+  if (!(error instanceof TypeError)) return error;
+  const cause = error.cause instanceof Error ? error.cause.message : typeof error.cause === "string" ? error.cause : "";
+  return new RetailerNetworkError(`Network error${cause ? `: ${cause}` : ""}`.slice(0, 300));
+}
+
 export const maxRetailerResponseBytes = 4 * 1024 * 1024;
 
 async function readRetailerText(response: Response): Promise<string> {
@@ -136,16 +169,25 @@ async function readRetailerText(response: Response): Promise<string> {
   return new TextDecoder().decode(bytes);
 }
 
-/** Three total attempts, 15s including body per attempt; no redirects to another SKU/store. */
+/**
+ * Three total attempts, 15s including body per attempt; no redirects to another
+ * SKU/store. A redirect is never followed: it fails at once, naming where it
+ * points, because stores redirect retired products (Arduino sends them to
+ * docs.arduino.cc). Retrying it only delayed the run and logged "fetch failed".
+ */
 export async function fetchRetailerText(url: string, options: RefreshOptions = {}): Promise<string> {
   const fetcher = options.fetcher ?? fetch;
   const sleep = options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
   for (let attempt = 0; ; attempt++) {
     try {
       const response = await fetcher(url, {
-        signal: AbortSignal.timeout(15_000), redirect: "error", cache: "no-store",
+        signal: AbortSignal.timeout(15_000), redirect: "manual", cache: "no-store",
         headers: { "User-Agent": "PinHub-PriceCheck/1.0 (+https://pinhub-mauve.vercel.app/prices)", "Accept": "text/html,application/json", "Accept-Language": "en-US,en;q=0.9" },
       });
+      if (response.type === "opaqueredirect" || (response.status >= 300 && response.status < 400)) {
+        await response.body?.cancel();
+        throw new Error(`Retailer redirects this listing to ${redirectTarget(response.headers.get("location"), url)} (HTTP ${response.status}); the product may be retired`);
+      }
       if (response.status !== 200) {
         await response.body?.cancel();
         throw new HttpError(response.status);
@@ -153,9 +195,7 @@ export async function fetchRetailerText(url: string, options: RefreshOptions = {
       if (response.url && response.url !== url) throw new Error("Retailer response URL changed");
       return await readRetailerText(response);
     } catch (error) {
-      const retryable = error instanceof HttpError ? error.status === 429 || error.status >= 500
-        : error instanceof TypeError || (error instanceof Error && ["TimeoutError", "AbortError"].includes(error.name));
-      if (!retryable || attempt >= 2) throw error;
+      if (!isTransientRetailerError(error) || attempt >= 2) throw describeFetchError(error);
       await sleep(1000 * 2 ** attempt);
     }
   }
@@ -180,7 +220,9 @@ export async function refreshListings(listings: BoardPrice[], options: RefreshOp
       }
       const accepted = options.acceptedPrices?.get(listing.id);
       if (accepted !== undefined && accepted !== observation.amount) throw new Error(`Price no longer matches the manually accepted ${accepted} cents`);
-      if (Math.abs(observation.amount - listing.amount) / listing.amount > 0.5 && accepted !== observation.amount) {
+      const reviewed = options.reviewedPrices?.get(listing.id);
+      const beyondHalf = (from: number) => Math.abs(observation.amount - from) / from > 0.5;
+      if (accepted !== observation.amount && beyondHalf(listing.amount) && (reviewed === undefined || beyondHalf(reviewed))) {
         throw new Error(`Price changed over 50% (${listing.amount} -> ${observation.amount} cents); manual review required`);
       }
       const checked = (options.now ?? Date.now)();

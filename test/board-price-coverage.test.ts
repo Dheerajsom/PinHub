@@ -6,10 +6,11 @@ import snapshots from "@/lib/board-prices.json";
 // The curated listings cover the most-used SBCs and microcontrollers that the
 // price checker can read (Adafruit and the Arduino US store).
 //
-// The count is stated in docs/pin-check-2026-11-10.md ("Prices: 31 boards").
-// Change it here only together with that write-up, so the documented number
-// cannot drift.
-const documentedPricedBoards = 31;
+// The count is stated in docs/board-prices.md ("checks 29 curated ...").
+// Change it here only together with that page, so the documented number
+// cannot drift. (31 on 2026-11-10; Arduino retired the Nano 33 BLE Sense Rev2
+// and MKR WiFi 1010 store pages in December 2026.)
+const documentedPricedBoards = 29;
 
 type RawListing = { boardId?: unknown; primary?: unknown; url?: unknown };
 const raw = snapshots as RawListing[];

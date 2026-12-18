@@ -1,5 +1,10 @@
 import { writeFile } from "node:fs/promises";
+import { workflowAnnotation } from "./lib/price-health";
 import { publishPrices } from "./lib/price-publish";
+
+function annotate(level: "warning" | "error", message: string) {
+  console.log(process.env.GITHUB_ACTIONS === "true" ? workflowAnnotation(level, message) : `${level.toUpperCase()}: ${message}`);
+}
 
 async function main() {
   let dryRun = false;
@@ -17,7 +22,12 @@ async function main() {
   const summary = await publishPrices({ dryRun, acceptedPrices, log: console.log });
   if (report) await writeFile(report, `${JSON.stringify(summary, null, 2)}\n`);
   console.log(`${summary.checked} checked; ${summary.failed} failed; published: ${summary.published}`);
-  if (summary.failed) process.exitCode = 1;
+  // Single listings that fail (retired products, sale-price jumps, brief outages)
+  // are warnings: the rest of the catalog was still published. Only a broken
+  // parser or blocked store, or a publication error below, fails the job.
+  for (const warning of summary.warnings) annotate("warning", warning);
+  for (const problem of summary.problems) annotate("error", problem);
+  if (!summary.healthy) process.exitCode = 1;
 }
 
 main().catch(() => {

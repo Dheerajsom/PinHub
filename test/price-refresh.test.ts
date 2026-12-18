@@ -107,6 +107,27 @@ describe("retailer price parsers", () => {
     expect(exhausted).toHaveBeenCalledTimes(3);
   });
 
+  it("fails a redirected (retired) listing at once, naming where it points, without retrying", async () => {
+    // Regression: Arduino retired three product pages in December 2026 and
+    // redirected them to docs.arduino.cc. `redirect: "error"` surfaced that as
+    // a retried, cause-less "fetch failed".
+    const listing = boardPrices.find((item) => item.retailer === "Arduino")!;
+    const fetcher = vi.fn(async () => new Response(null, { status: 301, headers: { location: "https://docs.arduino.cc/hardware/nano-33-iot?variant=1" } }));
+    const result = await refreshListings([listing], { fetcher: fetcher as typeof fetch, sleep: async () => undefined });
+    expect(result.failed).toBe(1);
+    expect(result.updated[0]).toEqual(listing);
+    expect(result.results[0].error).toBe("Retailer redirects this listing to docs.arduino.cc/hardware/nano-33-iot (HTTP 301); the product may be retired");
+    expect(fetcher).toHaveBeenCalledOnce();
+    expect(fetcher).toHaveBeenCalledWith(listing.url, expect.objectContaining({ redirect: "manual" }));
+  });
+
+  it("keeps the cause of a network failure after retrying it", async () => {
+    const fetcher = vi.fn(async () => { throw new TypeError("fetch failed", { cause: new Error("getaddrinfo ENOTFOUND store.test") }); });
+    await expect(fetchRetailerText("https://store.test/a", { fetcher: fetcher as typeof fetch, sleep: async () => undefined }))
+      .rejects.toThrow("Network error: getaddrinfo ENOTFOUND store.test");
+    expect(fetcher).toHaveBeenCalledTimes(3);
+  });
+
   it("rejects an oversized retailer body and leaves the listing unchanged", async () => {
     const listing = boardPrices[0];
     const oversized = new Response("x".repeat(maxRetailerResponseBytes + 1));
@@ -134,6 +155,23 @@ describe("refresh writer", () => {
     const mismatch = await refreshListings([listing], { ...options, acceptedPrices: new Map([[listing.id, listing.amount * 3]]) });
     expect(mismatch.failed).toBe(1);
     expect(mismatch.updated[0]).toEqual(listing);
+  });
+
+  it("accepts a price returning to its reviewed amount after a sale, but not a jump away from both", async () => {
+    // Regression: after an Arduino sale (about 45% off) ended, the full price
+    // was over 50% above the stored sale observation, so every hourly run
+    // rejected it from December 1 to 7, 2026 until the data was re-curated.
+    const listing = boardPrices.find((item) => item.retailer === "Arduino")!;
+    const sale = { ...listing, amount: Math.round(listing.amount * 0.55) };
+    const options = { now: () => Date.parse(listing.checkedAt) + 1000, reviewedPrices: new Map([[listing.id, listing.amount]]) };
+    const backToFull = vi.fn(async () => new Response(arduinoHtml(listing)));
+    const recovered = await refreshListings([sale], { ...options, fetcher: backToFull as typeof fetch });
+    expect(recovered.failed).toBe(0);
+    expect(recovered.updated[0].amount).toBe(listing.amount);
+    const doubled = vi.fn(async () => new Response(arduinoHtml(listing, (listing.amount * 2) / 100)));
+    const rejected = await refreshListings([sale], { ...options, fetcher: doubled as typeof fetch });
+    expect(rejected.failed).toBe(1);
+    expect(rejected.results[0].error).toMatch(/over 50%/);
   });
 
   it("writes successful listings atomically, preserves failed snapshots, and reports failure", async () => {

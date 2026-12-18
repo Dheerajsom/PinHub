@@ -22,7 +22,9 @@ const fetcher = (failed: string[] = []) => vi.fn(async (url: string | URL | Requ
 it("publishes partial success while preserving the latest failed observation, and reports failure", async () => {
   vi.mocked(readStoredPrices).mockResolvedValue({ snapshot: { schemaVersion: 1, generatedAt: previousTime, prices: previous }, etag: "origin-version" });
   const result = await publishPrices({ fetcher: fetcher([previous[0].id]), now: () => now });
-  expect(result).toMatchObject({ published: true, failed: 1, checked: boardPrices.length - 1 });
+  // One failed listing is a warning, not a failed run.
+  expect(result).toMatchObject({ published: true, failed: 1, checked: boardPrices.length - 1, healthy: true, problems: [] });
+  expect(result.warnings).toEqual([expect.stringContaining(`${previous[0].id}: HTTP 404`)]);
   const [snapshot, etag] = vi.mocked(writeStoredPrices).mock.calls[0];
   expect(etag).toBe("origin-version");
   expect(snapshot.prices[0]).toEqual(previous[0]);
@@ -58,4 +60,15 @@ it("recovers when the stored snapshot predates a curated listing correction", as
   expect(result).toMatchObject({ published: true, failed: 0 });
   const [snapshot] = vi.mocked(writeStoredPrices).mock.calls[0];
   expect(snapshot.prices[0]).toMatchObject({ variant: boardPrices[0].variant, amount: boardPrices[0].amount, checkedAt: new Date(now).toISOString() });
+});
+
+it("accepts a price returning to its curated amount after a stored sale observation", async () => {
+  // Regression: the 50% guard compared only against the stored sale price, so
+  // the end of an Arduino sale failed every hourly run from December 1 to 7, 2026.
+  const sale = previous.map((price, index) => index === 0 ? { ...price, amount: Math.round(price.amount * 0.55) } : price);
+  vi.mocked(readStoredPrices).mockResolvedValue({ snapshot: { schemaVersion: 1, generatedAt: previousTime, prices: sale }, etag: "origin-version" });
+  const result = await publishPrices({ fetcher: fetcher(), now: () => now });
+  expect(result).toMatchObject({ published: true, failed: 0, healthy: true });
+  const [snapshot] = vi.mocked(writeStoredPrices).mock.calls[0];
+  expect(snapshot.prices[0].amount).toBe(boardPrices[0].amount);
 });
