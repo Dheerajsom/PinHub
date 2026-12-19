@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BoardPinoutVisualization } from "@/components/board-visual/BoardPinoutVisualization";
+import { BoardDrawingViewport } from "@/components/board-visual/BoardDrawingViewport";
+import { buildBoardGeometry } from "@/lib/board-visual-geometry";
 import { boards } from "@/lib/boards";
 
 // The zoomed pin map pans sideways only and keeps its full height, so the
@@ -39,5 +41,24 @@ describe("zoomed pin map and the page scroll", () => {
     fireEvent.click(screen.getByRole("button", { name: "Fit whole board" }));
     fireEvent.click(screen.getByRole("button", { name: "Zoom to touch size" }));
     expect(scrollIntoView).toHaveBeenCalledTimes(2);
+  });
+
+  it("brings the tapped pad into view, even before the host reports it selected", () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    // The board page keeps the selection in the URL, which updates later.
+    const { container } = render(
+      <BoardDrawingViewport board={board} geometry={buildBoardGeometry(board)!} selectedKey={null} activeKey={null}
+        activeRole={null} netKeys={new Set()} onSelect={() => {}} onActiveKey={() => {}} />,
+    );
+    const pad = [...container.querySelectorAll(".bv-pad")].at(-1)!;
+    const hit = { left: 100, top: 100, width: 18, height: 18 } as DOMRect;
+    vi.spyOn(pad.querySelector('circle[fill="transparent"]')!, "getBoundingClientRect").mockReturnValue(hit);
+    const down = new MouseEvent("pointerdown", { bubbles: true });
+    Object.defineProperty(down, "pointerType", { value: "touch" });
+    fireEvent(pad, down);
+    fireEvent.click(pad, { clientX: 109, clientY: 109 });
+    expect(container.querySelector(".board-view-frame")!.getAttribute("data-board-view")).toBe("touch");
+    expect(scrollIntoView.mock.contexts).toEqual([pad]);
   });
 });

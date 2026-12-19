@@ -8,7 +8,11 @@ import { RaspberryPiPinout } from "@/components/board-visual/RaspberryPiPinout";
 
 afterEach(cleanup);
 
-const physicalBoard = (name: string) => screen.getByRole("group", { name: new RegExp(`^${name} physical board`) });
+const physicalBoard = (name: string) => screen.getByLabelText(new RegExp(`^${name} physical board`));
+const diagramPads = () => screen.getByRole("group", { name: /connector diagram —/ });
+/** A pad on a drawing, by the physical number lettered on it. */
+const padAt = (drawing: Element, position: number) =>
+  [...drawing.querySelectorAll(".bv-pad")].find((pad) => pad.querySelector("text")?.textContent === String(position))!;
 
 it.each(["raspberry-pi-5", "raspberry-pi-pico-2-w", "raspberry-pi-500"])("shows the interactive physical board first for %s, fitted to the viewer", (id) => {
   const board = boards.find((board) => board.id === id)!;
@@ -24,11 +28,17 @@ it.each(["raspberry-pi-5", "raspberry-pi-pico-2-w", "raspberry-pi-500"])("shows 
   const frame = container.querySelector(".board-view-frame")!;
   expect(frame.getAttribute("data-board-view")).toBe("fit");
   expect(frame.getAttribute("style")).not.toContain("min-width");
-  // Every source pin is a pad on the board, labelled with its physical number.
-  const pads = within(physical).getAllByRole("button");
+  // Every source pin is a pad on the board, lettered with its physical number.
+  expect(physical.querySelectorAll(".bv-pad")).toHaveLength(40);
+  // Each pin is one named button: on the board, or, when a level diagram
+  // follows, on that diagram, with the board a single image.
+  const named = physical.getAttribute("role") === "img" ? diagramPads() : physical;
+  expect(container.querySelectorAll('.bv-pad[role="button"]')).toHaveLength(40);
+  const pads = within(named).getAllByRole("button");
   expect(pads).toHaveLength(40);
   const sourcePins = [...board.pinout!.pins!.left, ...board.pinout!.pins!.right];
   for (const pin of sourcePins) {
+    expect(padAt(physical, pin.position)).toBeTruthy();
     expect(pads.some((pad) => pad.getAttribute("aria-label")?.startsWith(`Pin ${pin.position}, ${pin.label}`))).toBe(true);
   }
   expect(screen.getByText(buildBoardGeometry(board)!.orientation)).toBeTruthy();
@@ -55,17 +65,18 @@ it("selecting a pad on the board marks the same pin in the list, picker and read
   const board = boards.find((board) => board.id === "raspberry-pi-5")!;
   render(<RaspberryPiPinout board={board} />);
   const physical = physicalBoard(board.name);
-  const pad = within(physical).getByRole("button", { name: /^Pin 8,/ });
+  const pad = padAt(physical, 8);
   fireEvent.click(pad);
-  expect(pad.getAttribute("aria-pressed")).toBe("true");
+  expect(pad.hasAttribute("data-selected")).toBe(true);
+  expect(within(diagramPads()).getByRole("button", { name: /^Pin 8,/ }).getAttribute("aria-pressed")).toBe("true");
   const connector = screen.getByRole("group", { name: "Select a physical pin from the connector" });
   expect(within(connector).getByRole("button", { name: /^Pin 8,/ }).getAttribute("aria-pressed")).toBe("true");
   expect((screen.getByRole("combobox", { name: "Select physical pin" }) as HTMLSelectElement).value).toBe(pad.getAttribute("data-pin-key"));
   expect(screen.getByRole("button", { name: /^Copy pin 8,/ })).toBeTruthy();
   // And the reverse: a list selection moves the marker on the board.
   fireEvent.click(within(connector).getByRole("button", { name: /^Pin 1,/ }));
-  expect(within(physical).getByRole("button", { name: /^Pin 1,/ }).getAttribute("aria-pressed")).toBe("true");
-  expect(pad.getAttribute("aria-pressed")).toBe("false");
+  expect(padAt(physical, 1).hasAttribute("data-selected")).toBe(true);
+  expect(pad.hasAttribute("data-selected")).toBe(false);
 });
 
 it("zooms a level-labelled board to a 44px touch size and back", () => {
@@ -95,8 +106,7 @@ it("zooms a 40-pin header in a level connector diagram, never sideways labels", 
   expect(container.querySelector('.bv-label[transform*="rotate"]')).toBeNull();
   // Selecting a pad on the diagram selects it on the picture too.
   fireEvent.click(within(diagram).getByRole("button", { name: /^Pin 8,/ }));
-  const picture = container.querySelector<HTMLElement>(".board-view-frame")!;
-  expect(within(picture).getByRole("button", { name: /^Pin 8,/ }).getAttribute("aria-pressed")).toBe("true");
+  expect(padAt(container.querySelector(".board-view-frame")!, 8).hasAttribute("data-selected")).toBe(true);
 });
 
 it("supports a far-end picker selection, keyboard movement and clearing", () => {
@@ -116,11 +126,16 @@ it("supports a far-end picker selection, keyboard movement and clearing", () => 
   expect(within(connector).getByRole("button", { name: /^Pin 3,/ }).getAttribute("aria-pressed")).toBe("true");
 });
 
-it("moves between board pads with the keyboard", () => {
-  const board = boards.find((board) => board.id === "raspberry-pi-5")!;
-  render(<RaspberryPiPinout board={board} />);
-  const pads = within(physicalBoard(board.name)).getAllByRole("button");
-  expect(pads.filter((pad) => pad.tabIndex === 0)).toHaveLength(1);
+it.each([
+  ["raspberry-pi-5", "its connector diagram"],
+  ["raspberry-pi-pico", "the board itself"],
+])("moves between the pads of %s with the keyboard, on %s only", (id) => {
+  const board = boards.find((board) => board.id === id)!;
+  const { container } = render(<RaspberryPiPinout board={board} />);
+  // One tab stop for all drawn pads, so no pin is met twice.
+  expect(container.querySelectorAll('.bv-pad[tabindex="0"]')).toHaveLength(1);
+  const pads = [...container.querySelectorAll<SVGGElement>(".bv-pad[tabindex]")];
+  expect(pads).toHaveLength(40);
   pads[0].focus();
   fireEvent.keyDown(pads[0], { key: "End" });
   expect(document.activeElement).toBe(pads[pads.length - 1]);

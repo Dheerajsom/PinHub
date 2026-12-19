@@ -180,6 +180,15 @@ Two presentations of one dataset, behind a persisted segmented control:
   a second vertical scroller to get trapped in. **Fit whole board**
   restores the overview and preserves the selection. The pin picker and
   Raspberry Pi connector list also support selection from the overview.
+- **A tap on a small pad zooms to it.** Fitted pads are often under 20 px on a
+  phone and cannot grow without overlapping, so a touch takes the nearest pad
+  within 22 px and opens the drawing on it at touch size (`padAtTouch`). A
+  wrong pick is then plain to see and its neighbours are 44 px. At touch size
+  a tap only selects, and a mouse click never zooms.
+- **Each pad is one control.** Where a level connector diagram repeats the pads
+  of the board picture, the diagram's pads are the buttons. The picture is a
+  single labelled image to keyboards and screen readers, and its pads remain a
+  mouse and touch shortcut (`pointerOnly`).
 - **Connector diagrams pan and zoom.** A board whose pins are drawn on a
   separate connector diagram keeps its product illustration above, and the
   diagram sits on its own canvas (`ConnectorDiagramCanvas`). The mouse wheel

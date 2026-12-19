@@ -14,6 +14,8 @@ export function usePinViewport(
   boardId: string,
   selectedKey: string | null,
   enabled: boolean,
+  /** The pad a tap zoomed in on; its selection can arrive a render later. */
+  zoomKey: string | null = null,
 ) {
   const lastPad = useRef<Element | null>(null);
   const wasEnabled = useRef(enabled);
@@ -23,7 +25,8 @@ export function usePinViewport(
     wasEnabled.current = enabled;
     if (!region || !enabled) return;
     const previous = region.contains(lastPad.current) ? lastPad.current : null;
-    const pad = region.querySelector('.bv-pad[aria-pressed="true"]') ?? previous ?? region.querySelector(".bv-pad");
+    const tapped = justZoomed && zoomKey ? region.querySelector(`[data-pin-key="${zoomKey}"]`) : null;
+    const pad = tapped ?? region.querySelector('.bv-pad[aria-pressed="true"]') ?? previous ?? region.querySelector(".bv-pad");
     const target = pad?.querySelector('circle[fill="transparent"]');
     if (!pad || !target) return;
     lastPad.current = pad;
@@ -52,5 +55,5 @@ export function usePinViewport(
     const drawing = pad.closest("svg");
     if (drawing) observer.observe(drawing);
     return () => observer.disconnect();
-  }, [viewport, boardId, enabled, selectedKey]);
+  }, [viewport, boardId, enabled, selectedKey, zoomKey]);
 }
