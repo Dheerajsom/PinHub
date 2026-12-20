@@ -62,6 +62,22 @@ for (const viewport of [
       if (await more.count()) await expectTouchSize(more.first(), "show more findings");
     });
 
+    test("the planner's Board finder link is at least 44 px tall", async ({ page }) => {
+      await page.goto("/planner");
+      const link = page.getByRole("main").getByRole("link", { name: "Board finder", exact: true });
+      await expectTouchSize(link, "Board finder link");
+      // The paragraph wraps under the link on narrow phones, and its text used
+      // to cover the padding, so measure what a finger hits, not just the box.
+      const tappable = await link.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        let rows = 0;
+        for (let y = Math.ceil(box.top); y < box.bottom; y += 1) if (document.elementFromPoint(x, y) === node) rows += 1;
+        return rows;
+      });
+      expect(tappable, "Board finder link tappable height").toBeGreaterThanOrEqual(minimum);
+    });
+
     test("pinout filter chips are at least 44 px tall", async ({ page }) => {
       await page.goto("/boards/raspberry-pi-pico");
       const group = page.getByRole("group", { name: "Show pins", exact: true }).first();

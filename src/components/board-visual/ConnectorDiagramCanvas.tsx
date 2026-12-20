@@ -81,6 +81,13 @@ export function ConnectorDiagramCanvas({ sheet, title, sheetLabel, ...pins }: Pr
   }, [sheet, sheetSize, settle]);
   useEffect(() => revealKey(pins.selectedKey), [pins.selectedKey, revealKey]);
 
+  /** Open at touch size on a pad, or on the first one. */
+  function zoomToPad(key: string | null) {
+    const anchor = (key ? sheet.anchors.find((a) => a.key === key) : undefined) ?? sheet.anchors[0];
+    setView(clampView({ zoom: Math.max(touchZoom, view.zoom, 2), cx: anchor?.cx ?? Number.NaN, cy: anchor?.cy ?? Number.NaN },
+      sheetSize, size, maxZoom));
+  }
+
   // The wheel listener must be non-passive to keep the page still while zooming.
   useEffect(() => {
     const node = box.current;
@@ -203,13 +210,7 @@ export function ConnectorDiagramCanvas({ sheet, title, sheetLabel, ...pins }: Pr
               <Scan size={14} aria-hidden="true" />Fit diagram
             </button>
           ) : (
-            <button type="button" onClick={() => {
-              // Open on the selected pin, or on the first one.
-              const key = pins.selectedKey;
-              const anchor = (key ? sheet.anchors.find((a) => a.key === key) : undefined) ?? sheet.anchors[0];
-              setView(clampView({ zoom: Math.max(touchZoom, 2), cx: anchor?.cx ?? Number.NaN, cy: anchor?.cy ?? Number.NaN },
-                sheetSize, size, maxZoom));
-            }}>
+            <button type="button" onClick={() => zoomToPad(pins.selectedKey)}>
               <ZoomIn size={14} aria-hidden="true" />Zoom to touch size
             </button>
           )}
@@ -243,11 +244,11 @@ export function ConnectorDiagramCanvas({ sheet, title, sheetLabel, ...pins }: Pr
         }}
       >
         <BoardStage geometry={sheet} connectorOnly sheetLabel={sheetLabel} title={title}
-          showAllLabels view={frame} {...pins} />
+          showAllLabels view={frame} {...pins} onSmallTouch={zoomToPad} />
       </div>
       <p id={hintId} className="mt-2 text-[11px] leading-5 text-zinc-400">
         <span className="pointer-coarse:hidden">Scroll to zoom. Drag, or hold the right mouse button, to pan. Focus the diagram for + − 0 and the arrow keys.</span>
-        <span className="hidden pointer-coarse:inline">Use + and − to zoom, then drag to pan or pinch to zoom further.</span>
+        <span className="hidden pointer-coarse:inline">Tap a pin to zoom in on it, or use + and −. Then drag to pan or pinch to zoom further.</span>
       </p>
     </div>
   );

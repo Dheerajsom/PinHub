@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { boards } from "@/lib/boards";
 import { boardPrices } from "@/lib/board-prices";
@@ -6,9 +7,9 @@ import snapshots from "@/lib/board-prices.json";
 // The curated listings cover the most-used SBCs and microcontrollers that the
 // price checker can read (Adafruit and the Arduino US store).
 //
-// The count is stated in docs/board-prices.md ("checks 29 curated ...").
-// Change it here only together with that page, so the documented number
-// cannot drift. (31 on 2026-11-10; Arduino retired the Nano 33 BLE Sense Rev2
+// The count is stated in docs/board-prices.md ("checks 29 curated ...") and
+// README.md ("29 curated listings"). Change it here only together with those
+// pages; the test below reads both, so the documented number cannot drift. (31 on 2026-11-10; Arduino retired the Nano 33 BLE Sense Rev2
 // and MKR WiFi 1010 store pages in December 2026.)
 const documentedPricedBoards = 29;
 
@@ -22,6 +23,13 @@ describe("curated price coverage", () => {
     // The parsed list drops nothing the file holds.
     expect(new Set(boardPrices.map((price) => price.boardId))).toEqual(ids);
     expect(boardPrices).toHaveLength(raw.length);
+  });
+
+  it("states the same number in the README and the price docs", () => {
+    const statedCount = (file: string) =>
+      Number(readFileSync(file, "utf8").match(/\b(\d+) curated\b/)?.[1]);
+    expect(statedCount("README.md"), "README.md").toBe(raw.length);
+    expect(statedCount("docs/board-prices.md"), "docs/board-prices.md").toBe(raw.length);
   });
 
   it("prices only catalog boards, each with exactly one primary listing", () => {

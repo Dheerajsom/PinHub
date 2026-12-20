@@ -1,4 +1,4 @@
-import { devices, expect, test, type Page } from "@playwright/test";
+import { devices, expect, test, type Locator, type Page } from "@playwright/test";
 import { boards } from "../src/lib/boards";
 
 const viewports = [
@@ -30,6 +30,10 @@ async function openInCatalog(page: Page, id: string) {
   if ((page.viewportSize()?.width ?? 1280) < 1024) await show.click();
   else await expect(page.getByRole("complementary").getByRole("heading", { name, exact: true, level: 2 })).toBeVisible();
 }
+
+/** A pad on the board picture, by the physical number lettered on it. */
+const picturePad = (board: Locator, position: number) =>
+  board.locator(".bv-pad").filter({ has: board.page().locator("text", { hasText: new RegExp(`^${position}$`) }) });
 
 async function fitsViewport(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
@@ -100,9 +104,9 @@ for (const viewport of viewports) {
         await expect(connector.getByRole("button", { name: /^Pin 1,/ })).toHaveAttribute("aria-pressed", "true");
         await expect(picker).not.toHaveValue("");
         // The fitted board and the enlarged header share the same selected pin.
-        const physical = interactive.getByRole("group", { name: new RegExp(`^${model.name} physical board`) });
+        const physical = interactive.getByLabel(new RegExp(`^${model.name} physical board`));
         await expect(physical).toBeVisible();
-        await expect(physical.getByRole("button", { name: /^Pin 1,/ })).toHaveAttribute("aria-pressed", "true");
+        await expect(picturePad(physical, 1)).toHaveAttribute("data-selected", "true");
         const frame = interactive.locator(".board-view-frame");
         await expect(frame).toHaveAttribute("data-board-view", "fit");
         const diagram = interactive.getByRole("group", { name: "Connector diagram, zoomable" });
@@ -121,7 +125,7 @@ for (const viewport of viewports) {
           const pad38 = diagram.getByRole("button", { name: /^Pin 38,/ });
           await pad38.tap();
           await expect(connector.getByRole("button", { name: /^Pin 38,/ })).toHaveAttribute("aria-pressed", "true");
-          await expect(physical.getByRole("button", { name: /^Pin 38,/ })).toHaveAttribute("aria-pressed", "true");
+          await expect(picturePad(physical, 38)).toHaveAttribute("data-selected", "true");
           await fitsViewport(page);
           await interactive.getByRole("button", { name: "Fit diagram", exact: true }).tap();
           await expect(diagram).toHaveAttribute("data-board-view", "fit");
@@ -180,7 +184,7 @@ test.describe("Raspberry Pi workbench in landscape", () => {
       await expect(tab).toHaveAttribute("aria-selected", "true");
     }).toPass();
     const interactive = page.getByRole("region", { name: "Raspberry Pi 5 dynamic pinout", exact: true });
-    const pad = interactive.getByRole("group", { name: /physical board/ }).getByRole("button", { name: /^Pin 1,/ });
+    const pad = picturePad(interactive.getByRole("img", { name: /physical board/ }), 1);
     // Measure the fixed hit area. The selected ring changes the SVG group bounds.
     const padTop = () => pad.locator('circle[fill="transparent"]').evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
     const empty = await padTop();
@@ -192,7 +196,7 @@ test.describe("Raspberry Pi workbench in landscape", () => {
     await interactive.getByRole("button", { name: "Clear selection", exact: true }).tap();
     expect(await padTop()).toBeCloseTo(empty, 0);
     await pad.tap();
-    await expect(pad).toHaveAttribute("aria-pressed", "true");
+    await expect(pad).toHaveAttribute("data-selected", "true");
   });
 });
 
@@ -223,9 +227,9 @@ for (const viewport of [...viewports, { width: 1280, height: 800 }]) {
     await page.keyboard.press("Enter");
     await expect(map.getByRole("button", { name: /^Copy pin 40,/ })).toBeVisible();
     // The pin viewport stays inside the panel while the drawing pans.
-    const physical = map.getByRole("group", { name: /^Raspberry Pi 5 physical board/ });
+    const physical = map.getByRole("img", { name: /^Raspberry Pi 5 physical board/ });
     await expect(physical).toBeVisible();
-    await expect(physical.getByRole("button", { name: /^Pin 40,/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(picturePad(physical, 40)).toHaveAttribute("data-selected", "true");
     for (const view of await map.locator(".board-view-scroll").all()) {
       expect((await view.boundingBox())!.width).toBeLessThanOrEqual(bounds!.width);
     }
@@ -273,7 +277,7 @@ test("catalog inline Pi pinout and full inspector share the artwork", async ({ p
   await fitsViewport(page);
   await page.getByRole("link", { name: "Open the Raspberry Pi 5 full pinout", exact: true }).click();
   await expect(page).toHaveURL(/\/boards\/raspberry-pi-5#pins$/);
-  await expect(page.getByRole("group", { name: /physical board/ }).getByRole("button", { name: /^Pin 1,/ })).toBeVisible();
+  await expect(picturePad(page.getByRole("img", { name: /physical board/ }), 1)).toBeVisible();
   await expect(page.getByRole("group", { name: /connector diagram/ }).getByRole("button", { name: /^Pin 1,/ })).toBeVisible();
   await expect(page.locator(".bv-stage-wrap").getByText("BCM2712", { exact: true })).toBeVisible();
   await fitsViewport(page);
@@ -284,8 +288,8 @@ test("desktop catalog Pi workbench takes keyboard pin selection in both themes",
   await page.setViewportSize({ width: 1440, height: 1000 });
   await openInCatalog(page, "raspberry-pi-4-model-b");
   await page.getByRole("tab", { name: "Dynamic", exact: true }).click();
-  // Keyboard selection on the physical board's own pads.
-  const pin = page.getByRole("group", { name: /physical board/ }).getByRole("button", { name: /^Pin 1,/ });
+  // Keyboard selection on the diagram's pads; the picture above is one image.
+  const pin = page.getByRole("group", { name: /connector diagram —/ }).getByRole("button", { name: /^Pin 1,/ });
   await pin.focus();
   await page.keyboard.press("Enter");
   await expect(pin).toHaveAttribute("aria-pressed", "true");

@@ -75,6 +75,9 @@ test.describe("touch", () => {
       await page.waitForTimeout(150);
       await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
       await expect(pad).toHaveAttribute("aria-pressed", "true");
+      // The tap also zoomed to the pad; the next one starts from the whole diagram.
+      await interactive.getByRole("button", { name: "Fit diagram", exact: true }).tap();
+      await expect(diagram).toHaveAttribute("data-board-view", "fit");
     }
   });
 });

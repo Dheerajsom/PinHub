@@ -77,7 +77,7 @@ export function PlannerBoardPicker({
         functions PinHub can also assign buses for you.{" "}
         <span className="text-zinc-500">
           Haven&apos;t picked one yet?{" "}
-          <Link href="/find" className="py-3 text-cyan-200 underline underline-offset-4 hover:text-white">
+          <Link href="/find" className="relative py-3.5 text-cyan-200 underline underline-offset-4 hover:text-white">
             Board finder
           </Link>{" "}
           lists the boards that fit your buses.

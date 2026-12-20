@@ -6,7 +6,7 @@ import { clsx } from "clsx";
 import type { PinRole } from "@/lib/boards";
 import { wholeBoardFrame, type BoardGeometry, type PinAnchor, type Rect } from "@/lib/board-visual-geometry";
 import { BoardArtwork } from "@/components/board-visual/BoardArtwork";
-import { padHitRadius } from "@/components/board-visual/touch-sizing";
+import { TOUCH_TARGET, padAtTouch, padHitRadius } from "@/components/board-visual/touch-sizing";
 import {
   PROBE_COLOR,
   pinAccessibleLabel,
@@ -65,6 +65,17 @@ type BoardStageProps = {
    * way a role highlight dims what it excludes; null or absent means no filter.
    */
   highlight?: ReadonlySet<string> | null;
+  /**
+   * The same pads are offered, labelled, on a diagram beside this drawing. Here
+   * they stay a mouse and touch shortcut, and the drawing is one image to
+   * keyboards and screen readers, so nobody meets every pin twice.
+   */
+  pointerOnly?: boolean;
+  /**
+   * A tap selected a pad drawn smaller than a touch target. The host zooms to
+   * it, so a wrong pick shows and the right pad is big enough to tap.
+   */
+  onSmallTouch?: (key: string) => void;
 };
 
 export function BoardStage({
@@ -85,7 +96,11 @@ export function BoardStage({
   claimed,
   view,
   highlight = null,
+  pointerOnly = false,
+  onSmallTouch,
 }: BoardStageProps) {
+  // The click that ends a tap does not say it was a touch in every browser.
+  const touched = useRef(false);
   const padRefs = useRef<Array<SVGGElement | null>>([]);
   const [focusIndex, setFocusIndex] = useState(0);
   const raw = useId();
@@ -122,8 +137,22 @@ export function BoardStage({
   return (
     <svg
       viewBox={frame ? `${frame.x} ${frame.y} ${frame.w} ${frame.h}` : `0 0 ${vbw} ${vbh}`}
-      role="group"
+      role={pointerOnly ? "img" : "group"}
       aria-label={title}
+      onPointerDownCapture={(event) => { touched.current = event.pointerType === "touch"; }}
+      // Taps are resolved here, not on the pads: one that lands in the gap
+      // between small pads still means the nearest one. Keyboard and assistive
+      // technology clicks carry no pointer and stay with the pad.
+      onClickCapture={(event) => {
+        if (!touched.current) return;
+        touched.current = false;
+        const hit = padAtTouch(event.currentTarget, event.clientX, event.clientY);
+        if (!hit) return;
+        event.stopPropagation();
+        const selecting = hit.key !== selectedKey;
+        onSelect(selecting ? hit.key : null);
+        if (selecting && hit.size < TOUCH_TARGET) onSmallTouch?.(hit.key);
+      }}
       className={clsx("bv-stage h-full w-full", className)}
       preserveAspectRatio="xMidYMid meet"
     >
@@ -251,6 +280,7 @@ export function BoardStage({
             plannedRole={planned?.get(anchor.key)}
             claimed={Boolean(claimed?.has(anchor.key))}
             tabIndex={index === focusIndex ? 0 : -1}
+            pointerOnly={pointerOnly}
             uid={uid}
             realistic={Boolean(geometry.artworkId || (geometry.portraitId && geometry.kind === "header2x"))}
             onFocus={(event) => {
@@ -301,6 +331,7 @@ function Pad({
   plannedRole,
   claimed,
   tabIndex,
+  pointerOnly,
   uid,
   realistic,
   onFocus,
@@ -322,6 +353,7 @@ function Pad({
   plannedRole?: PinRole;
   claimed: boolean;
   tabIndex: number;
+  pointerOnly: boolean;
   uid: string;
   realistic?: boolean;
   onFocus: (event: FocusEvent<SVGGElement>) => void;
@@ -342,11 +374,11 @@ function Pad({
   return (
     <g
       ref={ref}
-      role="button"
-      tabIndex={tabIndex}
-      aria-pressed={selected}
+      {...(pointerOnly
+        ? {}
+        : { role: "button", tabIndex, "aria-pressed": selected, "aria-label": pinAccessibleLabel(anchor.pin) })}
       data-pin-key={anchor.key}
-      aria-label={pinAccessibleLabel(anchor.pin)}
+      data-selected={selected || undefined}
       className="bv-pad cursor-pointer outline-none"
       style={{ opacity }}
       onFocus={onFocus}

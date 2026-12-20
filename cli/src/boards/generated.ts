@@ -41231,7 +41231,7 @@ export const generatedBoards: Board[] = [
   {
     "id": "beagley-ai",
     "name": "BeagleY-AI",
-    "manufacturer": "BeagleBoard.org",
+    "manufacturer": "BeagleBoard",
     "aliases": [],
     "description": "BeagleBoard's AI SBC in a Pi-like form factor, with camera connectors and TI neural acceleration.",
     "warnings": [
@@ -41699,7 +41699,7 @@ export const generatedBoards: Board[] = [
   {
     "id": "beaglebone-ai-64",
     "name": "BeagleBone AI-64",
-    "manufacturer": "BeagleBoard.org",
+    "manufacturer": "BeagleBoard",
     "aliases": [],
     "description": "High-performance BeagleBone-family board with TI vision/AI acceleration and cape-style expansion.",
     "warnings": [

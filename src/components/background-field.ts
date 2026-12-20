@@ -43,10 +43,9 @@ export const LOGO_ROWS = Array.from({ length: 9 }, (_, i) => 70 + i * 165);
 
 /**
  * Vendors left out of the background: the catalog has no M5Stack board, so
- * showing its mark would claim a vendor the catalog does not carry, and
- * "BeagleBoard.org" shares BeagleBoard's mark.
+ * showing its mark would claim a vendor the catalog does not carry.
  */
-export const LOGO_EXCLUDED_VENDORS = new Set(["M5Stack", "BeagleBoard.org"]);
+export const LOGO_EXCLUDED_VENDORS = new Set(["M5Stack"]);
 
 export function buildLogoPlacements(seed = 7): LogoPlacement[] {
   const random = seededRandom(seed);

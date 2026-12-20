@@ -8999,7 +8999,7 @@ const expansionBoards: Board[] = [
   {
     id: "beagley-ai",
     name: "BeagleY-AI",
-    vendor: "BeagleBoard.org",
+    vendor: "BeagleBoard",
     category: "AI Dev Kit",
     family: "BeagleY",
     processor: "Texas Instruments AM67A",
@@ -9032,7 +9032,7 @@ const expansionBoards: Board[] = [
   {
     id: "beaglebone-ai-64",
     name: "BeagleBone AI-64",
-    vendor: "BeagleBoard.org",
+    vendor: "BeagleBoard",
     category: "AI Dev Kit",
     family: "BeagleBone",
     processor: "Texas Instruments TDA4VM",

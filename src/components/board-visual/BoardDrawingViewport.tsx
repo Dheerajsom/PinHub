@@ -35,6 +35,7 @@ export function ReadableConnectorDiagram({ board, geometry, ...pins }: Omit<Prop
 export function BoardDrawingViewport({ board, geometry, enlargeLabels = false, diagramElsewhere = false, ...pins }: Props) {
   const [zoom, setZoom] = useState<"fit" | "touch" | "labels">("fit");
   const touch = zoom !== "fit";
+  const [zoomKey, setZoomKey] = useState<string | null>(null);
   const registered = Boolean(geometry.artworkId || geometry.portraitId);
   // Grouped and catalog-ordered signals need their own diagram: they have
   // stable anchor keys, but no verified positions on the product illustration.
@@ -47,7 +48,7 @@ export function BoardDrawingViewport({ board, geometry, enlargeLabels = false, d
   const viewport = useRef<HTMLDivElement>(null);
   const hintId = useId();
   const [overflows, setOverflows] = useState(false);
-  usePinViewport(viewport, board.id, pins.selectedKey, touch);
+  usePinViewport(viewport, board.id, pins.selectedKey, touch, zoomKey);
 
   useEffect(() => {
     const node = viewport.current;
@@ -71,10 +72,11 @@ export function BoardDrawingViewport({ board, geometry, enlargeLabels = false, d
         {registered ? (
           <div className="board-drawing min-w-0">
             <div className="board-view-toolbar"><span>Whole board</span></div>
-            <div className="bv-stage-wrap board-view-scroll">
+            {/* Focusable by a click only, so Escape still clears a pad picked here. */}
+            <div className="bv-stage-wrap board-view-scroll" tabIndex={-1}>
               <div className="board-view-frame" data-board-view="fit"
                 style={{ aspectRatio: `${whole.w} / ${whole.h}`, maxWidth: `min(100%, 720px, calc(60svh * ${whole.w / whole.h}))` }}>
-                <BoardStage geometry={geometry} compact sheetLabel={board.name}
+                <BoardStage geometry={geometry} compact pointerOnly sheetLabel={board.name}
                   title={`${board.name} physical board — ${board.pinout?.connector}`}
                   showAllLabels={false} {...pins} />
               </div>
@@ -96,7 +98,7 @@ export function BoardDrawingViewport({ board, geometry, enlargeLabels = false, d
               <Scan size={14} aria-hidden="true" />{zoom === "labels" ? "Working size" : "Zoom labels"}
             </button>
           )}
-          <button type="button" aria-pressed={touch} onClick={() => setZoom(touch ? "fit" : "touch")}>
+          <button type="button" aria-pressed={touch} onClick={() => { setZoomKey(null); setZoom(touch ? "fit" : "touch"); }}>
             {touch ? <ZoomOut size={14} aria-hidden="true" /> : <ZoomIn size={14} aria-hidden="true" />}
             {touch ? "Fit whole board" : "Zoom to touch size"}
           </button>
@@ -119,7 +121,8 @@ export function BoardDrawingViewport({ board, geometry, enlargeLabels = false, d
         >
           <BoardStage geometry={sheet} compact={compact} sheetLabel={board.name}
             title={`${board.name} physical board — ${board.pinout?.connector}`}
-            showAllLabels={!compact} {...pins} />
+            showAllLabels={!compact} {...pins}
+            onSmallTouch={touch ? undefined : (key) => { setZoomKey(key); setZoom("touch"); }} />
         </div>
       </div>
       {pannable && (
