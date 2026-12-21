@@ -86,7 +86,7 @@ export const maxCatalogFilterValueLength = 128;
 export const maxCatalogSearchLength = 16_384;
 const maxCatalogParameters = arrayKeys.length * maxCatalogFilterValues + 16;
 const maxScannedCatalogParameters = maxCatalogParameters * 4;
-const acceptedCatalogParamNames = new Set([
+export const acceptedCatalogParamNames: ReadonlySet<string> = new Set([
   ...arrayKeys,
   "q",
   "sort",

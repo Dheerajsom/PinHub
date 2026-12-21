@@ -5,11 +5,12 @@ import { boards, type Board } from "@/lib/boards";
 import { assertBoardVisualsValid } from "@/lib/board-visual-validation";
 import { assertBoardSourcesValid } from "@/lib/source-trust";
 import { summarizeBoard } from "@/lib/board-summary";
-import { parseComparedIds } from "@/lib/compare-params";
+import { parseComparedIds, unknownBoards } from "@/lib/compare-params";
 import { CircuitBackground } from "@/components/CircuitBackground";
 import { CompareTable } from "@/components/CompareTable";
 import { DiscoveryApp } from "@/components/DiscoveryApp";
 import { SiteHeader } from "@/components/SiteHeader";
+import { UnknownBoardsNotice } from "@/components/UnknownBoardsNotice";
 
 export const metadata: Metadata = pageMetadata({
   title: "Compare development boards",
@@ -22,6 +23,7 @@ assertBoardSourcesValid(boards);
 assertBoardVisualsValid();
 
 const catalog = boards.map(summarizeBoard);
+const boardIds = new Set(boards.map((board) => board.id));
 
 export default async function ComparePage({
   searchParams,
@@ -29,7 +31,9 @@ export default async function ComparePage({
   searchParams: Promise<{ boards?: string | string[] }>;
 }) {
   const params = await searchParams;
-  const selected = parseComparedIds(params.boards)
+  const requested = parseComparedIds(params.boards);
+  const unknown = unknownBoards(requested, boardIds);
+  const selected = requested
     .map((id) => boards.find((board) => board.id === id))
     .filter((board): board is Board => Boolean(board));
 
@@ -38,6 +42,7 @@ export default async function ComparePage({
       <DiscoveryApp
         catalog={catalog}
         initialCompareIds={selected.map((board) => board.id)}
+        unknownBoards={unknown}
       />
     );
   }
@@ -60,6 +65,7 @@ export default async function ComparePage({
             decision.
           </p>
         </div>
+        {unknown ? <UnknownBoardsNotice {...unknown} className="mb-4" /> : null}
         <CompareTable boards={selected} />
       </div>
     </main>

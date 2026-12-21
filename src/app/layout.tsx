@@ -5,6 +5,7 @@ import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import { Footer } from "@/components/Footer";
 import Script from "next/script";
 import { colorwayBootScript } from "@/lib/colorway-options";
+import { catalogRestoreScript } from "@/lib/catalog-restore";
 import "./globals.css";
 import "./catalog.css";
 
@@ -109,6 +110,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${chivoMono.variable}`}
     >
       <body>
+        {/* Inline, not next/script: it has to run before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: catalogRestoreScript }} />
         <Script id="pinhub-theme" strategy="beforeInteractive">
           {`try{${colorwayBootScript}var t=localStorage.getItem("pinhub.theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;if(localStorage.getItem("pinhub.motion")==="reduce")document.documentElement.dataset.motion="reduce"}catch(e){}`}
         </Script>

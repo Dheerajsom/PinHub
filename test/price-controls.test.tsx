@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { PricesApp } from "@/components/PricesApp";
+import { flushUrl } from "@/lib/url-writer";
 import { boardPrices, stockValidForMs, priceFreshForMs, priceStaleAfterMs } from "@/lib/board-prices";
 
 // Keep the router snapshot behind history to reproduce fast consecutive actions.
@@ -18,9 +19,12 @@ it("preserves reset, sorting, and search when router rendering lags behind input
   fireEvent.change(screen.getByRole("combobox", { name: "Sort by" }), { target: { value: "price-asc" } });
   expect(location.search).toBe("?sort=price-asc");
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "N8R8" } });
-  expect(location.search).toBe("?q=N8R8&sort=price-asc");
+  // The address bar waits for a pause in typing; the page does not.
+  expect(location.search).toBe("?sort=price-asc");
   expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("N8R8");
   expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("price-asc");
+  act(() => flushUrl());
+  expect(location.search).toBe("?q=N8R8&sort=price-asc");
   fireEvent.click(screen.getByRole("checkbox", { name: "In stock at recent check" }));
   expect(location.search).toBe("?q=N8R8&sort=price-asc&stock=in");
 });

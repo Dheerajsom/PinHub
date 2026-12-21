@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AlertTriangle, Cable, Check, Copy, Eye, EyeOff, ExternalLink, Trash2, X } from "lucide-react";
 import { clsx } from "clsx";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useOptimistic, useRef, useState, useTransition } from "react";
 import type { Board } from "@/lib/boards";
 import { getBoardDiscoveryProfile } from "@/lib/board-discovery";
 import { analyzePinConflicts, type PinConflict } from "@/lib/compare-conflicts";
@@ -15,14 +16,6 @@ import { priceForBoard } from "@/lib/board-prices";
 import { useLivePrices } from "@/components/useLivePrices";
 
 type Row = { label: string; values: string[]; kind?: "price" };
-type OptionalBoardData = Board & {
-  flash?: string;
-  ram?: string;
-  gpioCount?: number;
-  revisionNotes?: string[];
-  memory?: { flash?: string; ram?: string };
-  resources?: { flash?: string; ram?: string; gpioCount?: number };
-};
 
 const missing = "Not documented in PinHub";
 
@@ -30,31 +23,11 @@ function uniqueValues(values: string[]) {
   return new Set(values.map((value) => value.toLowerCase())).size;
 }
 
-function optionalData(board: Board): OptionalBoardData {
-  return board as OptionalBoardData;
-}
-
-function valueOrMissing(value: string | number | undefined): string {
-  return value === undefined || value === "" ? missing : String(value);
-}
-
-function memoryValue(board: Board, key: "flash" | "ram"): string {
-  const data = optionalData(board);
-  return valueOrMissing(data[key] ?? data.memory?.[key] ?? data.resources?.[key]);
-}
-
-function gpioValue(board: Board): string {
-  const data = optionalData(board);
-  return valueOrMissing(data.gpioCount ?? data.resources?.gpioCount);
-}
-
 function warningValue(board: Board): string {
   return board.warnings.length ? board.warnings.join("\n") : missing;
 }
 
 function revisionValue(board: Board): string {
-  const data = optionalData(board);
-  if (data.revisionNotes?.length) return data.revisionNotes.join("\n");
   const notes = board.warnings.filter((warning) =>
     /\b(?:revision|rev\.?|variant|version|sku|PW number|hardware v\d)\b/i.test(warning),
   );
@@ -67,7 +40,16 @@ function documentationValue(board: Board): string {
     : missing;
 }
 
-export function CompareTable({ boards }: { boards: Board[] }) {
+export function CompareTable({ boards: urlBoards }: { boards: Board[] }) {
+  const router = useRouter();
+  // The URL owns the set. A removed board leaves the table at once, while the
+  // server renders the shorter set; a second removal builds on the first.
+  const [boards, removeFromView] = useOptimistic(urlBoards, (current, id: string) =>
+    current.filter((board) => board.id !== id),
+  );
+  const [, startNavigation] = useTransition();
+  const [leaving, startLeaving] = useTransition();
+  const summaryRef = useRef<HTMLParagraphElement>(null);
   const { prices } = useLivePrices();
   const [differencesOnly, setDifferencesOnly] = useState(true);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
@@ -88,9 +70,6 @@ export function CompareTable({ boards }: { boards: Board[] }) {
       { label: "Power", values: boards.map((item) => item.power) },
       { label: "Logic level", values: boards.map((item) => item.logicLevel) },
       { label: "5 V tolerance", values: profiles.map((item) => item.fiveVoltTolerance) },
-      { label: "Flash", values: boards.map((item) => memoryValue(item, "flash")) },
-      { label: "RAM", values: boards.map((item) => memoryValue(item, "ram")) },
-      { label: "GPIO count", values: boards.map(gpioValue) },
       { label: "Form factor", values: boards.map((item) => item.formFactor) },
       { label: "Wireless", values: profiles.map((item) => item.wireless.join(", ") || "None listed") },
       { label: "Connector", values: profiles.map((item) => item.connectorEcosystems.join(", ") || "Board-specific") },
@@ -105,11 +84,25 @@ export function CompareTable({ boards }: { boards: Board[] }) {
   const conflicts = useMemo(() => analyzePinConflicts(boards), [boards]);
 
   function removeBoard(id: string) {
-    window.location.assign(compareUrl(boards.filter((board) => board.id !== id).map((board) => board.id)));
+    if (leaving) return;
+    const url = compareUrl(boards.filter((board) => board.id !== id).map((board) => board.id));
+    if (boards.length <= 2) {
+      // One board is no comparison, so this opens the picker, from its top. A
+      // one-board table in between would be short enough to bring the footer on
+      // screen, and scroll anchoring would then follow it down the long picker.
+      startLeaving(() => router.push(url));
+      return;
+    }
+    startNavigation(() => {
+      removeFromView(id);
+      router.push(url, { scroll: false });
+    });
+    // The button that had focus is about to go; keep the keyboard in the table.
+    summaryRef.current?.focus({ preventScroll: true });
   }
 
   function clearComparison() {
-    window.location.assign(compareUrl([]));
+    router.push(compareUrl([]));
   }
 
   async function copyLink() {
@@ -124,7 +117,7 @@ export function CompareTable({ boards }: { boards: Board[] }) {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-zinc-400" role="status" aria-live="polite">{differencesOnly ? `${visibleRows.length} attributes shown · differences and reference prices` : `${rows.length} attributes shown`}</p>
+        <p ref={summaryRef} tabIndex={-1} className="text-sm text-zinc-400" role="status" aria-live="polite">{differencesOnly ? `${visibleRows.length} attributes shown · differences and reference prices` : `${rows.length} attributes shown`}</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => setDifferencesOnly((value) => !value)} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-[#15181f] px-3 text-sm text-zinc-300 transition hover:border-cyan-300/40 hover:text-white">
             {differencesOnly ? <Eye className="size-4" aria-hidden="true" /> : <EyeOff className="size-4" aria-hidden="true" />}{differencesOnly ? "Show identical" : "Differences only"}

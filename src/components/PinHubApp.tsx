@@ -742,7 +742,7 @@ export function PinHubApp({
         </div>
       </div>
 
-      <div ref={workspaceRef} id="catalog-workspace" className="mx-auto grid max-w-[1560px] grid-cols-1 gap-4 px-4 py-4 sm:px-6 lg:px-8 xl:grid-cols-[14.5rem_minmax(0,1fr)_clamp(22rem,30vw,30rem)] xl:gap-5 xl:py-5">
+      <div ref={workspaceRef} id="catalog-workspace" data-catalog-view className="mx-auto grid max-w-[1560px] grid-cols-1 gap-4 px-4 py-4 sm:px-6 lg:px-8 xl:grid-cols-[14.5rem_minmax(0,1fr)_clamp(22rem,30vw,30rem)] xl:gap-5 xl:py-5">
         <aside
           id="mobile-filters"
           className={clsx(

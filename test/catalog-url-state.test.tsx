@@ -14,6 +14,7 @@ import { DiscoveryApp } from "@/components/DiscoveryApp";
 import { useCatalogUrlState } from "@/components/catalog/useCatalogUrlState";
 import { summarizeBoard } from "@/lib/board-summary";
 import { boards } from "@/lib/boards";
+import { flushUrl } from "@/lib/url-writer";
 
 function Harness({ compareIds }: { compareIds: string[] }) {
   const ownedSearch = compareIds.length
@@ -47,6 +48,7 @@ describe("useCatalogUrlState owned parameters", () => {
     fireEvent.click(screen.getByRole("button", { name: "Type search" }));
     await act(async () => scheduledFrame?.(0));
     await waitFor(() => expect(screen.getByText("typed")).toBeTruthy());
+    flushUrl();
     expect(new URLSearchParams(location.search).get("q")).toBe("typed");
     expect(new URLSearchParams(location.search).get("boards")).toBe("board-a");
   });
