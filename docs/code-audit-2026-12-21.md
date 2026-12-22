@@ -14,6 +14,7 @@ Branch `fix/review-bugs`, from `main` at `46ef0f9`.
 | 6 | Compare cards said "1 wiring cautions". | Singular for one. |
 | 7 | `/api/cron/prices` logged only GitHub failures, so an hour with no price run looked the same whether the call was rejected, skipped or never made. | Every call without a query string logs one line with its outcome. |
 | 8 | `docs/board-prices.md` said the price workflow runs a build. It deliberately does not. | Corrected. |
+| 9 | On December 22 Web CI began failing on a new high advisory, GHSA-wp8c-jm64-5g84 in `parse5`, which only the test-only `jsdom` brings in. | `jsdom` 26.1.0 → 27.4.0, the first line that accepts the patched `parse5` 8.1.1. No production dependency changed. Three pin-lookup tests now allow a missing space in a button name that Chrome computes correctly. |
 
 ## Not fixed by this branch
 
