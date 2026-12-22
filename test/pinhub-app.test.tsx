@@ -13,6 +13,7 @@ import type { Board } from "@/lib/boards";
 import { summarizeBoard } from "@/lib/board-summary";
 import { maxCatalogQueryLength } from "@/lib/catalog-state";
 import { PinHubApp } from "@/components/PinHubApp";
+import { flushUrl } from "@/lib/url-writer";
 
 // The detail panel is exercised by its own tests; here it is stubbed so these
 // cases stay about the result list, its empty states, and its paging.
@@ -194,6 +195,7 @@ describe("PinHubApp result list", () => {
     fireEvent.change(search, { target: { value: "x".repeat(10_000) } });
 
     expect(search.value).toHaveLength(maxCatalogQueryLength);
+    flushUrl();
     expect(new URLSearchParams(location.search).get("q")).toHaveLength(
       maxCatalogQueryLength,
     );
@@ -245,6 +247,9 @@ describe("PinHubApp result list", () => {
     fireEvent.change(screen.getByLabelText("Search boards"), {
       target: { value: "Raspberry" },
     });
+    // The address bar waits for a pause in typing.
+    expect(new URLSearchParams(location.search).get("q")).toBeNull();
+    flushUrl();
     expect(new URLSearchParams(location.search).get("q")).toBe("Raspberry");
 
     fireEvent.change(screen.getByLabelText("Search boards"), {

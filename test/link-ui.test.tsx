@@ -8,6 +8,8 @@ import { createBoardDetailLoader } from "@/lib/board-detail-loader";
 import { LinkApp } from "@/components/link/LinkApp";
 import { CompareTable } from "@/components/CompareTable";
 
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
+
 const catalog = boards.map(summarizeBoard);
 const loader = createBoardDetailLoader(boards);
 

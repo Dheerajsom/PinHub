@@ -88,6 +88,23 @@ describe("price workflow trigger", () => {
     expect(log.mock.calls.flat().join(" ")).not.toContain("github-test-token");
   });
 
+  it("logs one line per outcome, so a silent hour means no call arrived", async () => {
+    const outcome = async (auth: string | undefined, fetcher: typeof fetch, overrides = {}) => {
+      const log = vi.fn();
+      await handlePriceDispatch(request(auth), { lease: memoryDispatchLease(), env, fetcher, now: () => now, log, ...overrides });
+      expect(log).toHaveBeenCalledTimes(1);
+      const line = String(log.mock.calls[0][0]);
+      expect(line).not.toContain(secret);
+      return line;
+    };
+    expect(await outcome(undefined, github(null))).toBe("Price trigger: dispatched");
+    expect(await outcome(undefined, github(run("completed", 5)))).toMatch(/skipped \(A price check started recently\)/);
+    expect(await outcome(undefined, github(run("queued", 1)))).toMatch(/skipped \(A price check is already running\)/);
+    expect(await outcome("Bearer wrong", github(null))).toBe("Price trigger: unauthorized");
+    expect(await outcome(undefined, github(null), { lease: null })).toBe("Price trigger: not configured");
+    expect(await outcome(undefined, github(null), { env: {} })).toBe("Price trigger: not configured");
+  });
+
   it("only accepts GET", () => {
     expect(POST().status).toBe(405);
   });

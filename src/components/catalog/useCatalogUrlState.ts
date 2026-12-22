@@ -14,6 +14,8 @@ import {
   parseCatalogState,
   type CatalogState,
 } from "@/lib/catalog-state";
+import { finishCatalogRestore } from "@/lib/catalog-restore";
+import { pushUrl, replaceUrlSoon } from "@/lib/url-writer";
 
 type HistoryMode = "push" | "replace";
 
@@ -53,8 +55,9 @@ function mergeOwnedSearchParams(
 
 /**
  * One URL-backed state machine for both catalog surfaces. Text entry replaces
- * the current history entry; deliberate filters, sorting, and paging push a
- * checkpoint so the browser Back button walks the user's exploration.
+ * the current history entry once typing pauses; deliberate filters, sorting,
+ * and paging push a checkpoint so the browser Back button walks the user's
+ * exploration.
  */
 export function useCatalogUrlState(
   pathname: string,
@@ -82,19 +85,21 @@ export function useCatalogUrlState(
     return () => {
       cancelAnimationFrame(frame);
       removeEventListener("popstate", restore);
+      finishCatalogRestore();
     };
   }, [defaults, restoreOwnedSearchParams]);
 
   useEffect(() => {
     if (!ready.current) return;
+    finishCatalogRestore();
     const nextUrl = mergeOwnedSearchParams(
       catalogUrl(state, pathname, defaults.sort),
       ownedSearch,
     );
-    if (`${location.pathname}${location.search}` === nextUrl) return;
-    if (historyMode.current === "push") history.pushState(null, "", nextUrl);
-    else history.replaceState(null, "", nextUrl);
+    const mode = historyMode.current;
     historyMode.current = "replace";
+    if (mode === "push") pushUrl(nextUrl);
+    else replaceUrlSoon(nextUrl);
   }, [defaults.sort, ownedSearch, pathname, state]);
 
   const updateState = useCallback(

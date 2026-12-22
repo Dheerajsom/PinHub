@@ -7,6 +7,8 @@ import { createBoardSearchIndex } from "@/lib/board-search";
 import { createPinIndex } from "@/lib/server/pin-index";
 import { PinLookupAnswer } from "@/components/catalog/PinLookupAnswer";
 
+// Button names below allow a missing space before "for": the name algorithm
+// Testing Library uses trims inline children, while Chrome keeps the space.
 const search = createBoardSearchIndex(boards.map(summarizeBoard));
 beforeAll(() => vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(createPinIndex())))));
 afterEach(cleanup);
@@ -21,7 +23,7 @@ it("previews defaults, discloses alternatives, and limits text to the requested 
   expect(links[0].textContent).toContain("SDA");
   expect(links[0].textContent).not.toContain("PWM");
   expect(within(matches).queryAllByRole("link").some((link) => link.textContent?.includes("GP0"))).toBe(false);
-  fireEvent.click(screen.getByRole("button", { name: /Show \d+ more pins for Raspberry Pi Pico$/ }));
+  fireEvent.click(screen.getByRole("button", { name: /Show \d+ more pins\s*for Raspberry Pi Pico$/ }));
   const alternate = within(matches).getAllByRole("link").find((link) => link.textContent?.includes("GP0"))!;
   expect(alternate.textContent).toContain("Alternate function");
 });
@@ -47,21 +49,21 @@ it("keeps comparison lookup collapsed until requested", async () => {
 it("shows the matched numbered net when no structured function describes it", async () => {
   render(<PinLookupAnswer query="teensy 3.2 i2c" search={search} />);
   const matches = await screen.findByRole("region", { name: "Recorded pin matches" });
-  fireEvent.click(within(matches).getByRole("button", { name: /Show \d+ more pins for Teensy 3\.2$/ }));
+  fireEvent.click(within(matches).getByRole("button", { name: /Show \d+ more pins\s*for Teensy 3\.2$/ }));
   expect(within(matches).getAllByRole("link").some((link) => link.textContent?.includes("I2C1"))).toBe(true);
 });
 
 it("explains alternate I2C and PWM matches using their recorded line and timer names", async () => {
   const { rerender } = render(<PinLookupAnswer query="teensy4.1 i2c" search={search} />);
   let matches = await screen.findByRole("region", { name: "Recorded pin matches" });
-  fireEvent.click(within(matches).getByRole("button", { name: /Show \d+ more pins for Teensy 4\.1$/ }));
+  fireEvent.click(within(matches).getByRole("button", { name: /Show \d+ more pins\s*for Teensy 4\.1$/ }));
   const lines = within(matches).getAllByRole("link");
   expect(lines).toHaveLength(6);
   for (const line of lines) expect(line.textContent).toMatch(/SDA|SCL/);
   expect(lines.some((line) => line.textContent?.includes("I2C Wire2 SCL"))).toBe(true);
   rerender(<PinLookupAnswer query="uno r3 pwm" search={search} />);
   matches = await screen.findByRole("region", { name: "Recorded pin matches" });
-  fireEvent.click(within(matches).getByRole("button", { name: /Show \d+ more pins for Arduino UNO Rev3$/ }));
+  fireEvent.click(within(matches).getByRole("button", { name: /Show \d+ more pins\s*for Arduino UNO Rev3$/ }));
   expect(within(matches).getAllByRole("link").some((link) => link.textContent?.includes("PWM TIMER1 B"))).toBe(true);
   expect(within(matches).getAllByRole("link").some((link) => link.textContent?.includes("PWM TIMER2 A"))).toBe(true);
 });

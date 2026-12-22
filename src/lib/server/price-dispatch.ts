@@ -76,12 +76,25 @@ export async function handlePriceDispatch(request: Request, options: PriceDispat
   const secret = env.CRON_SECRET ?? "";
   const token = env.PRICE_WORKFLOW_TOKEN ?? "";
   const log = options.log ?? ((message: string) => console.warn(message));
-  if (secret.length < minSecretLength || !token) return json({ error: "Price trigger is not configured" }, 503);
-  if (!authorized(request.headers.get("authorization"), secret)) return json({ error: "Unauthorized" }, 401);
+  // Every outcome logs one line, so an hour with no line means the scheduler
+  // never reached this route rather than that the route turned it away.
+  const skip = (reason: string) => {
+    log(`Price trigger: skipped (${reason})`);
+    return json({ status: "skipped", reason });
+  };
+  const unconfigured = () => {
+    log("Price trigger: not configured");
+    return json({ error: "Price trigger is not configured" }, 503);
+  };
+  if (secret.length < minSecretLength || !token) return unconfigured();
+  if (!authorized(request.headers.get("authorization"), secret)) {
+    log("Price trigger: unauthorized");
+    return json({ error: "Unauthorized" }, 401);
+  }
   const lease = options.lease !== undefined ? options.lease : priceStoreConfigured() ? blobDispatchLease() : null;
   // Without shared storage the cooldown cannot be enforced across instances,
   // so the trigger stays closed rather than allowing overlapping runs.
-  if (!lease) return json({ error: "Price trigger is not configured" }, 503);
+  if (!lease) return unconfigured();
 
   const fetcher = options.fetcher ?? fetch;
   const now = (options.now ?? Date.now)();
@@ -95,9 +108,9 @@ export async function handlePriceDispatch(request: Request, options: PriceDispat
       return json({ error: "Workflow lookup failed" }, 502);
     }
     const latest = latestRun(await runs.json());
-    if (latest && activeStatuses.has(latest.status)) return json({ status: "skipped", reason: "A price check is already running" });
+    if (latest && activeStatuses.has(latest.status)) return skip("A price check is already running");
     if (latest && now - latest.createdAt >= 0 && now - latest.createdAt < minDispatchIntervalMs) {
-      return json({ status: "skipped", reason: "A price check started recently" });
+      return skip("A price check started recently");
     }
 
     // GitHub's run list lags a fresh dispatch, so two calls that land together
@@ -110,7 +123,7 @@ export async function handlePriceDispatch(request: Request, options: PriceDispat
       log(`Price trigger: dispatch lease unavailable (${error instanceof Error ? error.name : "unknown error"})`);
       return json({ error: "Workflow trigger failed" }, 503);
     }
-    if (!claimed) return json({ status: "skipped", reason: "A price check started recently" });
+    if (!claimed) return skip("A price check started recently");
 
     const dispatch = await fetcher(`${priceWorkflowUrl}/dispatches`, {
       method: "POST", headers: { ...githubHeaders(token), "Content-Type": "application/json" },
@@ -125,6 +138,7 @@ export async function handlePriceDispatch(request: Request, options: PriceDispat
       if (definitelyRejected(dispatch.status)) await releaseQuietly(lease, log);
       return json({ error: "Workflow dispatch failed" }, 502);
     }
+    log("Price trigger: dispatched");
     return json({ status: "dispatched" });
   } catch (error) {
     // A claim taken before a thrown or timed-out dispatch is kept on purpose,

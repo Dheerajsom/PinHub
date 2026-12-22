@@ -39,6 +39,7 @@ import { useFavorites } from "@/lib/favorites";
 import { CircuitBackground } from "@/components/CircuitBackground";
 import { VendorLogo } from "@/components/VendorLogo";
 import { SiteHeader } from "@/components/SiteHeader";
+import { UnknownBoardsNotice } from "@/components/UnknownBoardsNotice";
 import {
   activeCatalogFilterCount,
   boundCatalogQuery,
@@ -51,6 +52,7 @@ import {
   compareUrl,
   maxComparedBoards,
   parseComparedIds,
+  type UnknownBoards,
 } from "@/lib/compare-params";
 import { useCatalogUrlState } from "@/components/catalog/useCatalogUrlState";
 import { useCatalogResults } from "@/components/catalog/useCatalogResults";
@@ -67,9 +69,12 @@ const discoverySorts: CatalogSort[] = ["relevance", "catalog", "name", "vendor",
 export function DiscoveryApp({
   catalog,
   initialCompareIds = [],
+  unknownBoards,
 }: {
   catalog: BoardSummary[];
   initialCompareIds?: string[];
+  /** Boards the link asked for that the catalog does not have. */
+  unknownBoards?: UnknownBoards;
 }) {
   const ids = useMemo(() => new Set(catalog.map((board) => board.id)), [catalog]);
   const [compareIds, setCompareIds] = useState<string[]>(() =>
@@ -181,6 +186,7 @@ export function DiscoveryApp({
           Narrow the catalog with filters, then add two to four boards to see their
           differences side by side.
         </p>
+        {unknownBoards ? <UnknownBoardsNotice {...unknownBoards} className="mt-3" /> : null}
       </div>
 
       <div className="sticky top-0 z-40 border-b border-white/10 bg-[var(--panel)]">
@@ -233,7 +239,7 @@ export function DiscoveryApp({
         </div>
       </div>
 
-      <div className="relative mx-auto grid max-w-[1560px] gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:px-8">
+      <div data-catalog-view className="relative mx-auto grid max-w-[1560px] gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:px-8">
         <aside className={clsx("ph-filter-rail self-start lg:sticky lg:top-[5.25rem] lg:block lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto", filtersOpen ? "block" : "hidden")}>
           <div className="flex min-h-11 items-center justify-between border-b border-[var(--panel-border)] bg-[var(--well)] px-3">
             <span className="text-sm font-semibold text-zinc-300">Filters</span>
@@ -423,7 +429,7 @@ function BoardCard({
         <CardSpec label="Connector" value={board.discovery.connectorEcosystems.join(" · ") || "Board-specific"} />
       </dl>
       <div className="relative z-10 mt-auto flex items-center justify-between gap-3 border-t border-white/8 pt-3">
-        <span className={clsx("inline-flex items-center gap-1.5 text-xs", board.warningCount ? "text-orange-200" : "text-zinc-500")}><ShieldAlert className="size-3.5" />{board.warningCount} wiring cautions</span>
+        <span className={clsx("inline-flex items-center gap-1.5 text-xs", board.warningCount ? "text-orange-200" : "text-zinc-500")}><ShieldAlert className="size-3.5" />{board.warningCount} wiring {board.warningCount === 1 ? "caution" : "cautions"}</span>
         <button type="button" onClick={() => onCompare(board.id)} disabled={compareFull && !comparing} aria-pressed={comparing} className={clsx("inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition", comparing ? "border-cyan-300/60 bg-cyan-300/12 text-cyan-50" : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-cyan-300/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-35")}><GitCompareArrows className="size-3.5" />{comparing ? "Selected" : "Compare"}</button>
       </div>
     </article>
