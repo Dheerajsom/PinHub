@@ -7,7 +7,7 @@ SBCs, and microcontroller modules — Raspberry Pi, Arduino, ESP32, STM32 Nucleo
 Teensy, Adafruit, Seeed, SparkFun, BeagleBone, Jetson, and more. Every board
 links to official documentation, and most carry an interactive pin map.
 
-**Live:** [pinhub-mauve.vercel.app](https://pinhub-mauve.vercel.app)
+**Live:** [pinhub.dev](https://pinhub.dev)
 
 ## Features
 
@@ -38,10 +38,10 @@ Read-only, no key required. Each route below rejects query strings (`400`)
 and mutating methods (`405`).
 
 ```bash
-curl https://pinhub-mauve.vercel.app/api/boards                 # index
-curl https://pinhub-mauve.vercel.app/api/boards/raspberry-pi-5  # full record
-curl https://pinhub-mauve.vercel.app/api/pins                   # pin index
-curl https://pinhub-mauve.vercel.app/api/prices                 # price snapshot
+curl https://www.pinhub.dev/api/boards                 # index
+curl https://www.pinhub.dev/api/boards/raspberry-pi-5  # full record
+curl https://www.pinhub.dev/api/pins                   # pin index
+curl https://www.pinhub.dev/api/prices                 # price snapshot
 ```
 
 ## CLI

@@ -162,6 +162,12 @@ without being asked again:
 
 ## Useful facts
 
+- The live site is `https://pinhub.dev`, which redirects to
+  `https://www.pinhub.dev`. Use `pinhub.dev` for links people click. Use the
+  `www` host for canonical URLs (`siteUrl` in `src/lib/site.ts`) and `curl`
+  examples: plain `curl` stops at the redirect, and `curl -L` drops the
+  `Authorization` header when the host changes. Never link the old
+  `pinhub-mauve.vercel.app` address.
 - Prices: the hourly workflow (dispatched by an external scheduler through
   `/api/cron/prices`) publishes to Vercel Blob. The API merges shared
   observations onto curated listings, and a listing whose identity changed in

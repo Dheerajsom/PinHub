@@ -41,7 +41,7 @@ Vercel environment variables (Production only, marked Sensitive):
 | `CRON_SECRET` | Random string of at least 32 characters (`openssl rand -hex 32`). The route stays closed (503) when it is shorter or missing. |
 | `PRICE_WORKFLOW_TOKEN` | Fine-grained GitHub token limited to `Dheerajsom/PinHub` with **Actions: Read and write** only. Note its expiry date and rotate it before then. |
 
-Redeploy after setting them. To check: `curl -H "Authorization: Bearer $CRON_SECRET" https://pinhub-mauve.vercel.app/api/cron/prices` returns `{"status":"dispatched"}` or `{"status":"skipped",...}`, and the run appears under the workflow's Actions tab as a `workflow_dispatch` event.
+Redeploy after setting them. To check: `curl -H "Authorization: Bearer $CRON_SECRET" https://www.pinhub.dev/api/cron/prices` returns `{"status":"dispatched"}` or `{"status":"skipped",...}`, and the run appears under the workflow's Actions tab as a `workflow_dispatch` event.
 
 ## Listing identity and safety
 

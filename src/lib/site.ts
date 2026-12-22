@@ -1,7 +1,8 @@
 export const siteName = "PinHub";
 export const siteDescription =
   "A searchable, source-backed pinout catalog for SBCs, microcontrollers, and embedded development boards.";
-export const siteUrl = new URL("https://pinhub-mauve.vercel.app");
+/** The host that serves pages. The bare domain redirects here, so canonical URLs must include www. */
+export const siteUrl = new URL("https://www.pinhub.dev");
 export const repoUrl = "https://github.com/Dheerajsom/PinHub";
 export const cliGuideUrl = `${repoUrl}/tree/main/cli#readme`;
 

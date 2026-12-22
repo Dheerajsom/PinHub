@@ -8,6 +8,10 @@ import { boards } from "@/lib/boards";
 import { pageMetadata, siteUrl } from "@/lib/site";
 
 describe("discovery metadata", () => {
+  it("uses the host that serves pages, not one that redirects", () => {
+    expect(siteUrl.toString()).toBe("https://www.pinhub.dev/");
+  });
+
   it("publishes every board page once in the canonical sitemap", () => {
     const entries = sitemap();
     expect(entries).toHaveLength(boards.length + 8);
