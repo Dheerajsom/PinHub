@@ -1,31 +1,17 @@
 # PinHub — Claude Code guide
 
-The shared agent rules live in `AGENTS.md` and are imported here, so the two
-files cannot drift apart. Everything below adds to them; nothing overrides them.
+The shared agent rules live in `AGENTS.md` and are imported here. This file adds
+Claude-specific detail and the full change workflow. State each rule in one
+file only; if the two ever disagree, `AGENTS.md` wins.
 
 @AGENTS.md
 
 ## Branches, never worktrees (strict)
 
-- **NEVER create a git worktree when working on PinHub.** Do not run
-  `git worktree add`, do not use worktree isolation for subagents or delegated
-  tasks, do not call worktree tools, and do not copy the repository into a
-  second folder to work there. This rule has no exceptions. `AGENTS.md`
-  carries the same rule for non-Claude agents.
-- Work in this checkout. When work needs isolation, create a new **branch**
-  here (`git switch -c <branch>` from an up-to-date `main`) and work on it.
-
-## Never commit or push to `main` (strict)
-
-- **Never commit to `main` and never push to `main`** unless the user, in the
-  current conversation, explicitly says to. This includes "small" fixes, docs,
-  and config changes.
-- Every new feature, fix, or refactor goes on a **new branch** created from an
-  up-to-date `main`, and only that branch is pushed
-  (`git push -u origin <branch>`). Do not let a feature branch track
-  `origin/main`; a bare `git push` must never be able to reach `main`.
-- Code reaches `main` only through a pull request merge that the user asked
-  for (see "Shipping a branch to `main`" below).
+Follow the branch, worktree, and `main` rules in `AGENTS.md`. The worktree ban
+has no exceptions. For Claude it also means: **NEVER** call worktree tools
+(`EnterWorktree`) and never set worktree isolation on subagents or delegated
+tasks.
 
 ## Council review only on explicit request (strict)
 
@@ -45,10 +31,8 @@ needs no design pass; a docs-only change needs only a check that its claims
 match the code). When a change adds, removes, or renames a route or
 user-facing feature, update the route table in `README.md` in the same commit.
 
-1. **Branch.** Keep working on the existing branch unless the user requests
-   another. Create new branches from an up-to-date `main` (`git fetch` first),
-   and commit and push only to the intended branch. Always use this checkout,
-   never a worktree (see above).
+1. **Branch.** Pick the branch by the rules in `AGENTS.md`, and commit only to
+   it.
 2. **Baseline.** Before editing, run `npm run lint`, `npm run typecheck`, and
    `npm test` so any failure you see later is known to be yours.
 3. **Review before changing.** Read the affected routes, components, and
@@ -59,9 +43,9 @@ user-facing feature, update the route table in `README.md` in the same commit.
    - Hardware-safety text: never infer an electrical fact the record does not
      state (see `fiveVoltCaution` in `src/lib/board-utilities.ts`).
    - Boundaries: every URL parameter, local-storage value, and remote payload
-     is validated and size-bounded on read *and* write (`board-id.ts`,
-     `catalog-state.ts`, `favorites.ts`, `personal-library.ts`,
-     `price-snapshot.ts`).
+     is validated and size-bounded on read *and* write, in the `src/lib`
+     module that owns it. Follow the existing ones: `favorites.ts` for local
+     storage, `link-params.ts` for URLs, `price-snapshot.ts` for remote data.
    - Security: external links are HTTPS-only and `rel="noopener noreferrer"`,
      CSV exports stay formula-safe, API routes keep their method, query, and
      cache rules (`src/lib/server/read-only-route.ts`), and secrets never
@@ -76,28 +60,35 @@ user-facing feature, update the route table in `README.md` in the same commit.
    within PinHub's established language, recorded in `docs/DESIGN.md`:
    - Opaque, lightly raised surfaces (`.surface-panel`, `.surface-well`); no
      translucent glass or `backdrop-blur` on widgets. Keep `CircuitBackground`.
-   - Color encodes meaning only: cyan = interaction/selection, orange =
+   - Color encodes meaning only: the accent = interaction/selection, orange =
      hardware caution, emerald = official/present, green = prices (the
      `.ph-price-*` classes), amber = favorites and older-check notes.
      Pin-role hues come from `board-visual/roles.ts`, and cyan `#22d3ee`
      belongs to the pin probe alone.
-   - Geist for UI, Geist Mono for anything an engineer might transcribe,
-     Audiowide for the wordmark only.
+   - The accent follows the colorway: blue in the default Workbench skin,
+     something else in the other four. Use the `cyan-*` utilities, which
+     `globals.css` remaps per colorway, or `var(--signal)`; never a literal
+     accent hex. Colorways never change the meaning colors or the pin map.
+   - Geist for UI, Geist Mono for anything an engineer might transcribe, Space
+     Grotesk (`--font-display`) for the wordmark and main headings, Chivo Mono
+     (`--font-technical`) for static pin-map annotations only.
    - The catalog stays the first screen and the pin map is the product: no
      marketing sections, no rankings or "trending" claims the data cannot
      back, and nothing drawn in a board diagram that the catalog cannot back.
    - Layout inside the detail panel is container-relative (auto-fill grids,
-     `min-w-0`), never viewport breakpoints, because that panel is ~21–32rem
+     `min-w-0`), never viewport breakpoints, because that panel is ~22–30rem
      wide even on large screens.
    - Every new color class needs a light-theme counterpart. The light theme
-     overrides utilities by class name in `src/app/globals.css`; an opacity
-     suffix such as `text-amber-200/90` silently escapes it.
+     overrides utilities by class name in `src/app/globals.css`, so
+     `text-amber-200/90` needs its own rule beside `text-amber-200`.
+     `test/global-css.test.ts` fails on the ones that are missing.
    - Touch targets are at least 44 px (`min-h-11`), focus stays visible, and
      motion respects `prefers-reduced-motion`.
 6. **Verify on desktop.** Run `npm run lint`, `npm run typecheck`,
-   `npm test`, `npm run build` (the build is also the board-visual and
-   source-link validation gate), and then the browser suite against that
-   production build: `CI=1 npx playwright test --retries=0`. Plain
+   `npm test`, `npm run audit:ci`, `npm run build` (the build is also the
+   board-visual and source-link validation gate), and then the browser suite
+   against that production build: `CI=1 npx playwright test --retries=0`
+   (Bash syntax; run it in the Bash tool, not PowerShell). Plain
    `npm run test:e2e` uses `next dev` locally, whose first-request compiles
    time out the parallel mobile release-gate tests; `CI=1` serves
    `next start` like CI does (stop anything already on port 3100 first),
@@ -109,29 +100,23 @@ user-facing feature, update the route table in `README.md` in the same commit.
    `createPinIndex` (`src/lib/server/pin-index.ts` and what it imports, such
    as `pin-reference.ts` and `board-visual-geometry.ts`). CLI CI runs on
    any `src/lib/**` change and fails on a stale copy, but run
-   `check:boards` yourself before pushing so it never gets that far. Look at the changed pages in the browser
-   in both themes.
+   `check:boards` yourself before pushing so it never gets that far. Look
+   at the changed pages in the browser, in the themes and colorways
+   `AGENTS.md` asks for.
 7. **Mobile gate (mandatory for any UI or UX change).** Before committing and
-   pushing, spawn the `mobile-mojo` subagent. It preloads the user-level
-   `mobile-mojo` skill (`~/.claude/skills/mobile-mojo/`), which holds the
-   method, the report format, and the baseline sweep script
-   (`scripts/mobile-sweep.mjs`), so the brief only needs: the URL of the
-   running production build, the changed routes and journeys, the base
-   branch, and whether it may edit code (default: audit only). PinHub's theme
-   key for the sweep is `--storage "pinhub.theme={theme}"`. Have it test at
-   360 × 800, 390 × 844, and 412 × 915, plus 844 × 390 landscape for pin maps
-   and other dense views, in both themes. It must exercise every affected
-   journey and check overflow, touch targets, focus, navigation, and console
-   errors from real screenshots, and label pre-existing defects separately
-   from new ones. Fix what it confirms, then have it recheck those flows. A
-   blocked check is not a pass: report the blocker and get an explicit waiver
-   from the user before publishing.
+   pushing, spawn the `mobile-mojo` subagent. `AGENTS.md` sets the viewports,
+   the checks, and the rule for blocked runs; the subagent's preloaded skill
+   holds the method, sweep script, and report format. The brief only needs:
+   the URL of the running production build, the changed routes and journeys,
+   the base branch, the `--storage` keys, and whether it may edit code
+   (default: audit only). Fix the new defects it confirms, then have it
+   recheck those flows. Report pre-existing defects separately.
 8. **Record.** Audits and cleanups get a dated write-up in `docs/`
    (`code-audit-YYYY-MM-DD.md`): findings, changes, verification evidence, and
    known limits, including anything flagged but not fixed.
-9. **Commit and push.** Commit only after steps 6–7 pass. Write a descriptive
-   message covering the fixes, refactors, and design changes, then push the
-   branch. Open a pull request only when asked.
+9. **Commit.** Commit only after steps 6–7 pass, with a descriptive message
+   covering the fixes, refactors, and design changes. Push and open a pull
+   request only when asked (see `AGENTS.md`).
 
 ## Shipping a branch to `main`
 
@@ -147,6 +132,9 @@ without being asked again:
 3. **Commit and push** the branch, then open a pull request into `main`.
 4. **Merge** once its checks pass (a merge commit, matching the history). If
    a check fails, fix it on the branch; never bypass a failing check.
+   Web CI and CLI CI are path-filtered, so a docs-only pull request runs
+   neither: there, the Vercel check plus a check of the docs against the code
+   is enough.
 5. **Dependabot.** List open Dependabot PRs (`gh pr list --author
    app/dependabot`). Merge each one whose checks pass, after any rebase it
    needs (`@dependabot rebase`). If one fails, or is a major-version bump,
