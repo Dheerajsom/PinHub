@@ -41,6 +41,7 @@ export type PartKind =
   | "button-blue"
   | "crystal"
   | "capacitor"
+  | "battery-holder"
   | "led"
   | "screen"
   | "antenna"
@@ -487,7 +488,7 @@ models(
       ["led", 38, 19, 3, 2], ["led", 38, 30, 3, 2], ["led", 38, 35, 3, 2],
       ["led", 79, 40, 3, 2],
       ["capacitor", 23, 77, 8, 10], ["capacitor", 33, 77, 8, 10],
-      ["header-2x", 22, 12, 10, 9, 3], ["header-2x", 91, 41, 7, 14, 3],
+      ["posts-2x", 22, 12, 10, 9, 3], ["posts-2x", 91, 41, 7, 14, 3],
     ],
   ),
 );
@@ -652,8 +653,10 @@ models(["seeed-xiao-nrf54l15", "seeed-xiao-nrf54lm20a"], moduleBoard(1.18, black
 models(["seeed-xiao-esp32s3-sense"], moduleBoard(1.18, black, [
   xiaoUsb, ["camera", 22, 24, 43, 52], ["ribbon", 88, 10, 11, 80], ["ribbon", 65, 28, 9, 44],
 ], 7));
-// DOIT-style carrier, 30-pin version only. No assumed bridge, LEDs or switches.
+// 30-pin carrier as pictured in the LAFVIN ESP32 kit guide, p. 8.
+// The USB bridge varies between carriers, so leave the package unmarked.
 models(["esp32-devkit-v1"], moduleBoard(1.94, black, [
+  ["button", 3, 16, 8, 15], ["button", 3, 69, 8, 15], ["chip", 20, 39, 12, 22],
   ["micro-usb", -1, 36, 12, 28], ["shield", 52, 20, 35, 60, "ESP32-WROOM-32"], ["antenna", 88, 20, 11, 60],
 ], [["pads", 5, 3, 90, 10, 15], ["pads", 5, 87, 90, 10, 15]]));
 models(["esp32-devkitc"], devkit(1.94, 19, 1));
@@ -1003,15 +1006,30 @@ function libre(usb: "usb-a2" | "usb-a3", ...chips: Part[]) {
 models(["libre-computer-le-potato", "libre-computer-tritium-h5"], libre("usb-a2", soc, memory));
 models(["libre-computer-alta"], libre("usb-a3", soc, memory));
 models(["libre-computer-solitude"], libre("usb-a3", ["sink", 23, 29, 32, 39]));
-models(["odroid-c4"], sbc(1.52, red, [["sink", 21, 26, 47, 54], ...twinUsb, ethernet, hdmi]));
-models(
-  ["odroid-m1"],
-  sbc(1.46, green, [["chip", 34, 31, 21, 29], ["header", 9, 78, 53, 7], ...twinUsb, ethernet, hdmi]),
-);
-models(
-  ["odroid-n2-plus"],
-  sbc(1.78, blue, [soc, memory, ...twinUsb, ethernet, hdmi, ["jack", 7, 78, 12, 22]]),
-);
+// Hardkernel board-detail photos. Show the fitted cooler on C4. M1 and N2+
+// are turned 180° to face the I/O toward the viewer, processors underneath.
+models(["odroid-c4"], board(85 / 56, red, [
+  ...piFrame, ["sink", 18, 23, 45, 52], ["chip", 66, 25, 11, 16],
+  ["usb-a3", 82, 3, 21, 27, 2], ["usb-a3", 82, 36, 21, 27, 2], ethernet,
+  ["jack", 7, 81, 10, 21], ["micro-usb", 23, 92, 9, 10], ["hdmi", 45, 82, 18, 20],
+  ["jst", 0, 58, 6, 22],
+]));
+models(["odroid-m1"], board(90 / 122, green, [
+  ["posts-2x", 93, 7, 6, 43, 20], ["battery-holder", 12, 10, 26, 20],
+  ["ribbon", 65, 39, 24, 4], ["ribbon", 72, 20, 13, 4], ["mezzanine", 4, 53, 8, 18],
+  ["jack", 1, 90, 9, 12], ["usb-a3", 18, 85, 17, 19, 2], ["usb-a2", 39, 85, 17, 19, 2],
+  ["hdmi", 61, 89, 17, 13], ["ethernet", 82, 83, 18, 20],
+  ["jack", 83, -2, 7, 9], ["jst", 0, 7, 6, 10], ["jst", 0, 19, 6, 9],
+  ["hole", 1, 1, 5, 4], ["hole", 93, 1, 5, 4], ["hole", 1, 74, 5, 4], ["hole", 93, 74, 5, 4],
+]));
+models(["odroid-n2-plus"], board(1, blue, [
+  ["posts-2x", 93, 8, 6, 56, 20], ["battery-holder", 61, 41, 24, 23],
+  ["memory", 20, 20, 17, 10], ["memory", 20, 40, 17, 10], ["chip", 48, 62, 11, 11],
+  ["jack", 2, 89, 9, 13], ["usb-a3", 19, 82, 16, 20, 2], ["usb-a3", 39, 82, 16, 20, 2],
+  ["hdmi", 61, 88, 17, 14], ["ethernet", 81, 77, 19, 25],
+  ["jack", 82, -2, 8, 14], ["micro-usb", 66, -1, 9, 6], ["microsd", 8, 7, 13, 8],
+  ["jst", 0, 9, 5, 13], ["hole", 1, 1, 5, 5], ["hole", 94, 1, 5, 5],
+]));
 models(["pine64-rockpro64"], board(1.68, "#223f49", [
   ["header-2x", 32, 2, 43, 7, 20], ["spreader", 39, 27, 19, 32, "RK3399"],
   ["hdmi", -1, 16, 13, 17], ["ethernet", -1, 39, 17, 23], ["jack", -1, 74, 12, 14],

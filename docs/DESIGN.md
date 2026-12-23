@@ -827,16 +827,17 @@ previews a colorway; there is no Save step.
   neutral: no colour here means "danger", since orange is reserved for
   hardware caution. Every colour has a light-theme rule.
 
-## 24. Identification portraits (2026-12-16)
+## 24. Identification portraits (2026-12-23)
 
 - Use one inline `ProductDrawing` for Common boards, the inspector and the board
   heading. Register each board in `src/lib/board-portraits.ts`. Keep the first
   render independent of image requests, pin maps and full catalog records.
-- Draw the component side straight on, or the closed case from above. Orient
-  long modules with USB to the left. Use the real aspect ratio, the same
-  upper-left light, a shallow board edge, matte solder mask, graphite packages,
-  brushed metal shells and a soft contact shadow on the theme's dotted well.
-  The board's material colours stay constant across themes.
+- Use the three-quarter view for shortcuts, the inspector and the board heading.
+  Keep long modules USB-left. Project the board and each part together, with
+  vertical posts, shaded side walls and openings on near-facing sockets.
+  Frame the projected bounds, including tall posts and overhanging connectors.
+  The planner and pin maps stay straight on. Keep material colours constant
+  across themes. See the [angle and hardware review](board-portraits-2026-12-16.md#angled-portraits--23-december-2026).
 - Use the manufacturer's photograph or mechanical view for the specific
   revision. Record the source, orientation and omissions in the
   [portrait audit](board-portraits-2026-12-16.md). Distinguish port families,

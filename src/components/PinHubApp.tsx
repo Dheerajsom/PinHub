@@ -383,11 +383,15 @@ export function PinHubApp({
     if (isDesktop || !mobileDetailOpen || !selectedBoard) return;
     const frame = window.requestAnimationFrame(() => {
       const detail = document.getElementById("mobile-board-detail");
-      detail?.scrollIntoView({
-        behavior: scrollBehavior(),
+      if (!detail) return;
+      // Distant rows have estimated heights until they enter the viewport.
+      // Animating through them can shift the target during the scroll.
+      const top = detail.getBoundingClientRect().top;
+      detail.scrollIntoView({
+        behavior: Math.abs(top) > window.innerHeight ? "instant" : scrollBehavior(),
         block: "start",
       });
-      detail?.focus({ preventScroll: true });
+      detail.focus({ preventScroll: true });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [isDesktop, mobileDetailOpen, selectedBoard]);
@@ -523,13 +527,24 @@ export function PinHubApp({
     }
   }, []);
 
+  const revealResult = useCallback((index: number) => {
+    if (index >= visibleLimit) {
+      setCatalogState((current) => ({ ...current, page: pageForIndex(index) }));
+    }
+  }, [setCatalogState, visibleLimit]);
+
   // Opens a board without the row's toggle semantics: Enter in the search
   // field and the common-board shortcuts always show the detail, even when
   // that board's detail is already open.
   const openBoard = useCallback((id: string) => {
     setSelectedId(id);
-    if (!isDesktopCatalogLayout()) setMobileDetailOpen(true);
-  }, []);
+    if (!isDesktopCatalogLayout()) {
+      // The compact inspector mounts under its row, which a shortcut can
+      // select before that page of results has been rendered.
+      revealResult(filteredBoards.findIndex(board => board.id === id));
+      setMobileDetailOpen(true);
+    }
+  }, [filteredBoards, revealResult]);
 
   /**
    * Moves the selection through the current results, paging in more rows when
@@ -554,14 +569,12 @@ export function PinHubApp({
               );
       const next = filteredBoards[nextIndex];
       if (!next || next.id === fromId) return null;
-      if (nextIndex >= visibleLimit) {
-        setCatalogState((current) => ({ ...current, page: pageForIndex(nextIndex) }));
-      }
+      revealResult(nextIndex);
       setSelectedId(next.id);
       prefetchBoard(next.id);
       return next;
     },
-    [filteredBoards, prefetchBoard, setCatalogState, visibleLimit],
+    [filteredBoards, prefetchBoard, revealResult],
   );
 
   const navigateBoard = useCallback(

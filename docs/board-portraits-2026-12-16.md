@@ -1,5 +1,46 @@
 # Board portraits · 16 December 2026
 
+## Angled portraits · 23 December 2026
+
+The 20 illustrations from before the December 16 change provided the angle
+reference. The catalog now projects all 196 SVG models from the same direction.
+The shortcuts, inspector and board heading show the component side or closed
+case. A side facing away from the viewer hides its socket openings. Heights
+are stylized. Use vendor mechanical drawings for clearances.
+
+I matched all 196 catalog names to the reference rows below, checked the
+rendered set in Chrome and compared the component lists with the documented
+landmarks. The changes below supersede the earlier rows. The review covered
+recognizable features and framing. Some references are family guides or
+partial drawings, and some links required alternate copies. Exact part
+placement and every revision could not be independently verified.
+
+| Model | Evidence and changes |
+| --- | --- |
+| Arduino UNO Rev3 | [A000066 datasheet, component overview](https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf). Show both six-pin ICSP blocks as exposed posts. Keep the four female shield headers. |
+| ESP32 DevKit V1 | [LAFVIN kit guide, p. 8](https://digizone.com.ve/wp-content/uploads/2023/03/ESP32-Basic-Starter-Kit-lafvin.pdf#page=8), a third-party example of the 30-pin carrier. Show the two switches flanking micro-USB and an unmarked bridge. Other carriers may differ. |
+| ODROID-C4 | [Hardkernel C4](https://www.hardkernel.com/shop/odroid-c4/) and [connector photo](https://cdn.hardkernel.com/wp-content/uploads/2020/04/C4_board_h1.jpeg). Show the stock cooler, 40 posts, two USB 3 pairs above Ethernet, DC, OTG and HDMI. |
+| ODROID-M1 | [Hardkernel M1](https://www.hardkernel.com/shop/odroid-m1-with-8gbyte-ram/) and [both faces](https://cdn.hardkernel.com/wp-content/uploads/2022/03/M1BoardAB-1.jpg). Use the 90 × 122 mm connector face, turned 180° with GPIO at right. Show the battery holder, ribbon sockets, USB 3 and USB 2 pairs. The processor and micro-USB are on the reverse. |
+| ODROID-N2+ | [Hardkernel N2+](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram-2/) and [both faces](https://cdn.hardkernel.com/wp-content/uploads/2020/07/N2plusboarddetailha-1.jpg). Use the 90 × 90 mm PCB, turned 180° with GPIO at right. Show the RTC holder, two visible memory packages and four USB 3 sockets. The processor faces the underside heatsink. |
+
+The pin maps keep their own coordinates. No pin assignments changed. The
+SparkFun ESP32 Thing count discrepancy in the original review remains open.
+
+### Compact catalog check
+
+On phones, a shortcut can point beyond the first 16 rows. The inspector now
+loads the page containing that row and jumps directly to distant results.
+Smooth scrolling across rows with estimated heights could miss the inspector.
+
+On the production build, Chrome phone emulation covered 360 × 800, 390 × 844,
+412 × 915 and 844 × 390 in both themes. All four shortcuts placed the detail
+panel 16 px below the sticky header after scrolling settled. The review also
+covered keyboard focus, returning to results, direct board links, the three
+ODROIDs, the Teensy 4.1 header and zoom, and Pi 5 pin selection. No horizontal
+overflow or runtime errors appeared. Pin pads can still be small in the
+fit-to-screen view. Zoom brought the tested Teensy targets to at least 44 px.
+Physical devices and safe areas were not tested.
+
 ## What changed
 
 All 196 catalog identities now use the same inline SVG. The 20 WebPs are
