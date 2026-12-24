@@ -31,6 +31,7 @@ SparkFun ESP32 Thing count discrepancy in the original review remains open.
 On phones, a shortcut can point beyond the first 16 rows. The inspector now
 loads the page containing that row and jumps directly to distant results.
 Smooth scrolling across rows with estimated heights could miss the inspector.
+Tapping the shortcut of a board that is already open returns to its inspector.
 
 On the production build, Chrome phone emulation covered 360 × 800, 390 × 844,
 412 × 915 and 844 × 390 in both themes. All four shortcuts placed the detail

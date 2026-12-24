@@ -192,6 +192,9 @@ export function PinHubApp({
   const visibleLimit =
     initialResultLimit + (catalogState.page - 1) * resultPageSize;
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
+  // Counts openBoard calls, so opening the board that is already open still
+  // brings its detail back into view.
+  const [detailReveal, setDetailReveal] = useState(0);
   const [detailRetry, setDetailRetry] = useState(0);
   const [detailState, setDetailState] = useState<DetailState>({
     status: "ready",
@@ -394,7 +397,7 @@ export function PinHubApp({
       detail.focus({ preventScroll: true });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [isDesktop, mobileDetailOpen, selectedBoard]);
+  }, [detailReveal, isDesktop, mobileDetailOpen, selectedBoard]);
 
   // Any change to the result set invalidates the current selection and the
   // open mobile detail, so every filter control funnels through this instead
@@ -543,6 +546,7 @@ export function PinHubApp({
       // select before that page of results has been rendered.
       revealResult(filteredBoards.findIndex(board => board.id === id));
       setMobileDetailOpen(true);
+      setDetailReveal((count) => count + 1);
     }
   }, [filteredBoards, revealResult]);
 

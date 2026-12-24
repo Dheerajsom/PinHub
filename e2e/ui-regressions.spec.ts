@@ -104,6 +104,24 @@ test.describe("catalog workspace", () => {
       await expect(detail).toHaveCount(0);
       await expect(row.getByRole("button", { name: "Show Arduino UNO Rev3 details" })).toBeFocused();
     });
+
+    // Raspberry Pi 5 opens near the top, UNO thousands of pixels down the list.
+    for (const name of ["Raspberry Pi 5", "Arduino UNO Rev3"]) {
+      test(`returns to the open ${name} panel when its shortcut is tapped again`, async ({ page }) => {
+        await page.goto("/");
+        const shortcut = page.getByRole("button", { name: `Inspect ${name}`, exact: true });
+        const detail = page.getByRole("region", { name: `${name} details` });
+        const portrait = detail.locator(".ph-portrait");
+        await shortcut.tap();
+        await expect(detail).toBeFocused();
+        await expect(portrait).toBeInViewport({ ratio: 1 });
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        await expect(portrait).not.toBeInViewport({ ratio: 1 });
+        await shortcut.tap();
+        await expect(detail).toBeFocused();
+        await expect(portrait).toBeInViewport({ ratio: 1 });
+      });
+    }
   });
 
   test("fits the long Teensy drawing in the first screen of its board page", async ({ page }) => {
