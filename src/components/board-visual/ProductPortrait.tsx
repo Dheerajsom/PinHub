@@ -1,12 +1,13 @@
 import { memo, useId } from "react";
 import type { BoardGeometry } from "@/lib/board-visual-geometry";
 import { boardPortrait, type PartKind } from "@/lib/board-portraits";
+import { type angledPortrait, bench, front, post, right, upright, vertical } from "./portrait-view";
 
-type PartProps = { kind: PartKind; count?: number; w: number; h: number; paint: (id: string) => string };
+type PartProps = { kind: PartKind; count?: number; w: number; h: number; paint: (id: string) => string; raised?: boolean };
 
 // Hardware landmarks use a consistent drawing scale. Socket rows and copper
 // lands on a portrait have no pin numbers or hit targets.
-function Landmark({ kind, w, h, count: specifiedCount, paint }: PartProps) {
+function Landmark({ kind, w, h, count: specifiedCount, paint, raised }: PartProps) {
   const metal = paint("metal");
   const graphite = paint("chip");
   const inset = Math.min(2.5, w / 8, h / 8);
@@ -35,6 +36,10 @@ function Landmark({ kind, w, h, count: specifiedCount, paint }: PartProps) {
             const x = w * (horizontal ? along : across);
             const y = h * (horizontal ? across : along);
             if (kind === "posts-2x") {
+              if (raised) return (
+                <path key={i} transform={`translate(${x} ${y})`} d={post} stroke={paint("gold")}
+                  strokeWidth={radius * 1.25} strokeLinecap="round" />
+              );
               return <rect key={i} x={x - radius} y={y - radius} width={2 * radius} height={2 * radius} fill={paint("gold")} />;
             }
             return (
@@ -72,6 +77,7 @@ function Landmark({ kind, w, h, count: specifiedCount, paint }: PartProps) {
         </>
       );
     case "ethernet":
+      if (raised) return rect(metal);
       return <>
         {rect(metal)}
         <rect x={inset} y={inset} width={w - 2 * inset} height={h * .58} rx="1.2" fill="none" stroke="#f0f2eb" strokeWidth="1" />
@@ -147,7 +153,7 @@ function Landmark({ kind, w, h, count: specifiedCount, paint }: PartProps) {
         <path d={`M2 ${h * .44}V2h${w - 4}v${h * .4}`} stroke="#fcffff" fill="none" />
         <path d={`M${w * .18} ${h * .26}h${w * .14}m${w * .36} 0h${w * .14}`}
           stroke="#69767c" strokeWidth={Math.max(1, h * .09)} />
-        {Array.from({ length: count }, (_, i) => (
+        {!raised && Array.from({ length: count }, (_, i) => (
           <g key={i} transform={`translate(${w * .06} ${h * (.95 - (i + 1) * .25)}) scale(${w * .0088} ${h * .007})`}>
             {typeA || kind === "usb-c"
               ? <rect width="100" height="30" rx={typeA ? 1 : 15} fill="#101920" />
@@ -178,14 +184,16 @@ function Landmark({ kind, w, h, count: specifiedCount, paint }: PartProps) {
         {rect(metal, 1.8, "#81949a")}
         <path d={`M2 ${h * .58}V2h${w - 4}v${h * .56}`} fill="none" stroke="#e6eae8" strokeWidth="1.1" />
         {[.25, .62].map(at => <rect key={at} x={w * at} y={h * .28} width={w * .13} height={h * .12} rx=".7" fill="#5a6970" />)}
-        <rect x={w * .08} y={h * .75} width={w * .84} height={h * .18} rx="1.1" fill="#263139" />
-        <rect x={w * .15} y={h * .82} width={w * .70} height={h * .055} rx=".8" fill="#a9b8bf" />
+        {!raised && <>
+          <rect x={w * .08} y={h * .75} width={w * .84} height={h * .18} rx="1.1" fill="#263139" />
+          <rect x={w * .15} y={h * .82} width={w * .70} height={h * .055} rx=".8" fill="#a9b8bf" />
+        </>}
       </>;
     case "jack":
       return <>
         {rect(graphite)}
         <path d={`M2 ${h * .67}V2h${w - 4}v${h * .65}`} stroke="#718085" fill="none" />
-        <ellipse cx={w * .5} cy={h * .80} rx={w * .34} ry={h * .13} fill="#101a22" stroke="#9badae" strokeWidth="1.2" />
+        {!raised && <ellipse cx={w * .5} cy={h * .80} rx={w * .34} ry={h * .13} fill="#101a22" stroke="#9badae" strokeWidth="1.2" />}
       </>;
     case "jst":
       return <>
@@ -214,6 +222,12 @@ function Landmark({ kind, w, h, count: specifiedCount, paint }: PartProps) {
         {rect("#353e43", h * .30)}
         <rect x="1" y="1" width={w - 2} height={h - 2} rx={Math.min(w,h) * .35} fill={metal} stroke="#dfe4df" />
       </>;
+    case "battery-holder":
+      return <g transform={`scale(${w / 100} ${h / 100})`}>
+        <circle cx="50" cy="50" r="47" fill="#182735" stroke="#ebeadb" strokeWidth="3" />
+        <path d="M10 19H90V81H10ZM22 30V70H78V30Z" fill={metal} fillRule="evenodd" />
+        <path d="M0 50H34M66 50H100" stroke="#d8b16e" strokeWidth="16" />
+      </g>;
     case "capacitor":
       return <>
         <circle cx={w / 2} cy={h / 2} r={Math.min(w, h) * .49} fill="#343f47" />
@@ -380,18 +394,68 @@ function portPlacement(kind: PartKind, x: number, y: number, w: number, h: numbe
     const bottom = boardHeight - y - h;
     const edge = Math.min(x, y, right, bottom);
     if (edge === x) return { w: h, h: w, transform: `translate(${w} 0) rotate(90)` };
-    if (edge === right) return { w: h, h: w, transform: `translate(0 ${h}) rotate(-90)` };
+    if (edge === right) return { w: h, h: w, face: "right", transform: `translate(0 ${h}) rotate(-90)` };
     if (edge === y) return { w, h, transform: `translate(${w} ${h}) rotate(180)` };
   }
-  return { w, h, transform: undefined };
+  return { w, h, transform: undefined, face: edgeConnectors.has(kind) ? "front" : undefined };
+}
+
+// 100 × 100 port face. Only the two edges toward the viewer can show an
+// opening. Keep the far-side housings closed, even on stacked connectors.
+function Opening({ kind, count = 1 }: Pick<PartProps, "kind" | "count">) {
+  if (kind === "ethernet") return <>
+    <path d="M13 15H87V72H67V88H33V72H13Z" fill="#12212c" />
+    <path d="M25 26H75" stroke="#d8b16e" strokeDasharray="4 3" strokeWidth="10" />
+    <path d="M9 85h13" stroke="#b6df74" strokeWidth="10" />
+    <path d="M78 85h13" stroke="#ffce64" strokeWidth="10" />
+  </>;
+  if (kind === "jack") return <circle cx="50" cy="50" r="33" fill="#101a22" stroke="#9badae" strokeWidth="4" />;
+  if (kind === "jst" || kind === "jst-sh") return null;
+  const slots = kind === "hdmi-dp" ? 2 : count;
+  const typeA = kind === "usb-a2" || kind === "usb-a3";
+  return Array.from({ length: slots }, (_, i) => (
+    <g key={i} transform={`translate(0 ${100 * i / slots}) scale(1 ${1 / slots})`} fill="#101920">
+      {kind.includes("hdmi") && !(kind === "hdmi-dp" && i === 1)
+        ? <path d="M7 13H93V58L80 87H20L7 58Z" />
+        : kind === "displayport" || kind === "hdmi-dp"
+          ? <path d="M7 13H93V58L80 87H7Z" />
+          : <rect x="7" y="13" width="86" height="74" rx={kind === "usb-c" ? 18 : 3} />}
+      <rect x="15" y={typeA ? 24 : 43} width="70" height={typeA ? 27 : 14}
+        fill={kind === "usb-a3" ? "#3684de" : typeA ? "#53616c" : "#c9b693"} />
+    </g>
+  ));
+}
+
+function Sides({ kind, w, h, z, face, count, paint }: PartProps & { z: number; face?: string }) {
+  if (kind === "capacitor") {
+    const r = Math.min(w, h) * .49;
+    return <g transform={`translate(${w / 2} ${h / 2}) ${upright}`}>
+      <path d={`M${-r} 0v${z}a${r} ${r} 0 0 0 ${2 * r} 0V0Z`} fill={paint("wall")} />
+    </g>;
+  }
+  const metal = (edgeConnectors.has(kind) && kind !== "jack") || kind === "shield" || kind === "spreader";
+  return (
+    <g transform={`translate(${w} ${h})`}>
+      <g transform={`${front} translate(${-w} 0)`}>
+        <rect width={w} height={z} fill={metal ? paint("wall") : "#19232d"} />
+        {face === "front" && <g transform={`scale(${w / 100} ${z / 100})`}><Opening kind={kind} count={count} /></g>}
+      </g>
+      <g transform={right}>
+        <rect width={h} height={z} fill={metal ? "#617687" : "#101921"} />
+        {face === "right" && <g transform={`scale(${h / 100} ${z / 100})`}><Opening kind={kind} count={count} /></g>}
+      </g>
+    </g>
+  );
 }
 
 export const ProductDrawing = memo(function ProductDrawing({
   id,
+  view,
   mapped = false,
   textRotation = 0,
 }: {
   id: string;
+  view?: ReturnType<typeof angledPortrait>;
   mapped?: boolean;
   textRotation?: number;
 }) {
@@ -402,7 +466,8 @@ export const ProductDrawing = memo(function ProductDrawing({
     h = w / model.aspect;
   // Top headers shared with a mapped illustration are otherwise rendered by
   // the map's real pin layer. Only the identification view needs the strip.
-  const header = !mapped && model.topHeader;
+  const header = !view && !mapped && model.topHeader;
+  const layers = view?.layers ?? model.parts.map(part => ({ part, z: 0 }));
   const paint = (key: string) => `url(#portrait-${uid}-${key})`;
   const key = (s: string) => `portrait-${uid}-${s}`;
   const radius =
@@ -414,6 +479,12 @@ export const ProductDrawing = memo(function ProductDrawing({
   return (
     <g aria-hidden="true" data-product-artwork={id}>
       <defs>
+        {view && <linearGradient id={key("wall")}>
+          <stop stopColor="#627885" />
+          <stop offset=".2" stopColor="#a1b2bc" />
+          <stop offset=".75" stopColor="#8399a6" />
+          <stop offset="1" stopColor="#5e737f" />
+        </linearGradient>}
         <linearGradient id={key("gold")} x2=".35" y2="1">
           <stop stopColor="#fff2bd" />
           <stop offset=".55" stopColor="#edc572" />
@@ -453,10 +524,13 @@ export const ProductDrawing = memo(function ProductDrawing({
           <path d="M2 0v8" stroke="#ead191" strokeWidth="4" />
         </pattern>
       </defs>
-      <g strokeLinejoin="round">
-        <g transform="translate(0 4)" fill={id === "raspberry-pi-400" ? "#ba254f" : "#263338"} stroke="#647277">
+      <g strokeLinejoin="round" transform={view ? bench : undefined}>
+        <g transform={view ? vertical(view.thickness) : "translate(0 4)"} fill={id === "raspberry-pi-400" ? "#ba254f" : "#263338"} stroke="#647277">
           {outline ? <path d={outline} /> : <rect width={w} height={h} rx={radius} />}
         </g>
+        {view && <g transform={vertical(view.thickness / 2)} fill={model.color} stroke="#1a3038" strokeWidth="1.5">
+          {outline ? <path d={outline} /> : <rect width={w} height={h} rx={radius} />}
+        </g>}
         {outline ? (
           <>
             <path d={outline} fill={model.color} />
@@ -478,19 +552,22 @@ export const ProductDrawing = memo(function ProductDrawing({
               <Landmark kind="posts-2x" count={header.columns} w={header.columns * 2.54} h={5.08} paint={paint} />
             </g>
           )}
-          {model.parts.map(([kind, x, y, width, height, detail], i) => {
+          {layers.map(({ part: [kind, x, y, width, height, detail], z }, i) => {
             if (mapped && kind === "pads") return null;
             const mark = typeof detail === "string" ? detail : undefined;
+            const count = typeof detail === "number" ? detail : undefined;
             const pw = w * width / 100;
             const ph = h * height / 100;
             const port = portPlacement(kind, w * x / 100, h * y / 100, pw, ph, h);
             const markWidth = textRotation ? ph : pw;
             const markHeight = textRotation ? pw : ph;
             return (
-              <g key={i} data-landmark={kind} transform={`translate(${(w * x) / 100} ${(h * y) / 100})`}>
+              <g key={i} data-landmark={kind} transform={`translate(${(w * x) / 100} ${(h * y) / 100})${z ? " " + vertical(-z) : ""}`}>
+                {z > 0 && <Sides kind={kind} w={pw} h={ph} z={z} face={port.face} count={count} paint={paint} />}
                 <g transform={port.transform}><Landmark
                   kind={kind}
-                  count={typeof detail === "number" ? detail : undefined}
+                  count={count}
+                  raised={!!view}
                   w={port.w}
                   h={port.h}
                   paint={paint}

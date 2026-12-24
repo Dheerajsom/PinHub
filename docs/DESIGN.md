@@ -51,7 +51,7 @@ encodes a real electrical or provenance fact.
   some boards lack in-app maps.
 - **Catalog** (center, fluid) — single-column list of compact result rows,
   relevance-ranked when a query is present.
-- **Detail panel** (right, `clamp(21rem, 30vw, 32rem)`, sticky, scrolls
+- **Detail panel** (right, `clamp(22rem, 30vw, 30rem)`, sticky, scrolls
   independently) — identity, specs, "Before you wire" cautions with the
   verify link, pin map tabs, highlights, sources. Container-query driven: it adapts to its own width, never the
   viewport.
@@ -74,8 +74,8 @@ encodes a real electrical or provenance fact.
 
 The first screen **is** the catalog. No hero, no marketing copy.
 
-- **Top bar**: 56px logo, Audiowide "PinHub" wordmark with a subtle
-  white→cyan→amber gradient, one-line descriptor. Right: three mono-digit
+- **Top bar**: chip-outline P mark in the accent, a flat Space Grotesk
+  "PinHub" wordmark (`Brand.tsx`), one-line descriptor. Right: three mono-digit
   metrics (Boards / Interfaces / Sources) that double as a trust signal —
   the catalog advertises its own source coverage — and the GitHub button.
 - **Search**: full-width input in the sticky command bar. Placeholder names
@@ -104,18 +104,21 @@ The first screen **is** the catalog. No hero, no marketing copy.
 
 **Palette** (roles, not decoration — dark and light themes with a system default):
 
-The table gives the dark-theme foundations. Light mode uses opaque white and
-cool-gray surfaces, dark text, and the same semantic color families. Every
-interface tone, including neutral fallback labels such as CSI/PCIe, must have
+The table gives the dark foundations of Workbench, the default colorway; the
+other colorways (section 23) replace the surfaces and the accent. "Cyan" in
+this document means the accent, which the `cyan-*` utilities carry in every
+colorway, except where it names the pin probe's fixed `#22d3ee`. Light mode
+uses opaque white and cool-gray surfaces, dark text, and the same semantic
+color families. Every interface tone, including neutral fallback labels such as CSI/PCIe, must have
 readable text against its actual surface in both themes.
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--background` | `#090b0f` | page base |
-| panel | `#14161d` | raised opaque card (`.surface-panel`) |
-| well | `#0e1015` | recessed nested surface (`.surface-well`) |
-| header/bar | `#0a0d12` / `#0c0e13` | chrome strips |
-| accent | cyan-300 `#67e8f9` | interaction: focus, selection, links |
+| `--background` | `#101622` | page base |
+| `--panel` | `#192232` | raised opaque card (`.surface-panel`) |
+| `--well` | `#121a29` | recessed nested surface (`.surface-well`) |
+| header/bar | `#142039` / `--panel` | chrome strips |
+| accent (`--signal`) | `cyan-300`, remapped to `#8ab2ff` (light: `#254fce`) | interaction: focus, selection, links |
 | trust | emerald-400 | data present / official provenance |
 | caution | orange-300 | warnings, verify affordances |
 | favorite | amber-300 | the one deliberately loud control |
@@ -138,7 +141,8 @@ every rendering of a pin agrees.
   Hidden below 1024px, and the probe needs a fine hovering pointer. All widgets
   are opaque — no glass/blur.
 - **Typography**: Geist (UI), Geist Mono (pin labels, numbers, metrics —
-  anything an engineer might transcribe), Audiowide (wordmark only).
+  anything an engineer might transcribe), Space Grotesk (wordmark and main
+  headings), Chivo Mono (static pin-map annotations only).
   Scale: 24/18/16/14/12/11/10px; uppercase + `tracking-[0.14–0.18em]` for
   section labels.
 - **Spacing**: Tailwind 4px base; rows `p-4`, panels `p-4`–`p-5`, chip gaps
@@ -442,7 +446,7 @@ src/lib/board-visuals*.ts        → geometry + build-time validation
   Search entries and counts precomputed at module scope.
 - **Responsive strategy**: viewport breakpoints for the page grid only;
   **container queries** (`@container`) for anything inside the detail
-  panel, per the panel's 21–32rem clamp.
+  panel, per the panel's 22–30rem clamp.
 - **Performance**: catalog is fully static (SSG); memoized filtering is
   O(n) over precomputed lowercase search entries — fine to ~1k boards.
   Beyond that: virtualize the result list (`content-visibility:auto`
@@ -784,7 +788,7 @@ previews a colorway; there is no Save step.
   paint (the layout script reads `colorwayBootScript` from
   `src/lib/colorway-options.ts`, which accepts only known ids). Workbench,
   the default, sets no attribute, so the stock styles are untouched.
-  - *Workbench*: the original graphite and cyan.
+  - *Workbench*: midnight blue surfaces with a blue accent.
   - *Fab Purple*: hobby-fab purple solder mask, orchid accent, softer corners.
   - *Blueprint*: cyanotype blue, chalk-white accent, square corners, a
     drafting grid behind the panels (whiteprint in light mode).
@@ -827,16 +831,17 @@ previews a colorway; there is no Save step.
   neutral: no colour here means "danger", since orange is reserved for
   hardware caution. Every colour has a light-theme rule.
 
-## 24. Identification portraits (2026-12-16)
+## 24. Identification portraits (2026-12-23)
 
 - Use one inline `ProductDrawing` for Common boards, the inspector and the board
   heading. Register each board in `src/lib/board-portraits.ts`. Keep the first
   render independent of image requests, pin maps and full catalog records.
-- Draw the component side straight on, or the closed case from above. Orient
-  long modules with USB to the left. Use the real aspect ratio, the same
-  upper-left light, a shallow board edge, matte solder mask, graphite packages,
-  brushed metal shells and a soft contact shadow on the theme's dotted well.
-  The board's material colours stay constant across themes.
+- Use the three-quarter view for shortcuts, the inspector and the board heading.
+  Keep long modules USB-left. Project the board and each part together, with
+  vertical posts, shaded side walls and openings on near-facing sockets.
+  Frame the projected bounds, including tall posts and overhanging connectors.
+  The planner and pin maps stay straight on. Keep material colours constant
+  across themes. See the [angle and hardware review](board-portraits-2026-12-16.md#angled-portraits--23-december-2026).
 - Use the manufacturer's photograph or mechanical view for the specific
   revision. Record the source, orientation and omissions in the
   [portrait audit](board-portraits-2026-12-16.md). Distinguish port families,

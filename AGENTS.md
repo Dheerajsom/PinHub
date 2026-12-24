@@ -3,8 +3,9 @@
 ## Branches, Never Worktrees (strict, every agent and model)
 
 - **NEVER create a git worktree when working on PinHub.** Do not run `git worktree add`, do not use a tool's worktree or isolation mode, and do not clone or copy the repository into a second folder (such as `PinHub-<name>`) to work there. This has no exceptions, whichever agent, model, or tool you are.
-- Always work in this checkout (`Documents/PinHub`). New work goes on a **new branch** here: `git fetch`, then `git switch -c <branch> origin/main`. If the user says to keep working on the current branch, stay on it.
-- Never commit or push to `main` unless the user explicitly says to in the current conversation. Code reaches `main` only through a pull request the user asked to merge.
+- Always work in this checkout (`Documents/PinHub`). Continue existing work on the current branch. Start new, unrelated work, and anything begun while on `main`, on a **new branch** here: `git fetch`, then `git switch --no-track -c <branch> origin/main`. If the user names a branch or says to stay on the current one, do that.
+- Never commit or push to `main` unless the user explicitly says to in the current conversation. This includes "small" fixes, docs, and config changes. Code reaches `main` only through a pull request the user asked to merge.
+- Push a new branch with `git push -u origin <branch>`. A feature branch must never track `origin/main`, so that a bare `git push` cannot reach `main`.
 
 ## Project Shape
 
@@ -20,6 +21,7 @@
 - `npm test` runs the Vitest unit and component regression suite.
 - `npm run test:e2e` runs Playwright browser regressions (Chrome, local port 3100).
 - `npm run build` verifies the production Next.js build.
+- `npm run audit:ci` checks dependency advisories. Web CI fails on it, so run it before pushing, even when no dependency changed: new advisories appear on their own.
 - The published terminal tool lives in `cli/`. For CLI changes run `npm --prefix cli run check:boards`, `npm --prefix cli run lint`, `npm --prefix cli test`, and `npm --prefix cli run build`. Regenerate its catalog with `npm --prefix cli run generate:boards` when changing shared board data; do not edit generated board records manually.
 
 ## Content Rules
@@ -27,25 +29,28 @@
 - Treat pinout data as hardware-critical. Add warnings for voltage level, boot strap pins, reserved pins, and alternate-function caveats.
 - Use official vendor documentation when possible. Third-party references are fine only when they fill a gap and are labeled clearly.
 - For boards with variable revisions, note the revision risk in `warnings` rather than implying one universal pin map.
+- Before adding a board or vendor, read `CONTRIBUTING.md` ("Adding a board"). The build fails unless every board has a `boardVisuals` entry (`src/lib/board-visuals.ts`) and an official source link, on a vendor domain or GitHub org registered in `src/lib/source-trust.ts`.
 
 ## UI Guidelines
 
 - Keep the app dense, scannable, and engineer-friendly.
 - Use icons for tools and commands, not decorative filler.
 - Avoid marketing-page sections; the catalog should remain the first screen.
+- Check UI changes in the light and dark themes. When a change touches color, surfaces, borders, or radius, also check both themes in at least one non-default colorway (local-storage key `pinhub.colorway`, ids in `src/lib/colorway-options.ts`).
 
 ## Review and Verification Workflow
 
 - Preserve the lightweight catalog summaries and on-demand board detail loading. Keep full pin maps out of the initial catalog payload.
 - Validate user-controlled URLs and local storage at their boundaries. Apply the same capacity limits when writing and reading saved data, with visible feedback when a limit prevents an action.
 - Add regression coverage for confirmed bugs and run lint, typecheck, unit tests, and a production build before publishing code changes.
-- **Every UI or UX change requires a mobile-mojo subagent before pushing to `main` or any other branch.** Have the subagent follow the `mobile-mojo` skill (Claude: `~/.claude/skills/mobile-mojo/SKILL.md`, preloaded by the `mobile-mojo` agent; Codex: `~/.codex/skills/mobile-mojo/SKILL.md`) and test the final changes in a browser. Start with its baseline sweep (`scripts/mobile-sweep.mjs`, PinHub theme key `--storage "pinhub.theme={theme}"`), then script the affected journeys. This rule explicitly authorizes that delegation.
-- Cover compact (360 × 800), common (390 × 844), and large (412 × 915) phones, plus landscape (844 × 390) for pinout and other dense views. Exercise affected user journeys, inspect screenshots, and check overflow, touch controls, focus, navigation, and console errors.
+- **Every UI or UX change requires a mobile-mojo subagent before pushing to `main` or any other branch.** Have the subagent follow the `mobile-mojo` skill (Claude: `~/.claude/skills/mobile-mojo/SKILL.md`, preloaded by the `mobile-mojo` agent; Codex: `~/.codex/skills/mobile-mojo/SKILL.md`) and test the final changes in a browser. Start with its baseline sweep (`scripts/mobile-sweep.mjs`, PinHub theme key `--storage "pinhub.theme={theme}"`; add `"pinhub.colorway=<id>"` to sweep a colorway), then script the affected journeys. This rule explicitly authorizes that delegation.
+- Cover compact (360 × 800), common (390 × 844), and large (412 × 915) phones, plus landscape (844 × 390) for pinout and other dense views, in both themes. Exercise affected user journeys, inspect screenshots, and check overflow, touch controls, focus, navigation, and console errors.
 - Fix confirmed mobile regressions and have the subagent recheck the final affected flows before pushing. Record coverage and limitations; a blocked browser check is not a pass. If verification is blocked, report the blocker and obtain an explicit user waiver before publishing UI/UX changes.
 
 ## GitHub Commit Rules
 
-- The agent may push its own commits to GitHub when the user asks it to publish changes.
+- Commit finished work once its checks pass. Push, or open a pull request, only when the user asks; a request to ship or merge a branch covers both.
+- A Next.js upgrade reminder can stop the first `next dev` or `next build`. Report the upgrade to the user, then rerun the same command to continue the current task. Upgrade only with the user's approval, on its own branch.
 - After a branch has been merged, automatically delete both its local and remote refs. Never delete `main`, the currently checked-out branch, or a branch that has not been fully merged.
 
 <!-- BEGIN:nextjs-agent-rules -->
@@ -57,3 +62,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

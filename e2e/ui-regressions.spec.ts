@@ -84,6 +84,46 @@ test.describe("catalog workspace", () => {
     await expect(preview).toBeVisible();
   });
 
+  test.describe("phone shortcuts", () => {
+    test.use({ viewport: { width: 360, height: 800 }, hasTouch: true, isMobile: true });
+
+    test("reveals the portrait beyond the first page of results", async ({ page }) => {
+      await page.goto("/");
+      const row = page.locator("#board-result-arduino-uno-rev3");
+      await expect(row).toHaveCount(0);
+      await page.getByRole("button", { name: "Inspect Arduino UNO Rev3" }).tap();
+      const detail = page.getByRole("region", { name: "Arduino UNO Rev3 details" });
+      await expect(detail).toBeFocused();
+      const portrait = detail.locator(".ph-portrait");
+      await expect(portrait.locator('[data-product-artwork="arduino-uno-rev3"]')).toBeVisible();
+      await expect(portrait).toBeInViewport({ ratio: 1 });
+      const header = page.locator("[data-sticky-header]");
+      await expect.poll(async () => (await detail.boundingBox())!.y - (await header.boundingBox())!.height)
+        .toBeGreaterThanOrEqual(0);
+      await detail.getByRole("button", { name: "Back to results" }).tap();
+      await expect(detail).toHaveCount(0);
+      await expect(row.getByRole("button", { name: "Show Arduino UNO Rev3 details" })).toBeFocused();
+    });
+
+    // Raspberry Pi 5 opens near the top, UNO thousands of pixels down the list.
+    for (const name of ["Raspberry Pi 5", "Arduino UNO Rev3"]) {
+      test(`returns to the open ${name} panel when its shortcut is tapped again`, async ({ page }) => {
+        await page.goto("/");
+        const shortcut = page.getByRole("button", { name: `Inspect ${name}`, exact: true });
+        const detail = page.getByRole("region", { name: `${name} details` });
+        const portrait = detail.locator(".ph-portrait");
+        await shortcut.tap();
+        await expect(detail).toBeFocused();
+        await expect(portrait).toBeInViewport({ ratio: 1 });
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        await expect(portrait).not.toBeInViewport({ ratio: 1 });
+        await shortcut.tap();
+        await expect(detail).toBeFocused();
+        await expect(portrait).toBeInViewport({ ratio: 1 });
+      });
+    }
+  });
+
   test("fits the long Teensy drawing in the first screen of its board page", async ({ page }) => {
     await page.goto("/boards/teensy-41");
     const cell = page.locator(".ph-board-heading > .ph-portrait");

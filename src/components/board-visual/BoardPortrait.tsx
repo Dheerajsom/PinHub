@@ -1,5 +1,7 @@
+import { memo } from "react";
 import { boardPortrait } from "@/lib/board-portraits";
 import { ProductDrawing } from "./ProductPortrait";
+import { angledPortrait } from "./portrait-view";
 
 /** The framed drawing area: a 320-unit board plus room for its edge and shadow. */
 function portraitFrame(aspect: number) {
@@ -19,16 +21,16 @@ export function PortraitArt({ id, className }: { id: string; className?: string 
 }
 
 /** Inline on the first render. The interactive map has its own pin geometry. */
-export function BoardPortrait({ id }: { id: string }) {
+export const BoardPortrait = memo(function BoardPortrait({ id }: { id: string }) {
   const model = boardPortrait(id);
   if (!model) return null;
-  const { height, viewBox } = portraitFrame(model.aspect);
+  const view = angledPortrait(model);
 
   return (
-    <span className="ph-portrait" aria-hidden="true" style={{ aspectRatio: `356 / ${height}` }}>
-      <svg viewBox={viewBox} focusable="false">
-        <ProductDrawing id={id} />
+    <span className="ph-portrait" aria-hidden="true" style={{ aspectRatio: view.aspectRatio }}>
+      <svg viewBox={view.viewBox} focusable="false">
+        <ProductDrawing id={id} view={view} />
       </svg>
     </span>
   );
-}
+});

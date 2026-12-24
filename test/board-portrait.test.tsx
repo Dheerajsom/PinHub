@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { BoardPortrait } from "@/components/board-visual/BoardPortrait";
+import { ProductDrawing } from "@/components/board-visual/ProductPortrait";
+import { angledPortrait, bench } from "@/components/board-visual/portrait-view";
 import { boardPortrait, type PartKind } from "@/lib/board-portraits";
 import { buildBoardGeometry } from "@/lib/board-visual-geometry";
 import { boards } from "@/lib/boards";
@@ -11,6 +13,11 @@ const counts = (id: string, kind: PartKind) =>
 
 it.each(boards.map(({ id }) => id))("%s renders one inline identification drawing without controls", (id) => {
   const html = art(id);
+  const model = boardPortrait(id)!;
+  const view = angledPortrait(model);
+  expect(html).toContain(`transform="${bench}"`);
+  expect(html.match(/data-landmark=/g)).toHaveLength(model.parts.length + Number(!!model.topHeader));
+  expect(html).toContain(`viewBox="${view.viewBox}"`);
   expect(html).toContain('class="ph-portrait" aria-hidden="true"');
   expect(html).toContain('<svg viewBox=');
   expect(html).toContain(`data-product-artwork="${id}"`);
@@ -19,6 +26,36 @@ it.each(boards.map(({ id }) => id))("%s renders one inline identification drawin
   expect(html).not.toMatch(/<img|<image|<button|<a |tabindex|data-pin-key|role="button"/i);
   expect(html).not.toMatch(/>[^<]*(Raspberry Pi|ESPRESSIF|ARDUINO|Seeed Studio|XILINX|ST-LINK)[^<]*</i);
   expect(html).not.toMatch(/NaN|Infinity/);
+});
+
+it("keeps the raised illustration out of the flat pin map and planner drawing", () => {
+  for (const mapped of [true, false]) {
+    const drawing = renderToStaticMarkup(<ProductDrawing id="esp32-devkit-v1" mapped={mapped} />);
+    expect(drawing).not.toContain(bench);
+    expect(drawing.includes('data-landmark="pads"')).toBe(!mapped);
+  }
+});
+
+it("shows both UNO programming headers and the controls beside the 30-pin carrier's port", () => {
+  expect(counts("arduino-uno-rev3", "posts-2x")).toEqual([3, 3]);
+  expect(counts("esp32-devkit-v1", "button")).toHaveLength(2);
+  expect(counts("esp32-devkit-v1", "chip")).toHaveLength(1);
+});
+
+it("shows the connector face and paired host sockets on Hardkernel's boards", () => {
+  expect(boardPortrait("odroid-n2-plus")!.aspect).toBe(1);
+  expect(boardPortrait("odroid-m1")!.aspect).toBeCloseTo(90 / 122);
+  for (const id of ["odroid-n2-plus", "odroid-m1", "odroid-c4"]) {
+    const m1 = id === "odroid-m1";
+    expect(counts(id, "usb-a3")).toEqual(m1 ? [2] : [2, 2]);
+    expect(counts(id, "usb-a2")).toEqual(m1 ? [2] : []);
+    expect(counts(id, "posts-2x")).toEqual([20]);
+    if (id !== "odroid-c4") {
+      expect(counts(id, "battery-holder")).toHaveLength(1);
+      expect(counts(id, "bga")).toHaveLength(0);
+      expect(boardPortrait(id)!.parts.find(([kind]) => kind === "ethernet")![2]).toBeGreaterThan(70);
+    }
+  }
 });
 
 it.each([
