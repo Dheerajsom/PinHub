@@ -220,11 +220,11 @@ Two presentations of one dataset, behind a persisted segmented control:
   412 × 915 and 844 × 390 in both themes. All 16 swipe checks and eight XIAO
   board-switch checks passed. The reviewer used Chrome touch emulation and
   the criteria in `AGENTS.md` because the mobile-mojo skill file was unavailable.
-- **Board renders.** All 239 catalog models have an identification drawing.
-  Selectable pins appear on 18 Raspberry Pi models, 82 dual-edge modules and
+- **Board renders.** All 253 catalog models have an identification drawing.
+  Selectable pins appear on 18 Raspberry Pi models, 83 dual-edge modules and
   19 boards with a measured top header (10 Orange Pi, six Radxa, the BPI-F3,
   the Fruit Jam and the ESP32-S31 core board). On the Orange Pi 5 the drawing
-  locates all 26 contacts on the V1.3.2 component side. For 114
+  locates all 26 contacts on the V1.3.2 component side. For 127
   boards with rear headers or signals listed in catalog or function order, a
   separate selectable connector diagram follows the product illustration.
   Six boards awaiting pin maps show the product and its reference links.

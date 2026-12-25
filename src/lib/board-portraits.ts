@@ -1647,6 +1647,92 @@ models(["arduino-nano-xl-link"], board(43 / 23, teal, [
   ["chip", 63, 27, 23, 46, "PIC32CK"], ["jst-sh", 90, 37, 11, 26],
 ]));
 
+// December 2026 follow-up. Placed from each vendor's photo or pinout drawing;
+// long modules are viewed with USB to the left.
+models(["waveshare-rp2350-one"], moduleBoard(1.75, blue, [
+  ["test-pads", 2, 26, 20, 48, 4], ["button", 33, 14, 8, 14], ["button", 33, 72, 8, 14],
+  ["led", 35, 45, 5, 10], ["chip", 50, 30, 20, 40, "RP2350"],
+], [["pads", 28, 3, 62, 10, 9], ["pads", 28, 87, 62, 10, 9], ["pads", 90, 18, 8, 64, 5]]));
+models(["waveshare-rp2350-tiny"], moduleBoard(1.3, blue, [
+  ["ribbon", 2, 22, 13, 56], ["memory", 20, 20, 12, 18], ["chip", 38, 30, 26, 36, "RP2350"],
+  ["crystal", 20, 64, 8, 14], ["led", 70, 44, 6, 10],
+], [["pads", 4, 3, 84, 10, 9], ["pads", 4, 87, 84, 10, 9], ["pads", 88, 18, 10, 64, 5]]));
+models(["waveshare-rp2350b-plus-w"], moduleBoard(51 / 21, blue, [
+  usbC, ["button", 18, 22, 8, 15], ["button", 18, 63, 8, 15], ["chip", 36, 30, 18, 40, "RP2350B"],
+  ["shield", 66, 24, 21, 52], ["antenna", 89, 26, 9, 48],
+], [["pads", 0, 1, 100, 12, 20], ["pads", 0, 87, 100, 12, 20]]));
+models(["waveshare-esp32-h2-zero"], moduleBoard(1.31, blue, [
+  ["usb-c", -2, 24, 30, 52], ["button", 34, 12, 11, 16], ["button", 34, 72, 11, 16],
+  ["led", 37, 45, 6, 10], ["chip", 52, 34, 20, 30, "ESP32-H2"], ["ceramic-antenna", 84, 22, 11, 56],
+], 9));
+models(["waveshare-esp32-c5-zero"], moduleBoard(1.31, blue, [
+  ["usb-c", -2, 24, 30, 52], ["shield", 32, 14, 46, 72], ["rf-socket", 82, 12, 13, 18],
+  ["ceramic-antenna", 84, 42, 11, 40],
+], 9));
+models(["waveshare-esp32-p4-eth"], moduleBoard(3.2, black, [
+  ["usb-c", -1, 31, 11, 38], ["ribbon", 13, 15, 5, 70], ["jst-sh", 21, 30, 7, 40], ["ribbon", 30, 15, 5, 70],
+  ["chip", 38, 30, 12, 40, "ESP32-P4"], ["memory", 52, 34, 8, 30], ["header", 64, 30, 4, 40, 6],
+  ["ethernet", 72, 8, 28, 84],
+], [["pads", 0, 1, 70, 12, 20], ["pads", 0, 87, 70, 12, 20]]));
+models(["waveshare-esp32-p4-wifi6"], moduleBoard(2.9, black, [
+  ["usb-c", -1, 31, 11, 38], ["ribbon", 13, 15, 5, 70], ["ribbon", 23, 15, 5, 70],
+  ["chip", 33, 30, 12, 40, "ESP32-P4"], ["memory", 47, 34, 8, 30], ["jst-sh", 58, 30, 7, 40],
+  ["shield", 74, 18, 19, 64], ["antenna", 94, 18, 5, 64],
+], [["pads", 0, 1, 72, 12, 20], ["pads", 0, 87, 72, 12, 20]]));
+// FRDM-MCXA266 and A366 keep the FRDM-MCXA346's socket positions (Zephyr
+// describes all three as one MCXAxx6 board), so the drawing repeats them.
+function frdmMcxaxx6(chip: string) {
+  return board(2.14, black, [
+    ["usb-c", -3, 16, 10, 17],
+    ["header-2x", 10.5, 1, 22.5, 10, 10],
+    ["header-2x", 34, 1, 18, 10, 8],
+    ["header-2x", 64.5, 1, 23, 10, 10],
+    ["header-2x", 17, 87, 19.5, 10, 8],
+    ["header-2x", 38, 87, 14, 10, 6],
+    ["header", 71.5, 19, 19, 6, 8],
+    ["header", 71.5, 64, 19, 6, 8],
+    ["chip", 30.5, 35, 17, 37, chip],
+    ["button", 5.5, 2, 3.5, 7],
+    ["button", 91, 2, 3.5, 7],
+    ["button", 92, 89, 3.5, 7],
+  ]);
+}
+models(["nxp-frdm-mcxa266"], frdmMcxaxx6("MCX A266"));
+models(["nxp-frdm-mcxa366"], frdmMcxaxx6("MCX A366"));
+// VENTUNO Q, Arduino's full pinout: the UNO-style section at the left, the
+// Dragonwing module and the 40-pin MPU header across the rest.
+models(["arduino-ventuno-q"], board(1.57, teal, [
+  ["header", 3, 3, 32, 5, 18], ["header", 6, 92, 25, 5, 14], ["header-2x", 16, 72, 6, 9, 3],
+  ["usb-c", -1, 12, 8, 12], ["usb-a3", -1, 30, 12, 20, 2], ["ethernet", -1, 55, 14, 22],
+  ["chip", 18, 32, 12, 14, "STM32H5"], ["header-2x", 42, 3, 40, 8, 20],
+  ["bga", 50, 28, 24, 32, "IQ8"], ["shield", 80, 40, 15, 25], ["mezzanine", 42, 72, 34, 12],
+]));
+models(["heltec-wifi-lora-32-v4-r8"], moduleBoard(51.7 / 25.4, black, [
+  ["usb-c", -2, 32, 17, 36], ["button", 4, 15, 9, 11], ["button", 4, 74, 9, 11],
+  ["chip", 20, 24, 6, 13], ["chip", 20, 62, 6, 13], ["screen", 30, 16, 60, 68], ["rf-socket", 92, 43, 7, 14],
+], [["pads", 9, 2, 84, 10, 18], ["pads", 9, 88, 84, 10, 18]]));
+models(["m5stack-stamp-s3bat"], moduleBoard(1.45, black, [
+  ["usb-c", -2, 30, 22, 40], ["chip", 50, 24, 26, 40, "ESP32-S3"], ["rf-socket", 86, 6, 11, 16],
+  ["socket", 86, 30, 11, 52],
+], [["pads", 22, 3, 60, 10, 9], ["pads", 22, 87, 60, 10, 9]]));
+models(["m5stack-stamp-s3a"], moduleBoard(1.45, black, [
+  ["usb-c", -2, 30, 22, 40], ["led", 27, 18, 6, 10], ["button", 27, 70, 8, 14],
+  ["chip", 42, 28, 26, 40, "ESP32-S3"], ["antenna", 76, 10, 21, 80],
+], [["pads", 4, 3, 92, 10, 17], ["pads", 4, 87, 58, 10, 11]]));
+// EK-RA4L1 user's manual Figure 1, board upright: Pmod sockets in the top
+// corners, Arduino power and analog headers on the left, digital on the right,
+// the segment-LCD header along the bottom. Unpopulated footprints are left out.
+models(["renesas-ek-ra4l1"], board(380 / 700, "#1e3a8a", [
+  ["header-2x", 0, 7, 16, 9, 6], ["header-2x", 84, 7, 16, 9, 6],
+  ["header", 19, 8, 4, 14, 8], ["header", 19, 24, 4, 9.5, 6],
+  ["header", 78, 2, 4, 14, 10], ["header", 78, 18, 4, 15, 8],
+  ["button", 3, 19, 9, 3.5], ["button", 3, 25, 9, 3.5], ["button", 3, 31, 9, 3.5],
+  ["usb-c", -1, 41, 11, 7], ["usb-c", 88, 43, 12, 7],
+  ["header-2x", 87, 22, 10, 9, 10], ["header-2x", 87, 33, 10, 6, 5],
+  ["memory", 28, 53, 8, 5], ["switches", 43, 53, 12, 3, 8], ["chip", 42, 71, 17, 10, "RA4L1"],
+  ["header", 10.5, 91.5, 77, 3.5],
+]));
+
 export function boardPortrait(id: string): BoardPortrait | undefined {
   return Object.hasOwn(portraitModels, id) ? portraitModels[id] : undefined;
 }

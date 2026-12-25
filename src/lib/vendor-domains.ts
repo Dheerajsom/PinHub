@@ -38,6 +38,7 @@ export const vendorDomains: Record<string, string> = {
   "Flipper Devices": "flipper.net",
   Khadas: "khadas.com",
   "NXP Semiconductors": "nxp.com",
+  Renesas: "renesas.com",
   "Silicon Labs": "silabs.com",
   StarFive: "starfivetech.com",
   Waveshare: "waveshare.com",

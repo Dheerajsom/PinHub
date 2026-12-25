@@ -754,6 +754,30 @@ export const boardVisuals: Record<string, BoardVisual> = {
     revisionNote: "Radio amplifier control is GPIO46 on V4.2 and GPIO5 on V4.3.",
   }),
   "arduino-nano-xl-link": preset("grouped", { accent: "#0e7c86", ports: ["usb-c"] }),
+  // --- December 2026 follow-up ------------------------------------------
+  "waveshare-rp2350-one": preset("grouped", { ports: ["usb-a"] }),
+  "waveshare-rp2350-tiny": preset("grouped"),
+  "waveshare-rp2350b-plus-w": preset("grouped", { ports: ["usb-c"] }),
+  "waveshare-esp32-h2-zero": preset("grouped", { ports: ["usb-c"] }),
+  "waveshare-esp32-c5-zero": preset("grouped", { ports: ["usb-c"] }),
+  "waveshare-esp32-p4-eth": preset("grouped", { accent: "#27272a", ports: ["usb-c", "ethernet"] }),
+  "waveshare-esp32-p4-wifi6": preset("grouped", { accent: "#27272a", ports: ["usb-c"] }),
+  "nxp-frdm-mcxa266": preset("grouped", { accent: "#0066a1" }),
+  "nxp-frdm-mcxa366": preset("grouped", { accent: "#0066a1" }),
+  "arduino-ventuno-q": preset("grouped", {
+    accent: "#0e7c86",
+    ports: ["usb-c", "usb-a", "ethernet"],
+    revisionNote: "UNO-style headers and JSPI only; the MPU header and bottom connectors are not drawn.",
+  }),
+  "heltec-wifi-lora-32-v4-r8": preset("esp32Devkit", {
+    accent: "#27272a",
+    aspect: 25.4 / 51.7,
+    ports: ["usb-c"],
+    revisionNote: "Map follows the V4.3.2 R8 schematic.",
+  }),
+  "m5stack-stamp-s3bat": preset("grouped", { accent: "#27272a", ports: ["usb-c"] }),
+  "m5stack-stamp-s3a": preset("grouped", { accent: "#27272a", ports: ["usb-c"] }),
+  "renesas-ek-ra4l1": preset("grouped", { accent: "#1e3a8a" }),
 };
 
 // Default PCB accent by vendor, used when a visual does not specify one.

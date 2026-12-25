@@ -19086,7 +19086,7 @@ const december2026VendorBoards: Board[] = [
     warnings: [
       "Fit the LoRa antenna before transmitting. Sending without one can damage the radio.",
       "Hardware V4.2 and V4.3 control the LoRa amplifier differently: GPIO46 on V4.2, GPIO5 on V4.3. Check your version before using either pin.",
-      "This map does not cover the V4 R8 version. The Arduino core gives it different LED and power-control pins.",
+      "The V4 R8 has its own catalog entry. The Arduino core gives it different LED and power-control pins.",
       "GPIO26 is the chip select for the PSRAM inside the ESP32-S3R2. Leave it alone even though it is on the header.",
       "GPIO0, GPIO3, GPIO45, and GPIO46 are strapping pins. External pulls can change how the chip boots.",
       "Connect USB or the 5 V pin, never both. Heltec allows only one of them at a time.",
@@ -19139,6 +19139,1202 @@ const december2026VendorBoards: Board[] = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// December 2026 follow-up: boards left out of the vendor pass, rechecked.
+// Sources, conflicts, and the boards still left out are recorded in
+// docs/board-additions-vendors-2026-12-24.md.
+// ---------------------------------------------------------------------------
+
+/** An RP2350 pad: Waveshare's "GPn" label, the SDK's GPIO name, and the ADC channel where there is one. */
+function rp2350Pad(position: number, gpio: number, adcBase: number, extra: Partial<Pin> = {}): Pin {
+  const adc = gpio >= adcBase && gpio < adcBase + 8 ? `ADC${gpio - adcBase}` : undefined;
+  return {
+    position,
+    label: `GP${gpio}`,
+    role: adc ? "adc" : "gpio",
+    aliases: adc ? [`GPIO${gpio}`, adc] : [`GPIO${gpio}`],
+    ...extra,
+  };
+}
+
+const waveshareRp2350OnePinout: Pinout = {
+  connector: "Castellated pads P1 on three edges, back pads P2 and P3, and SWD pads J2",
+  layout: "grouped",
+  notes: [
+    "Positions are the schematic's P1, P2, P3, and J2 pin numbers. Waveshare's pinout drawing shows the same pad for every pin.",
+    "USB plug at the top. P1 runs down the right edge from GP0, along the bottom from GP9 to GP13, and up the left edge to 5V.",
+    "P2 and P3 are the two-column pads on the back. The RP2350 can route UART, I2C, SPI, and PWM to many GPIOs; Waveshare's drawing lists them.",
+  ],
+  groups: [
+    {
+      label: "P1 edge pads",
+      pins: [
+        ...Array.from({ length: 16 }, (_, n) => rp2350Pad(n + 1, n, 26)),
+        rp2350Pad(17, 26, 26),
+        rp2350Pad(18, 27, 26),
+        rp2350Pad(19, 28, 26),
+        rp2350Pad(20, 29, 26),
+        { position: 21, label: "3V3", role: "power" },
+        { position: 22, label: "GND", role: "ground" },
+        { position: 23, label: "5V", role: "power", aliases: ["VSYS"] },
+      ],
+    },
+    {
+      label: "P2 back pads",
+      pins: [17, 18, 19, 20, 21].map((gpio, i) => rp2350Pad(i + 1, gpio, 26)),
+    },
+    {
+      label: "P3 back pads",
+      pins: [
+        ...[22, 23, 24, 25].map((gpio, i) => rp2350Pad(i + 1, gpio, 26)),
+        { position: 5, label: "GND", role: "ground" },
+      ],
+    },
+    {
+      label: "J2 SWD pads",
+      pins: [
+        { position: 1, label: "SWCLK", role: "debug", aliases: ["CLK"] },
+        { position: 2, label: "GND", role: "ground" },
+        { position: 3, label: "SWDIO", role: "debug", aliases: ["DIO"] },
+      ],
+    },
+  ],
+};
+
+const waveshareRp2350TinyPinout: Pinout = {
+  connector: "Castellated pads P3 on three edges, back pads P1 and P2, and SWD pads J2",
+  layout: "grouped",
+  notes: [
+    "Positions are the schematic's P3, P1, P2, and J2 pin numbers. Waveshare's pinout drawing shows the same pad for every pin.",
+    "USB connector at the top. P3 runs down the right edge from GP0, along the bottom from GP9 to GP13, and up the left edge to 5V.",
+    "GP27, GP28, and GP29 reach their pads through 47-ohm resistors.",
+    "The FPC socket for the USB adapter board and the two user-mode pads (GP24, GP25, fitted with no resistor) are not mapped.",
+  ],
+  groups: [
+    {
+      label: "P3 edge pads",
+      pins: [
+        ...Array.from({ length: 16 }, (_, n) => rp2350Pad(n + 1, n, 26)),
+        rp2350Pad(17, 26, 26),
+        rp2350Pad(18, 27, 26),
+        rp2350Pad(19, 28, 26),
+        rp2350Pad(20, 29, 26),
+        { position: 21, label: "3V3", role: "power" },
+        { position: 22, label: "GND", role: "ground" },
+        { position: 23, label: "5V", role: "power", aliases: ["VSYS"] },
+      ],
+    },
+    {
+      label: "P1 back pads",
+      pins: [
+        { position: 1, label: "3V3", role: "power" },
+        ...[23, 22, 21, 20].map((gpio, i) => rp2350Pad(i + 2, gpio, 26)),
+      ],
+    },
+    {
+      label: "P2 back pads",
+      pins: [
+        { position: 1, label: "GND", role: "ground" },
+        rp2350Pad(2, 16, 26, { note: "Also drives the WS2812 RGB LED." }),
+        ...[17, 18, 19].map((gpio, i) => rp2350Pad(i + 3, gpio, 26)),
+      ],
+    },
+    {
+      label: "J2 SWD pads",
+      pins: [
+        { position: 1, label: "SWCLK", role: "debug", aliases: ["CLK"] },
+        { position: 2, label: "GND", role: "ground" },
+        { position: 3, label: "SWDIO", role: "debug", aliases: ["DIO"] },
+      ],
+    },
+  ],
+};
+
+const waveshareRp2350bPlusWPinout: Pinout = {
+  connector: "Pico-format 40-pin edge and 15 back pads",
+  layout: "grouped",
+  notes: [
+    "USB-C at the top. Pins 1-20 run down the left edge and 21-40 up the right, as on a Pico. Waveshare's drawing and schematic agree on every pin.",
+    "This is an RP2350B: the Pico's GP26-GP28 positions carry GPIO40-GPIO42, the first three ADC inputs.",
+    "The back pads are the schematic's P1-P15. GPIO43-GPIO45 there are ADC3-ADC5.",
+  ],
+  groups: [
+    {
+      label: "Left edge, pins 1-20",
+      pins: [
+        rp2350Pad(1, 0, 40), rp2350Pad(2, 1, 40),
+        { position: 3, label: "GND", role: "ground" },
+        rp2350Pad(4, 2, 40), rp2350Pad(5, 3, 40), rp2350Pad(6, 4, 40), rp2350Pad(7, 5, 40),
+        { position: 8, label: "GND", role: "ground" },
+        rp2350Pad(9, 6, 40), rp2350Pad(10, 7, 40), rp2350Pad(11, 8, 40), rp2350Pad(12, 9, 40),
+        { position: 13, label: "GND", role: "ground" },
+        rp2350Pad(14, 10, 40), rp2350Pad(15, 11, 40), rp2350Pad(16, 12, 40), rp2350Pad(17, 13, 40),
+        { position: 18, label: "GND", role: "ground" },
+        rp2350Pad(19, 14, 40), rp2350Pad(20, 15, 40),
+      ],
+    },
+    {
+      label: "Right edge, pins 40-21",
+      pins: [
+        { position: 40, label: "VBUS", role: "power" },
+        { position: 39, label: "VSYS", role: "power" },
+        { position: 38, label: "GND", role: "ground" },
+        { position: 37, label: "3V3_EN", role: "system", aliases: ["PWR_EN"] },
+        { position: 36, label: "3V3", role: "power", aliases: ["3V3(OUT)"] },
+        { position: 35, label: "ADC_VREF", role: "special" },
+        rp2350Pad(34, 42, 40, { note: "The Pico's GP28 position." }),
+        { position: 33, label: "AGND", role: "ground" },
+        rp2350Pad(32, 41, 40, { note: "The Pico's GP27 position." }),
+        rp2350Pad(31, 40, 40, { note: "The Pico's GP26 position." }),
+        { position: 30, label: "RUN", role: "system" },
+        rp2350Pad(29, 22, 40),
+        { position: 28, label: "GND", role: "ground" },
+        rp2350Pad(27, 21, 40), rp2350Pad(26, 20, 40), rp2350Pad(25, 19, 40), rp2350Pad(24, 18, 40),
+        { position: 23, label: "GND", role: "ground" },
+        rp2350Pad(22, 17, 40), rp2350Pad(21, 16, 40),
+      ],
+    },
+    {
+      label: "Back pads P1-P15",
+      pins: [
+        rp2350Pad(1, 24, 40), rp2350Pad(2, 32, 40), rp2350Pad(3, 25, 40), rp2350Pad(4, 33, 40),
+        rp2350Pad(5, 26, 40), rp2350Pad(6, 34, 40), rp2350Pad(7, 27, 40), rp2350Pad(8, 35, 40),
+        rp2350Pad(9, 28, 40), rp2350Pad(10, 43, 40), rp2350Pad(11, 29, 40), rp2350Pad(12, 44, 40),
+        rp2350Pad(13, 30, 40), rp2350Pad(14, 45, 40), rp2350Pad(15, 31, 40),
+      ],
+    },
+  ],
+};
+
+const waveshareEsp32H2ZeroPinout: Pinout = {
+  connector: "Castellated pads P8 on two edges and four test points on the back",
+  layout: "grouped",
+  notes: [
+    "Positions are the schematic's P8 pin numbers. USB-C at the top: pins 1-9 run down the left edge and 10-18 up the right.",
+    "Waveshare's pinout drawing and schematic agree on every pad.",
+    "The back test points are P1-P4 in the schematic: GPIO27 (USB D+), GPIO26 (USB D-), GPIO8, and GPIO9.",
+  ],
+  groups: [
+    {
+      label: "P8 edge pads",
+      pins: [
+        { position: 1, label: "5V", role: "power", aliases: ["VCC_5V"] },
+        { position: 2, label: "GND", role: "ground" },
+        { position: 3, label: "3V3", role: "power" },
+        { position: 4, label: "GPIO0", role: "gpio", aliases: ["FSPIQ"] },
+        { position: 5, label: "GPIO1", role: "adc", aliases: ["ADC1_CH0", "FSPICS0"] },
+        { position: 6, label: "GPIO2", role: "adc", aliases: ["ADC1_CH1", "MTMS", "FSPIWP"] },
+        { position: 7, label: "GPIO3", role: "adc", aliases: ["ADC1_CH2", "MTDO", "FSPIHD"] },
+        { position: 8, label: "GPIO4", role: "adc", aliases: ["ADC1_CH3", "MTCK", "FSPICLK"] },
+        { position: 9, label: "GPIO5", role: "adc", aliases: ["ADC1_CH4", "MTDI", "FSPID"] },
+        { position: 10, label: "GPIO10", role: "gpio" },
+        { position: 11, label: "GPIO11", role: "gpio" },
+        { position: 12, label: "GPIO12", role: "gpio" },
+        { position: 13, label: "GPIO13", role: "gpio", aliases: ["XTAL_32K_P"] },
+        { position: 14, label: "GPIO14", role: "gpio", aliases: ["XTAL_32K_N"] },
+        { position: 15, label: "GPIO22", role: "gpio" },
+        { position: 16, label: "GPIO25", role: "gpio", aliases: ["FSPICS3"] },
+        { position: 17, label: "RX", role: "uart", aliases: ["GPIO23", "U0RXD", "FSPICS1"] },
+        { position: 18, label: "TX", role: "uart", aliases: ["GPIO24", "U0TXD", "FSPICS2"], note: "Through a 499-ohm resistor." },
+      ],
+    },
+    {
+      label: "Back test points",
+      pins: [
+        { position: 1, label: "GPIO27", role: "special", aliases: ["USB_D+", "FSPICS5"], note: "Shared with the USB-C port." },
+        { position: 2, label: "GPIO26", role: "special", aliases: ["USB_D-", "FSPICS4"], note: "Shared with the USB-C port." },
+        { position: 3, label: "GPIO9", role: "system", aliases: ["BOOT"], note: "Strapping pin and the BOOT button." },
+        { position: 4, label: "GPIO8", role: "system", aliases: ["LOG", "RGB LED"], note: "Strapping pin. Also drives the RGB LED." },
+      ],
+    },
+  ],
+};
+
+const waveshareEsp32C5ZeroPinout: Pinout = {
+  connector: "Castellated pads H1 on two edges and four test points on the back",
+  layout: "grouped",
+  notes: [
+    "Positions are the schematic's H1 pin numbers. USB-C at the top: pins 1-9 run down the left edge and 10-18 up the right.",
+    "Waveshare's pinout drawing, its schematic, and the Arduino core agree on every pad.",
+    "The back test points are P1-P4 in the schematic: GPIO23, GPIO24, GPIO25, and GPIO28 (BOOT).",
+  ],
+  groups: [
+    {
+      label: "H1 edge pads",
+      pins: [
+        { position: 1, label: "5V", role: "power", aliases: ["VCC_5V"] },
+        { position: 2, label: "GND", role: "ground" },
+        { position: 3, label: "3V3", role: "power", aliases: ["3V3(OUT)"] },
+        { position: 4, label: "GPIO0", role: "gpio", aliases: ["XTAL_32K_P"] },
+        { position: 5, label: "GPIO1", role: "adc", aliases: ["ADC1_CH0", "XTAL_32K_N", "A0"] },
+        { position: 6, label: "GPIO2", role: "adc", aliases: ["ADC1_CH1", "MTMS", "A1"], note: "Strapping pin, sampled at reset." },
+        { position: 7, label: "GPIO3", role: "adc", aliases: ["ADC1_CH2", "MTDI", "A2"], note: "Strapping pin, sampled at reset." },
+        { position: 8, label: "GPIO4", role: "adc", aliases: ["ADC1_CH3", "MTCK", "A3"] },
+        { position: 9, label: "GPIO5", role: "adc", aliases: ["ADC1_CH4", "MTDO", "A4"] },
+        { position: 10, label: "GPIO6", role: "adc", aliases: ["ADC1_CH5", "A5"] },
+        { position: 11, label: "GPIO7", role: "system", note: "Strapping pin, sampled at reset." },
+        { position: 12, label: "GPIO8", role: "gpio" },
+        { position: 13, label: "GPIO9", role: "gpio" },
+        { position: 14, label: "GPIO10", role: "gpio" },
+        { position: 15, label: "GPIO14", role: "special", aliases: ["USB_D+"], note: "Shared with the USB-C port." },
+        { position: 16, label: "GPIO13", role: "special", aliases: ["USB_D-"], note: "Shared with the USB-C port." },
+        { position: 17, label: "RX", role: "uart", aliases: ["GPIO12", "U0RXD"] },
+        { position: 18, label: "TX", role: "uart", aliases: ["GPIO11", "U0TXD"], note: "Through a 499-ohm resistor." },
+      ],
+    },
+    {
+      label: "Back test points",
+      pins: [
+        { position: 1, label: "GPIO23", role: "gpio" },
+        { position: 2, label: "GPIO24", role: "gpio" },
+        { position: 3, label: "GPIO25", role: "system", note: "Strapping pin, sampled at reset." },
+        { position: 4, label: "GPIO28", role: "system", aliases: ["BOOT"], note: "Strapping pin and the BOOT button." },
+      ],
+    },
+  ],
+};
+
+/** The Pico-numbered 2x20 header that Waveshare's two ESP32-P4 boards share, from pin 1 down each edge. */
+function waveshareEsp32P4Header(left: Pin[]): PinoutGroup[] {
+  return [
+    { label: "Left edge, pins 1-20", pins: left },
+    {
+      label: "Right edge, pins 40-21",
+      pins: [
+        { position: 40, label: "VBUS", role: "power" },
+        { position: 39, label: "VSYS", role: "power" },
+        { position: 38, label: "GND", role: "ground" },
+        { position: 37, label: "EN", role: "system", aliases: ["3V3_EN"], note: "The schematic's 3V3_EN net, at the Pico's 3V3_EN position." },
+        { position: 36, label: "3V3", role: "power" },
+        { position: 35, label: "GPIO20", role: "gpio" },
+        { position: 34, label: "GPIO21", role: "gpio" },
+        { position: 33, label: "GND", role: "ground" },
+        { position: 32, label: "GPIO22", role: "gpio" },
+        { position: 31, label: "GPIO23", role: "gpio" },
+        { position: 30, label: "RUN", role: "system", aliases: ["ESP_EN"], note: "The chip enable line." },
+        { position: 29, label: "GPIO26", role: "gpio" },
+        { position: 28, label: "GND", role: "ground" },
+        { position: 27, label: "GPIO27", role: "gpio" },
+        { position: 26, label: "GPIO32", role: "gpio" },
+        { position: 25, label: "GPIO33", role: "gpio" },
+        { position: 24, label: "GPIO46", role: "gpio" },
+        { position: 23, label: "GND", role: "ground" },
+        { position: 22, label: "GPIO47", role: "gpio" },
+        { position: 21, label: "GPIO48", role: "gpio" },
+      ],
+    },
+  ];
+}
+const p4Gnd = (position: number): Pin => ({ position, label: "GND", role: "ground" });
+const p4Gpio = (position: number, gpio: number): Pin => ({ position, label: `GPIO${gpio}`, role: "gpio" });
+const p4LowerLeft: Pin[] = [
+  p4Gpio(14, 3), p4Gpio(15, 2),
+  { position: 16, label: "SCL", role: "i2c", aliases: ["GPIO8"] },
+  { position: 17, label: "SDA", role: "i2c", aliases: ["GPIO7"] },
+  p4Gnd(18),
+  { position: 19, label: "GPIO24", role: "special", aliases: ["USB1P1_N", "USB_DM"], note: "Full-speed USB D-." },
+  { position: 20, label: "GPIO25", role: "special", aliases: ["USB1P1_P", "USB_DP"], note: "Full-speed USB D+." },
+];
+const p4UsbHeader = (label: string): PinoutGroup => ({
+  label,
+  pins: [
+    { position: 1, label: "5V", role: "power", aliases: ["VCC_5V"] },
+    { position: 2, label: "D-", role: "special", aliases: ["USBD_N"], note: "High-speed USB, not a GPIO." },
+    { position: 3, label: "D+", role: "special", aliases: ["USBD_P"], note: "High-speed USB, not a GPIO." },
+    { position: 4, label: "GND", role: "ground" },
+  ],
+});
+
+const waveshareEsp32P4EthPinout: Pinout = {
+  connector: "Pico-format 2x20 header, 4-pin USB header J3, and 6-pin PoE header H7",
+  layout: "grouped",
+  notes: [
+    "USB-C at the top. Pins 1-20 run down the left edge and 21-40 up the right, as on a Pico. Waveshare's drawing and schematic agree on every pin.",
+    "SCL and SDA are the default I2C pins in Waveshare's examples and in Zephyr.",
+    "The Ethernet PHY uses GPIO28-GPIO31, GPIO34, GPIO35, GPIO49, GPIO50, and GPIO52, none of which reach the header.",
+  ],
+  groups: [
+    ...waveshareEsp32P4Header([
+      p4Gpio(1, 54), p4Gpio(2, 19), p4Gnd(3), p4Gpio(4, 18), p4Gpio(5, 17), p4Gpio(6, 16), p4Gpio(7, 15), p4Gnd(8),
+      p4Gpio(9, 14), p4Gpio(10, 6), p4Gpio(11, 5), p4Gpio(12, 4), p4Gnd(13), ...p4LowerLeft,
+    ]),
+    p4UsbHeader("J3 USB header"),
+    {
+      label: "H7 PoE header",
+      pins: [
+        { position: 1, label: "RJ78", role: "special", note: "From the RJ45 jack, for a PoE module. Not a GPIO." },
+        { position: 2, label: "RJ45", role: "special", note: "From the RJ45 jack, for a PoE module. Not a GPIO." },
+        { position: 3, label: "RJ36", role: "special", note: "From the RJ45 jack, for a PoE module. Not a GPIO." },
+        { position: 4, label: "RJ12", role: "special", note: "From the RJ45 jack, for a PoE module. Not a GPIO." },
+        { position: 5, label: "VCC", role: "power", aliases: ["VCC1_5V", "VBUS"] },
+        { position: 6, label: "GND", role: "ground" },
+      ],
+    },
+  ],
+};
+
+const waveshareEsp32P4Wifi6Pinout: Pinout = {
+  connector: "Pico-format 2x20 header, 4-pin USB header P1, and 4 pads H4 for the ESP32-C6",
+  layout: "grouped",
+  notes: [
+    "USB-C at the top. Pins 1-20 run down the left edge and 21-40 up the right, as on a Pico. Waveshare's drawing and schematic agree on every pin.",
+    "SCL and SDA are the default I2C pins in Waveshare's examples and in Zephyr.",
+    "The H4 pads (silkscreen IO9, GND, RXD, TXD) belong to the ESP32-C6 Wi-Fi co-processor, not to the ESP32-P4.",
+  ],
+  groups: [
+    ...waveshareEsp32P4Header([
+      p4Gpio(1, 52), p4Gpio(2, 51), p4Gnd(3), p4Gpio(4, 31), p4Gpio(5, 30), p4Gpio(6, 29), p4Gpio(7, 28), p4Gnd(8),
+      p4Gpio(9, 50), p4Gpio(10, 49), p4Gpio(11, 5), p4Gpio(12, 4), p4Gnd(13), ...p4LowerLeft,
+    ]),
+    p4UsbHeader("P1 USB header"),
+    {
+      label: "H4 ESP32-C6 pads",
+      pins: [
+        { position: 1, label: "C6 IO9", role: "system", aliases: ["C6_IO9"], note: "The ESP32-C6's boot pin." },
+        { position: 2, label: "GND", role: "ground" },
+        { position: 3, label: "C6 RXD", role: "special", aliases: ["C6_U0RXD"], note: "The ESP32-C6's serial port." },
+        { position: 4, label: "C6 TXD", role: "special", aliases: ["C6_U0TXD"], note: "The ESP32-C6's serial port." },
+      ],
+    },
+  ],
+};
+
+/** FRDM-MCXA266 and A366, from NXP's quick-start guides: the FRDM row on odd pins, Arduino on even. */
+function frdmMcxaxx6Pinout(guide: string, j4: [Pin, Pin, Pin]): Pinout {
+  const motor = (position: number, port: string, name: string, role: PinRole): Pin => ({ position, label: port, role, aliases: [name] });
+  return {
+    connector: "Arduino and FRDM sockets J1-J4",
+    layout: "grouped",
+    notes: [
+      "NXP numbers each two-row socket with the Arduino row on the even pins and the FRDM row on the odd pins.",
+      `Names follow NXP's ${guide}. The 22 Arduino signal pins also match Zephyr.`,
+      "Several MCU pins appear twice, once in each row.",
+    ],
+    groups: [
+      {
+        label: "J1 digital and FRDM",
+        pins: [
+          motor(1, "P1_1", "MC1_ENC_HOME", "gpio"),
+          { position: 2, label: "D0 / RX", role: "uart", aliases: ["P2_3"] },
+          motor(3, "P4_7", "MC1_ENC_I", "gpio"),
+          { position: 4, label: "D1 / TX", role: "uart", aliases: ["P2_2"] },
+          motor(5, "P3_17", "MC2_PWM_AB", "pwm"),
+          { position: 6, label: "D2", role: "gpio", aliases: ["P3_31", "RTS"] },
+          motor(7, "P3_16", "MC2_PWM_AT", "pwm"),
+          { position: 8, label: "D3", role: "pwm", aliases: ["P3_14"] },
+          motor(9, "P3_15", "MC2_PWM_BB", "pwm"),
+          { position: 10, label: "D4", role: "gpio", aliases: ["P4_7", "CTS"] },
+          motor(11, "P3_14", "MC2_PWM_BT", "pwm"),
+          { position: 12, label: "D5", role: "pwm", aliases: ["P3_1"] },
+          motor(13, "P3_13", "MC2_PWM_CB", "pwm"),
+          { position: 14, label: "D6", role: "pwm", aliases: ["P3_17"] },
+          motor(15, "P3_12", "MC2_PWM_CT", "pwm"),
+          { position: 16, label: "D7", role: "gpio", aliases: ["P3_22"] },
+        ],
+      },
+      {
+        label: "J2 digital and FRDM analog",
+        pins: [
+          motor(1, "P2_7", "MC1_BEMF_A", "adc"),
+          { position: 2, label: "D8", role: "gpio", aliases: ["P4_3"] },
+          motor(3, "P1_10", "MC1_BEMF_B", "adc"),
+          { position: 4, label: "D9", role: "pwm", aliases: ["P3_13"] },
+          motor(5, "P3_30", "MC1_BEMF_C", "adc"),
+          { position: 6, label: "D10 / SS", role: "spi", aliases: ["P3_11"] },
+          motor(7, "P1_4", "MC1_VOLT_DCB", "adc"),
+          { position: 8, label: "D11 / SDO", role: "spi", aliases: ["P3_8"] },
+          motor(9, "P2_4", "MC1_CUR_DCB", "adc"),
+          { position: 10, label: "D12 / SDI", role: "spi", aliases: ["P3_9"] },
+          motor(11, "P1_6", "MC2_BEMF_A", "adc"),
+          { position: 12, label: "D13 / SCK", role: "spi", aliases: ["P3_10"] },
+          motor(13, "P1_14", "MC2_BEMF_B", "adc"),
+          { position: 14, label: "GND", role: "ground" },
+          motor(15, "P2_5", "MC2_BEMF_C", "adc"),
+          { position: 16, label: "VDDA", role: "power", aliases: ["AREF"], note: "The MCU analog supply, where an Uno has AREF. Do not drive it." },
+          motor(17, "P1_3", "MC2_VOLT_DCB", "adc"),
+          { position: 18, label: "D18 / SDA", role: "i2c", aliases: ["P1_8", "D14"] },
+          motor(19, "P1_5", "MC2_CUR_DCB", "adc"),
+          { position: 20, label: "D19 / SCL", role: "i2c", aliases: ["P1_9", "D15"] },
+        ],
+      },
+      {
+        label: "J3 power and FRDM PWM",
+        pins: [
+          motor(1, "P3_31", "MC1_ENC_B", "gpio"),
+          { position: 2, label: "P1_11", role: "gpio", aliases: ["ARD_NC"], note: "The Arduino NC position." },
+          motor(3, "P1_13", "MC1_ENC_A", "gpio"),
+          { position: 4, label: "IOREF", role: "power", aliases: ["LDO_3V3"] },
+          motor(5, "P3_11", "MC1_PWM_CB", "pwm"),
+          { position: 6, label: "RESET", role: "system", aliases: ["P1_29"] },
+          motor(7, "P3_10", "MC1_PWM_CT", "pwm"),
+          { position: 8, label: "3V3", role: "power", aliases: ["LDO_3V3"] },
+          motor(9, "P3_9", "MC1_PWM_BB", "pwm"),
+          { position: 10, label: "5V", role: "power", aliases: ["SYS_5V0"] },
+          motor(11, "P3_8", "MC1_PWM_BT", "pwm"),
+          { position: 12, label: "GND", role: "ground" },
+          motor(13, "P3_1", "MC1_PWM_AB", "pwm"),
+          { position: 14, label: "GND", role: "ground" },
+          motor(15, "P3_0", "MC1_PWM_AT", "pwm"),
+          { position: 16, label: "VIN", role: "power", aliases: ["P5-9V_VIN"], note: "5-9 V input." },
+        ],
+      },
+      {
+        label: "J4 analog and FRDM",
+        pins: [
+          motor(1, "P1_0", "MC2_ENC_A", "gpio"),
+          { position: 2, label: "A0", role: "adc", aliases: ["P1_14"] },
+          motor(3, "P3_7", "MC2_ENC_B", "gpio"),
+          { position: 4, label: "A1", role: "adc", aliases: ["P2_5"] },
+          motor(5, "P4_6", "MC2_ENC_I", "gpio"),
+          { position: 6, label: "A2", role: "adc", aliases: ["P2_7"] },
+          j4[0],
+          { position: 8, label: "A3", role: "adc", aliases: ["P3_30"] },
+          j4[1],
+          { position: 10, label: "A4", role: "adc", aliases: ["P1_0"] },
+          j4[2],
+          { position: 12, label: "A5", role: "adc", aliases: ["P1_1"] },
+        ],
+      },
+    ],
+  };
+}
+const nxpFrdmMcxa266Pinout = frdmMcxaxx6Pinout("FRDM-MCXA266 quick-start guide", [
+  { position: 7, label: "P2_17", role: "gpio" },
+  { position: 9, label: "P2_0", role: "gpio" },
+  { position: 11, label: "P2_1", role: "gpio" },
+]);
+const nxpFrdmMcxa366Pinout = frdmMcxaxx6Pinout("FRDM-MCXA366 quick-start guide", [
+  { position: 7, label: "P2_1", role: "special", aliases: ["OPAMP2_INN"] },
+  { position: 9, label: "P2_20", role: "special", aliases: ["OPAMP3_INP"] },
+  { position: 11, label: "P2_21", role: "special", aliases: ["OPAMP3_INN"] },
+]);
+
+const arduinoVentunoQHeaders: Pinout = {
+  connector: "UNO-style JDIGITAL (18-pin) and JANALOG (14-pin) headers and the 2x3 JSPI header",
+  layout: "grouped",
+  notes: [
+    "Positions are the schematic's JDIGITAL, JANALOG, and JSPI pin numbers; MCU pins are STM32H5F5 ports.",
+    "Arduino's full pinout and the schematic agree on every pin. The Arduino Zephyr core agrees except for the numbering of D20 and D21.",
+    "A4 and A5 have no I2C connection on this board. I2C is on the SDA and SCL pins beside AREF.",
+  ],
+  groups: [
+    {
+      label: "JDIGITAL",
+      pins: [
+        { position: 1, label: "D0 / RX", role: "uart", aliases: ["PB11", "USART3_RX"] },
+        { position: 2, label: "D1 / TX", role: "uart", aliases: ["PB10", "USART3_TX"] },
+        { position: 3, label: "D2", role: "gpio", aliases: ["PB0"] },
+        { position: 4, label: "D3", role: "pwm", aliases: ["PB1"] },
+        { position: 5, label: "D4", role: "gpio", aliases: ["PB6", "CAN TX", "FDCAN2_TX"] },
+        { position: 6, label: "D5", role: "pwm", aliases: ["PB5", "CAN RX", "FDCAN2_RX"] },
+        { position: 7, label: "D6", role: "pwm", aliases: ["PB2"] },
+        { position: 8, label: "D7", role: "gpio", aliases: ["PB3"] },
+        { position: 9, label: "D8", role: "gpio", aliases: ["PB4"] },
+        { position: 10, label: "D9", role: "pwm", aliases: ["PB7"] },
+        { position: 11, label: "D10 / SS", role: "spi", aliases: ["PB12", "SPI2_CS"] },
+        { position: 12, label: "D11 / MOSI", role: "spi", aliases: ["PB15", "SPI2_MOSI"] },
+        { position: 13, label: "D12 / MISO", role: "spi", aliases: ["PB14", "SPI2_MISO"] },
+        { position: 14, label: "D13 / SCK", role: "spi", aliases: ["PB13", "SPI2_SCK"] },
+        { position: 15, label: "GND", role: "ground" },
+        { position: 16, label: "AREF", role: "special", note: "Not a GPIO." },
+        { position: 17, label: "D20 / SDA", role: "i2c", aliases: ["PH12", "I2C4_SDA"], note: "The Arduino Zephyr core calls this pin D21." },
+        { position: 18, label: "D21 / SCL", role: "i2c", aliases: ["PH11", "I2C4_SCL"], note: "The Arduino Zephyr core calls this pin D20." },
+      ],
+    },
+    {
+      label: "JANALOG",
+      pins: [
+        { position: 1, label: "BOOT", role: "system", note: "MCU BOOT strap, where a classic UNO header has NC." },
+        { position: 2, label: "IOREF", role: "power" },
+        { position: 3, label: "RESET", role: "system" },
+        { position: 4, label: "3V3", role: "power", note: "Output." },
+        { position: 5, label: "5V", role: "power", note: "Output." },
+        { position: 6, label: "GND", role: "ground" },
+        { position: 7, label: "GND", role: "ground" },
+        { position: 8, label: "VIN", role: "power", note: "7-24 V input, 1 A max." },
+        { position: 9, label: "A0 / DAC0", role: "adc", aliases: ["D14", "PA4", "DAC0"] },
+        { position: 10, label: "A1 / DAC1", role: "adc", aliases: ["D15", "PA5", "DAC1"] },
+        { position: 11, label: "A2", role: "adc", aliases: ["D16", "PE12"] },
+        { position: 12, label: "A3", role: "adc", aliases: ["D17", "PE13"] },
+        { position: 13, label: "A4", role: "adc", aliases: ["D18", "PE14"] },
+        { position: 14, label: "A5", role: "adc", aliases: ["D19", "PE15"] },
+      ],
+    },
+    {
+      label: "JSPI",
+      pins: [
+        { position: 1, label: "MISO", role: "spi", aliases: ["PF14", "SPI3_MISO"] },
+        { position: 2, label: "5V", role: "power", note: "Output." },
+        { position: 3, label: "SCK", role: "spi", aliases: ["PC10", "SPI3_SCK"] },
+        { position: 4, label: "MOSI", role: "spi", aliases: ["PC12", "SPI3_MOSI"] },
+        { position: 5, label: "RESET", role: "system" },
+        { position: 6, label: "GND", role: "ground" },
+      ],
+    },
+  ],
+};
+
+const heltecWifiLora32V4R8Pinout: Pinout = {
+  connector: "J3 and J2 (1x18 each)",
+  layout: "dual-row",
+  notes: [
+    "Display at top, USB-C at the bottom, component side up. Heltec numbers each header from the USB end, so both rows start at pin 18; J2 is shown as 19-36.",
+    "Heltec's V4-R8 datasheet tables and its V4.3.2 schematic agree on every header pin. The header layout matches the plain V4; several pin jobs differ.",
+    "Four extra pins at the display end carry GPIO15, GPIO16, GPIO17 (display SDA), and GPIO18 (display SCL).",
+  ],
+  pins: {
+    left: [
+      { position: 18, label: "GPIO7", role: "system", aliases: ["ADC1_CH6", "VFEM_Ctrl"], note: "Switches power to the LoRa front end." },
+      { position: 17, label: "GPIO6", role: "adc", aliases: ["ADC1_CH5"] },
+      { position: 16, label: "GPIO5", role: "system", aliases: ["ADC1_CH4", "PA_CTX"], note: "Controls the LoRa front end." },
+      { position: 15, label: "GPIO4", role: "adc", aliases: ["ADC1_CH3"] },
+      { position: 14, label: "GPIO3", role: "adc", aliases: ["ADC1_CH2"], note: "Strapping pin, sampled at reset." },
+      { position: 13, label: "GPIO2", role: "system", aliases: ["ADC1_CH1", "FEM_EN"], note: "Enables the LoRa front end." },
+      { position: 12, label: "GPIO1", role: "adc", aliases: ["ADC1_CH0", "VBAT_Read"], note: "Wired to the battery-voltage divider." },
+      { position: 11, label: "GPIO38", role: "gpio", aliases: ["GNSS_RX"] },
+      { position: 10, label: "GPIO39", role: "gpio", aliases: ["GNSS_TX", "MTCK"] },
+      { position: 9, label: "GPIO40", role: "system", aliases: ["Vext_Ctrl", "MTDO"], note: "Switches the Ve supply." },
+      { position: 8, label: "GPIO41", role: "gpio", aliases: ["GNSS_PPS", "MTDI"] },
+      { position: 7, label: "GPIO42", role: "gpio", aliases: ["VGNSS_Ctrl", "MTMS"], note: "Switches the GNSS socket supply." },
+      { position: 6, label: "GPIO45", role: "system", note: "Strapping pin: selects the flash supply voltage at reset." },
+      { position: 5, label: "GPIO46", role: "system", aliases: ["LED"], note: "Strapping pin. Also the white LED." },
+      { position: 4, label: "GPIO37", role: "reserved", aliases: ["SPIDQS"], note: "Used by the ESP32-S3R8's octal PSRAM. Do not use." },
+      { position: 3, label: "3V3", role: "power" },
+      { position: 2, label: "3V3", role: "power" },
+      { position: 1, label: "GND", role: "ground" },
+    ],
+    right: [
+      { position: 36, label: "GPIO19", role: "special", aliases: ["USB_D-"], note: "Shared with USB-C." },
+      { position: 35, label: "GPIO20", role: "special", aliases: ["USB_D+"], note: "Shared with USB-C." },
+      { position: 34, label: "GPIO21", role: "system", aliases: ["OLED_RST"], note: "Resets the on-board display." },
+      { position: 33, label: "GPIO26", role: "reserved", aliases: ["SPICS1"], note: "Chip select of the ESP32-S3R8's internal PSRAM. Do not use." },
+      { position: 32, label: "GPIO48", role: "gpio" },
+      { position: 31, label: "GPIO47", role: "gpio" },
+      { position: 30, label: "GPIO33", role: "reserved", aliases: ["SPIIO4"], note: "Used by the octal PSRAM. Do not use." },
+      { position: 29, label: "GPIO34", role: "reserved", aliases: ["SPIIO5"], note: "Used by the octal PSRAM. Do not use." },
+      { position: 28, label: "GPIO35", role: "reserved", aliases: ["SPIIO6"], note: "Used by the octal PSRAM. Do not use." },
+      { position: 27, label: "GPIO36", role: "reserved", aliases: ["SPIIO7"], note: "Used by the octal PSRAM. Do not use." },
+      { position: 26, label: "GPIO0", role: "system", aliases: ["BOOT"], note: "USER button and boot-mode strapping pin." },
+      { position: 25, label: "RST", role: "system", aliases: ["CHIP_PU"] },
+      { position: 24, label: "TX", role: "uart", aliases: ["GPIO43", "U0TXD"] },
+      { position: 23, label: "RX", role: "uart", aliases: ["GPIO44", "U0RXD"] },
+      { position: 22, label: "Ve", role: "power", aliases: ["Vext"] },
+      { position: 21, label: "Ve", role: "power", aliases: ["Vext"] },
+      { position: 20, label: "5V", role: "power" },
+      { position: 19, label: "GND", role: "ground" },
+    ],
+  },
+};
+
+/** An ESP32-S3 pad on an M5Stack Stamp: M5Stack's "Gn" label and the chip's GPIO name. */
+const m5Pad = (position: number, gpio: number, extra: Partial<Pin> = {}): Pin => ({
+  position, label: `G${gpio}`, role: "gpio", aliases: [`GPIO${gpio}`], ...extra,
+});
+
+const m5stackStampS3BatPinout: Pinout = {
+  connector: "Two 9-pad edges (J3, J5) and a 24-pin 0.4 mm board-to-board connector",
+  layout: "grouped",
+  notes: [
+    "Positions are the schematic's J3, J5, and H1 pin numbers. USB-C at the bottom; J3 runs down the left edge and J5 down the right.",
+    "M5Stack's pin map, its connector table, and the schematic agree on every pin.",
+    "G47 and G48 also carry the I2C bus to the M5PM1 power chip at address 0x6E.",
+  ],
+  groups: [
+    {
+      label: "J3 left pads",
+      pins: [
+        ...[1, 2, 3, 4, 5].map((gpio, i) => m5Pad(i + 1, gpio)),
+        { position: 6, label: "GND", role: "ground" },
+        { position: 7, label: "5VOUT", role: "power", aliases: ["EXT_5V_OUT"], note: "Switched by the M5PM1 power chip." },
+        m5Pad(8, 6),
+        m5Pad(9, 7),
+      ],
+    },
+    {
+      label: "J5 right pads",
+      pins: [
+        { position: 1, label: "5VIN", role: "power" },
+        { position: 2, label: "3V3", role: "power", aliases: ["3V3_L2"] },
+        { position: 3, label: "BAT", role: "power", aliases: ["VBAT"] },
+        ...[8, 9, 10, 11].map((gpio, i) => m5Pad(i + 4, gpio)),
+        { position: 8, label: "WAKE", role: "system", aliases: ["PY_G4_WAKE"], note: "An M5PM1 pin, not an ESP32-S3 GPIO." },
+        { position: 9, label: "GND", role: "ground" },
+      ],
+    },
+    {
+      label: "H1 board-to-board",
+      pins: [
+        m5Pad(1, 40), m5Pad(2, 46, { role: "system", note: "Strapping pin, sampled at reset." }),
+        m5Pad(3, 38), m5Pad(4, 45, { role: "system", note: "Strapping pin, sampled at reset." }),
+        m5Pad(5, 12), m5Pad(6, 41),
+        m5Pad(7, 13), m5Pad(8, 43, { role: "uart", aliases: ["GPIO43", "U0TXD"], note: "Through a 499-ohm resistor." }),
+        m5Pad(9, 14), m5Pad(10, 42),
+        m5Pad(11, 15), m5Pad(12, 39),
+        m5Pad(13, 16), { position: 14, label: "GND", role: "ground" },
+        m5Pad(15, 18), m5Pad(16, 17),
+        m5Pad(17, 21), m5Pad(18, 44, { role: "uart", aliases: ["GPIO44", "U0RXD"] }),
+        { position: 19, label: "3V3", role: "power", aliases: ["3V3_L2"] },
+        m5Pad(20, 47, { role: "i2c", aliases: ["GPIO47", "SCL"], note: "Shared with the M5PM1 power chip." }),
+        { position: 21, label: "SYS_VBUS", role: "power" },
+        { position: 22, label: "GND", role: "ground" },
+        { position: 23, label: "SYS_VBUS", role: "power" },
+        m5Pad(24, 48, { role: "i2c", aliases: ["GPIO48", "SDA"], note: "Shared with the M5PM1 power chip." }),
+      ],
+    },
+  ],
+};
+
+const m5stackStampS3APinout: Pinout = {
+  connector: "Castellated pads on both long edges (28)",
+  layout: "grouped",
+  notes: [
+    "Positions are the schematic's pad numbers. USB-C at the bottom: pads 1-17 run down the left edge and 18-28 up the right.",
+    "M5Stack's pin map and the v0.3.3 schematic agree on every pad.",
+    "The LCD connectors on the back (G16-G18 and G33-G38) are not mapped.",
+  ],
+  groups: [
+    {
+      label: "Left edge, pads 1-17",
+      pins: [
+        m5Pad(1, 1), m5Pad(2, 2), m5Pad(3, 3, { role: "system", note: "Strapping pin, sampled at reset." }),
+        m5Pad(4, 4), m5Pad(5, 5), m5Pad(6, 6), m5Pad(7, 7), m5Pad(8, 8), m5Pad(9, 9), m5Pad(10, 10),
+        { position: 11, label: "GND", role: "ground" },
+        m5Pad(12, 11),
+        { position: 13, label: "5V", role: "power", aliases: ["VIN_5V"] },
+        m5Pad(14, 12), m5Pad(15, 13), m5Pad(16, 14), m5Pad(17, 15),
+      ],
+    },
+    {
+      label: "Right edge, pads 28-18",
+      pins: [
+        { position: 28, label: "3V3", role: "power" },
+        m5Pad(27, 46, { role: "system", note: "Strapping pin. Do not pull it high before the chip boots." }),
+        m5Pad(26, 43, { role: "uart", aliases: ["GPIO43", "U0TXD"], note: "Through a 510-ohm resistor." }),
+        m5Pad(25, 42, { aliases: ["GPIO42", "MTMS"] }),
+        m5Pad(24, 44, { role: "uart", aliases: ["GPIO44", "U0RXD"] }),
+        m5Pad(23, 41, { aliases: ["GPIO41", "MTDI"] }),
+        { position: 22, label: "EN", role: "system", aliases: ["CHIP_PU"] },
+        m5Pad(21, 40, { aliases: ["GPIO40", "MTDO"] }),
+        m5Pad(20, 0, { role: "system", aliases: ["GPIO0", "BOOT"], note: "Boot-mode strapping pin and the user button." }),
+        m5Pad(19, 39, { aliases: ["GPIO39", "MTCK"] }),
+        { position: 18, label: "GND", role: "ground" },
+      ],
+    },
+  ],
+};
+
+const renesasEkRa4l1ArduinoHeaders: Pinout = {
+  connector: "Arduino UNO R3 headers J18, J19, J23, and J24",
+  layout: "grouped",
+  notes: [
+    "Positions and MCU ports follow Table 21 of the EK-RA4L1 user's manual. Zephyr's Arduino map agrees on all 22 signal pins.",
+    "D0-D13 cannot be used while the segment LCD is in use.",
+    "The Pmod, mikroBUS, Grove, and Qwiic connectors and the unpopulated breakout headers are not mapped.",
+  ],
+  groups: [
+    {
+      label: "J18 power",
+      pins: [
+        { position: 1, label: "NC", role: "reserved" },
+        { position: 2, label: "IOREF", role: "power", aliases: ["+3.3V"] },
+        { position: 3, label: "RESET", role: "system", note: "Controlled by switch S4-7 (Arduino reset), which is off by default." },
+        { position: 4, label: "3V3", role: "power" },
+        { position: 5, label: "5V", role: "power" },
+        { position: 6, label: "GND", role: "ground" },
+        { position: 7, label: "GND", role: "ground" },
+        { position: 8, label: "VIN", role: "reserved", aliases: ["NC"], note: "Not connected on this board." },
+      ],
+    },
+    {
+      label: "J19 analog",
+      pins: [
+        { position: 1, label: "A0", role: "adc", aliases: ["P510", "AN025"] },
+        { position: 2, label: "A1", role: "adc", aliases: ["P511", "AN024"] },
+        { position: 3, label: "A2", role: "adc", aliases: ["P512", "AN023"] },
+        { position: 4, label: "A3", role: "adc", aliases: ["P513", "AN022"] },
+        { position: 5, label: "A4", role: "adc", aliases: ["P003", "AN001"] },
+        { position: 6, label: "A5", role: "adc", aliases: ["P004", "AN002", "DA0"] },
+      ],
+    },
+    {
+      label: "J23 digital",
+      pins: [
+        { position: 1, label: "D0 / RX", role: "uart", aliases: ["P608", "RXD1"] },
+        { position: 2, label: "D1 / TX", role: "uart", aliases: ["P115", "TXD1"] },
+        { position: 3, label: "D2", role: "gpio", aliases: ["P415", "IRQ8"] },
+        { position: 4, label: "D3", role: "pwm", aliases: ["P414", "IRQ9", "GTIOC0B"] },
+        { position: 5, label: "D4", role: "gpio", aliases: ["P404", "IRQ15"] },
+        { position: 6, label: "D5", role: "pwm", aliases: ["P405", "GTIOC1A"] },
+        { position: 7, label: "D6", role: "pwm", aliases: ["P406", "GTIOC1B"] },
+        { position: 8, label: "D7", role: "gpio", aliases: ["P107"] },
+      ],
+    },
+    {
+      label: "J24 digital",
+      pins: [
+        { position: 1, label: "D8", role: "gpio", aliases: ["P602"] },
+        { position: 2, label: "D9", role: "pwm", aliases: ["P600", "GTIOC2B"] },
+        { position: 3, label: "D10 / SS", role: "spi", aliases: ["P204", "SSLA0"] },
+        { position: 4, label: "D11 / MOSI", role: "spi", aliases: ["P211", "MOSIA"] },
+        { position: 5, label: "D12 / MISO", role: "spi", aliases: ["P210", "MISOA"] },
+        { position: 6, label: "D13 / SCK", role: "spi", aliases: ["P209", "RSPCKA"] },
+        { position: 7, label: "GND", role: "ground" },
+        { position: 8, label: "AREF", role: "special", aliases: ["ARDUINO_AREF"], note: "Joined to the MCU's VREFH0 through jumper E43, closed by default." },
+        { position: 9, label: "SDA", role: "i2c", aliases: ["P401", "SDA0", "D14"] },
+        { position: 10, label: "SCL", role: "i2c", aliases: ["P400", "SCL0", "D15"] },
+      ],
+    },
+  ],
+};
+
+const zephyrFollowUp =
+  "https://github.com/zephyrproject-rtos/zephyr/blob/f285ae545bc1e2abcad517376df7b996c4b074ad/boards/";
+const picoSdkBoards =
+  "https://github.com/raspberrypi/pico-sdk/blob/079c6f39023649b154152db30f1d781e884879bc/src/boards/include/boards/";
+const arduinoEsp32Variants =
+  "https://github.com/espressif/arduino-esp32/blob/ceefc481fd875500ee9b05f1ab0aeb4618b9ac5d/variants/";
+
+const december2026FollowUpBoards: Board[] = [
+  {
+    id: "waveshare-rp2350-one",
+    name: "Waveshare RP2350-One",
+    vendor: "Waveshare",
+    category: "Microcontroller",
+    family: "RP2350",
+    processor: "RP2350A dual-core Cortex-M33",
+    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    power: "USB-A plug or the 5V pad",
+    formFactor: "USB-A plug board with castellated pads and back pads",
+    description: "Thumb-drive-shaped RP2350 board that plugs straight into a USB-A port.",
+    tags: ["Waveshare", "RP2350", "USB-A", "castellated", "WS2812"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB", "SWD"],
+    highlights: [
+      "Printed USB-A plug, so no cable is needed.",
+      "Every GPIO except GP16 reaches a pad: 20 on the edges and 9 on the back.",
+      "4 MB flash and a WS2812 RGB LED.",
+    ],
+    warnings: [
+      "GP16 drives the RGB LED and does not reach a pad.",
+      "The Pico SDK's board file names GPIO23 as a power-supply mode pin. On this board GPIO23 is a free pad on the back and the regulator is an LDO, so that setting does nothing useful here.",
+      "The back pads (P2 and P3) are small surface pads, not castellations.",
+    ],
+    sourceLinks: [
+      { label: "RP2350-One wiki with pinout drawing (Waveshare)", url: "https://www.waveshare.com/wiki/RP2350-One", type: "Pinout" },
+      { label: "RP2350-One schematic (Waveshare)", url: "https://files.waveshare.com/wiki/RP2350-One/RP2350_One_Schematic.pdf", type: "Schematic" },
+      { label: "Pico SDK board file for the RP2350-One", url: `${picoSdkBoards}waveshare_rp2350_one.h`, type: "Docs" },
+    ],
+    pinout: waveshareRp2350OnePinout,
+  },
+  {
+    id: "waveshare-rp2350-tiny",
+    name: "Waveshare RP2350-Tiny",
+    vendor: "Waveshare",
+    category: "Microcontroller",
+    family: "RP2350",
+    processor: "RP2350A dual-core Cortex-M33",
+    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    power: "USB-C or the 5V pad",
+    formFactor: "Small castellated board with back pads and an FPC socket for a USB adapter",
+    description: "Small RP2350 board with castellated edges, back pads, and a separate USB adapter board.",
+    tags: ["Waveshare", "RP2350", "castellated", "USB-C", "WS2812"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB", "SWD"],
+    highlights: [
+      "23 castellated pads plus 10 pads on the back.",
+      "An FPC socket connects the separate USB-C adapter board.",
+      "4 MB flash and a WS2812 RGB LED.",
+    ],
+    warnings: [
+      "GP16 drives the RGB LED and also reaches back pad P2-2. Anything on that pad shares the LED's data line.",
+      "The Pico SDK's board file names GPIO23 as a power-supply mode pin. On this board GPIO23 is back pad P1-2 and the regulator is an LDO, so that setting does nothing useful here.",
+      "GP27-GP29 pass through 47-ohm resistors on the way to their pads.",
+    ],
+    sourceLinks: [
+      { label: "RP2350-Tiny wiki with pinout drawing (Waveshare)", url: "https://www.waveshare.com/wiki/RP2350-Tiny", type: "Pinout" },
+      { label: "RP2350-Tiny schematic (Waveshare)", url: "https://files.waveshare.com/wiki/RP2350-Tiny/RP2350_Tiny_Schematic.pdf", type: "Schematic" },
+      { label: "Pico SDK board file for the RP2350-Tiny", url: `${picoSdkBoards}waveshare_rp2350_tiny.h`, type: "Docs" },
+    ],
+    pinout: waveshareRp2350TinyPinout,
+  },
+  {
+    id: "waveshare-rp2350b-plus-w",
+    name: "Waveshare RP2350B-Plus-W",
+    vendor: "Waveshare",
+    category: "Microcontroller",
+    family: "Pico",
+    processor: "RP2350B dual-core Cortex-M33",
+    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    power: "USB-C, VBUS, or VSYS",
+    formFactor: "Pico footprint with 15 extra pads on the back",
+    description: "Pico-sized RP2350B board with Wi-Fi, Bluetooth, and the B package's extra GPIOs on back pads.",
+    tags: ["Waveshare", "RP2350B", "Pico", "Wi-Fi", "Bluetooth", "USB-C"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB", "Wi-Fi", "Bluetooth", "SWD"],
+    highlights: [
+      "Raspberry Pi RM2 module for 2.4 GHz Wi-Fi and Bluetooth.",
+      "Pico pinout on the edges; 15 more GPIOs on pads underneath.",
+      "16 MB flash and a footprint for a PSRAM chip.",
+    ],
+    warnings: [
+      "The Pico's GP26-GP28 positions (pins 31, 32, 34) carry GPIO40-GPIO42 on this board. Code written for a Pico must use the new numbers.",
+      "GPIO23 drives the red LED, GPIO36-GPIO39 run the wireless module, GPIO46 senses VSYS, and GPIO47 is the PSRAM chip select. None of these reach a pad.",
+      "Zephyr's board notes call GPIO0 the PSRAM chip select; its own pin setup and Waveshare's schematic use GPIO47.",
+    ],
+    sourceLinks: [
+      { label: "RP2350B-Plus-W wiki with pinout drawing (Waveshare)", url: "https://www.waveshare.com/wiki/RP2350B-Plus-W", type: "Pinout" },
+      { label: "RP2350B-Plus-W schematic (Waveshare)", url: "https://files.waveshare.com/wiki/RP2350B-Plus-W/RP2350B-Plus-W.pdf", type: "Schematic" },
+      { label: "Zephyr RP2350B-Plus-W pin setup", url: `${zephyrFollowUp}waveshare/rp2350b_plus_w/rp2350b_plus_w-pinctrl.dtsi`, type: "Docs" },
+    ],
+    pinout: waveshareRp2350bPlusWPinout,
+  },
+  {
+    id: "waveshare-esp32-h2-zero",
+    name: "Waveshare ESP32-H2-Zero",
+    vendor: "Waveshare",
+    category: "Development Board",
+    family: "ESP32-H2",
+    processor: "ESP32-H2FH4S RISC-V",
+    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    power: "USB-C or the 5V pad",
+    formFactor: "Zero-size castellated board",
+    description: "Thumbnail-sized ESP32-H2 board for Thread, Zigbee, and Bluetooth LE.",
+    tags: ["Waveshare", "ESP32-H2", "RISC-V", "Thread", "Zigbee", "Bluetooth LE", "castellated"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB", "Bluetooth", "Zigbee", "Thread", "JTAG"],
+    highlights: [
+      "802.15.4 radio for Thread and Zigbee, plus Bluetooth LE.",
+      "18 castellated pads and 4 test points on the back.",
+      "WS2812 RGB LED and BOOT and RESET buttons.",
+    ],
+    warnings: [
+      "GPIO8 and GPIO9 are strapping pins and sit on back test points. GPIO9 is also the BOOT button and GPIO8 also drives the RGB LED.",
+      "TX (GPIO24) reaches its pad through a 499-ohm resistor.",
+      "GPIO26 and GPIO27 are the USB data lines. The test points share them with the USB-C port.",
+    ],
+    sourceLinks: [
+      { label: "ESP32-H2-Zero wiki with pinout drawing (Waveshare)", url: "https://www.waveshare.com/wiki/ESP32-H2-Zero", type: "Pinout" },
+      { label: "ESP32-H2-Zero schematic (Waveshare)", url: "https://files.waveshare.com/wiki/ESP32-H2-Zero/ESP32-H2-Zero-Schematic.pdf", type: "Schematic" },
+      { label: "ESP32-H2 datasheet (Espressif)", url: "https://www.espressif.com/sites/default/files/documentation/esp32-h2_datasheet_en.pdf", type: "Datasheet" },
+    ],
+    pinout: waveshareEsp32H2ZeroPinout,
+  },
+  {
+    id: "waveshare-esp32-c5-zero",
+    name: "Waveshare ESP32-C5-Zero",
+    vendor: "Waveshare",
+    category: "Development Board",
+    family: "ESP32-C5",
+    processor: "ESP32-C5HF4 RISC-V",
+    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    power: "USB-C or the 5V pad",
+    formFactor: "Zero-size castellated board",
+    description: "Thumbnail-sized dual-band Wi-Fi 6 board with an antenna switch and an external antenna socket.",
+    tags: ["Waveshare", "ESP32-C5", "RISC-V", "Dual-band Wi-Fi 6", "Bluetooth LE", "castellated"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB", "Wi-Fi", "Bluetooth", "Zigbee", "Thread", "JTAG"],
+    highlights: [
+      "2.4 GHz and 5 GHz Wi-Fi 6, Bluetooth LE, Zigbee, and Thread.",
+      "On-board antenna and an IPEX socket, chosen by GPIO26.",
+      "18 castellated pads and 4 test points on the back.",
+    ],
+    warnings: [
+      "Waveshare's pinout drawing puts the RGB LED on GP29, a pin the ESP32-C5 does not have. The schematic and the Arduino core put it on GPIO27.",
+      "GPIO2, GPIO3, GPIO7, GPIO25, GPIO26, GPIO27, and GPIO28 are strapping pins. GPIO26 also selects the antenna and GPIO28 is the BOOT button.",
+      "TX (GPIO11) reaches its pad through a 499-ohm resistor.",
+      "GPIO13 and GPIO14 are the USB data lines. The pads share them with the USB-C port.",
+    ],
+    sourceLinks: [
+      { label: "ESP32-C5-Zero documentation with pinout drawing (Waveshare)", url: "https://docs.waveshare.com/ESP32-C5-Zero", type: "Pinout" },
+      { label: "ESP32-C5-Zero schematic (Waveshare)", url: "https://github.com/waveshareteam/ESP32-C5-Zero/blob/0dc2567a87741639be311ff0d4a60f588f63b58f/hardware/schematics/ESP32-C5-Zero.pdf", type: "Schematic" },
+      { label: "Arduino core waveshare_esp32_c5_zero variant (Espressif)", url: `${arduinoEsp32Variants}waveshare_esp32_c5_zero/pins_arduino.h`, type: "Docs" },
+      { label: "ESP32-C5 datasheet (Espressif)", url: "https://www.espressif.com/sites/default/files/documentation/esp32-c5_datasheet_en.pdf", type: "Datasheet" },
+    ],
+    pinout: waveshareEsp32C5ZeroPinout,
+  },
+  {
+    id: "waveshare-esp32-p4-eth",
+    name: "Waveshare ESP32-P4-ETH",
+    vendor: "Waveshare",
+    category: "Development Board",
+    family: "ESP32-P4",
+    processor: "ESP32-P4NRW32 dual-core RISC-V",
+    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    power: "USB-C, VBUS or VSYS pin, or a PoE module",
+    formFactor: "Pico-format board with Ethernet",
+    description: "ESP32-P4 board in the Pico footprint with wired Ethernet and room for a PoE module.",
+    tags: ["Waveshare", "ESP32-P4", "RISC-V", "Ethernet", "PoE", "MIPI", "Pico"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB", "Ethernet", "CSI"],
+    highlights: [
+      "100 Mbit Ethernet with an RJ45 jack and a header for a PoE module.",
+      "MIPI camera and display connectors, a microphone, and a microSD slot.",
+      "Pico-numbered 2x20 header plus a 4-pin high-speed USB header.",
+    ],
+    warnings: [
+      "Pin 37 (EN) and pin 30 (RUN) are control lines, not GPIOs.",
+      "The PoE header's RJ pins come from the Ethernet jack. Connect only a PoE module to them.",
+      "GPIO24 and GPIO25 (pins 19 and 20) are full-speed USB data lines.",
+    ],
+    sourceLinks: [
+      { label: "ESP32-P4-ETH wiki with pinout drawing (Waveshare)", url: "https://www.waveshare.com/wiki/ESP32-P4-ETH", type: "Pinout" },
+      { label: "ESP32-P4-ETH schematic (Waveshare)", url: "https://files.waveshare.com/wiki/ESP32-P4-ETH/ESP32-P4-ETH-datasheet.pdf", type: "Schematic" },
+      { label: "Zephyr ESP32-P4-ETH pin setup", url: `${zephyrFollowUp}waveshare/esp32p4_eth/waveshare_esp32p4_eth_hpcore-pinctrl.dtsi`, type: "Docs" },
+    ],
+    pinout: waveshareEsp32P4EthPinout,
+  },
+  {
+    id: "waveshare-esp32-p4-wifi6",
+    name: "Waveshare ESP32-P4-WIFI6",
+    vendor: "Waveshare",
+    category: "Development Board",
+    family: "ESP32-P4",
+    processor: "ESP32-P4NRW32 dual-core RISC-V",
+    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    power: "USB-C or the VBUS or VSYS pin",
+    formFactor: "Pico-format board with a Wi-Fi 6 module",
+    description: "ESP32-P4 board in the Pico footprint with an ESP32-C6 module for Wi-Fi 6 and Bluetooth LE.",
+    tags: ["Waveshare", "ESP32-P4", "ESP32-C6", "RISC-V", "Wi-Fi 6", "MIPI", "Pico"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB", "Wi-Fi", "Bluetooth", "CSI"],
+    highlights: [
+      "ESP32-C6 module adds Wi-Fi 6 and Bluetooth LE.",
+      "MIPI camera and display connectors, a microphone, and a microSD slot.",
+      "Pico-numbered 2x20 header plus a 4-pin high-speed USB header.",
+    ],
+    warnings: [
+      "Pin 37 (EN) and pin 30 (RUN) are control lines, not GPIOs.",
+      "The 4 H4 pads belong to the ESP32-C6, not the ESP32-P4.",
+      "GPIO24 and GPIO25 (pins 19 and 20) are full-speed USB data lines.",
+    ],
+    sourceLinks: [
+      { label: "ESP32-P4-WIFI6 wiki with pinout drawing (Waveshare)", url: "https://www.waveshare.com/wiki/ESP32-P4-WIFI6", type: "Pinout" },
+      { label: "ESP32-P4-WIFI6 schematic (Waveshare)", url: "https://files.waveshare.com/wiki/ESP32-P4-WIFI6/ESP32-P4-WIFI6-datasheet.pdf", type: "Schematic" },
+      { label: "Zephyr ESP32-P4-WIFI6 pin setup", url: `${zephyrFollowUp}waveshare/esp32p4_wifi6/esp32p4_wifi6_esp32p4_hpcore-pinctrl.dtsi`, type: "Docs" },
+    ],
+    pinout: waveshareEsp32P4Wifi6Pinout,
+  },
+  {
+    id: "nxp-frdm-mcxa266",
+    name: "NXP FRDM-MCXA266",
+    vendor: "NXP Semiconductors",
+    category: "Development Board",
+    family: "MCX A",
+    processor: "MCX A266 Arm Cortex-M33 @ 240 MHz",
+    logicLevel: "3.3 V MCU IO",
+    power: "USB-C (MCU-Link), 5-9 V on VIN, or 5 V rail",
+    formFactor: "FRDM board with Arduino Uno headers and an inner FRDM row",
+    description: "MCX A266 Freedom board with an Arduino row and a motor-control row in the same sockets.",
+    tags: ["NXP", "FRDM", "MCX", "Cortex-M33", "Arduino headers", "Motor control"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "CAN", "SWD"],
+    highlights: [
+      "Inner socket rows carry two three-phase PWM sets and their encoder and sense inputs.",
+      "On-board MCU-Link debugger with a USB serial port.",
+      "Up to 1 MB flash and 256 KB RAM.",
+    ],
+    warnings: [
+      "Several MCU pins appear in both rows. Driving the FRDM row and an Arduino shield together can join two signals on one pin.",
+      "VIN takes 5-9 V. That is lower than the 7-12 V many Uno shields and supplies use.",
+      "J2 pin 16 is the MCU analog supply (VDDA), where an Uno has AREF. Do not drive it.",
+      "The mikroBUS, Pmod, camera, and FlexIO LCD headers are not mapped here. NXP ships the Pmod unpopulated.",
+    ],
+    sourceLinks: [
+      { label: "FRDM-MCXA266 product page (NXP)", url: "https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXA266", type: "Docs" },
+      { label: "FRDM-MCXA266 quick-start guide with header tables (NXP)", url: "https://www.nxp.com/docs/en/quick-reference-guide/FRDMMCXA266QSG.pdf", type: "Pinout" },
+      { label: "Zephyr FRDM-MCXA266 Arduino header map", url: `${zephyrFollowUp}nxp/frdm_mcxaxx6/board_common.dtsi`, type: "Docs" },
+    ],
+    pinout: nxpFrdmMcxa266Pinout,
+  },
+  {
+    id: "nxp-frdm-mcxa366",
+    name: "NXP FRDM-MCXA366",
+    vendor: "NXP Semiconductors",
+    category: "Development Board",
+    family: "MCX A",
+    processor: "MCX A366 Arm Cortex-M33 @ 240 MHz",
+    logicLevel: "3.3 V MCU IO",
+    power: "USB-C (MCU-Link), 5-9 V on VIN, or 5 V rail",
+    formFactor: "FRDM board with Arduino Uno headers and an inner FRDM row",
+    description: "MCX A366 Freedom board with an Arduino row and a motor-control row in the same sockets.",
+    tags: ["NXP", "FRDM", "MCX", "Cortex-M33", "Arduino headers", "Motor control"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "CAN", "SWD"],
+    highlights: [
+      "Inner socket rows carry two three-phase PWM sets and their encoder and sense inputs.",
+      "J4 brings out op-amp inputs on its FRDM row.",
+      "Up to 1 MB flash and 256 KB RAM.",
+    ],
+    warnings: [
+      "Several MCU pins appear in both rows. Driving the FRDM row and an Arduino shield together can join two signals on one pin.",
+      "VIN takes 5-9 V. That is lower than the 7-12 V many Uno shields and supplies use.",
+      "J2 pin 16 is the MCU analog supply (VDDA), where an Uno has AREF. Do not drive it.",
+      "The mikroBUS, Pmod, camera, and FlexIO LCD headers are not mapped here.",
+    ],
+    sourceLinks: [
+      { label: "FRDM-MCXA366 product page (NXP)", url: "https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXA366", type: "Docs" },
+      { label: "FRDM-MCXA366 quick-start guide with header tables (NXP)", url: "https://www.nxp.com/docs/en/quick-reference-guide/FRDM-MCXA366-QSG.pdf", type: "Pinout" },
+      { label: "Zephyr FRDM-MCXA366 Arduino header map", url: `${zephyrFollowUp}nxp/frdm_mcxaxx6/board_common.dtsi`, type: "Docs" },
+    ],
+    pinout: nxpFrdmMcxa366Pinout,
+  },
+  {
+    id: "arduino-ventuno-q",
+    name: "Arduino VENTUNO Q",
+    vendor: "Arduino",
+    category: "AI Dev Kit",
+    family: "UNO",
+    processor: "Dragonwing IQ8 + STM32H5F5",
+    logicLevel: "3.3 V MCU headers; 1.8 V MPU",
+    power: "USB-C or VIN 7-24 V",
+    formFactor: "Large board with UNO-style headers, a 40-pin MPU header, and bottom connectors",
+    description: "Edge-AI board pairing a Qualcomm Dragonwing IQ8 running Linux with an STM32H5 for real-time I/O.",
+    tags: ["Arduino", "UNO", "VENTUNO Q", "Qualcomm", "Dragonwing", "STM32H5", "Linux", "AI", "Qwiic"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "DAC", "PWM", "CAN", "USB", "Wi-Fi", "Bluetooth", "Ethernet", "CSI", "PCIe"],
+    highlights: [
+      "Dragonwing IQ8 (QCS8275) with an NPU rated up to 40 dense TOPS.",
+      "STM32H5F5 Cortex-M33 at 250 MHz drives the UNO-style headers and JSPI.",
+      "2.5 Gbit Ethernet, two USB-A 3.0 ports, Wi-Fi 6, and an M.2 slot for NVMe storage.",
+    ],
+    warnings: [
+      "Arduino's pinout and schematic put SDA (PH12) at JDIGITAL pin 17 as D20 and SCL (PH11) at pin 18 as D21. The Arduino Zephyr core numbers them the other way round, so D20 in code drives the SCL pin.",
+      "Arduino's pinout states A0 and A1 are not 5 V tolerant.",
+      "A4 and A5 are not connected to an I2C controller.",
+      "JANALOG pin 1 is the MCU BOOT strap where a classic UNO header has NC. Check that a shield leaves that position unconnected.",
+      "The 3V3 and 5V header outputs are limited to 2.8 A by power switches; VIN is protected by a 1.1 A fuse.",
+      "This map covers the UNO-style headers and JSPI only. The 40-pin MPU header, JMISC, JOMEGA, Qwiic, and camera connectors are not mapped.",
+    ],
+    sourceLinks: [
+      { label: "VENTUNO Q documentation (Arduino)", url: "https://docs.arduino.cc/hardware/ventuno-q/", type: "Docs" },
+      { label: "VENTUNO Q full pinout (Arduino)", url: "https://docs.arduino.cc/resources/pinouts/ABX00181-full-pinout.pdf", type: "Pinout" },
+      { label: "VENTUNO Q schematics (Arduino)", url: "https://docs.arduino.cc/resources/schematics/ABX00181-schematics.pdf", type: "Schematic" },
+      { label: "Arduino Zephyr core variant for the VENTUNO Q", url: "https://github.com/arduino/ArduinoCore-zephyr/blob/0e58ce8cfebb2b9ed16a3918479d54f36284732f/variants/arduino_ventuno_q_stm32h5f5xx/arduino_ventuno_q_stm32h5f5xx.overlay", type: "Docs" },
+    ],
+    pinout: arduinoVentunoQHeaders,
+  },
+  {
+    id: "heltec-wifi-lora-32-v4-r8",
+    name: "Heltec WiFi LoRa 32 V4 R8",
+    vendor: "Heltec",
+    category: "Development Board",
+    family: "ESP32-S3",
+    processor: "ESP32-S3R8 dual-core LX7 @ 240 MHz",
+    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    power: "USB-C, 5 V pin (4.7-6 V), lithium battery, or solar input",
+    formFactor: "Breadboard LoRa board with two 1x18 headers and an OLED display",
+    description: "WiFi LoRa 32 V4 with 8 MB of octal PSRAM, which takes over five of its header pins.",
+    tags: ["Heltec", "ESP32-S3", "LoRa", "SX1262", "OLED", "Meshtastic", "USB-C", "Battery", "Solar"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB", "Wi-Fi", "Bluetooth", "JTAG"],
+    highlights: [
+      "SX1262 LoRa radio with an external power amplifier.",
+      "16 MB flash and 8 MB octal PSRAM.",
+      "Display, user button, and white LED on the board, plus a socket for a GNSS module.",
+    ],
+    warnings: [
+      "Fit the LoRa antenna before transmitting. Sending without one can damage the radio.",
+      "GPIO33 to GPIO37 and GPIO26 reach the headers but belong to the ESP32-S3R8's octal PSRAM. Do not use them.",
+      "The LED, Ve switch, and GNSS power pins differ from the plain V4: LED on GPIO46, Ve on GPIO40, GNSS power on GPIO42. Code for one board does not fit the other.",
+      "Heltec's datasheet says to drive GPIO40 high to turn on Ve. The schematic's P-channel switch and the Arduino core make it active low.",
+      "Heltec's datasheet says to drive GPIO37 high before reading the battery. GPIO37 belongs to the PSRAM here, and the schematic wires the battery divider straight to GPIO1.",
+      "GPIO0, GPIO3, GPIO45, and GPIO46 are strapping pins. External pulls can change how the chip boots.",
+      "Connect USB or the 5 V pin, never both. Heltec allows only one of them at a time.",
+    ],
+    sourceLinks: [
+      { label: "WiFi LoRa 32 V4 product page (Heltec)", url: "https://heltec.org/project/wifi-lora-32-v4/", type: "Docs" },
+      { label: "WiFi LoRa 32 V4-R8 datasheet with header tables (Heltec)", url: "https://resource.heltec.cn/download/WiFi_LoRa_32_V4-R8/datasheet/WiFi_LoRa_32_V4R8.pdf", type: "Datasheet" },
+      { label: "WiFi LoRa 32 V4-R8 V4.3.2 schematic (Heltec)", url: "https://resource.heltec.cn/download/WiFi_LoRa_32_V4-R8/Schematic/HTIT-WBR8H_V4.3.2.pdf", type: "Schematic" },
+      { label: "Arduino core heltec_wifi_lora_32_V4_R8 variant (Espressif)", url: `${arduinoEsp32Variants}heltec_wifi_lora_32_V4_R8/pins_arduino.h`, type: "Docs" },
+      { label: "ESP32-S3 datasheet: pins used by in-package PSRAM (Espressif)", url: "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf", type: "Datasheet" },
+    ],
+    pinout: heltecWifiLora32V4R8Pinout,
+  },
+  {
+    id: "m5stack-stamp-s3bat",
+    name: "M5Stack Stamp-S3Bat",
+    vendor: "M5Stack",
+    category: "Development Board",
+    family: "ESP32-S3",
+    processor: "ESP32-S3-PICO-1-N8R8 dual-core LX7",
+    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    power: "USB-C, the 5VIN pad, or a 3.7 V lithium battery",
+    formFactor: "Stamp module with two 9-pad edges and a 24-pin board-to-board connector",
+    description: "ESP32-S3 stamp module with a battery charger and the M5PM1 power-management chip.",
+    tags: ["M5Stack", "Stamp", "ESP32-S3", "Battery", "USB-C"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB", "Wi-Fi", "Bluetooth"],
+    highlights: [
+      "M5PM1 chip controls power input and output, charging, and wake-up.",
+      "8 MB flash and 8 MB PSRAM in the ESP32-S3-PICO-1 package.",
+      "11 GPIOs on the edge pads and 19 more on the 0.4 mm board-to-board connector.",
+    ],
+    warnings: [
+      "G47 and G48 carry the I2C bus to the M5PM1 power chip at address 0x6E. Other parts on them share that bus.",
+      "The WAKE pad is an M5PM1 pin, not an ESP32-S3 GPIO.",
+      "G45 and G46 are strapping pins. External pulls can change how the chip boots.",
+      "The 5VOUT pad is switched by the M5PM1. It is not a direct copy of the USB supply.",
+      "The board-to-board connector has 0.4 mm pitch. It needs a mating connector, not jumper wires.",
+    ],
+    sourceLinks: [
+      { label: "Stamp-S3Bat documentation with connector table (M5Stack)", url: "https://docs.m5stack.com/en/core/Stamp-S3Bat", type: "Docs" },
+      { label: "Stamp-S3Bat pin map (M5Stack)", url: "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1222/S015-StampS3Bat-pinmap.jpg", type: "Pinout" },
+      { label: "Stamp-S3Bat schematic (M5Stack)", url: "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1222/S015-SCH_Stamp-S3BAT.pdf", type: "Schematic" },
+    ],
+    pinout: m5stackStampS3BatPinout,
+  },
+  {
+    id: "m5stack-stamp-s3a",
+    name: "M5Stack Stamp-S3A",
+    vendor: "M5Stack",
+    category: "Development Board",
+    family: "ESP32-S3",
+    processor: "ESP32-S3FN8 dual-core LX7 @ 240 MHz",
+    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    power: "USB-C or the 5V pad",
+    formFactor: "Stamp module with castellated pads on both long edges",
+    description: "ESP32-S3 stamp module with a 3D antenna, an RGB LED, and 23 GPIOs on its edges.",
+    tags: ["M5Stack", "Stamp", "ESP32-S3", "castellated", "USB-C"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB", "Wi-Fi", "Bluetooth", "JTAG"],
+    highlights: [
+      "8 MB flash in the chip package and a 3D antenna.",
+      "23 GPIOs on 1.27 mm and 2.54 mm pitch pads.",
+      "RGB LED and a user button.",
+    ],
+    warnings: [
+      "G0 and G46 are strapping pins. G0 is also the button; do not pull G46 high before the chip boots.",
+      "G3 is also a strapping pin. External pulls can change how the chip boots.",
+      "The RGB LED (G21) is powered through a switch that G38 controls, so it stays dark until G38 is driven high.",
+      "TX (G43) reaches its pad through a 510-ohm resistor.",
+    ],
+    sourceLinks: [
+      { label: "Stamp-S3A documentation (M5Stack)", url: "https://docs.m5stack.com/en/core/Stamp-S3A", type: "Docs" },
+      { label: "Stamp-S3A pin map (M5Stack)", url: "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1150/S007-V033_PinMap_01.jpg", type: "Pinout" },
+      { label: "Stamp-S3A schematic v0.3.3 (M5Stack)", url: "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1150/Sch_StampS3_v0.3.3.pdf", type: "Schematic" },
+    ],
+    pinout: m5stackStampS3APinout,
+  },
+  {
+    id: "renesas-ek-ra4l1",
+    name: "Renesas EK-RA4L1",
+    vendor: "Renesas",
+    category: "Development Board",
+    family: "RA4",
+    processor: "R7FA4L1BD4CFP Cortex-M33 @ 80 MHz",
+    logicLevel: "3.3 V MCU IO",
+    power: "Debug USB, full-speed USB, or 5 V test points",
+    formFactor: "Evaluation kit with Arduino UNO R3, Pmod, Grove, Qwiic, and mikroBUS connectors",
+    description: "Low-power RA4L1 evaluation kit with a segment LCD interface and an Arduino UNO header.",
+    tags: ["Renesas", "RA4L1", "Cortex-M33", "Arduino headers", "Pmod", "Low power", "Segment LCD"],
+    interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "DAC", "PWM", "USB", "SWD", "JTAG"],
+    highlights: [
+      "512 KB code flash and 64 KB SRAM.",
+      "Segment LCD board interface and a low-voltage mode down to 1.6 V.",
+      "On-board debugger, two Pmod sockets, Grove, and Qwiic.",
+    ],
+    warnings: [
+      "D0-D13 cannot be used while the segment LCD is in use.",
+      "VIN on J18 is not connected. Power the kit through USB or its 5 V test points.",
+      "J18 RESET is controlled by switch S4-7, which is off by default.",
+      "SDA and SCL also serve I3C. For I2C, Renesas says to drive P508 and P509 high; for I3C, leave them in high impedance.",
+    ],
+    sourceLinks: [
+      { label: "EK-RA4L1 product page (Renesas)", url: "https://www.renesas.com/en/design-resources/boards-kits/ek-ra4l1", type: "Docs" },
+      { label: "EK-RA4L1 v1 user's manual with Arduino table (Renesas)", url: "https://www.renesas.com/en/document/mat/25570311", type: "Manual" },
+      { label: "Zephyr EK-RA4L1 Arduino header map", url: `${zephyrFollowUp}renesas/ek_ra4l1/ek_ra4l1.dts`, type: "Docs" },
+    ],
+    pinout: renesasEkRa4l1ArduinoHeaders,
+  },
+];
+
 export const boards: Board[] = [
   ...baseBoards,
   ...additionalBoards,
@@ -19154,4 +20350,5 @@ export const boards: Board[] = [
   ...december2026Boards,
   ...december2026Microcontrollers,
   ...december2026VendorBoards,
+  ...december2026FollowUpBoards,
 ].map(withPlannerData);

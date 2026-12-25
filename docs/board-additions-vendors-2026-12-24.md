@@ -2,7 +2,10 @@
 
 Branch `feature/december-2026-boards`, on top of
 [the first December pass](board-additions-2026-12-24.md). The catalog goes from
-222 to 239 boards, and from 216 to 233 with a pin map.
+222 to 239 boards, and from 216 to 233 with a pin map. A
+[follow-up pass on 25 December](#follow-up-pass-25-december-2026) rechecked the
+boards this pass left out and added 14 of them, taking the catalog to 253
+boards, 247 with a pin map.
 
 This pass covers the vendors the first one did not examine: ST, Nordic, NXP, TI,
 Renesas, WeAct, M5Stack, Waveshare, Heltec, Seeed, PJRC, and Arduino. A board
@@ -70,7 +73,7 @@ Each of these is a warning in the record.
 - **WeAct STM32H523 and STM32C552:** two pins differ between them, and neither is
   a drop-in Black Pill.
 - **Heltec V4:** the LoRa amplifier control pin is GPIO46 on V4.2 and GPIO5 on
-  V4.3. The R8 version is not covered.
+  V4.3. The R8 version has its own record, added in the follow-up pass.
 - **XIAO nRF52840 Plus:** driving P0.14 high with a battery connected can damage
   P0.31 (D16).
 
@@ -86,24 +89,47 @@ Each of these is a warning in the record.
 
 ## Considered and left out
 
-- **One source for the header:** XIAO nRF54LM20B (Zephyr only; Seeed's wiki page
-  returned 404), Waveshare ESP32-C5-Zero (pinout drawing only, GPIO7
-  unconfirmed), and TI LP-MSPM33C321A and LP-MSPM0G3519 (one schematic figure
-  each).
-- **Conflicting sources:** Renesas FPB-RA8E1. The manual and Zephyr disagree on
-  D3 (P415 or P405) and A5 (P015 or P115).
-- **No header table found:** Renesas EK-RA8P1, EK-RA8M2, and EK-RA4L1; TI
-  LP-AM13E230.
-- **Documents not reachable:** Nordic nRF54L15, nRF54LM20, nRF54LV10, nRF9151,
-  and nRF93M1 kits, whose pages sit behind a bot check; Waveshare RP2350B-Plus-W,
-  Core2350B, RP2350-Tiny, RP2350-One, and RP2350-PiZero, whose wiki returned 503.
-- **M5Stack:** Stamp-S3A and Stamp-P4 have pinout images only, and Stamp-S3Bat's
-  board connector was not compared. NanoC6, NanoH2, AtomS3R, and Unit C6L expose
-  little more than a 4-pin Grove port.
-- **Not fully checked:** Arduino VENTUNO Q and Nesso N1; Waveshare ESP32-H2-Zero,
-  ESP32-P4-ETH, and ESP32-P4-WIFI6; the Heltec V4 R8.
-- **Not examined:** the other 2025 and 2026 NXP FRDM boards, such as MCXA266,
-  A366, A577, E247, E31B, L255, W23, and W72.
+This list is the state after the follow-up pass. Boards that pass added are
+marked as such; the rest are still out, with the reason found on 25 December.
+
+- **Added in the follow-up pass:** Waveshare RP2350-One, RP2350-Tiny,
+  RP2350B-Plus-W, ESP32-H2-Zero, ESP32-C5-Zero, ESP32-P4-ETH, and
+  ESP32-P4-WIFI6; NXP FRDM-MCXA266 and FRDM-MCXA366; Arduino VENTUNO Q; Heltec
+  WiFi LoRa 32 V4 R8; M5Stack Stamp-S3Bat and Stamp-S3A; Renesas EK-RA4L1.
+- **One source for the header:** Waveshare RP2350-PiZero (only the schematic
+  maps the 40-pin header, and its GPIOs do not follow the Raspberry Pi
+  numbering, so a second source matters); TI LP-MSPM0G3519 and LP-MSPM33C321A
+  (the user guides have no pinout figure or table, only the schematic); Renesas
+  EK-RA8P1 (manual table only; Zephyr has no Arduino map for it and the design
+  package needs a MyRenesas login); Renesas EK-RA8M2 (manual table; Zephyr maps
+  only its mikroBUS socket); NXP FRDM-MCXL255 (quick-start guide only; Zephyr
+  has no header map and the manual needs an NXP login).
+- **Conflicting sources:** Renesas FPB-RA8E1. The manual and Zephyr still
+  disagree on D3 (P415 or P405) and A5 (P015 or P115), and the schematic that
+  could settle it needs a MyRenesas login. NXP FRDM-MCXW72: the quick-start
+  guide puts D8 on PTC0, Zephyr on PTC4, and no third source opens. Arduino
+  Nesso N1: the pinout sheet puts GPIO2 (D2) on HAT pin 4 and GPIO6 (D3) on pin
+  5; the datasheet swaps them. TI LP-AM13E230: revisions E1 and E2 route
+  different MCU pins to the BoosterPack header, and the user guide's S4 and S6
+  switch tables still describe E1 (PA24, PA25, PB0) while the E2 schematic and
+  pinout card use PA11, PA12, and PA24.
+- **Positions not confirmed:** Waveshare Core2350B. The wiki moved to
+  `wiki/Core2350B0`; its drawing lists pads by GPIO number with leader lines
+  too fine to trace, so only the schematic fixes each pad. M5Stack Stamp-P4:
+  the pin map shows six pads on the USB edge, the schematic lists seven there
+  (pad 42 is GND), and the dimension drawing shows more castellations.
+- **Documents need a login:** NXP FRDM-MCXA577, FRDM-MCXE247, FRDM-MCXE31B, and
+  FRDM-MCXW23. Their user manuals download only after an NXP sign-in, and no
+  public quick-start guide with a header map was found.
+- **No vendor page:** Seeed XIAO nRF54LM20B. Seeed's wiki documents only the
+  XIAO nRF54LM20A; the B exists only as a Zephyr board.
+- **Not checked:** the Nordic nRF54L15, nRF54LM20, nRF54LV10, nRF9151, and
+  nRF93M1 kits. Their user guides now open in a browser, but they give pin
+  functions, not header positions. The schematics are in hardware-file zips on
+  nordicsemi.com, which answers command-line tools with a bot check and would
+  need a browser download. Neither was attempted.
+- **Too few pins to map (earlier pass):** M5Stack NanoC6, NanoH2, AtomS3R, and Unit
+  C6L expose little more than a 4-pin Grove port.
 - **Nothing new:** PJRC, where Teensy 4.1 is still the latest board.
 
 ## Verification
@@ -136,3 +162,132 @@ Each of these is a warning in the record.
 - The 17 boards have no auto-assign data in the pin planner and no prices.
 - Portraits show the arrangement of the main parts, not exact dimensions.
 - NXP's site answers 404 to command-line tools. Both NXP links open in a browser.
+
+## Follow-up pass, 25 December 2026
+
+Same branch. This pass rechecked every board listed as left out above, under
+the same rule: a vendor document that opens and maps the whole header, and a
+second file or drawing that agrees pin by pin. Minor conflicts became warnings;
+any conflict that could cause miswiring, or anything unconfirmed, kept a board
+out. The catalog goes from 239 to 253 boards, and from 233 to 247 with a pin
+map.
+
+### Boards added (14)
+
+| Board | Vendor source for the header | Checked against |
+| --- | --- | --- |
+| Waveshare RP2350-One | Wiki pinout drawing | Schematic, 36 of 36 pads; Pico SDK board file for the default buses |
+| Waveshare RP2350-Tiny | Wiki pinout drawing | Schematic, 36 of 36 pads; Pico SDK board file |
+| Waveshare RP2350B-Plus-W | Wiki pinout drawing | Schematic, 40 of 40 pins and 15 of 15 back pads; Zephyr for the ADC, LED, and PSRAM pins |
+| Waveshare ESP32-H2-Zero | Wiki pinout drawing | Schematic, 18 of 18 pads and 4 of 4 test points |
+| Waveshare ESP32-C5-Zero | Pinout drawing on docs.waveshare.com | Schematic (Waveshare's GitHub), 18 of 18 pads and 4 test points; arduino-esp32 variant |
+| Waveshare ESP32-P4-ETH | Wiki pinout drawing | Schematic, 40 of 40 pins plus the USB and PoE headers; Zephyr for I2C and Ethernet pins |
+| Waveshare ESP32-P4-WIFI6 | Wiki pinout drawing | Schematic, 40 of 40 pins plus the USB header and C6 pads; Zephyr for I2C |
+| NXP FRDM-MCXA266 | Quick-start guide J1-J4 tables | Zephyr, 22 of 22 Arduino signals. The FRDM row is in NXP's guide only |
+| NXP FRDM-MCXA366 | Quick-start guide J1-J4 tables | Zephyr, 22 of 22 Arduino signals. The FRDM row is in NXP's guide only |
+| Arduino VENTUNO Q | Full pinout sheet | Schematic, 38 of 38 pins; ArduinoCore-zephyr has the same MCU pins but numbers D20 and D21 the other way round |
+| Heltec WiFi LoRa 32 V4 R8 | Datasheet J2 and J3 tables | V4.3.2 schematic, 36 of 36 pins; arduino-esp32 variant |
+| M5Stack Stamp-S3Bat | Docs page connector table and pin map | Schematic, 42 of 42 pins |
+| M5Stack Stamp-S3A | Pin map | Schematic v0.3.3, 28 of 28 pads |
+| Renesas EK-RA4L1 | User's manual Table 21 | Zephyr, 22 of 22 Arduino signals |
+
+Commits read: `zephyrproject-rtos/zephyr` `f285ae545bc1`;
+`espressif/arduino-esp32` `ceefc481fd87`; `raspberrypi/pico-sdk`
+`079c6f390236`; `arduino/ArduinoCore-zephyr` `0e58ce8cfebb`;
+`waveshareteam/ESP32-C5-Zero` `0dc2567a8774`. Record links are pinned to these.
+
+How the documents were read: schematic PDFs were rendered and read page by
+page, and connector nets were traced to MCU pins where the header symbol names
+nets rather than ports (VENTUNO Q, LP-AM13E230). NXP's site refuses
+command-line tools, so its quick-start guides were read in Chrome's PDF viewer;
+nothing was downloaded through the browser.
+
+### Conflicts between sources
+
+Each of these is a warning in the record.
+
+- **Arduino VENTUNO Q, D20 and D21.** Arduino's pinout and schematic put SDA
+  (PH12) on JDIGITAL pin 17 as D20 and SCL (PH11) on pin 18 as D21. The
+  Arduino Zephyr core numbers PH11 as D20. PinHub follows the sheet and
+  schematic.
+- **Waveshare ESP32-C5-Zero, RGB LED.** The pinout drawing says GP29, which the
+  ESP32-C5 does not have. The schematic and the Arduino core say GPIO27.
+- **Heltec V4 R8, GPIO40.** The datasheet says to drive it high to turn on Ve.
+  The schematic's P-channel switch and the Arduino core make it active low.
+- **Heltec V4 R8, GPIO37.** The datasheet says to drive it high before reading
+  the battery. On the ESP32-S3R8 that pin belongs to the octal PSRAM, and the
+  schematic wires the divider straight to GPIO1.
+- **Waveshare RP2350B-Plus-W, PSRAM select.** Zephyr's board notes say GPIO0;
+  Zephyr's own pin setup and Waveshare's schematic say GPIO47.
+- **Waveshare RP2350-One and RP2350-Tiny, GPIO23.** The Pico SDK board files
+  name it a power-supply mode pin, copied from the Pico. Both boards use an
+  LDO and route GPIO23 to a pad.
+
+### Other facts that needed a warning
+
+- **Heltec V4 R8:** GPIO26 and GPIO33 to GPIO37 reach the headers but belong to
+  the octal PSRAM (Espressif's ESP32-S3 datasheet). The LED, Ve, and GNSS power
+  pins differ from the plain V4, though the header layout is the same.
+- **RP2350B-Plus-W:** the Pico's GP26-GP28 places carry GPIO40-GPIO42.
+- **FRDM-MCXA266 and A366:** VIN takes 5 to 9 V, and several MCU pins reach both
+  socket rows.
+- **ESP32-P4-ETH:** the PoE header's RJ pins come from the Ethernet jack.
+- **VENTUNO Q:** A0 and A1 are not 5 V tolerant; A4 and A5 have no I2C; the
+  header power outputs are limited to 2.8 A.
+- **EK-RA4L1:** D0-D13 are unusable while the segment LCD is in use, VIN is not
+  connected, and RESET is switched by S4-7, which is off by default.
+- **Stamp-S3Bat:** G47 and G48 are shared with the M5PM1 power chip's I2C bus.
+- **Stamp-S3A:** the RGB LED stays dark until G38 turns on its supply.
+
+### Other changes
+
+- `src/lib/source-trust.ts` registers Renesas and M5Stack; `vendor-domains.ts`
+  registers Renesas.
+- All 14 boards have a portrait, placed from the vendor's photo, pinout drawing,
+  or board figure. FRDM-MCXA266 and A366 reuse the FRDM-MCXA346 socket layout,
+  which Zephyr shares across the three boards.
+- The plain Heltec V4 record now points to the R8 entry instead of saying the R8
+  is not covered.
+- `test/board-family-art.test.tsx` counts one more dual-edge module and 13 more
+  separate connector diagrams.
+- `test/december-2026-follow-up-boards.test.ts` pins every header row of the 14
+  boards, the Zephyr Arduino maps for the NXP boards, and the warnings above.
+
+### Verification
+
+- `npm run lint`, `npm run typecheck`, and `npm run build` pass. `npm test`: 120
+  files, 3,237 tests. `npm run audit:ci` reports no blocking advisories.
+- CLI: `check:boards` verifies 248 boards; lint, 151 tests, and build pass.
+- Playwright against the production build, `--retries=0`: 245 of 245 pass.
+- Every non-NXP link in the 14 records answered 200 over HTTPS (41 links). The
+  NXP product pages and quick-start guides were opened in Chrome.
+- Desktop, 1280 px: all 14 pages loaded with no overflow or console errors in
+  both themes, and the VENTUNO Q, Stamp-S3A, and EK-RA4L1 pages also in the
+  fab-purple colorway in both themes. The drawings were looked at.
+- Mobile gate (`mobile-mojo`, audit only), at 360 x 800, 390 x 844, and 412 x 915
+  in both themes, plus 844 x 390 for the VENTUNO Q, ESP32-P4-ETH, and
+  FRDM-MCXA266 pages and the fab-purple colorway for the VENTUNO Q and EK-RA4L1:
+  0 overflow, 0 console errors, chips and pin rows at least 44 px, and catalog
+  search reaches every new board. One new defect was found and fixed: "D4 / CAN
+  TX" and "D5 / CAN RX" were cut off in the 80 px Signal column at 360 px. They
+  are now "D4" and "D5", with the CAN names as aliases, and a test keeps the
+  JDIGITAL labels short. The recheck passed. Older issues it noted on every
+  board (ellipsised source-link names, the chip row scrolling sideways, the
+  readout shifting the table on first tap) are not caused by this change. Not
+  checked: real devices, safe-area insets, and focus rings.
+
+### Known limits
+
+- No board was tested on a bench. Everything here comes from documents.
+- Not mapped: the RP2350-Tiny's FPC socket and user-mode pads; the Stamp-S3A's
+  back LCD connectors; the Heltec R8's four extra pins (listed in the notes);
+  the FRDM boards' mikroBUS, Pmod, camera, and FlexIO LCD headers; the EK-RA4L1's
+  Pmod, mikroBUS, Grove, Qwiic, and breakout headers; the VENTUNO Q's 40-pin MPU
+  header, JMISC, JOMEGA, Qwiic, and camera connectors.
+- For the Waveshare boards and the M5Stack Stamps, both sources are the
+  vendor's own (drawing and schematic). The Pico SDK, Zephyr, and arduino-esp32
+  files cover only some pins of those boards.
+- The FRDM row on the NXP boards rests on NXP's quick-start guides alone; their
+  user manuals need an NXP sign-in.
+- The 14 boards have no auto-assign data in the pin planner and no prices.
+- Portraits show the arrangement of the main parts, not exact dimensions.
