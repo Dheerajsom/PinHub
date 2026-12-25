@@ -45,7 +45,9 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
-  output: "standalone",
+  // Only the Docker image runs the standalone server; CI and local production
+  // runs use `next start`, which does not support that output.
+  output: process.env.NEXT_OUTPUT_STANDALONE === "1" ? "standalone" : undefined,
   images: {
     remotePatterns: [
       {

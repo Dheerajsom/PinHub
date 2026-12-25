@@ -1,6 +1,7 @@
 services:
   pinhub:
-    image: pinhub:latest
+    build: .
+    image: dheerajsom/pinhub:latest
     container_name: pinhub
     restart: unless-stopped
     tty: true
