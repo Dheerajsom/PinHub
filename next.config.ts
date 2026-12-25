@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
+  output: "standalone",
   images: {
     remotePatterns: [
       {
