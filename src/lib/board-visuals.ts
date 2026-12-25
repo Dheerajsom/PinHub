@@ -682,6 +682,51 @@ export const boardVisuals: Record<string, BoardVisual> = {
     ports: ["usb-a", "hdmi", "ethernet"],
     revisionNote: "Header sits on the rear edge of the keyboard unit.",
   }),
+  // --- December 2026 additions --------------------------------------------
+  "orange-pi-zero-3w": preset("sbcZero", { aspect: 65 / 32 }),
+  "orange-pi-zero-4": preset("sbc", {
+    aspect: 50 / 55,
+    revisionNote: "Only the 26-pin header is mapped. The 13-pin header on the opposite edge is not.",
+  }),
+  "orange-pi-4-pro": preset("sbc", { aspect: 89 / 56 }),
+  "orange-pi-5-pro": preset("sbc", { aspect: 89 / 56 }),
+  "orange-pi-5-ultra": preset("sbc", { aspect: 89 / 57 }),
+  "orange-pi-rv2": preset("sbc", { aspect: 56 / 89 }),
+  "radxa-cubie-a5e": preset("sbc", { aspect: 65 / 55 }),
+  "radxa-cubie-a7a": preset("sbc", { aspect: 85 / 56 }),
+  "radxa-cubie-a7z": preset("sbcZero", { aspect: 65 / 30 }),
+  "radxa-rock-4d": preset("sbc", { aspect: 85 / 56 }),
+  "radxa-rock-5t": preset("sbc", {
+    aspect: 110 / 82,
+    revisionNote: "Map is for hardware V1.2. Pins 27 and 28 differ on the industrial V2.01 board.",
+  }),
+  "radxa-dragon-q6a": preset("sbc", { aspect: 85 / 56 }),
+  "banana-pi-bpi-f3": preset("sbc", { aspect: 100 / 148 }),
+  "adafruit-feather-esp32-c6": preset("feather"),
+  "adafruit-itsybitsy-esp32": preset("moduleDip", { aspect: 0.5, ports: ["usb-micro"] }),
+  "adafruit-qt-py-ch32v203": preset("xiao"),
+  "adafruit-metro-rp2350": preset("grouped"),
+  "adafruit-metro-esp32-p4": preset("grouped"),
+  "adafruit-fruit-jam": preset("sbc", { aspect: 85.725 / 53.98 }),
+  "sparkfun-thing-plus-esp32-c5": preset("feather"),
+  "sparkfun-thing-plus-esp32-c6": preset("feather"),
+  "sparkfun-thing-plus-rp2350": preset("feather", {
+    revisionNote: "The LiPo connector is reversed on hardware v10 and fixed on v11.",
+  }),
+  "sparkfun-pro-micro-rp2350": preset("moduleDip", { aspect: 0.54, ports: ["usb-c"] }),
+  "sparkfun-iot-redboard-rp2350": preset("grouped", {
+    accent: "#b91c1c",
+    revisionNote: "The analog header runs A5 to A0 from the VIN end, the reverse of an Arduino Uno.",
+  }),
+  "sparkfun-iot-redboard-esp32-p4": preset("grouped", {
+    accent: "#b91c1c",
+    revisionNote: "The analog header runs A5 to A0 from the VIN end, the reverse of an Arduino Uno.",
+  }),
+  "esp32-s31-function-coreboard-1": preset("sbc", {
+    aspect: 65 / 55,
+    accent: "#334155",
+    revisionNote: "Map follows schematic v1.0 (May 2026).",
+  }),
 };
 
 // Default PCB accent by vendor, used when a visual does not specify one.

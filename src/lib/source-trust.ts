@@ -65,6 +65,8 @@ const vendorGitHubOrgs: Record<string, string[]> = {
   NodeMCU: ["nodemcu"],
   SparkFun: ["sparkfun"],
   Adafruit: ["adafruit"],
+  // Orange Pi's own code host. orangepi.org does not answer over HTTPS.
+  "Orange Pi": ["orangepi-xunlong"],
   "Raspberry Pi": ["raspberrypi"],
   Digilent: ["digilent"],
   "Flipper Devices": ["flipperdevices"],

@@ -231,10 +231,10 @@ describe("engineer shorthand against the real catalog", () => {
   });
 
   it("finds boards by part numbers typed without separators", () => {
-    // "pi5" is genuinely ambiguous between the two "Pi 5" boards.
-    expect(ranked("pi5").slice(0, 3)).toEqual(
-      expect.arrayContaining(["orange-pi-5", "raspberry-pi-5"]),
-    );
+    // "pi5" is genuinely ambiguous between the two "Pi 5" boards. Regression:
+    // the Orange Pi 5 Plus, Pro, and Ultra must not push either one down.
+    expect(ranked("pi5").slice(0, 2)).toEqual(["orange-pi-5", "raspberry-pi-5"]);
+    expect(ranked("pi 5").slice(0, 2)).toEqual(["orange-pi-5", "raspberry-pi-5"]);
     expect(ranked("rpi5")[0]).toBe("raspberry-pi-5");
     expect(ranked("picow")[0]).toBe("raspberry-pi-pico-w");
     expect(ranked("nucleof401re")[0]).toBe("stm32-nucleo-f401re");

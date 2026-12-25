@@ -86837,7 +86837,7 @@ export const generatedBoards: Board[] = [
       {
         "title": "wiringOP gpio readall table (readall.c)",
         "url": "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c",
-        "official": false,
+        "official": true,
         "type": "Pinout"
       }
     ],
@@ -87272,7 +87272,7 @@ export const generatedBoards: Board[] = [
       {
         "title": "wiringOP gpio readall table (readall.c)",
         "url": "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c",
-        "official": false,
+        "official": true,
         "type": "Pinout"
       },
       {
@@ -87708,7 +87708,7 @@ export const generatedBoards: Board[] = [
       {
         "title": "wiringOP gpio readall table (readall.c)",
         "url": "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c",
-        "official": false,
+        "official": true,
         "type": "Pinout"
       },
       {
@@ -88144,6 +88144,12503 @@ export const generatedBoards: Board[] = [
             "functions": [
               "UART8_RX"
             ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-zero-3w",
+    "name": "Orange Pi Zero 3W",
+    "manufacturer": "Orange Pi",
+    "aliases": [],
+    "description": "Zero-size Allwinner A733 Linux board with a 40-pin header, Wi-Fi 6, and PCIe over FPC.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO is not stated as 5 V tolerant; keep it at 3.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "warning",
+        "text": "Orange Pi publishes schematics for V1.2 and V1.5; check the version printed on your board."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 5 V 3 A USB-C."
+      },
+      {
+        "severity": "info",
+        "text": "All 40 pins agree across Orange Pi's wiringOP table, its pin-definition figure, and its user manual. No independent second source was found."
+      },
+      {
+        "severity": "info",
+        "text": "The user manual gives all 28 GPIO pins as 3.3 V."
+      },
+      {
+        "severity": "info",
+        "text": "Alternate functions need the matching device-tree overlay."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Orange Pi wiringOP gpio readall table (readall.c)",
+        "url": "https://github.com/orangepi-xunlong/wiringOP/blob/0bb861127a77/gpio/readall.c",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Orange Pi Zero 3W user manual v1.0 (Orange Pi's Google Drive copy)",
+        "url": "https://drive.google.com/file/d/1R1MC9erKTztd87GvJ_UFE132x6KgPATe/view",
+        "official": false,
+        "type": "Manual"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "40-pin GPIO header",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "PB3",
+            "category": "communication",
+            "functions": [
+              "TWI0_SDA"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "PB2",
+            "category": "communication",
+            "functions": [
+              "TWI0_SCK"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "PB4",
+            "category": "gpio",
+            "functions": [
+              "PWM0_0"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "PB0",
+            "category": "communication",
+            "functions": [
+              "UART2_TX"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "PB1",
+            "category": "communication",
+            "functions": [
+              "UART2_RX"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "PE11",
+            "category": "gpio"
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "PE2",
+            "category": "communication",
+            "functions": [
+              "SPI3_MOSI",
+              "TWI2_SDA"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "PE3",
+            "category": "communication",
+            "functions": [
+              "SPI3_MISO",
+              "TWI3_SCK"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "PE1",
+            "category": "communication",
+            "functions": [
+              "SPI3_CLK",
+              "TWI2_SCK",
+              "UART6_RX"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "PL5",
+            "category": "gpio"
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "PE12",
+            "category": "gpio"
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "PE13",
+            "category": "gpio"
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "PD3",
+            "category": "gpio",
+            "functions": [
+              "PWM0_3"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "PB6",
+            "category": "gpio",
+            "functions": [
+              "PWM0_8"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "PD4",
+            "category": "gpio",
+            "functions": [
+              "PWM0_4"
+            ]
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "PB9",
+            "category": "communication",
+            "functions": [
+              "UART0_TX"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "PB10",
+            "category": "communication",
+            "functions": [
+              "UART0_RX"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "PB5",
+            "category": "gpio"
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "PL2",
+            "category": "communication",
+            "functions": [
+              "UART7_TX"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "PL3",
+            "category": "communication",
+            "functions": [
+              "UART7_RX"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "PD0",
+            "category": "gpio"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "PE0",
+            "category": "communication",
+            "functions": [
+              "SPI3_CS0",
+              "UART6_TX"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "PE4",
+            "category": "communication",
+            "functions": [
+              "SPI3_CS1",
+              "TWI3_SDA"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "PL4",
+            "category": "gpio"
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "PD1",
+            "category": "gpio",
+            "functions": [
+              "PWM0_1"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "PD2",
+            "category": "gpio",
+            "functions": [
+              "PWM0_2"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "PB8",
+            "category": "communication",
+            "functions": [
+              "TWI1_SDA"
+            ]
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "PB7",
+            "category": "communication",
+            "functions": [
+              "TWI1_SCK",
+              "PWM0_9"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-zero-4",
+    "name": "Orange Pi Zero 4",
+    "manufacturer": "Orange Pi",
+    "aliases": [],
+    "description": "Compact Allwinner A733 Linux board with Gigabit Ethernet and a 26-pin header.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "The header has 26 pins, not the 40-pin Raspberry Pi layout."
+      },
+      {
+        "severity": "warning",
+        "text": "PinHub maps the 26-pin header only. The separate 13-pin header is not mapped: it carries 5 V on pin 1, and Orange Pi does not state its signal voltage."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO is not stated as 5 V tolerant; keep it at 3.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 5 V 3 A USB-C."
+      },
+      {
+        "severity": "info",
+        "text": "All 26 pins agree across Orange Pi's wiringOP table, its pin-definition figure, and its user manual. No independent second source was found."
+      },
+      {
+        "severity": "info",
+        "text": "The user manual gives all 17 GPIO pins on this header as 3.3 V."
+      },
+      {
+        "severity": "info",
+        "text": "Alternate functions need the matching device-tree overlay."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Orange Pi wiringOP gpio readall table (readall.c)",
+        "url": "https://github.com/orangepi-xunlong/wiringOP/blob/0bb861127a77/gpio/readall.c",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Orange Pi Zero 4 user manual v1.0 (Orange Pi's Google Drive copy)",
+        "url": "https://drive.google.com/file/d/18DO5XfrXanwJIxG3GP1tOxrkdexNzRO4/view",
+        "official": false,
+        "type": "Manual"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "26-pin GPIO header",
+        "layout": {
+          "rows": 13,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "PB3",
+            "category": "communication",
+            "functions": [
+              "TWI0_SDA"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "PB2",
+            "category": "communication",
+            "functions": [
+              "TWI0_SCK"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "PD0",
+            "category": "gpio",
+            "functions": [
+              "PWM0_0"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "PB0",
+            "category": "communication",
+            "functions": [
+              "UART2_TX"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "PB1",
+            "category": "communication",
+            "functions": [
+              "UART2_RX"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "PE11",
+            "category": "gpio"
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "PE2",
+            "category": "communication",
+            "functions": [
+              "SPI3_MOSI",
+              "TWI2_SDA"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "PE3",
+            "category": "communication",
+            "functions": [
+              "SPI3_MISO",
+              "TWI3_SCK"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "PE1",
+            "category": "communication",
+            "functions": [
+              "SPI3_CLK",
+              "UART6_RX",
+              "TWI2_SCK"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "PB9",
+            "category": "communication",
+            "functions": [
+              "UART0_TX"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "PB10",
+            "category": "communication",
+            "functions": [
+              "UART0_RX"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "PD1",
+            "category": "gpio",
+            "functions": [
+              "PWM0_1"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "PL2",
+            "category": "communication",
+            "functions": [
+              "UART7_TX"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "PL3",
+            "category": "communication",
+            "functions": [
+              "UART7_RX"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "PD2",
+            "category": "gpio",
+            "functions": [
+              "PWM0_2"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "PE0",
+            "category": "communication",
+            "functions": [
+              "SPI3_CS0",
+              "UART6_TX"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "PE4",
+            "category": "communication",
+            "functions": [
+              "SPI3_CS1",
+              "TWI3_SDA"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-4-pro",
+    "name": "Orange Pi 4 Pro",
+    "manufacturer": "Orange Pi",
+    "aliases": [],
+    "description": "Allwinner A733 Linux board with a 40-pin header, Gigabit Ethernet, and an M.2 slot.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "Orange Pi's documents disagree on pins 15 and 18: the user manual and the V1.3.2 pin figure give PK24 and PK25, and wiringOP gives PK9 and PL2. Confirm both on the schematic for your board before using them."
+      },
+      {
+        "severity": "warning",
+        "text": "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO is not stated as 5 V tolerant; keep it at 3.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 5 V 3 A USB-C."
+      },
+      {
+        "severity": "info",
+        "text": "Orange Pi's wiringOP table and its user manual agree on every pin except 15 and 18, which follow the manual and the V1.3.2 pin figure. No independent second source was found."
+      },
+      {
+        "severity": "info",
+        "text": "The user manual gives all 28 GPIO pins as 3.3 V."
+      },
+      {
+        "severity": "info",
+        "text": "Alternate functions need the matching device-tree overlay."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Orange Pi wiringOP gpio readall table (readall.c)",
+        "url": "https://github.com/orangepi-xunlong/wiringOP/blob/0bb861127a77/gpio/readall.c",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Orange Pi 4 Pro user manual v1.4 (Orange Pi's Google Drive copy)",
+        "url": "https://drive.google.com/file/d/1ztP6FUIX1H1b1q_i6v-wVLBoDi6-RfWE/view",
+        "official": false,
+        "type": "Manual"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "40-pin GPIO header",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "PB3",
+            "category": "communication",
+            "functions": [
+              "TWI0_SDA"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "PB2",
+            "category": "communication",
+            "functions": [
+              "TWI0_SCK"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "PL4",
+            "category": "gpio",
+            "functions": [
+              "S_PWM0_2"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "PL9",
+            "category": "communication",
+            "functions": [
+              "UART8_RX"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "PL12",
+            "category": "gpio"
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "PK24",
+            "category": "gpio",
+            "notes": [
+              "Sources disagree: the user manual gives PK24, and wiringOP gives PK9."
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "PE2",
+            "category": "communication",
+            "functions": [
+              "SPI3_MOSI",
+              "TWI2_SDA"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "PE3",
+            "category": "communication",
+            "functions": [
+              "SPI3_MISO",
+              "TWI3_SCK"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "PE1",
+            "category": "communication",
+            "functions": [
+              "SPI3_CLK",
+              "TWI2_SCK"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "PB5",
+            "category": "communication",
+            "functions": [
+              "TWI1_SDA"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "PD0",
+            "category": "gpio",
+            "functions": [
+              "PWM0_0"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "PD1",
+            "category": "gpio"
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "PD2",
+            "category": "gpio",
+            "functions": [
+              "PWM0_2"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "PD3",
+            "category": "gpio",
+            "functions": [
+              "PWM0_3"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "PD4",
+            "category": "gpio",
+            "functions": [
+              "PWM0_4"
+            ]
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "PL6",
+            "category": "communication",
+            "functions": [
+              "UART7_TX"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "PL7",
+            "category": "communication",
+            "functions": [
+              "UART7_RX"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "PL8",
+            "category": "communication",
+            "functions": [
+              "UART8_TX"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "PL5",
+            "category": "gpio"
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "PK25",
+            "category": "gpio",
+            "notes": [
+              "Sources disagree: the user manual gives PK25, and wiringOP gives PL2."
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "PD23",
+            "category": "gpio"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "PE12",
+            "category": "gpio"
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "PE4",
+            "category": "communication",
+            "functions": [
+              "SPI3_CS1",
+              "TWI3_SDA"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "PB4",
+            "category": "communication",
+            "functions": [
+              "TWI1_SCK"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "PD5",
+            "category": "gpio",
+            "functions": [
+              "PWM0_5"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "PD6",
+            "category": "gpio",
+            "functions": [
+              "PWM0_6"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "PD7",
+            "category": "gpio",
+            "functions": [
+              "PWM0_7"
+            ]
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "PL13",
+            "category": "gpio"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-5-pro",
+    "name": "Orange Pi 5 Pro",
+    "manufacturer": "Orange Pi",
+    "aliases": [],
+    "description": "Rockchip RK3588S Linux board with a 40-pin header, Gigabit Ethernet, and dual HDMI.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO is not stated as 5 V tolerant; keep it at 3.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "warning",
+        "text": "CAN pins carry logic-level signals; a CAN bus needs an external transceiver."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 5 V 5 A USB-C."
+      },
+      {
+        "severity": "info",
+        "text": "All 28 GPIO pins agree between Orange Pi's wiringOP table and Adafruit Blinka."
+      },
+      {
+        "severity": "info",
+        "text": "The user manual gives all 28 GPIO pins as 3.3 V."
+      },
+      {
+        "severity": "info",
+        "text": "Alternate functions need the matching device-tree overlay."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Orange Pi wiringOP gpio readall table (readall.c)",
+        "url": "https://github.com/orangepi-xunlong/wiringOP/blob/0bb861127a77/gpio/readall.c",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Orange Pi 5 Pro user manual v1.4 (Orange Pi's Google Drive copy)",
+        "url": "https://drive.google.com/file/d/14_P5lNqXcmV-XJijqmJ4PqZed3PpM1E2/view",
+        "official": false,
+        "type": "Manual"
+      },
+      {
+        "title": "Adafruit Blinka orangepi5pro.py (third party): second source for the header map",
+        "url": "https://github.com/adafruit/Adafruit_Blinka/blob/10.6.0/src/adafruit_blinka/board/orangepi/orangepi5pro.py",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "40-pin GPIO header",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "GPIO1_D3",
+            "category": "communication",
+            "functions": [
+              "I2C1_SDA"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "GPIO1_D2",
+            "category": "communication",
+            "functions": [
+              "I2C1_SCL"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GPIO1_B7",
+            "category": "gpio",
+            "functions": [
+              "PWM13"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GPIO4_B2",
+            "category": "gpio",
+            "functions": [
+              "CAN1_RX"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GPIO4_B3",
+            "category": "gpio",
+            "functions": [
+              "CAN1_TX"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO1_B6",
+            "category": "gpio"
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO1_B2",
+            "category": "communication",
+            "functions": [
+              "SPI0_MOSI"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "GPIO1_B1",
+            "category": "communication",
+            "functions": [
+              "SPI0_MISO"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "GPIO1_B3",
+            "category": "communication",
+            "functions": [
+              "SPI0_CLK"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "GPIO1_A2",
+            "category": "communication",
+            "functions": [
+              "I2C4_SDA",
+              "SPI4_CLK",
+              "PWM0"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "GPIO1_A4",
+            "category": "gpio"
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "GPIO1_A6",
+            "category": "gpio"
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "GPIO1_D7",
+            "category": "communication",
+            "functions": [
+              "PWM15",
+              "I2C8_SDA"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "GPIO4_A7",
+            "category": "communication",
+            "functions": [
+              "I2C5_SDA"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "GPIO4_A6",
+            "category": "communication",
+            "functions": [
+              "I2C5_SCL",
+              "UART3_RX"
+            ]
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "GPIO0_B5",
+            "category": "communication",
+            "functions": [
+              "UART2_TX"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "GPIO0_B6",
+            "category": "communication",
+            "functions": [
+              "UART2_RX"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "GPIO1_A7",
+            "category": "gpio",
+            "functions": [
+              "PWM3"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "GPIO1_A1",
+            "category": "communication",
+            "functions": [
+              "UART6_TX",
+              "SPI4_MOSI"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "GPIO1_A0",
+            "category": "communication",
+            "functions": [
+              "UART6_RX",
+              "SPI4_MISO"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "GPIO1_B0",
+            "category": "gpio"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "GPIO1_B4",
+            "category": "communication",
+            "functions": [
+              "SPI0_CS0",
+              "UART7_RX"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "GPIO1_B5",
+            "category": "communication",
+            "functions": [
+              "SPI0_CS1",
+              "UART7_TX"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "GPIO1_A3",
+            "category": "communication",
+            "functions": [
+              "I2C4_SCL",
+              "SPI4_CS0",
+              "PWM1"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "GPIO1_D6",
+            "category": "communication",
+            "functions": [
+              "PWM14",
+              "I2C8_SCL"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "GPIO4_A3",
+            "category": "communication",
+            "functions": [
+              "UART0_TX"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "GPIO4_A4",
+            "category": "communication",
+            "functions": [
+              "UART0_RX"
+            ]
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "GPIO4_A5",
+            "category": "communication",
+            "functions": [
+              "UART3_TX"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-5-ultra",
+    "name": "Orange Pi 5 Ultra",
+    "manufacturer": "Orange Pi",
+    "aliases": [],
+    "description": "Rockchip RK3588 Linux board with a 40-pin header, 2.5G Ethernet, and HDMI input.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO is not stated as 5 V tolerant; keep it at 3.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "warning",
+        "text": "Adafruit Blinka swaps the names of three pairs on this board: UART6 TX/RX, UART4 TX/RX, and I2C8 SDA/SCL. This map follows Orange Pi's wiringOP table."
+      },
+      {
+        "severity": "warning",
+        "text": "CAN pins carry logic-level signals; a CAN bus needs an external transceiver."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 5 V 5 A USB-C."
+      },
+      {
+        "severity": "info",
+        "text": "All 28 GPIO numbers agree between Orange Pi's wiringOP table and Adafruit Blinka."
+      },
+      {
+        "severity": "info",
+        "text": "The user manual gives all 28 GPIO pins as 3.3 V."
+      },
+      {
+        "severity": "info",
+        "text": "Alternate functions need the matching device-tree overlay."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Orange Pi wiringOP gpio readall table (readall.c)",
+        "url": "https://github.com/orangepi-xunlong/wiringOP/blob/0bb861127a77/gpio/readall.c",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Orange Pi 5 Ultra user manual v1.0 (Orange Pi's Google Drive copy)",
+        "url": "https://drive.google.com/file/d/1JIO86JUAZGCdALLUo33xim4RH-dUnfgg/view",
+        "official": false,
+        "type": "Manual"
+      },
+      {
+        "title": "Adafruit Blinka orangepi5ultra.py (third party): second source for the header map",
+        "url": "https://github.com/adafruit/Adafruit_Blinka/blob/10.6.0/src/adafruit_blinka/board/orangepi/orangepi5ultra.py",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "40-pin GPIO header",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "GPIO0_C0",
+            "category": "communication",
+            "functions": [
+              "I2C2_SDA",
+              "PWM1",
+              "CAN0_RX"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "GPIO0_B7",
+            "category": "communication",
+            "functions": [
+              "I2C2_SCL",
+              "PWM0",
+              "CAN0_TX"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GPIO1_A7",
+            "category": "gpio",
+            "functions": [
+              "PWM3"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GPIO1_A0",
+            "category": "communication",
+            "functions": [
+              "UART6_RX",
+              "SPI4_MISO"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GPIO1_A1",
+            "category": "communication",
+            "functions": [
+              "UART6_TX",
+              "SPI4_MOSI"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO1_A2",
+            "category": "communication",
+            "functions": [
+              "I2C4_SDA",
+              "SPI4_CLK",
+              "PWM0"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO1_B2",
+            "category": "communication",
+            "functions": [
+              "SPI0_MOSI",
+              "UART4_RX"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "GPIO1_B1",
+            "category": "communication",
+            "functions": [
+              "SPI0_MISO"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "GPIO1_B3",
+            "category": "communication",
+            "functions": [
+              "SPI0_CLK",
+              "UART4_TX"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "GPIO4_C1",
+            "category": "communication",
+            "functions": [
+              "I2C8_SDA",
+              "PWM6"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "GPIO3_C1",
+            "category": "communication",
+            "functions": [
+              "SPI1_CLK"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "GPIO3_B5",
+            "category": "communication",
+            "functions": [
+              "CAN1_RX",
+              "UART3_TX",
+              "PWM12"
+            ]
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "GPIO3_B6",
+            "category": "communication",
+            "functions": [
+              "CAN1_TX",
+              "UART3_RX",
+              "PWM13"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "GPIO3_C2",
+            "category": "communication",
+            "functions": [
+              "SPI1_CS0",
+              "PWM14"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "GPIO4_A7",
+            "category": "communication",
+            "functions": [
+              "I2C5_SDA"
+            ]
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "GPIO0_B5",
+            "category": "communication",
+            "functions": [
+              "UART2_TX"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "GPIO0_B6",
+            "category": "communication",
+            "functions": [
+              "UART2_RX"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "GPIO4_A6",
+            "category": "communication",
+            "functions": [
+              "I2C5_SCL"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "GPIO1_A3",
+            "category": "communication",
+            "functions": [
+              "I2C4_SCL",
+              "SPI4_CS0",
+              "PWM1"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "GPIO1_A4",
+            "category": "gpio"
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "GPIO1_B0",
+            "category": "gpio"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "GPIO1_B4",
+            "category": "communication",
+            "functions": [
+              "SPI0_CS0"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "GPIO1_B5",
+            "category": "communication",
+            "functions": [
+              "SPI0_CS1"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "GPIO4_C0",
+            "category": "communication",
+            "functions": [
+              "I2C8_SCL"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "GPIO4_B3",
+            "category": "gpio"
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "GPIO4_B7",
+            "category": "gpio"
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "GPIO3_C0",
+            "category": "communication",
+            "functions": [
+              "SPI1_MISO"
+            ]
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "GPIO3_B7",
+            "category": "communication",
+            "functions": [
+              "SPI1_MOSI"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-rv2",
+    "name": "Orange Pi RV2",
+    "manufacturer": "Orange Pi",
+    "aliases": [],
+    "description": "Eight-core RISC-V Linux board with two Gigabit Ethernet ports and a 26-pin header.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "The header has 26 pins, not the 40-pin Raspberry Pi layout."
+      },
+      {
+        "severity": "warning",
+        "text": "Orange Pi's documents disagree on the GPIO number of pin 3: the user manual gives 52, and wiringOP gives 127. Both name it I2C4 SDA. Confirm the number before driving it as GPIO."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO is not stated as 5 V tolerant; keep it at 3.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "warning",
+        "text": "CAN pins carry logic-level signals; a CAN bus needs an external transceiver."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 5 V 5 A USB-C."
+      },
+      {
+        "severity": "info",
+        "text": "Orange Pi's wiringOP table and its user manual agree on every pin except the GPIO number of pin 3. No independent second source was found."
+      },
+      {
+        "severity": "info",
+        "text": "The user manual gives all 17 GPIO pins as 3.3 V."
+      },
+      {
+        "severity": "info",
+        "text": "Pins 7 and 12 are swapped compared with the Banana Pi BPI-F3, whose 26-pin header is otherwise wired to the same GPIO numbers."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Orange Pi wiringOP gpio readall table (readall.c)",
+        "url": "https://github.com/orangepi-xunlong/wiringOP/blob/0bb861127a77/gpio/readall.c",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Orange Pi RV2 user manual v1.1 (Orange Pi's Google Drive copy)",
+        "url": "https://drive.google.com/file/d/1O2FdEuSWeRlUPwF8d9nHR3lOPjSUaY4l/view",
+        "official": false,
+        "type": "Manual"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "26-pin GPIO header",
+        "layout": {
+          "rows": 13,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "GPIO52",
+            "category": "communication",
+            "functions": [
+              "I2C4_SDA"
+            ],
+            "notes": [
+              "Sources disagree on the GPIO number: the user manual gives 52, and wiringOP gives 127."
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "GPIO51",
+            "category": "communication",
+            "functions": [
+              "I2C4_SCL"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GPIO74",
+            "category": "gpio",
+            "functions": [
+              "PWM9"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GPIO71",
+            "category": "communication",
+            "functions": [
+              "UART5_RX"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GPIO72",
+            "category": "communication",
+            "functions": [
+              "UART9_TX"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO73",
+            "category": "communication",
+            "functions": [
+              "UART9_RX"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO77",
+            "category": "communication",
+            "functions": [
+              "SPI3_MOSI"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "GPIO78",
+            "category": "communication",
+            "functions": [
+              "SPI3_MISO"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "GPIO75",
+            "category": "communication",
+            "functions": [
+              "SPI3_CLK",
+              "CAN_TX0",
+              "UART8_TX"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "GPIO47",
+            "category": "communication",
+            "functions": [
+              "I2C3_SCL"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "GPIO48",
+            "category": "communication",
+            "functions": [
+              "I2C3_SDA"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "GPIO70",
+            "category": "communication",
+            "functions": [
+              "UART5_TX"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "GPIO91",
+            "category": "gpio"
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "GPIO92",
+            "category": "gpio",
+            "functions": [
+              "PWM7"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "GPIO49",
+            "category": "gpio"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "GPIO76",
+            "category": "communication",
+            "functions": [
+              "SPI3_CS",
+              "CAN_RX0",
+              "UART8_RX"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "GPIO50",
+            "category": "gpio"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "radxa-cubie-a5e",
+    "name": "Radxa Cubie A5E",
+    "manufacturer": "Radxa",
+    "aliases": [],
+    "description": "Allwinner A527 or T527 Linux board with two Gigabit Ethernet ports and a 40-pin header.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V with a 3.63 V maximum; it is not 5 V tolerant."
+      },
+      {
+        "severity": "warning",
+        "text": "Pin 37 is an analog input (GPADC2), not a GPIO. Radxa's voltage table covers GPIO only, so check the schematic for its limit before connecting a signal."
+      },
+      {
+        "severity": "warning",
+        "text": "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 5 V USB-C or header."
+      },
+      {
+        "severity": "info",
+        "text": "Every GPIO in Radxa's pin table matches the board's device tree in Radxa's allwinner-device repository."
+      },
+      {
+        "severity": "info",
+        "text": "S_ and MCU_ names belong to the chip's separate low-power domain, not to the main controller with the same number."
+      },
+      {
+        "severity": "info",
+        "text": "Pin 37 is analog and is not in the device tree."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Radxa Cubie A5E GPIO pin table",
+        "url": "https://docs.radxa.com/en/cubie/a5e/hardware-use/pin-gpio",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Radxa Cubie A5E product brief: GPIO voltage and power",
+        "url": "https://dl.radxa.com/cubie/a5e/radxa_cubie_a5e_product_brief.pdf",
+        "official": true,
+        "type": "Datasheet"
+      },
+      {
+        "title": "Radxa Cubie A5E device tree (board.dts)",
+        "url": "https://github.com/radxa/allwinner-device/blob/8b70700afdca934d038d15fad4ac3d4620b744a5/configs/cubie_a5e/linux-5.15/board.dts",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "40-pin GPIO header",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "PB5",
+            "category": "communication",
+            "functions": [
+              "TWI1_SDA",
+              "PWM0_9"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "PB4",
+            "category": "communication",
+            "functions": [
+              "TWI1_SCK",
+              "PWM0_8"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "PI7",
+            "category": "communication",
+            "functions": [
+              "UART6_RX",
+              "PWM0_8",
+              "SPI2_CLK"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "PI9",
+            "category": "communication",
+            "functions": [
+              "TWI5_SDA",
+              "PWM0_10"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "PI10",
+            "category": "gpio",
+            "functions": [
+              "PWM0_11"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "PL12",
+            "category": "communication",
+            "functions": [
+              "S_TWI2_SCK",
+              "MCU_PWM0_6",
+              "S_UART0_TX",
+              "S_SPI0_MOSI"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "PB13",
+            "category": "communication",
+            "functions": [
+              "TWI4_SCK",
+              "UART7_TX",
+              "PWM0_4",
+              "SPI1_MOSI"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "PB14",
+            "category": "communication",
+            "functions": [
+              "TWI4_SDA",
+              "UART7_RX",
+              "SPI1_MISO",
+              "PWM0_5"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "PB12",
+            "category": "communication",
+            "functions": [
+              "TWI5_SDA",
+              "SPI1_CLK",
+              "PWM0_3"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "PI16",
+            "category": "communication",
+            "functions": [
+              "TWI2_SDA",
+              "PWM1_1"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "PI8",
+            "category": "communication",
+            "functions": [
+              "TWI5_SCK",
+              "PWM0_9",
+              "SPI2_MOSI"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "PI12",
+            "category": "communication",
+            "functions": [
+              "UART3_RX",
+              "PWM0_13",
+              "SPI2_MISO"
+            ]
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "PI6",
+            "category": "communication",
+            "functions": [
+              "UART6_TX",
+              "PWM0_7",
+              "SPI2_CS0"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "PI13",
+            "category": "gpio",
+            "functions": [
+              "PWM0_14"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "GPADC2",
+            "category": "analog",
+            "notes": [
+              "Analog input. Radxa's 3.3 V GPIO rating does not cover this pin."
+            ]
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "PB9",
+            "category": "communication",
+            "functions": [
+              "UART0_TX",
+              "TWI0_SCK"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "PB10",
+            "category": "communication",
+            "functions": [
+              "UART0_RX",
+              "TWI0_SDA",
+              "PWM0_1"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "PI2",
+            "category": "communication",
+            "functions": [
+              "UART5_TX",
+              "SPI1_CS0",
+              "PWM0_3"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "PI11",
+            "category": "communication",
+            "functions": [
+              "UART3_TX",
+              "PWM0_12"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "PI14",
+            "category": "gpio",
+            "functions": [
+              "PWM0_15"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "PL13",
+            "category": "communication",
+            "functions": [
+              "S_TWI2_SDA",
+              "MCU_PWM0_7",
+              "S_UART0_RX",
+              "S_SPI0_MISO"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "PB11",
+            "category": "communication",
+            "functions": [
+              "TWI5_SCK",
+              "PWM0_2",
+              "SPI1_CS0"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "PI0",
+            "category": "communication",
+            "functions": [
+              "TWI4_SCK",
+              "UART4_TX",
+              "PWM0_1"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "PI15",
+            "category": "communication",
+            "functions": [
+              "TWI2_SCK",
+              "PWM1_0"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "PI1",
+            "category": "communication",
+            "functions": [
+              "TWI4_SDA",
+              "UART4_RX",
+              "PWM0_2"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "PI3",
+            "category": "communication",
+            "functions": [
+              "UART5_RX",
+              "PWM0_4",
+              "SPI1_CLK"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "PI5",
+            "category": "communication",
+            "functions": [
+              "SPI1_MISO",
+              "PWM0_6"
+            ]
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "PI4",
+            "category": "communication",
+            "functions": [
+              "SPI1_MOSI",
+              "PWM0_5"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "radxa-cubie-a7a",
+    "name": "Radxa Cubie A7A",
+    "manufacturer": "Radxa",
+    "aliases": [],
+    "description": "Allwinner A733 Linux board with a 40-pin header, Gigabit Ethernet, and HDMI.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V with a 3.63 V maximum; it is not 5 V tolerant."
+      },
+      {
+        "severity": "warning",
+        "text": "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "warning",
+        "text": "The Cubie A7Z uses a different map on 11 header pins; do not reuse its wiring."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 5 V USB-C or header."
+      },
+      {
+        "severity": "info",
+        "text": "Every GPIO in Radxa's pin table matches the board's device tree in Radxa's allwinner-device repository."
+      },
+      {
+        "severity": "info",
+        "text": "S_ names belong to the chip's separate low-power domain, not to the main controller with the same number."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Radxa Cubie A7A GPIO pin table",
+        "url": "https://docs.radxa.com/en/cubie/a7a/hardware-use/pin-gpio",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Radxa Cubie A7A product brief: GPIO voltage and power",
+        "url": "https://dl.radxa.com/cubie/a7a/docs/radxa_cubie_a7a_product_brief.pdf",
+        "official": true,
+        "type": "Datasheet"
+      },
+      {
+        "title": "Radxa Cubie A7A device tree (board.dts)",
+        "url": "https://github.com/radxa/allwinner-device/blob/79d54f44e14111db3845096cef0639a6c9222707/configs/cubie_a7a/linux-5.15/board.dts",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "40-pin GPIO header",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "PJ23",
+            "category": "communication",
+            "functions": [
+              "PWM1_5",
+              "UART3_RX",
+              "TWI7_SDA",
+              "TWI3_SDA",
+              "TWI11_SDA"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "PJ22",
+            "category": "communication",
+            "functions": [
+              "PWM1_4",
+              "UART3_TX",
+              "TWI7_SCK",
+              "TWI3_SCK",
+              "TWI11_SCK"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "PB0",
+            "category": "communication",
+            "functions": [
+              "UART2_TX",
+              "UART0_TX",
+              "SPI2_CS0"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "PB1",
+            "category": "communication",
+            "functions": [
+              "UART2_RX",
+              "UART0_RX",
+              "SPI2_CLK"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "PL6",
+            "category": "communication",
+            "functions": [
+              "S_UART0_TX",
+              "S_SPI0_MOSI",
+              "S_PWM0_4"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "PL7",
+            "category": "communication",
+            "functions": [
+              "S_UART0_RX",
+              "S_SPI0_MISO",
+              "S_PWM0_5"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "PD12",
+            "category": "communication",
+            "functions": [
+              "SPI1_MOSI",
+              "PWM1_2"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "PD13",
+            "category": "communication",
+            "functions": [
+              "SPI1_MISO",
+              "PWM1_3"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "PD11",
+            "category": "communication",
+            "functions": [
+              "SPI1_CLK",
+              "PWM1_1"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "PD17",
+            "category": "communication",
+            "functions": [
+              "TWI2_SDA",
+              "UART3_RX"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "PK5",
+            "category": "communication",
+            "functions": [
+              "PWM1_8",
+              "PWM1_9",
+              "SPI3_CLK"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "PK6",
+            "category": "communication",
+            "functions": [
+              "TWI2_SCK",
+              "UART4_TX",
+              "SPI3_MOSI"
+            ]
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "PK7",
+            "category": "communication",
+            "functions": [
+              "TWI2_SDA",
+              "UART4_RX",
+              "SPI3_MISO"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "PK2",
+            "category": "communication",
+            "functions": [
+              "TWI5_SDA"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "PK8",
+            "category": "communication",
+            "functions": [
+              "UART2_TX",
+              "SPI3_CS1"
+            ]
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "PB9",
+            "category": "communication",
+            "functions": [
+              "UART0_TX",
+              "PWM1_1",
+              "TWI8_SCK",
+              "TWI0_SCK"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "PB10",
+            "category": "communication",
+            "functions": [
+              "UART0_RX",
+              "PWM1_2",
+              "TWI8_SDA",
+              "TWI0_SDA"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "PK0",
+            "category": "communication",
+            "functions": [
+              "TWI1_SDA"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "PJ24",
+            "category": "communication",
+            "functions": [
+              "PWM1_6",
+              "UART4_TX",
+              "TWI4_SCK",
+              "SPI3_CLK"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "PJ25",
+            "category": "communication",
+            "functions": [
+              "PWM1_7",
+              "UART4_RX",
+              "TWI4_SDA",
+              "SPI3_MOSI"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "PL10",
+            "category": "communication",
+            "functions": [
+              "S_UART0_TX",
+              "S_TWI2_SCK",
+              "S_UART1_TX",
+              "S_PWM0_8"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "PD10",
+            "category": "communication",
+            "functions": [
+              "SPI1_CS0",
+              "PWM1_0"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "PD14",
+            "category": "gpio"
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "PD16",
+            "category": "communication",
+            "functions": [
+              "TWI2_SCK",
+              "UART3_TX"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "PD20",
+            "category": "communication",
+            "functions": [
+              "TWI0_SCK",
+              "UART4_TX",
+              "TWI3_SCK",
+              "PWM0_2"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "PK1",
+            "category": "communication",
+            "functions": [
+              "TWI1_SCK"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "PK3",
+            "category": "communication",
+            "functions": [
+              "TWI5_SCK"
+            ]
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "PK4",
+            "category": "communication",
+            "functions": [
+              "SPI3_CS0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "radxa-cubie-a7z",
+    "name": "Radxa Cubie A7Z",
+    "manufacturer": "Radxa",
+    "aliases": [],
+    "description": "Zero-size Allwinner A733 Linux board with a 40-pin header, Wi-Fi 6, and micro HDMI.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is not stated as 5 V tolerant; keep it at 3.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "The product brief states no GPIO voltage. The 3.3 V level comes from Radxa's V1.11 and V2.00 schematics, which supply every pin bank on this header from 3.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "warning",
+        "text": "The Cubie A7A uses a different map on 11 header pins; do not reuse its wiring."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 5 V USB-C or header."
+      },
+      {
+        "severity": "info",
+        "text": "Every GPIO in Radxa's pin table matches the board's device tree and the header sheet of the V2.00 schematic."
+      },
+      {
+        "severity": "info",
+        "text": "The alternate-function table in Radxa's product brief is shifted by a row; this map follows the documentation site instead."
+      },
+      {
+        "severity": "info",
+        "text": "S_ names belong to the chip's separate low-power domain, not to the main controller with the same number."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Radxa Cubie A7Z GPIO pin table",
+        "url": "https://docs.radxa.com/en/cubie/a7z/hardware-use/pin-gpio",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Radxa Cubie A7Z V2.00 schematic: header nets and pin-bank supplies",
+        "url": "https://dl.radxa.com/cubie/a7z/docs/hw/radxa_cubie_a7z_schematic_v2.00.pdf",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "Radxa Cubie A7Z device tree (board.dts)",
+        "url": "https://github.com/radxa/allwinner-device/blob/79d54f44e14111db3845096cef0639a6c9222707/configs/cubie_a7z/linux-5.15/board.dts",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "40-pin GPIO header",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "PJ23",
+            "category": "communication",
+            "functions": [
+              "PWM1_5",
+              "UART3_RX",
+              "TWI7_SDA",
+              "TWI3_SDA",
+              "TWI11_SDA"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "PJ22",
+            "category": "communication",
+            "functions": [
+              "PWM1_4",
+              "UART3_TX",
+              "TWI7_SCK",
+              "TWI3_SCK",
+              "TWI11_SCK"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "PB0",
+            "category": "communication",
+            "functions": [
+              "UART2_TX",
+              "UART0_TX",
+              "SPI2_CS0"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "PB1",
+            "category": "communication",
+            "functions": [
+              "UART2_RX",
+              "UART0_RX",
+              "SPI2_CLK"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "PL6",
+            "category": "communication",
+            "functions": [
+              "S_UART0_TX",
+              "S_SPI0_MOSI",
+              "S_PWM0_4"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "PL7",
+            "category": "communication",
+            "functions": [
+              "S_UART0_RX",
+              "S_SPI0_MISO",
+              "S_PWM0_5"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "PD12",
+            "category": "communication",
+            "functions": [
+              "SPI1_MOSI",
+              "PWM1_2"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "PD13",
+            "category": "communication",
+            "functions": [
+              "SPI1_MISO",
+              "PWM1_3"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "PD11",
+            "category": "communication",
+            "functions": [
+              "SPI1_CLK",
+              "PWM1_1"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "PD17",
+            "category": "communication",
+            "functions": [
+              "TWI2_SDA",
+              "UART3_RX"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "PB2",
+            "category": "communication",
+            "functions": [
+              "SPI2_MOSI",
+              "TWI0_SCK"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "PB3",
+            "category": "communication",
+            "functions": [
+              "SPI2_MISO",
+              "TWI0_SDA"
+            ]
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "PM3",
+            "category": "communication",
+            "functions": [
+              "S_SPI0_MISO",
+              "S_UART0_RX",
+              "S_UART1_RX",
+              "S_PWM0_5"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "PB6",
+            "category": "communication",
+            "functions": [
+              "SPI2_CS3",
+              "PWM0_2",
+              "PWM0_8"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "PM4",
+            "category": "communication",
+            "functions": [
+              "S_UART0_TX",
+              "S_TWI2_SCK",
+              "S_TWI1_SCK",
+              "S_UART1_TX",
+              "S_PWM0_0"
+            ]
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "PB9",
+            "category": "communication",
+            "functions": [
+              "UART0_TX",
+              "PWM1_1",
+              "TWI8_SCK",
+              "TWI0_SCK"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "PB10",
+            "category": "communication",
+            "functions": [
+              "UART0_RX",
+              "PWM1_2",
+              "TWI8_SDA",
+              "TWI0_SDA"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "PB5",
+            "category": "communication",
+            "functions": [
+              "SPI2_CS2",
+              "PWM0_1",
+              "TWI1_SDA"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "PJ24",
+            "category": "communication",
+            "functions": [
+              "PWM1_6",
+              "UART4_TX",
+              "TWI4_SCK",
+              "SPI3_CLK"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "PJ25",
+            "category": "communication",
+            "functions": [
+              "PWM1_7",
+              "UART4_RX",
+              "TWI4_SDA",
+              "SPI3_MOSI"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "PL5",
+            "category": "communication",
+            "functions": [
+              "S_TWI2_SDA",
+              "S_SPI0_CLK",
+              "S_PWM0_3"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "PD10",
+            "category": "communication",
+            "functions": [
+              "SPI1_CS0",
+              "PWM1_0"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "PD14",
+            "category": "gpio"
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "PD16",
+            "category": "communication",
+            "functions": [
+              "TWI2_SCK",
+              "UART3_TX"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "PM5",
+            "category": "communication",
+            "functions": [
+              "S_UART0_RX",
+              "S_TWI2_SDA",
+              "S_TWI1_SDA",
+              "S_UART1_RX",
+              "S_PWM0_1"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "PB4",
+            "category": "communication",
+            "functions": [
+              "PWM0_0",
+              "SPI2_CS1",
+              "TWI1_SCK"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "PB8",
+            "category": "communication",
+            "functions": [
+              "PWM1_0",
+              "TWI1_SDA"
+            ]
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "PB7",
+            "category": "communication",
+            "functions": [
+              "PWM0_9",
+              "TWI1_SCK"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "radxa-rock-4d",
+    "name": "Radxa ROCK 4D",
+    "manufacturer": "Radxa",
+    "aliases": [],
+    "description": "Rockchip RK3576 Linux board with a 40-pin header, Gigabit Ethernet, and Wi-Fi 6.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V with a 3.63 V maximum; it is not 5 V tolerant."
+      },
+      {
+        "severity": "warning",
+        "text": "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "warning",
+        "text": "CAN pins carry logic-level signals; a CAN bus needs an external transceiver."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 5 V USB-C or header."
+      },
+      {
+        "severity": "info",
+        "text": "Every GPIO in Radxa's pin table matches the mainline-style device tree in Armbian's Rockchip kernel."
+      },
+      {
+        "severity": "info",
+        "text": "Pins 8 and 10 are the debug console by default."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Radxa ROCK 4D GPIO pin table",
+        "url": "https://docs.radxa.com/en/rock4/rock4d/hardware-use/pin-gpio",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Radxa ROCK 4D product brief: GPIO voltage and power",
+        "url": "https://dl.radxa.com/rock4/4d/docs/radxa_rock4d_product_brief.pdf",
+        "official": true,
+        "type": "Datasheet"
+      },
+      {
+        "title": "ROCK 4D device tree in Armbian's Rockchip kernel (third party)",
+        "url": "https://github.com/armbian/linux-rockchip/blob/0717bb9334f32e2a8e21a77d82e82646d88d376c/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "40-pin GPIO header",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "GPIO1_C7",
+            "category": "communication",
+            "functions": [
+              "UART2_RX_M0",
+              "I2C8_SDA_M1"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "GPIO1_C6",
+            "category": "communication",
+            "functions": [
+              "UART2_TX_M0",
+              "I2C8_SCL_M1"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GPIO1_C3",
+            "category": "communication",
+            "functions": [
+              "I2C6_SDA_M1",
+              "SPI2_CSN0_M1"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GPIO1_C4",
+            "category": "communication",
+            "functions": [
+              "UART4_TX_M1",
+              "SPI2_MOSI_M1"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GPIO2_C0",
+            "category": "gpio",
+            "functions": [
+              "PWM1_CH0_M2"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO1_C5",
+            "category": "communication",
+            "functions": [
+              "UART4_RX_M1",
+              "SPI2_MISO_M1"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO1_B5",
+            "category": "communication",
+            "functions": [
+              "I2C9_SCL_M1",
+              "SPI1_MOSI_M0",
+              "PWM1_CH1_M1"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "GPIO1_B6",
+            "category": "communication",
+            "functions": [
+              "SPI1_MISO_M0"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "GPIO1_B4",
+            "category": "communication",
+            "functions": [
+              "I2C9_SDA_M1",
+              "SPI1_CLK_M0",
+              "PWM1_CH0_M1"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "GPIO4_C7",
+            "category": "communication",
+            "functions": [
+              "I2C6_SDA_M3",
+              "PWM2_CH3_M1",
+              "CAN1_RX_M1"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "GPIO3_A2",
+            "category": "gpio",
+            "functions": [
+              "CAN1_TX_M3"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "GPIO1_C1",
+            "category": "communication",
+            "functions": [
+              "UART3_RX_M2"
+            ]
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "GPIO1_C2",
+            "category": "communication",
+            "functions": [
+              "I2C6_SCL_M1",
+              "SPI2_CSN1_M1",
+              "PWM1_CH2_M1"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "GPIO1_D2",
+            "category": "communication",
+            "functions": [
+              "I3C0_SCL_M1",
+              "PWM1_CH3_M1"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "GPIO3_A3",
+            "category": "gpio",
+            "functions": [
+              "CAN1_RX_M3"
+            ]
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "GPIO0_D4",
+            "category": "communication",
+            "functions": [
+              "UART0_TX_M0_DEBUG"
+            ],
+            "notes": [
+              "Debug console UART by default."
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "GPIO0_D5",
+            "category": "communication",
+            "functions": [
+              "UART0_RX_M0_DEBUG"
+            ],
+            "notes": [
+              "Debug console UART by default."
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "GPIO1_D1",
+            "category": "communication",
+            "functions": [
+              "UART10_RX_M1"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "GPIO2_B6",
+            "category": "communication",
+            "functions": [
+              "UART7_TX_M0",
+              "I2C8_SCL_M2"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "GPIO2_B7",
+            "category": "communication",
+            "functions": [
+              "UART7_RX_M0",
+              "I2C8_SDA_M2"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "GPIO2_D7",
+            "category": "gpio",
+            "functions": [
+              "PWM2_CH7_M2"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "GPIO1_B7",
+            "category": "communication",
+            "functions": [
+              "SPI1_CSN0_M0"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "GPIO1_C0",
+            "category": "communication",
+            "functions": [
+              "UART3_TX_M2",
+              "SPI1_CSN1_M0",
+              "PWM0_CH0_M1"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "GPIO4_C6",
+            "category": "communication",
+            "functions": [
+              "I2C6_SCL_M3",
+              "PWM2_CH2_M1",
+              "CAN1_TX_M1"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "GPIO1_D5",
+            "category": "communication",
+            "functions": [
+              "I2C5_SDA_M1",
+              "SPI2_CLK_M1"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "GPIO1_D4",
+            "category": "communication",
+            "functions": [
+              "I2C5_SCL_M1"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "GPIO1_D3",
+            "category": "communication",
+            "functions": [
+              "I3C0_SDA_M1",
+              "PWM1_CH4_M1"
+            ]
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "GPIO1_D0",
+            "category": "communication",
+            "functions": [
+              "UART10_TX_M1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "radxa-rock-5t",
+    "name": "Radxa ROCK 5T",
+    "manufacturer": "Radxa",
+    "aliases": [],
+    "description": "Rockchip RK3588 Linux board with two 2.5G Ethernet ports, HDMI input, and M.2 slots.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "Pin 22 is an analog input (SARADC_IN4) rated 1.8 V with a 1.98 V maximum. Never connect 3.3 V or 5 V logic to it."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V with a 3.63 V maximum; it is not 5 V tolerant."
+      },
+      {
+        "severity": "warning",
+        "text": "This map is for hardware V1.2. The industrial V2.01 board moves pins 27 and 28 to GPIO2_B3 and GPIO2_B2 and drops some UART7 and SPI3 functions."
+      },
+      {
+        "severity": "warning",
+        "text": "The DC jack takes 9 to 20 V. Header pins 2 and 4 are 5 V only."
+      },
+      {
+        "severity": "warning",
+        "text": "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "warning",
+        "text": "CAN pins carry logic-level signals; a CAN bus needs an external transceiver."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO; ADC 1.8 V max. Power: 9–20 V DC jack, 12 V typical."
+      },
+      {
+        "severity": "info",
+        "text": "Every GPIO in Radxa's V1.2 pin table matches the ROCK 5T device tree in Armbian's Rockchip kernel."
+      },
+      {
+        "severity": "info",
+        "text": "Pin 22 is analog and is not in the device tree."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Radxa ROCK 5T hardware interface: V1.2 and V2.01 pin tables",
+        "url": "https://docs.radxa.com/en/rock5/rock5t/hardware-design/hardware-interface",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Radxa ROCK 5T product brief: GPIO and ADC voltage, power",
+        "url": "https://dl.radxa.com/rock5/5t/docs/radxa_rock5t_product_brief.pdf",
+        "official": true,
+        "type": "Datasheet"
+      },
+      {
+        "title": "ROCK 5T device tree in Armbian's Rockchip kernel (third party)",
+        "url": "https://github.com/armbian/linux-rockchip/blob/0717bb9334f32e2a8e21a77d82e82646d88d376c/arch/arm64/boot/dts/rockchip/rk3588-rock-5t.dts",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "40-pin GPIO header",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "GPIO4_B3",
+            "category": "gpio",
+            "functions": [
+              "CAN1_TX_M1",
+              "PWM15_IR_M1"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "GPIO4_B2",
+            "category": "gpio",
+            "functions": [
+              "CAN1_RX_M1",
+              "PWM14_M1"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GPIO3_C3",
+            "category": "communication",
+            "functions": [
+              "PWM15_IR_M0",
+              "I2C8_SDA_M4",
+              "SPI1_CS1_M1"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GPIO3_C1",
+            "category": "communication",
+            "functions": [
+              "UART7_RX_M1",
+              "SPI1_CLK_M1"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GPIO3_B7",
+            "category": "communication",
+            "functions": [
+              "I2C3_SCL_M1",
+              "SPI1_MOSI_M1"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO3_C0",
+            "category": "communication",
+            "functions": [
+              "UART7_TX_M1",
+              "I2C3_SDA_M1",
+              "SPI1_MISO_M1"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO1_B2",
+            "category": "communication",
+            "functions": [
+              "UART4_RX_M2",
+              "SPI0_MOSI_M2"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "GPIO1_B1",
+            "category": "communication",
+            "functions": [
+              "SPI0_MISO_M2"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "GPIO1_B3",
+            "category": "communication",
+            "functions": [
+              "UART4_TX_M2",
+              "SPI0_CLK_M2"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "GPIO4_C6",
+            "category": "communication",
+            "functions": [
+              "PWM7_IR_M3",
+              "I2C0_SDA_M1",
+              "SPI3_CLK_M0"
+            ],
+            "notes": [
+              "GPIO2_B3 (I2C3_SDA_M3) on the industrial V2.01 board."
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "GPIO1_A3",
+            "category": "communication",
+            "functions": [
+              "PWM1_M2",
+              "I2C4_SCL_M3"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "GPIO1_A2",
+            "category": "communication",
+            "functions": [
+              "PWM0_M2",
+              "I2C4_SDA_M3"
+            ]
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "GPIO3_A7",
+            "category": "gpio",
+            "functions": [
+              "PWM8_M0"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "GPIO3_B6",
+            "category": "communication",
+            "functions": [
+              "CAN1_TX_M0",
+              "PWM13_M0",
+              "UART3_RX_M1"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "GPIO1_A7",
+            "category": "gpio"
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "GPIO0_B5",
+            "category": "communication",
+            "functions": [
+              "UART2_TX_M0",
+              "I2C1_SCL_M0"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "GPIO0_B6",
+            "category": "communication",
+            "functions": [
+              "UART2_RX_M0",
+              "I2C1_SDA_M0"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "GPIO3_B5",
+            "category": "communication",
+            "functions": [
+              "CAN1_RX_M0",
+              "PWM12_M0",
+              "UART3_TX_M1"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "GPIO3_A4",
+            "category": "gpio"
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "GPIO4_C4",
+            "category": "communication",
+            "functions": [
+              "PWM5_M2",
+              "SPI3_MISO_M0"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "SARADC_IN4",
+            "category": "analog",
+            "notes": [
+              "Analog input: 1.8 V range, 1.98 V maximum."
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "GPIO1_B4",
+            "category": "communication",
+            "functions": [
+              "UART7_RX_M2",
+              "SPI0_CS0_M2"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "GPIO1_B5",
+            "category": "communication",
+            "functions": [
+              "UART7_TX_M2",
+              "SPI0_CS1_M2"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "GPIO4_C5",
+            "category": "communication",
+            "functions": [
+              "PWM6_M2",
+              "I2C0_SCL_M1",
+              "SPI3_MOSI_M0"
+            ],
+            "notes": [
+              "GPIO2_B2 (I2C3_SCL_M3) on the industrial V2.01 board."
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "GPIO3_C2",
+            "category": "communication",
+            "functions": [
+              "PWM14_M0",
+              "I2C8_SCL_M4",
+              "SPI1_CS0_M1"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "GPIO3_B1",
+            "category": "communication",
+            "functions": [
+              "PWM2_M1",
+              "UART2_TX_M2"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "GPIO3_B2",
+            "category": "communication",
+            "functions": [
+              "PWM3_IR_M1",
+              "UART2_RX_M2"
+            ]
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "GPIO3_B3",
+            "category": "gpio"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "radxa-dragon-q6a",
+    "name": "Radxa Dragon Q6A",
+    "manufacturer": "Radxa",
+    "aliases": [],
+    "description": "Qualcomm QCS6490 Linux board with a 40-pin header, Gigabit Ethernet, and an M.2 slot.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V with a 3.63 V maximum; it is not 5 V tolerant."
+      },
+      {
+        "severity": "warning",
+        "text": "The board runs from 12 V, over USB-C or its separate power connector. Header pins 2 and 4 are 5 V; never feed 12 V into them."
+      },
+      {
+        "severity": "warning",
+        "text": "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 12 V USB-C PD or 12 V header."
+      },
+      {
+        "severity": "info",
+        "text": "Every GPIO in Radxa's pin table matches the board's device tree in mainline Linux."
+      },
+      {
+        "severity": "info",
+        "text": "Each serial engine is one of UART, I2C, or SPI at a time, so signals that share a number cannot be used together."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Radxa Dragon Q6A GPIO pin table",
+        "url": "https://docs.radxa.com/en/dragon/q6a/hardware-use/pin-gpio",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Radxa Dragon Q6A product brief: GPIO voltage and power",
+        "url": "https://dl.radxa.com/dragon/q6a/docs/radxa_dragon_q6a_product_brief.pdf",
+        "official": true,
+        "type": "Datasheet"
+      },
+      {
+        "title": "Dragon Q6A device tree in mainline Linux (third party)",
+        "url": "https://github.com/torvalds/linux/blob/a79543c10b2022bbe6bc557a4c2f945f3b959e9e/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "40-pin GPIO header",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "GPIO_24",
+            "category": "communication",
+            "functions": [
+              "I2C6_SDA",
+              "SPI6_MISO"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "GPIO_25",
+            "category": "communication",
+            "functions": [
+              "I2C6_SCL",
+              "SPI6_MOSI"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GPIO_96",
+            "category": "gpio"
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GPIO_29",
+            "category": "communication",
+            "functions": [
+              "I2C7_SCL",
+              "SPI7_MOSI"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GPIO_0",
+            "category": "communication",
+            "functions": [
+              "I2C0_SDA",
+              "SPI0_MISO",
+              "I3C0_SDA"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO_1",
+            "category": "communication",
+            "functions": [
+              "I2C0_SCL",
+              "SPI0_MOSI",
+              "I3C0_SCL"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO_49",
+            "category": "communication",
+            "functions": [
+              "I2C12_SCL",
+              "SPI12_MOSI"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "GPIO_48",
+            "category": "communication",
+            "functions": [
+              "I2C12_SDA",
+              "SPI12_MISO"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "GPIO_50",
+            "category": "communication",
+            "functions": [
+              "UART12_TX",
+              "SPI12_SCLK",
+              "SPI14_CS_3"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "GPIO_8",
+            "category": "communication",
+            "functions": [
+              "I2C2_SDA",
+              "SPI2_MISO"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "GPIO_31",
+            "category": "communication",
+            "functions": [
+              "UART7_RX",
+              "SPI7_CS_0"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "GPIO_28",
+            "category": "communication",
+            "functions": [
+              "I2C7_SDA",
+              "SPI7_MISO"
+            ]
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "GPIO_56",
+            "category": "communication",
+            "functions": [
+              "I2C14_SDA",
+              "SPI14_MISO"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "GPIO_100",
+            "category": "gpio"
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "GPIO_58",
+            "category": "communication",
+            "functions": [
+              "UART14_TX",
+              "SPI14_SCLK"
+            ]
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "GPIO_22",
+            "category": "communication",
+            "functions": [
+              "UART5_TX",
+              "SPI5_SCLK"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "GPIO_23",
+            "category": "communication",
+            "functions": [
+              "UART5_RX",
+              "SPI5_CS_0"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "GPIO_97",
+            "category": "gpio"
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "GPIO_26",
+            "category": "communication",
+            "functions": [
+              "UART6_TX",
+              "SPI6_SCLK"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "GPIO_27",
+            "category": "communication",
+            "functions": [
+              "UART6_RX",
+              "SPI6_CS_0"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "GPIO_57",
+            "category": "communication",
+            "functions": [
+              "I2C14_SCL",
+              "SPI14_MOSI"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "GPIO_51",
+            "category": "communication",
+            "functions": [
+              "UART12_RX",
+              "SPI12_CS_0"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "GPIO_55",
+            "category": "communication",
+            "functions": [
+              "UART13_RX",
+              "SPI13_CS_0",
+              "SPI12_CS_1"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "GPIO_9",
+            "category": "communication",
+            "functions": [
+              "I2C2_SCL",
+              "SPI2_MOSI"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "GPIO_30",
+            "category": "communication",
+            "functions": [
+              "UART7_TX",
+              "SPI7_SCLK"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "GPIO_59",
+            "category": "communication",
+            "functions": [
+              "UART14_RX",
+              "SPI14_CS_0"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "GPIO_98",
+            "category": "gpio"
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "GPIO_99",
+            "category": "gpio"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "banana-pi-bpi-f3",
+    "name": "Banana Pi BPI-F3",
+    "manufacturer": "Banana Pi",
+    "aliases": [],
+    "description": "Eight-core RISC-V Linux board with two Gigabit Ethernet ports and a 26-pin header.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "The header has 26 pins, not the 40-pin Raspberry Pi layout."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO is not stated as 5 V tolerant; keep it at 3.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "The DC jack takes 12 V. Header pins 2 and 4 are 5 V outputs."
+      },
+      {
+        "severity": "warning",
+        "text": "Bus numbers depend on the device-tree overlay you enable."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: 12 V DC jack or USB-C."
+      },
+      {
+        "severity": "info",
+        "text": "Banana Pi's pin table and Adafruit Blinka agree on every pin."
+      },
+      {
+        "severity": "info",
+        "text": "Banana Pi's table names every signal on this header as 3.3 V."
+      },
+      {
+        "severity": "info",
+        "text": "Pins 7 and 12 are swapped compared with the Orange Pi RV2, whose 26-pin header is otherwise wired to the same GPIO numbers."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Banana Pi BPI-F3 documentation: 26-pin header table",
+        "url": "https://docs.banana-pi.org/en/BPI-F3/BananaPi_BPI-F3",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Adafruit Blinka bpif3.py (third party): second source for the header map",
+        "url": "https://github.com/adafruit/Adafruit_Blinka/blob/10.6.0/src/adafruit_blinka/board/bananapi/bpif3.py",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "26-pin GPIO header",
+        "layout": {
+          "rows": 13,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "GPIO52",
+            "category": "communication",
+            "functions": [
+              "I2C4_SDA"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "GPIO51",
+            "category": "communication",
+            "functions": [
+              "I2C4_SCL"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GPIO70",
+            "category": "gpio"
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GPIO71",
+            "category": "gpio"
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GPIO72",
+            "category": "gpio"
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO73",
+            "category": "gpio"
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO77",
+            "category": "communication",
+            "functions": [
+              "SPI3_MOSI"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "GPIO78",
+            "category": "communication",
+            "functions": [
+              "SPI3_MISO"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "GPIO75",
+            "category": "communication",
+            "functions": [
+              "SPI3_SCLK"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "GPIO47",
+            "category": "communication",
+            "functions": [
+              "UART0_TX"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "GPIO48",
+            "category": "communication",
+            "functions": [
+              "UART0_RX"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "GPIO74",
+            "category": "gpio"
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "GPIO91",
+            "category": "gpio"
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "GPIO92",
+            "category": "gpio"
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "GPIO49",
+            "category": "gpio"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "GPIO76",
+            "category": "communication",
+            "functions": [
+              "SPI3_CS"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "GPIO50",
+            "category": "gpio"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adafruit-feather-esp32-c6",
+    "name": "Adafruit Feather ESP32-C6",
+    "manufacturer": "Adafruit",
+    "aliases": [],
+    "description": "A Feather with Wi-Fi 6, Bluetooth LE, Zigbee, and Thread, plus LiPo charging and STEMMA QT.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V only. Espressif limits a high input to VDD + 0.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO9 is a strapping pin that also serves the Boot button, the NeoPixel, and a header pad."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO4 (A1), GPIO5 (A3), GPIO8, and GPIO15 are strapping pins on the header."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO20 must be high to power the STEMMA QT connector and the NeoPixel."
+      },
+      {
+        "severity": "warning",
+        "text": "A2 and IO6 are the same signal, and so are A3 and IO5. Each pair is one GPIO on two header pads."
+      },
+      {
+        "severity": "warning",
+        "text": "One line of Adafruit's guide calls a pad IO12. The PCB file and CircuitPython use GPIO14 at that position; GPIO12 is USB D-."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, LiPo connector, 3.3 V rail."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the USB-C connector at the top."
+      },
+      {
+        "severity": "info",
+        "text": "The STEMMA QT connector shares GPIO19 (SDA) and GPIO18 (SCL)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adafruit ESP32-C6 Feather pinouts",
+        "url": "https://learn.adafruit.com/adafruit-esp32-c6-feather/pinouts",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Adafruit ESP32-C6 Feather product page",
+        "url": "https://www.adafruit.com/product/5933",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "Adafruit ESP32-C6 Feather PCB files",
+        "url": "https://github.com/adafruit/Adafruit-ESP32-C6-Feather-PCB",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "CircuitPython board pins.c",
+        "url": "https://github.com/adafruit/circuitpython/blob/a5ee1fa567040a5ee18650b04ec4faca7465547b/ports/espressif/boards/adafruit_feather_esp32c6_4mbflash_nopsram/pins.c",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "ESP32-C6-MINI-1 datasheet",
+        "url": "https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf",
+        "official": false,
+        "type": "Datasheet"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "Feather headers (16+12)",
+        "layout": {
+          "rows": 16,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved",
+            "functions": [
+              "EN"
+            ],
+            "notes": [
+              "Reset"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power",
+            "notes": [
+              "Regulator output, 500 mA peak"
+            ]
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power",
+            "notes": [
+              "Regulator output, 500 mA peak"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "A0",
+            "category": "analog",
+            "functions": [
+              "GPIO1"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "A1",
+            "category": "analog",
+            "functions": [
+              "GPIO4"
+            ],
+            "notes": [
+              "Strapping pin (MTMS)"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "A2",
+            "category": "analog",
+            "functions": [
+              "GPIO6"
+            ],
+            "notes": [
+              "Same signal as the IO6 pad"
+            ]
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "A3",
+            "category": "analog",
+            "functions": [
+              "GPIO5"
+            ],
+            "notes": [
+              "Strapping pin (MTDI); same signal as the IO5 pad"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "A4",
+            "category": "analog",
+            "functions": [
+              "GPIO3"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "A5",
+            "category": "analog",
+            "functions": [
+              "GPIO2"
+            ]
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO21"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "MO",
+            "category": "communication",
+            "functions": [
+              "GPIO22",
+              "MOSI"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "MI",
+            "category": "communication",
+            "functions": [
+              "GPIO23",
+              "MISO"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "RX",
+            "category": "communication",
+            "functions": [
+              "GPIO17"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "TX",
+            "category": "communication",
+            "functions": [
+              "GPIO16"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "IO9",
+            "category": "gpio",
+            "functions": [
+              "GPIO9"
+            ],
+            "notes": [
+              "Strapping pin; shared with the Boot button and NeoPixel"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "BAT",
+            "category": "power",
+            "notes": [
+              "LiPo battery"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "EN",
+            "category": "reserved",
+            "notes": [
+              "3.3 V regulator enable; pull low to turn it off"
+            ]
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "USB",
+            "category": "power",
+            "functions": [
+              "VBUS"
+            ],
+            "notes": [
+              "USB 5 V"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "IO15",
+            "category": "gpio",
+            "functions": [
+              "GPIO15"
+            ],
+            "notes": [
+              "Strapping pin; red LED"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "IO14",
+            "category": "gpio",
+            "functions": [
+              "GPIO14"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "IO0",
+            "category": "analog",
+            "functions": [
+              "GPIO0"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "IO8",
+            "category": "gpio",
+            "functions": [
+              "GPIO8"
+            ],
+            "notes": [
+              "Strapping pin"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "IO7",
+            "category": "gpio",
+            "functions": [
+              "GPIO7"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "IO6",
+            "category": "analog",
+            "functions": [
+              "GPIO6"
+            ],
+            "notes": [
+              "Same signal as A2"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "IO5",
+            "category": "analog",
+            "functions": [
+              "GPIO5"
+            ],
+            "notes": [
+              "Strapping pin (MTDI); same signal as A3"
+            ]
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "SCL",
+            "category": "communication",
+            "functions": [
+              "GPIO18"
+            ],
+            "notes": [
+              "STEMMA QT bus"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "SDA",
+            "category": "communication",
+            "functions": [
+              "GPIO19"
+            ],
+            "notes": [
+              "STEMMA QT bus"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adafruit-itsybitsy-esp32",
+    "name": "Adafruit ItsyBitsy ESP32",
+    "manufacturer": "Adafruit",
+    "aliases": [],
+    "description": "An ItsyBitsy-sized ESP32 board with 8 MB flash, 2 MB PSRAM, and a STEMMA QT connector.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V only. Espressif limits a high input to VDD + 0.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "D5 is output only. A buffer drives it at the VHI voltage, which is about 5 V on USB and 3.5-6 V on a battery."
+      },
+      {
+        "severity": "warning",
+        "text": "A3, A4, and A5 (GPIO38, 37, and 36) are input only."
+      },
+      {
+        "severity": "warning",
+        "text": "A0, A1, A2, D12, D13, D14, SCL, and SDA use ADC2, which cannot take analog readings while Wi-Fi is running."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO5 (D5), GPIO12 (D12), and GPIO15 (SDA) are strapping pins. Keep GPIO12 low while the board powers on."
+      },
+      {
+        "severity": "warning",
+        "text": "USB goes through a CH9102F serial converter, so the board has no native USB."
+      },
+      {
+        "severity": "warning",
+        "text": "Adafruit's guide says A5 (GPIO36) uses ADC2. Espressif's datasheet and Adafruit's pinout diagram put it on ADC1."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: Micro-USB, BAT pin (3.5-6 V)."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the Micro-USB connector at the top."
+      },
+      {
+        "severity": "info",
+        "text": "The STEMMA QT connector shares GPIO15 (SDA) and GPIO27 (SCL)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adafruit ItsyBitsy ESP32 pinouts",
+        "url": "https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Adafruit ItsyBitsy ESP32 product page",
+        "url": "https://www.adafruit.com/product/5889",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "Adafruit ItsyBitsy ESP32 PCB files",
+        "url": "https://github.com/adafruit/Adafruit-ItsyBitsy-ESP32-PCB",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "CircuitPython board pins.c",
+        "url": "https://github.com/adafruit/circuitpython/blob/a5ee1fa567040a5ee18650b04ec4faca7465547b/ports/espressif/boards/adafruit_itsybitsy_esp32/pins.c",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "ESP32-PICO-MINI-02 datasheet",
+        "url": "https://documentation.espressif.com/esp32-pico-mini-02_datasheet_en.pdf",
+        "official": false,
+        "type": "Datasheet"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "ItsyBitsy side headers (14+14)",
+        "layout": {
+          "rows": 14,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved",
+            "functions": [
+              "EN"
+            ],
+            "notes": [
+              "Reset"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "3V",
+            "category": "power",
+            "notes": [
+              "Regulator output, 500 mA"
+            ]
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "EN",
+            "category": "reserved",
+            "notes": [
+              "Regulator enable"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "VHI",
+            "category": "power",
+            "notes": [
+              "Output from the higher of BAT and USB"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "A0",
+            "category": "analog",
+            "functions": [
+              "GPIO25"
+            ],
+            "notes": [
+              "DAC1; ADC2"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "A1",
+            "category": "analog",
+            "functions": [
+              "GPIO26"
+            ],
+            "notes": [
+              "DAC2; ADC2"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "A2",
+            "category": "analog",
+            "functions": [
+              "GPIO4"
+            ],
+            "notes": [
+              "ADC2"
+            ]
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "A3",
+            "category": "analog",
+            "functions": [
+              "GPIO38"
+            ],
+            "notes": [
+              "Input only; ADC1"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "A4",
+            "category": "analog",
+            "functions": [
+              "GPIO37"
+            ],
+            "notes": [
+              "Input only; ADC1"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "A5",
+            "category": "analog",
+            "functions": [
+              "GPIO36"
+            ],
+            "notes": [
+              "Input only; ADC1"
+            ]
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO19"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "MO",
+            "category": "communication",
+            "functions": [
+              "GPIO21",
+              "MOSI"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "MI",
+            "category": "communication",
+            "functions": [
+              "GPIO22",
+              "MISO"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "BAT",
+            "category": "power",
+            "notes": [
+              "Battery input, 3.5-6 V"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "USB",
+            "category": "power",
+            "functions": [
+              "VBUS"
+            ],
+            "notes": [
+              "USB 5 V output"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "D13",
+            "category": "gpio",
+            "functions": [
+              "GPIO13"
+            ],
+            "notes": [
+              "ADC2"
+            ]
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "D12",
+            "category": "gpio",
+            "functions": [
+              "GPIO12"
+            ],
+            "notes": [
+              "Strapping pin (MTDI); keep low at power-on"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "D14",
+            "category": "gpio",
+            "functions": [
+              "GPIO14"
+            ],
+            "notes": [
+              "ADC2"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "D33",
+            "category": "analog",
+            "functions": [
+              "GPIO33"
+            ],
+            "notes": [
+              "ADC1"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "D32",
+            "category": "analog",
+            "functions": [
+              "GPIO32"
+            ],
+            "notes": [
+              "ADC1"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "D7",
+            "category": "gpio",
+            "functions": [
+              "GPIO7"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "D5",
+            "category": "gpio",
+            "functions": [
+              "GPIO5"
+            ],
+            "notes": [
+              "Output only, buffered to the VHI voltage; strapping pin"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "SCL",
+            "category": "communication",
+            "functions": [
+              "GPIO27"
+            ],
+            "notes": [
+              "STEMMA QT bus"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "SDA",
+            "category": "communication",
+            "functions": [
+              "GPIO15"
+            ],
+            "notes": [
+              "STEMMA QT bus; strapping pin (MTDO)"
+            ]
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "TX",
+            "category": "communication",
+            "functions": [
+              "GPIO20"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "RX",
+            "category": "communication",
+            "functions": [
+              "GPIO8"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adafruit-qt-py-ch32v203",
+    "name": "Adafruit QT Py CH32V203",
+    "manufacturer": "Adafruit",
+    "aliases": [],
+    "description": "A QT Py with WCH's CH32V203 RISC-V chip, programmed from the Arduino IDE.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "Treat GPIO as 3.3 V only. Adafruit's guide does not state 5 V tolerance for these pads."
+      },
+      {
+        "severity": "warning",
+        "text": "The board has no I2C pull-ups. Use a sensor board that has them, or add your own."
+      },
+      {
+        "severity": "warning",
+        "text": "CircuitPython and MicroPython do not run on this chip."
+      },
+      {
+        "severity": "warning",
+        "text": "Pads use WCH port names, not GPIO numbers. For example, A0 is PB1 and A3 is PA0."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, 5V pad."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the USB-C connector at the top."
+      },
+      {
+        "severity": "info",
+        "text": "The STEMMA QT connector shares PB7 (SDA) and PB6 (SCL)."
+      },
+      {
+        "severity": "info",
+        "text": "The NeoPixel is on PA4 and the Boot button is on PB8. Neither is on the edge pads."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adafruit QT Py CH32V203 pinouts",
+        "url": "https://learn.adafruit.com/adafruit-qt-py-ch32v203/pinouts",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Adafruit QT Py CH32V203 product page",
+        "url": "https://www.adafruit.com/product/5996",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "Adafruit QT Py CH32V203 PCB files",
+        "url": "https://github.com/adafruit/Adafruit-QT-Py-CH32V203-PCB",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "WCH Arduino core variant for this board",
+        "url": "https://github.com/openwch/arduino_core_ch32/blob/366f80ed24704c8c57caf0e37cec4f757c1702d1/variants/CH32V20x/CH32V203G6_ADAFRUIT_QTPY/variant_CH32V203G6_ADAFRUIT_QTPY.h",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "QT Py edge pads (7+7)",
+        "layout": {
+          "rows": 7,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "A0",
+            "category": "analog",
+            "functions": [
+              "PB1"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "A1",
+            "category": "analog",
+            "functions": [
+              "PB0"
+            ]
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "A2",
+            "category": "analog",
+            "functions": [
+              "PA1"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "A3",
+            "category": "analog",
+            "functions": [
+              "PA0"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "SDA",
+            "category": "communication",
+            "functions": [
+              "PB7"
+            ],
+            "notes": [
+              "STEMMA QT bus; no on-board pull-up"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "SCL",
+            "category": "communication",
+            "functions": [
+              "PB6"
+            ],
+            "notes": [
+              "STEMMA QT bus; no on-board pull-up"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "TX",
+            "category": "communication",
+            "functions": [
+              "PA2"
+            ]
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power",
+            "notes": [
+              "USB 5 V"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "3V",
+            "category": "power",
+            "notes": [
+              "Regulator output, 600 mA peak"
+            ]
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "MO",
+            "category": "communication",
+            "functions": [
+              "PA7",
+              "MOSI"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "MI",
+            "category": "communication",
+            "functions": [
+              "PA6",
+              "MISO"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "SCK",
+            "category": "communication",
+            "functions": [
+              "PA5"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "RX",
+            "category": "communication",
+            "functions": [
+              "PA3"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adafruit-metro-rp2350",
+    "name": "Adafruit Metro RP2350",
+    "manufacturer": "Adafruit",
+    "aliases": [],
+    "description": "An Uno-shaped RP2350B board with 16 MB flash, an HSTX connector, and a microSD slot.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "Treat GPIO as 3.3 V only. The board's 5V pin is a supply, not a logic level."
+      },
+      {
+        "severity": "warning",
+        "text": "The two pads where an Uno has D13 and D12 are GPIO23 and GPIO22 here."
+      },
+      {
+        "severity": "warning",
+        "text": "A slide switch swaps which of GPIO0 and GPIO1 reaches the RX and TX pads, and the board may ship in either position. Check it before using the serial pins."
+      },
+      {
+        "severity": "warning",
+        "text": "Hardware SPI is on the 2x3 header (GPIO28, 30, and 31), not on D11 to D13. Pin 2 of that header is 5 V."
+      },
+      {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
+        "severity": "warning",
+        "text": "The barrel jack takes 6-17 V. Early boards are printed 6-20 V, which is wrong."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, barrel jack (6-17 V), VIN."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the USB-C connector on the left. Each edge group lists its pins from left to right."
+      },
+      {
+        "severity": "info",
+        "text": "RX and TX are shown with the switch to the left: RX pad on GPIO0, TX pad on GPIO1. Moving it to the right swaps them."
+      },
+      {
+        "severity": "info",
+        "text": "The STEMMA QT connector shares GPIO20 (SDA) and GPIO21 (SCL)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adafruit Metro RP2350 pinouts",
+        "url": "https://learn.adafruit.com/adafruit-metro-rp2350/pinouts",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Adafruit Metro RP2350 product page",
+        "url": "https://www.adafruit.com/product/6003",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "Adafruit Metro RP2350 PCB files",
+        "url": "https://github.com/adafruit/Adafruit-Metro-RP2350-PCB",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "CircuitPython adafruit_metro_rp2350/pins.c",
+        "url": "https://github.com/adafruit/circuitpython/blob/a5ee1fa567040a5ee18650b04ec4faca7465547b/ports/raspberrypi/boards/adafruit_metro_rp2350/pins.c",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "Pico SDK board header",
+        "url": "https://github.com/raspberrypi/pico-sdk/blob/079c6f39023649b154152db30f1d781e884879bc/src/boards/include/boards/adafruit_metro_rp2350.h",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "digital-top-edge",
+        "name": "Digital (top edge)",
+        "description": "Arduino Uno-style headers and 2x3 SPI",
+        "layout": {
+          "rows": 18,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "SCL",
+            "category": "communication",
+            "functions": [
+              "GPIO21"
+            ],
+            "notes": [
+              "STEMMA QT bus"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "SDA",
+            "category": "communication",
+            "functions": [
+              "GPIO20"
+            ],
+            "notes": [
+              "STEMMA QT bus"
+            ]
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power",
+            "notes": [
+              "AREF position on an Uno"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GPIO23",
+            "category": "gpio",
+            "notes": [
+              "Red LED; D13 position on an Uno"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GPIO22",
+            "category": "gpio",
+            "notes": [
+              "D12 position on an Uno"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GPIO11",
+            "category": "gpio"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO10",
+            "category": "gpio"
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "GPIO9",
+            "category": "gpio"
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO8",
+            "category": "gpio"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "GPIO7",
+            "category": "gpio"
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "GPIO6",
+            "category": "gpio"
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GPIO5",
+            "category": "gpio"
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "GPIO4",
+            "category": "gpio"
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "GPIO3",
+            "category": "gpio"
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "GPIO2",
+            "category": "gpio"
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "TX",
+            "category": "communication",
+            "functions": [
+              "GPIO1"
+            ],
+            "notes": [
+              "GPIO0 when the switch is to the right"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "RX",
+            "category": "communication",
+            "functions": [
+              "GPIO0"
+            ],
+            "notes": [
+              "GPIO1 when the switch is to the right"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "power-bottom-edge",
+        "name": "Power (bottom edge)",
+        "layout": {
+          "rows": 8,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 19,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "NC",
+            "category": "special",
+            "notes": [
+              "Not connected"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "IOREF",
+            "category": "power",
+            "notes": [
+              "3.3 V"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved",
+            "functions": [
+              "RUN"
+            ],
+            "notes": [
+              "Reset"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "VIN",
+            "category": "power"
+          }
+        ]
+      },
+      {
+        "id": "analog-bottom-edge",
+        "name": "Analog (bottom edge)",
+        "layout": {
+          "rows": 6,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 27,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "A0",
+            "category": "analog",
+            "functions": [
+              "GPIO41"
+            ],
+            "notes": [
+              "Next to VIN"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "A1",
+            "category": "analog",
+            "functions": [
+              "GPIO42"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "A2",
+            "category": "analog",
+            "functions": [
+              "GPIO43"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "A3",
+            "category": "analog",
+            "functions": [
+              "GPIO44"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "A4",
+            "category": "analog",
+            "functions": [
+              "GPIO45"
+            ]
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "A5",
+            "category": "analog",
+            "functions": [
+              "GPIO46"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spi-2x3-header",
+        "name": "SPI (2x3 header)",
+        "layout": {
+          "rows": 6,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 33,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "MISO",
+            "category": "communication",
+            "functions": [
+              "GPIO28"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO30"
+            ]
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "MOSI",
+            "category": "communication",
+            "functions": [
+              "GPIO31"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved",
+            "functions": [
+              "RUN"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adafruit-metro-esp32-p4",
+    "name": "Adafruit Metro ESP32-P4 Hydra",
+    "manufacturer": "Adafruit",
+    "aliases": [],
+    "description": "An Uno-shaped ESP32-P4 board with camera and display connectors and a USB-A host port.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V only. Espressif limits a high input to VDD + 0.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "The VCC pin sits where an Uno has 5V. It is 5 V on USB or DC power, but 3.7-4.2 V when the board runs from a battery."
+      },
+      {
+        "severity": "warning",
+        "text": "Hardware SPI is on the 2x3 header (GPIO15, 16, and 17), not on D11 to D13. Pin 2 of that header is VCC."
+      },
+      {
+        "severity": "warning",
+        "text": "The strapping pins GPIO34 to GPIO38 are used on the board and are not on the Uno headers."
+      },
+      {
+        "severity": "warning",
+        "text": "Adafruit says the board ships with version 1 ESP32-P4 silicon, not the P4X. Firmware built only for the newer version may not run."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, barrel jack (7-12 V), LiPo connector."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the USB-C connector on the left. Each edge group lists its pins from left to right."
+      },
+      {
+        "severity": "info",
+        "text": "The STEMMA QT connector shares GPIO33 (SDA) and GPIO32 (SCL)."
+      },
+      {
+        "severity": "info",
+        "text": "The UART0 debug console is on two separate pads (GPIO37 TX and GPIO38 RX)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adafruit Metro ESP32-P4 Hydra pinouts",
+        "url": "https://learn.adafruit.com/adafruit-metro-esp32-p4-hydra/pinouts",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Adafruit Metro ESP32-P4 Hydra product page",
+        "url": "https://www.adafruit.com/product/6536",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "Adafruit Metro ESP32-P4 Hydra PCB files",
+        "url": "https://github.com/adafruit/Adafruit-Metro-ESP32-P4-Hydra-PCB",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "CircuitPython adafruit_metro_esp32p4/pins.c",
+        "url": "https://github.com/adafruit/circuitpython/blob/a5ee1fa567040a5ee18650b04ec4faca7465547b/ports/espressif/boards/adafruit_metro_esp32p4/pins.c",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "ESP32-P4 datasheet",
+        "url": "https://documentation.espressif.com/esp32-p4_datasheet_en.pdf",
+        "official": false,
+        "type": "Datasheet"
+      }
+    ],
+    "headers": [
+      {
+        "id": "digital-top-edge",
+        "name": "Digital (top edge)",
+        "description": "Arduino Uno-style headers and 2x3 SPI",
+        "layout": {
+          "rows": 18,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "SCL",
+            "category": "communication",
+            "functions": [
+              "GPIO32"
+            ],
+            "notes": [
+              "STEMMA QT bus"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "SDA",
+            "category": "communication",
+            "functions": [
+              "GPIO33"
+            ],
+            "notes": [
+              "STEMMA QT bus"
+            ]
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power",
+            "notes": [
+              "AREF position on an Uno"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "D13",
+            "category": "gpio",
+            "functions": [
+              "GPIO13"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "D12",
+            "category": "gpio",
+            "functions": [
+              "GPIO12"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "D11",
+            "category": "gpio",
+            "functions": [
+              "GPIO11"
+            ]
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "D10",
+            "category": "gpio",
+            "functions": [
+              "GPIO10"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "D9",
+            "category": "gpio",
+            "functions": [
+              "GPIO9"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "D8",
+            "category": "gpio",
+            "functions": [
+              "GPIO8"
+            ]
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "D7",
+            "category": "gpio",
+            "functions": [
+              "GPIO7"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "D6",
+            "category": "gpio",
+            "functions": [
+              "GPIO6"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "D5",
+            "category": "gpio",
+            "functions": [
+              "GPIO5"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "D4",
+            "category": "gpio",
+            "functions": [
+              "GPIO4"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "D3",
+            "category": "gpio",
+            "functions": [
+              "GPIO3"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "D2",
+            "category": "gpio",
+            "functions": [
+              "GPIO2"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "TX",
+            "category": "communication",
+            "functions": [
+              "GPIO1"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "RX",
+            "category": "communication",
+            "functions": [
+              "GPIO0"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "power-bottom-edge",
+        "name": "Power (bottom edge)",
+        "layout": {
+          "rows": 8,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 19,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "NC",
+            "category": "special",
+            "notes": [
+              "Not connected"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "IOREF",
+            "category": "power",
+            "notes": [
+              "3.3 V"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved",
+            "notes": [
+              "Reset"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power",
+            "notes": [
+              "Up to 400 mA for accessories"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "VCC",
+            "category": "power",
+            "notes": [
+              "5 V on USB or DC; 3.7-4.2 V on battery"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "VIN",
+            "category": "power"
+          }
+        ]
+      },
+      {
+        "id": "analog-bottom-edge",
+        "name": "Analog (bottom edge)",
+        "layout": {
+          "rows": 6,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 27,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "A0",
+            "category": "analog",
+            "functions": [
+              "GPIO49"
+            ],
+            "notes": [
+              "Next to VIN"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "A1",
+            "category": "analog",
+            "functions": [
+              "GPIO50"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "A2",
+            "category": "analog",
+            "functions": [
+              "GPIO51"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "A3",
+            "category": "analog",
+            "functions": [
+              "GPIO52"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "A4",
+            "category": "analog",
+            "functions": [
+              "GPIO53"
+            ]
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "A5",
+            "category": "analog",
+            "functions": [
+              "GPIO54"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spi-2x3-header",
+        "name": "SPI (2x3 header)",
+        "layout": {
+          "rows": 6,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 33,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "MISO",
+            "category": "communication",
+            "functions": [
+              "GPIO17"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "VCC",
+            "category": "power",
+            "notes": [
+              "5 V on USB or DC; 3.7-4.2 V on battery"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO15"
+            ]
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "MOSI",
+            "category": "communication",
+            "functions": [
+              "GPIO16"
+            ]
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved"
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adafruit-fruit-jam",
+    "name": "Adafruit Fruit Jam",
+    "manufacturer": "Adafruit",
+    "aliases": [],
+    "description": "A small RP2350B computer with DVI video, two USB-A host ports, and an I2S audio codec.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "Treat GPIO as 3.3 V only. Header pins 1, 2, 31, and 32 carry 5 V."
+      },
+      {
+        "severity": "warning",
+        "text": "SPI (GPIO28, 30, and 31), GPIO8 and GPIO9, and the peripheral reset (GPIO22) are shared with the ESP32-C6 and other on-board parts."
+      },
+      {
+        "severity": "warning",
+        "text": "Header pin 12 is GPIO0, which is also Button 1 and the boot-mode button."
+      },
+      {
+        "severity": "warning",
+        "text": "Header pins 14 and 16 are USB data lines from the on-board hub, not GPIO."
+      },
+      {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
+        "severity": "warning",
+        "text": "Adafruit's guide gives GPIO34 for microSD card detect. The PCB file, CircuitPython, and the Pico SDK use GPIO33."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C."
+      },
+      {
+        "severity": "info",
+        "text": "The diagram shows the board with the header at the top, so USB-C and video are at the bottom."
+      },
+      {
+        "severity": "info",
+        "text": "Pin 1 is at the left end of the inner row in that view. Odd pins are on the inner row and even pins are on the row nearer the board edge."
+      },
+      {
+        "severity": "info",
+        "text": "A0 (GPIO40) is only on the separate 3-pin JST connector."
+      },
+      {
+        "severity": "info",
+        "text": "The STEMMA QT connector shares GPIO20 (SDA) and GPIO21 (SCL)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adafruit Fruit Jam pinouts",
+        "url": "https://learn.adafruit.com/adafruit-fruit-jam/pinout",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "Adafruit Fruit Jam product page",
+        "url": "https://www.adafruit.com/product/6200",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "Adafruit Fruit Jam PCB files",
+        "url": "https://github.com/adafruit/Adafruit-Fruit-Jam-PCB",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "CircuitPython adafruit_fruit_jam/pins.c",
+        "url": "https://github.com/adafruit/circuitpython/blob/a5ee1fa567040a5ee18650b04ec4faca7465547b/ports/raspberrypi/boards/adafruit_fruit_jam/pins.c",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "Pico SDK board header",
+        "url": "https://github.com/raspberrypi/pico-sdk/blob/079c6f39023649b154152db30f1d781e884879bc/src/boards/include/boards/adafruit_fruit_jam.h",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "2x16 socket header (JP3)",
+        "layout": {
+          "rows": 16,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "5V",
+            "category": "power",
+            "notes": [
+              "About 500 mA peak"
+            ]
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "3V",
+            "category": "power",
+            "notes": [
+              "500 mA peak"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "D10",
+            "category": "gpio",
+            "functions": [
+              "GPIO10"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "D9 / RX",
+            "category": "communication",
+            "functions": [
+              "GPIO9"
+            ],
+            "notes": [
+              "Shared with the ESP32-C6"
+            ]
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "D8 / TX",
+            "category": "communication",
+            "functions": [
+              "GPIO8"
+            ],
+            "notes": [
+              "Shared with the ESP32-C6"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "D7",
+            "category": "gpio",
+            "functions": [
+              "GPIO7"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "D6",
+            "category": "gpio",
+            "functions": [
+              "GPIO6"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "A5",
+            "category": "analog",
+            "functions": [
+              "GPIO45"
+            ]
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "A4",
+            "category": "analog",
+            "functions": [
+              "GPIO44"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "A3",
+            "category": "analog",
+            "functions": [
+              "GPIO43"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "A2",
+            "category": "analog",
+            "functions": [
+              "GPIO42"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "A1",
+            "category": "analog",
+            "functions": [
+              "GPIO41"
+            ]
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "3V",
+            "category": "power",
+            "notes": [
+              "500 mA peak"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "5V",
+            "category": "power",
+            "notes": [
+              "About 500 mA peak"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power",
+            "notes": [
+              "About 500 mA peak"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "3V",
+            "category": "power",
+            "notes": [
+              "500 mA peak"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "SCL",
+            "category": "communication",
+            "functions": [
+              "GPIO21"
+            ],
+            "notes": [
+              "STEMMA QT bus"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "SDA",
+            "category": "communication",
+            "functions": [
+              "GPIO20"
+            ],
+            "notes": [
+              "STEMMA QT bus"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "BOOT / BTN1",
+            "category": "gpio",
+            "functions": [
+              "GPIO0"
+            ],
+            "notes": [
+              "Button 1 and boot-mode button"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "D-",
+            "category": "special",
+            "notes": [
+              "USB hub port 3, data minus"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "D+",
+            "category": "special",
+            "notes": [
+              "USB hub port 3, data plus"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "MOSI",
+            "category": "communication",
+            "functions": [
+              "GPIO31"
+            ],
+            "notes": [
+              "Shared with the ESP32-C6"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "MISO",
+            "category": "communication",
+            "functions": [
+              "GPIO28"
+            ],
+            "notes": [
+              "Shared with the ESP32-C6"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO30"
+            ],
+            "notes": [
+              "Shared with the ESP32-C6"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "PRST",
+            "category": "reserved",
+            "functions": [
+              "GPIO22"
+            ],
+            "notes": [
+              "Peripheral reset for the ESP32-C6 and audio codec"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "RST",
+            "category": "reserved",
+            "functions": [
+              "RUN"
+            ],
+            "notes": [
+              "Reset"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "3V",
+            "category": "power",
+            "notes": [
+              "500 mA peak"
+            ]
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power",
+            "notes": [
+              "About 500 mA peak"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-thing-plus-esp32-c5",
+    "name": "SparkFun Thing Plus ESP32-C5",
+    "manufacturer": "SparkFun",
+    "aliases": [],
+    "description": "A Feather-shaped ESP32-C5 board with dual-band Wi-Fi 6, microSD, and a battery fuel gauge.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V only. Espressif limits a high input to VDD + 0.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO2, GPIO3, GPIO7, GPIO25, GPIO26, GPIO27, and GPIO28 are strapping pins, and all of them reach the header. External circuits on them can change how the board boots."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO8, GPIO9, GPIO10, and GPIO25 are shared with the microSD slot, and GPIO27 drives the RGB LED."
+      },
+      {
+        "severity": "warning",
+        "text": "Two Feather positions differ here: the header pads at D6 and at the 'freebie' position are not connected."
+      },
+      {
+        "severity": "warning",
+        "text": "SparkFun's hardware guide still has ESP32-C6 text that names GPIO6/7 for Qwiic and GPIO23 for the RGB LED. The PCB and the Arduino variant use GPIO23/24 and GPIO27."
+      },
+      {
+        "severity": "warning",
+        "text": "Keep V_USB at 5.5 V or below."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, LiPo connector, V_USB pin (5.5 V max)."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the USB-C connector at the top. SparkFun's PCB file draws the board the other way up."
+      },
+      {
+        "severity": "info",
+        "text": "Positions 1-16 are the PCB's header pads 28 down to 13. Positions 17-28 are pads 12 down to 1."
+      },
+      {
+        "severity": "info",
+        "text": "The Qwiic connector shares GPIO23 (SDA) and GPIO24 (SCL), which have 2.2 k pull-ups to 3.3 V through a closed jumper."
+      },
+      {
+        "severity": "info",
+        "text": "USB D- and D+ are GPIO13 and GPIO14. They are not on the header."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SparkFun Thing Plus ESP32-C5 product page",
+        "url": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-c5.html",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "SparkFun Thing Plus ESP32-C5 hardware guide",
+        "url": "https://docs.sparkfun.com/SparkFun_Thing_Plus_ESP32-C5/hardware/hardware_overview",
+        "official": true,
+        "type": "Manual"
+      },
+      {
+        "title": "Thing Plus ESP32-C5 KiCad PCB file",
+        "url": "https://github.com/sparkfun/SparkFun_Thing_Plus_ESP32-C5/blob/54d6828b4ddf66997be65d3cfeeec9deda37174d/Hardware/SparkFun_Thing_Plus_ESP32_C5.kicad_pcb",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "Arduino core variant for this board",
+        "url": "https://github.com/espressif/arduino-esp32/blob/ceefc481fd875500ee9b05f1ab0aeb4618b9ac5d/variants/sparkfun_esp32c5_thing_plus/pins_arduino.h",
+        "official": false,
+        "type": "Docs"
+      },
+      {
+        "title": "ESP32-C5-WROOM-1 datasheet",
+        "url": "https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf",
+        "official": false,
+        "type": "Datasheet"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "Feather-compatible 16+12 pin headers",
+        "layout": {
+          "rows": 16,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved",
+            "notes": [
+              "Reset"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "3.3V",
+            "category": "power",
+            "notes": [
+              "Regulator output, 500 mA"
+            ]
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "NC",
+            "category": "special",
+            "notes": [
+              "Open by default; closing jumper JP11 connects it to the RGB LED data output"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "IO1",
+            "category": "analog",
+            "functions": [
+              "GPIO1",
+              "A0"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "IO2",
+            "category": "analog",
+            "functions": [
+              "GPIO2",
+              "A1"
+            ],
+            "notes": [
+              "Strapping pin (MTMS)"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "IO3",
+            "category": "analog",
+            "functions": [
+              "GPIO3",
+              "A2"
+            ],
+            "notes": [
+              "Strapping pin (MTDI)"
+            ]
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "IO4",
+            "category": "analog",
+            "functions": [
+              "GPIO4",
+              "A3"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "IO5",
+            "category": "analog",
+            "functions": [
+              "GPIO5",
+              "A4"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "IO6",
+            "category": "analog",
+            "functions": [
+              "GPIO6",
+              "A5"
+            ],
+            "notes": [
+              "Can carry the charger status signal through a jumper that is open by default"
+            ]
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO10"
+            ],
+            "notes": [
+              "Shared with microSD"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "PICO",
+            "category": "communication",
+            "functions": [
+              "GPIO8",
+              "MOSI"
+            ],
+            "notes": [
+              "Shared with microSD"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "POCI",
+            "category": "communication",
+            "functions": [
+              "GPIO9",
+              "MISO"
+            ],
+            "notes": [
+              "Shared with microSD"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "RX",
+            "category": "communication",
+            "functions": [
+              "GPIO12"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "TX",
+            "category": "communication",
+            "functions": [
+              "GPIO11"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "NC",
+            "category": "special",
+            "notes": [
+              "Not connected"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "VBATT",
+            "category": "power",
+            "notes": [
+              "LiPo battery"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "EN",
+            "category": "reserved",
+            "notes": [
+              "Regulator enable"
+            ]
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "VUSB",
+            "category": "power",
+            "notes": [
+              "USB 5 V; 5.5 V max"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "IO0",
+            "category": "gpio",
+            "functions": [
+              "GPIO0"
+            ],
+            "notes": [
+              "Can carry the fuel gauge alert through a jumper that is open by default"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "IO7",
+            "category": "gpio",
+            "functions": [
+              "GPIO7"
+            ],
+            "notes": [
+              "Strapping pin; can carry microSD card detect through a jumper that is open by default"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "IO25",
+            "category": "communication",
+            "functions": [
+              "GPIO25",
+              "SS"
+            ],
+            "notes": [
+              "Strapping pin; microSD chip select"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "IO26",
+            "category": "gpio",
+            "functions": [
+              "GPIO26"
+            ],
+            "notes": [
+              "Strapping pin"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "IO27",
+            "category": "gpio",
+            "functions": [
+              "GPIO27"
+            ],
+            "notes": [
+              "Strapping pin; drives the RGB LED"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "IO28",
+            "category": "gpio",
+            "functions": [
+              "GPIO28"
+            ],
+            "notes": [
+              "Strapping pin; BOOT button"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "NC",
+            "category": "special",
+            "notes": [
+              "Not connected"
+            ]
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "SCL",
+            "category": "communication",
+            "functions": [
+              "GPIO24"
+            ],
+            "notes": [
+              "Qwiic bus, 2.2 k pull-up"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "SDA",
+            "category": "communication",
+            "functions": [
+              "GPIO23"
+            ],
+            "notes": [
+              "Qwiic bus, 2.2 k pull-up"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-thing-plus-esp32-c6",
+    "name": "SparkFun Thing Plus ESP32-C6",
+    "manufacturer": "SparkFun",
+    "aliases": [],
+    "description": "A Feather-shaped ESP32-C6 board with 16 MB flash, microSD, LiPo charging, and Qwiic.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V only. Espressif limits a high input to VDD + 0.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO4, GPIO5, GPIO8, GPIO9, and GPIO15 are strapping pins on the header. GPIO8 and GPIO9 set the boot mode."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO18 to GPIO21 are shared with the microSD slot. GPIO11 (battery alert) and GPIO22 (card detect) are tied to on-board signals through jumpers that are closed by default."
+      },
+      {
+        "severity": "warning",
+        "text": "The Arduino core's default SS is GPIO5, but the board wires microSD chip select to GPIO18."
+      },
+      {
+        "severity": "warning",
+        "text": "SparkFun's guide gives GPIO19 for card detect in one table. The PCB and the rest of the guide use GPIO22."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, LiPo connector, V_USB pin."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the USB-C connector at the top. SparkFun's PCB file draws the board the other way up."
+      },
+      {
+        "severity": "info",
+        "text": "Positions 1-16 are the PCB's header pads 28 down to 13. Positions 17-28 are pads 12 down to 1."
+      },
+      {
+        "severity": "info",
+        "text": "The Qwiic connector shares GPIO6 (SDA) and GPIO7 (SCL)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SparkFun Thing Plus ESP32-C6 product page",
+        "url": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-c6.html",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "SparkFun Thing Plus ESP32-C6 hookup guide",
+        "url": "https://docs.sparkfun.com/SparkFun_Thing_Plus_ESP32_C6/introduction/",
+        "official": true,
+        "type": "Manual"
+      },
+      {
+        "title": "Thing Plus ESP32-C6 Eagle PCB file",
+        "url": "https://github.com/sparkfun/SparkFun_Thing_Plus_ESP32_C6/blob/fb7352f770b885fa9d5767bd25a168b90a11d4e5/Hardware/Thing_Plus_ESP32_C6.brd",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "Arduino core variant for this board",
+        "url": "https://github.com/espressif/arduino-esp32/blob/ceefc481fd875500ee9b05f1ab0aeb4618b9ac5d/variants/sparkfun_esp32c6_thing_plus/pins_arduino.h",
+        "official": false,
+        "type": "Docs"
+      },
+      {
+        "title": "ESP32-C6-WROOM-1 datasheet",
+        "url": "https://documentation.espressif.com/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf",
+        "official": false,
+        "type": "Datasheet"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "Feather-compatible 16+12 pin headers",
+        "layout": {
+          "rows": 16,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved",
+            "functions": [
+              "ESP_EN"
+            ],
+            "notes": [
+              "Module enable; pulls the ESP32-C6 into reset when low"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "3.3V",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "NC",
+            "category": "special",
+            "notes": [
+              "Open by default; closing the RGB jumper connects it to the RGB LED data output"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "IO0",
+            "category": "analog",
+            "functions": [
+              "GPIO0",
+              "A0"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "IO1",
+            "category": "analog",
+            "functions": [
+              "GPIO1",
+              "A1"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "IO2",
+            "category": "analog",
+            "functions": [
+              "GPIO2",
+              "A2"
+            ]
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "IO3",
+            "category": "analog",
+            "functions": [
+              "GPIO3",
+              "A3"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "IO4",
+            "category": "analog",
+            "functions": [
+              "GPIO4",
+              "A4"
+            ],
+            "notes": [
+              "Strapping pin (MTMS)"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "IO5",
+            "category": "analog",
+            "functions": [
+              "GPIO5",
+              "A5"
+            ],
+            "notes": [
+              "Strapping pin (MTDI)"
+            ]
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO19"
+            ],
+            "notes": [
+              "Shared with microSD"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "PICO",
+            "category": "communication",
+            "functions": [
+              "GPIO20",
+              "MOSI"
+            ],
+            "notes": [
+              "Shared with microSD"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "POCI",
+            "category": "communication",
+            "functions": [
+              "GPIO21",
+              "MISO"
+            ],
+            "notes": [
+              "Shared with microSD"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "RX",
+            "category": "communication",
+            "functions": [
+              "GPIO17"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "TX",
+            "category": "communication",
+            "functions": [
+              "GPIO16"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "IO9",
+            "category": "gpio",
+            "functions": [
+              "GPIO9"
+            ],
+            "notes": [
+              "Strapping pin; BOOT button"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "V_BATT",
+            "category": "power",
+            "notes": [
+              "LiPo battery"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "EN",
+            "category": "reserved",
+            "functions": [
+              "VREG_EN"
+            ],
+            "notes": [
+              "Regulator enable"
+            ]
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "V_USB",
+            "category": "power",
+            "notes": [
+              "USB 5 V"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "IO18",
+            "category": "communication",
+            "functions": [
+              "GPIO18"
+            ],
+            "notes": [
+              "microSD chip select"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "IO22",
+            "category": "gpio",
+            "functions": [
+              "GPIO22"
+            ],
+            "notes": [
+              "microSD card detect (jumper closed by default)"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "IO11",
+            "category": "gpio",
+            "functions": [
+              "GPIO11"
+            ],
+            "notes": [
+              "Battery alert (jumper closed by default)"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "IO10",
+            "category": "gpio",
+            "functions": [
+              "GPIO10"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "IO8",
+            "category": "gpio",
+            "functions": [
+              "GPIO8"
+            ],
+            "notes": [
+              "Strapping pin"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "IO23",
+            "category": "gpio",
+            "functions": [
+              "GPIO23"
+            ],
+            "notes": [
+              "Drives the RGB status LED"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "IO15",
+            "category": "gpio",
+            "functions": [
+              "GPIO15"
+            ],
+            "notes": [
+              "Strapping pin; low-power control signal (LP)"
+            ]
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "SCL",
+            "category": "communication",
+            "functions": [
+              "GPIO7"
+            ],
+            "notes": [
+              "Qwiic bus"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "SDA",
+            "category": "communication",
+            "functions": [
+              "GPIO6",
+              "A6"
+            ],
+            "notes": [
+              "Qwiic bus"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-thing-plus-rp2350",
+    "name": "SparkFun Thing Plus RP2350",
+    "manufacturer": "SparkFun",
+    "aliases": [],
+    "description": "A Feather-shaped RP2350 board with Wi-Fi, Bluetooth, microSD, and LiPo charging.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "Treat GPIO as 3.3 V only. SparkFun describes 5 V-tolerant GPIO while the board is powered, but do not apply that to the analog pins GPIO26 to GPIO28."
+      },
+      {
+        "severity": "warning",
+        "text": "Hardware v10 (DD-27675) has a reversed LiPo connector. Version v11 (WRL-25134) fixes it, so check the board version before plugging in a battery."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO2, GPIO3, and GPIO4 are shared with the microSD slot. SparkFun says to keep the SPI pins low while microSD power is off."
+      },
+      {
+        "severity": "warning",
+        "text": "On-board parts use GPIO8 (PSRAM), GPIO9 and GPIO10 (microSD), GPIO13 (peripheral power), GPIO14 (RGB LED), GPIO15 (battery alert), and GPIO23, 24, 25, and 29 (radio). None of these are on the header."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, LiPo connector, V_USB pin."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the USB-C connector at the top. SparkFun's PCB file draws the board the other way up."
+      },
+      {
+        "severity": "info",
+        "text": "Positions 1-16 are the PCB's header pads 28 down to 13. Positions 17-28 are pads 12 down to 1."
+      },
+      {
+        "severity": "info",
+        "text": "The Qwiic connector shares GPIO6 (SDA) and GPIO7 (SCL)."
+      },
+      {
+        "severity": "info",
+        "text": "SWCLK, GND, and SWDIO are on a separate 3-pin header in the middle of the board."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SparkFun Thing Plus RP2350 product page",
+        "url": "https://www.sparkfun.com/sparkfun-thing-plus-rp2350.html",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "SparkFun Thing Plus RP2350 hardware guide",
+        "url": "https://docs.sparkfun.com/SparkFun_Thing_Plus_RP2350/hardware_overview/",
+        "official": true,
+        "type": "Manual"
+      },
+      {
+        "title": "Thing Plus RP2350 Eagle PCB file",
+        "url": "https://github.com/sparkfun/SparkFun_Thing_Plus_RP2350/blob/217177752865e4ca4ac7de52cd034eae7ec47443/Hardware/SparkFun_Thing_Plus_RP2350.brd",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "CircuitPython sparkfun_thing_plus_rp2350/pins.c",
+        "url": "https://github.com/adafruit/circuitpython/blob/a5ee1fa567040a5ee18650b04ec4faca7465547b/ports/raspberrypi/boards/sparkfun_thing_plus_rp2350/pins.c",
+        "official": false,
+        "type": "Docs"
+      },
+      {
+        "title": "Pico SDK board header",
+        "url": "https://github.com/raspberrypi/pico-sdk/blob/079c6f39023649b154152db30f1d781e884879bc/src/boards/include/boards/sparkfun_thingplus_rp2350.h",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "Feather-compatible 16+12 pin headers",
+        "layout": {
+          "rows": 16,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved",
+            "functions": [
+              "RUN"
+            ],
+            "notes": [
+              "Reset"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "3.3V",
+            "category": "power"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "VDDA",
+            "category": "power",
+            "notes": [
+              "RP2350 analog supply rail"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "A0",
+            "category": "analog",
+            "functions": [
+              "GPIO26"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "A1",
+            "category": "analog",
+            "functions": [
+              "GPIO27"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "A2",
+            "category": "analog",
+            "functions": [
+              "GPIO28"
+            ]
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO5",
+            "category": "gpio"
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "GPIO11",
+            "category": "gpio"
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO12",
+            "category": "gpio"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO2"
+            ],
+            "notes": [
+              "Shared with microSD"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "PICO",
+            "category": "communication",
+            "functions": [
+              "GPIO3",
+              "MOSI"
+            ],
+            "notes": [
+              "Shared with microSD"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "POCI",
+            "category": "communication",
+            "functions": [
+              "GPIO4",
+              "MISO"
+            ],
+            "notes": [
+              "Shared with microSD"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "RX",
+            "category": "communication",
+            "functions": [
+              "GPIO1"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "TX",
+            "category": "communication",
+            "functions": [
+              "GPIO0"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "LED_OUT",
+            "category": "special",
+            "notes": [
+              "RGB LED data output for chaining more WS2812 LEDs"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "V_BATT",
+            "category": "power",
+            "notes": [
+              "LiPo battery"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "EN",
+            "category": "reserved",
+            "notes": [
+              "Regulator enable"
+            ]
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "V_USB",
+            "category": "power",
+            "notes": [
+              "USB 5 V"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "GPIO16",
+            "category": "gpio"
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "GPIO17",
+            "category": "gpio"
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "GPIO18",
+            "category": "gpio"
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GPIO19",
+            "category": "gpio"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "GPIO20",
+            "category": "gpio"
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "GPIO21",
+            "category": "gpio"
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GPIO22",
+            "category": "gpio"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "SCL",
+            "category": "communication",
+            "functions": [
+              "GPIO7"
+            ],
+            "notes": [
+              "Qwiic bus"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "SDA",
+            "category": "communication",
+            "functions": [
+              "GPIO6"
+            ],
+            "notes": [
+              "Qwiic bus"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-pro-micro-rp2350",
+    "name": "SparkFun Pro Micro RP2350",
+    "manufacturer": "SparkFun",
+    "aliases": [],
+    "description": "An RP2350 Pro Micro with 16 MB flash, 8 MB PSRAM, and a Qwiic connector.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "Treat GPIO as 3.3 V only. SparkFun rates the I/O as 3.3 V tolerant."
+      },
+      {
+        "severity": "warning",
+        "text": "Keep RAW at 5.3 V or below, because it feeds the RGB LED directly."
+      },
+      {
+        "severity": "warning",
+        "text": "I2C is on the Qwiic connector (SDA GPIO16, SCL GPIO17), not on the edge pads. SparkFun's guide swaps the two in its text; the PCB, CircuitPython, and the Pico SDK agree on this order."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO19 (PSRAM) and GPIO25 (RGB LED) are used on the board and are not on the edge pads."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, RAW pin (5.3 V max)."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the USB-C connector at the top."
+      },
+      {
+        "severity": "info",
+        "text": "Positions 1-12 run down the left edge. Positions 13-24 run down the right edge."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SparkFun Pro Micro RP2350 product page",
+        "url": "https://www.sparkfun.com/sparkfun-pro-micro-rp2350.html",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "SparkFun Pro Micro RP2350 hookup guide",
+        "url": "https://docs.sparkfun.com/SparkFun_Pro_Micro_RP2350/single_page",
+        "official": true,
+        "type": "Manual"
+      },
+      {
+        "title": "Pro Micro RP2350 Eagle PCB file",
+        "url": "https://github.com/sparkfun/SparkFun_Pro_Micro_RP2350/blob/8d3bbac8c3b9e6e75fa5fe34d8421efa4c211f1f/Hardware/SparkFun_ProMicro_RP2350.brd",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "CircuitPython sparkfun_pro_micro_rp2350/pins.c",
+        "url": "https://github.com/adafruit/circuitpython/blob/a5ee1fa567040a5ee18650b04ec4faca7465547b/ports/raspberrypi/boards/sparkfun_pro_micro_rp2350/pins.c",
+        "official": false,
+        "type": "Docs"
+      },
+      {
+        "title": "Pico SDK board header",
+        "url": "https://github.com/raspberrypi/pico-sdk/blob/079c6f39023649b154152db30f1d781e884879bc/src/boards/include/boards/sparkfun_promicro_rp2350.h",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "Pro Micro 12+12 edge pads",
+        "layout": {
+          "rows": 12,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "TX0",
+            "category": "communication",
+            "functions": [
+              "GPIO0"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "RX0",
+            "category": "communication",
+            "functions": [
+              "GPIO1"
+            ]
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GPIO2",
+            "category": "gpio"
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GPIO3",
+            "category": "gpio"
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GPIO4",
+            "category": "gpio"
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO5",
+            "category": "gpio"
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "GPIO6",
+            "category": "gpio"
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO7",
+            "category": "gpio"
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "TX1",
+            "category": "communication",
+            "functions": [
+              "GPIO8"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "RX1",
+            "category": "communication",
+            "functions": [
+              "GPIO9"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "RAW",
+            "category": "power",
+            "notes": [
+              "5.3 V max"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "RST",
+            "category": "reserved",
+            "functions": [
+              "RUN"
+            ],
+            "notes": [
+              "Reset"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "3.3V",
+            "category": "power"
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "A3",
+            "category": "analog",
+            "functions": [
+              "GPIO29"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "A2",
+            "category": "analog",
+            "functions": [
+              "GPIO28"
+            ]
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "A1",
+            "category": "analog",
+            "functions": [
+              "GPIO27"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "A0",
+            "category": "analog",
+            "functions": [
+              "GPIO26"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO22"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "POCI",
+            "category": "communication",
+            "functions": [
+              "GPIO20",
+              "MISO"
+            ]
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "PICO",
+            "category": "communication",
+            "functions": [
+              "GPIO23",
+              "MOSI"
+            ]
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "CS",
+            "category": "communication",
+            "functions": [
+              "GPIO21"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-iot-redboard-rp2350",
+    "name": "SparkFun IoT RedBoard RP2350",
+    "manufacturer": "SparkFun",
+    "aliases": [],
+    "description": "An RP2350B RedBoard with Wi-Fi, Bluetooth, an HSTX display connector, and LiPo charging.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "The analog header runs A5 to A0, with A5 next to VIN. That is the reverse of an Arduino Uno, so an Uno shield that uses analog pins will land on the wrong ones."
+      },
+      {
+        "severity": "warning",
+        "text": "The board silkscreen prints GPIO numbers on the digital headers, and they do not match Arduino D numbers. For example, D2 is GPIO28."
+      },
+      {
+        "severity": "warning",
+        "text": "Treat GPIO as 3.3 V only. SparkFun's guide says 5 V-tolerant but its product page says 3.3 V-tolerant. Do not use 5 V shields without level shifting."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO2, 3, 6 to 19, 24 to 27, 36 to 39, 46, and 47 are used on the board and are not on the headers."
+      },
+      {
+        "severity": "warning",
+        "text": "SparkFun's guide gives GPIO36 for the user button. The PCB, the silkscreen, and the Pico SDK use GPIO39."
+      },
+      {
+        "severity": "warning",
+        "text": "The guide gives 7-15 V for the barrel jack, while the board photo is printed 6-15 V. Use 7 V or more."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, barrel jack (7-15 V), LiPo connector."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the USB-C connector on the left. Each group lists its pins from left to right."
+      },
+      {
+        "severity": "info",
+        "text": "The Qwiic connector shares GPIO4 (SDA) and GPIO5 (SCL)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SparkFun IoT RedBoard RP2350 product page",
+        "url": "https://www.sparkfun.com/sparkfun-iot-redboard-rp2350.html",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "SparkFun IoT RedBoard RP2350 hookup guide",
+        "url": "https://docs.sparkfun.com/SparkFun_IoT_RedBoard-RP2350/",
+        "official": true,
+        "type": "Manual"
+      },
+      {
+        "title": "IoT RedBoard RP2350 KiCad PCB file",
+        "url": "https://github.com/sparkfun/SparkFun_IoT_RedBoard-RP2350/blob/46926c417395f6b195cc8077b2b0012884b60475/Hardware/SparkFun_IoT_RedBoard-RP2350.kicad_pcb",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "Pico SDK board header",
+        "url": "https://github.com/raspberrypi/pico-sdk/blob/079c6f39023649b154152db30f1d781e884879bc/src/boards/include/boards/sparkfun_iotredboard_rp2350.h",
+        "official": false,
+        "type": "Docs"
+      },
+      {
+        "title": "Arduino-Pico variant for this board",
+        "url": "https://github.com/earlephilhower/arduino-pico/blob/e20dbfc7b4e02774bd787055c2a392d30491abe9/variants/sparkfun_iotredboard_rp2350/pins_arduino.h",
+        "official": false,
+        "type": "Docs"
+      }
+    ],
+    "headers": [
+      {
+        "id": "digital-top-edge",
+        "name": "Digital (top edge)",
+        "description": "RedBoard headers (analog row reversed)",
+        "layout": {
+          "rows": 18,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "D19 / SCL",
+            "category": "communication",
+            "functions": [
+              "GPIO5"
+            ],
+            "notes": [
+              "Qwiic bus"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "D18 / SDA",
+            "category": "communication",
+            "functions": [
+              "GPIO4"
+            ],
+            "notes": [
+              "Qwiic bus"
+            ]
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "AREF",
+            "category": "power",
+            "notes": [
+              "Tied to 3.3 V on this board"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "D13 / SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO22"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "D12 / POCI",
+            "category": "communication",
+            "functions": [
+              "GPIO20",
+              "MISO"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "D11 / PICO",
+            "category": "communication",
+            "functions": [
+              "GPIO23",
+              "MOSI"
+            ]
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "D10 / CS",
+            "category": "communication",
+            "functions": [
+              "GPIO21"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "D9",
+            "category": "gpio",
+            "functions": [
+              "GPIO35"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "D8",
+            "category": "gpio",
+            "functions": [
+              "GPIO34"
+            ]
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "D7",
+            "category": "gpio",
+            "functions": [
+              "GPIO33"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "D6",
+            "category": "gpio",
+            "functions": [
+              "GPIO32"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "D5",
+            "category": "gpio",
+            "functions": [
+              "GPIO31"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "D4",
+            "category": "gpio",
+            "functions": [
+              "GPIO30"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "D3",
+            "category": "gpio",
+            "functions": [
+              "GPIO29"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "D2",
+            "category": "gpio",
+            "functions": [
+              "GPIO28"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "D1 / TX",
+            "category": "communication",
+            "functions": [
+              "GPIO0"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "D0 / RX",
+            "category": "communication",
+            "functions": [
+              "GPIO1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "power-bottom-edge",
+        "name": "Power (bottom edge)",
+        "layout": {
+          "rows": 8,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 19,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "LEDO",
+            "category": "special",
+            "notes": [
+              "RGB LED data output; this position is unused on an Uno"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "IOREF",
+            "category": "power",
+            "notes": [
+              "3.3 V"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved",
+            "functions": [
+              "RUN"
+            ],
+            "notes": [
+              "Reset"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "VIN",
+            "category": "power"
+          }
+        ]
+      },
+      {
+        "id": "analog-bottom-edge",
+        "name": "Analog (bottom edge)",
+        "layout": {
+          "rows": 6,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 27,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "A5",
+            "category": "analog",
+            "functions": [
+              "GPIO45"
+            ],
+            "notes": [
+              "Next to VIN"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "A4",
+            "category": "analog",
+            "functions": [
+              "GPIO44"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "A3",
+            "category": "analog",
+            "functions": [
+              "GPIO43"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "A2",
+            "category": "analog",
+            "functions": [
+              "GPIO42"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "A1",
+            "category": "analog",
+            "functions": [
+              "GPIO41"
+            ]
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "A0",
+            "category": "analog",
+            "functions": [
+              "GPIO40"
+            ],
+            "notes": [
+              "Outer end of the header"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-iot-redboard-esp32-p4",
+    "name": "SparkFun IoT RedBoard ESP32-P4",
+    "manufacturer": "SparkFun",
+    "aliases": [],
+    "description": "An ESP32-P4 RedBoard with dual-band Wi-Fi 6, camera and display connectors, and microSD.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "The analog header runs A5 to A0, with A5 next to VIN. That is the reverse of an Arduino Uno, so an Uno shield that uses analog pins will land on the wrong ones."
+      },
+      {
+        "severity": "warning",
+        "text": "D numbers do not match GPIO numbers on the digital headers. For example, D13 is GPIO9 and D2 is GPIO11."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V only. Espressif limits a high input to VDD + 0.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO37 (D1) and GPIO38 (D0) are strapping pins and also carry the UART0 console."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO12 to GPIO20 and GPIO39 to GPIO48 are used on the board and are not on the Uno headers."
+      },
+      {
+        "severity": "warning",
+        "text": "This record is for the WiFi/BLE board (DEV-30909). The PoE version (DEV-30910) has its own PCB, which was not checked."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, barrel jack (7-15 V), LiPo connector."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the USB-C connectors on the left. Each edge group lists its pins from left to right."
+      },
+      {
+        "severity": "info",
+        "text": "The Qwiic connector shares GPIO26 (SDA) and GPIO27 (SCL)."
+      },
+      {
+        "severity": "info",
+        "text": "The 6-pin 'Serial Basic' header connects to the ESP32-C5, not the ESP32-P4. It is for updating the radio firmware."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SparkFun IoT RedBoard ESP32-P4 WiFi/BLE product page",
+        "url": "https://www.sparkfun.com/sparkfun-iot-redboard-esp32-p4-esp32-c5-wifi-ble.html",
+        "official": true,
+        "type": "Docs"
+      },
+      {
+        "title": "SparkFun IoT RedBoard ESP32-P4 hookup guide",
+        "url": "https://docs.sparkfun.com/SparkFun_IoT_RedBoard-ESP32-P4/",
+        "official": true,
+        "type": "Manual"
+      },
+      {
+        "title": "IoT RedBoard ESP32-P4 schematic (PDF)",
+        "url": "https://cdn.sparkfun.com/assets/5/7/2/4/e/SparkFun_IoT_RedBoard-ESP32-P4_WiFi_BLE.pdf",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "IoT RedBoard ESP32-P4 KiCad PCB file",
+        "url": "https://github.com/sparkfun/SparkFun_IoT_RedBoard-ESP32-P4/blob/16d98a8af84d29aa00a0d95626c2d050da74bda4/Hardware/WiFi%20BLE/SparkFun_IoT_RedBoard-ESP32-P4_WiFi_BLE.kicad_pcb",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "Arduino core variant for this board",
+        "url": "https://github.com/espressif/arduino-esp32/blob/ceefc481fd875500ee9b05f1ab0aeb4618b9ac5d/variants/sparkfun_esp32p4_iot_redboard_wifi/pins_arduino.h",
+        "official": false,
+        "type": "Docs"
+      },
+      {
+        "title": "ESP32-P4 datasheet",
+        "url": "https://documentation.espressif.com/esp32-p4_datasheet_en.pdf",
+        "official": false,
+        "type": "Datasheet"
+      }
+    ],
+    "headers": [
+      {
+        "id": "digital-top-edge",
+        "name": "Digital (top edge)",
+        "description": "RedBoard headers (analog row reversed)",
+        "layout": {
+          "rows": 18,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "D19 / SCL",
+            "category": "communication",
+            "functions": [
+              "GPIO27"
+            ],
+            "notes": [
+              "Qwiic bus"
+            ]
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "D18 / SDA",
+            "category": "communication",
+            "functions": [
+              "GPIO26"
+            ],
+            "notes": [
+              "Qwiic bus"
+            ]
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "AREF",
+            "category": "power",
+            "notes": [
+              "Tied to 3.3 V on this board"
+            ]
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "D13 / SCK",
+            "category": "communication",
+            "functions": [
+              "GPIO9"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "D12 / POCI",
+            "category": "communication",
+            "functions": [
+              "GPIO10",
+              "MISO"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "D11 / PICO",
+            "category": "communication",
+            "functions": [
+              "GPIO8",
+              "MOSI"
+            ]
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "D10 / CS",
+            "category": "communication",
+            "functions": [
+              "GPIO7"
+            ]
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "D9",
+            "category": "gpio",
+            "functions": [
+              "GPIO6"
+            ]
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "D8",
+            "category": "gpio",
+            "functions": [
+              "GPIO5"
+            ]
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "D7",
+            "category": "gpio",
+            "functions": [
+              "GPIO4"
+            ]
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "D6",
+            "category": "gpio",
+            "functions": [
+              "GPIO3"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "D5",
+            "category": "gpio",
+            "functions": [
+              "GPIO2"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "D4",
+            "category": "gpio",
+            "functions": [
+              "GPIO1"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "D3",
+            "category": "gpio",
+            "functions": [
+              "GPIO0"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "D2",
+            "category": "gpio",
+            "functions": [
+              "GPIO11"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "D1 / TX",
+            "category": "communication",
+            "functions": [
+              "GPIO37"
+            ],
+            "notes": [
+              "Strapping pin; UART0 console"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "D0 / RX",
+            "category": "communication",
+            "functions": [
+              "GPIO38"
+            ],
+            "notes": [
+              "Strapping pin; UART0 console"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "power-bottom-edge",
+        "name": "Power (bottom edge)",
+        "layout": {
+          "rows": 8,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 19,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "LEDO",
+            "category": "special",
+            "notes": [
+              "RGB LED data output; this position is unused on an Uno"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "IOREF",
+            "category": "power",
+            "notes": [
+              "3.3 V"
+            ]
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "RST",
+            "category": "reserved",
+            "notes": [
+              "Reset"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "VIN",
+            "category": "power"
+          }
+        ]
+      },
+      {
+        "id": "analog-bottom-edge",
+        "name": "Analog (bottom edge)",
+        "layout": {
+          "rows": 6,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 27,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "A5",
+            "category": "analog",
+            "functions": [
+              "GPIO49"
+            ],
+            "notes": [
+              "Next to VIN"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "A4",
+            "category": "analog",
+            "functions": [
+              "GPIO50"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "A3",
+            "category": "analog",
+            "functions": [
+              "GPIO51"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "A2",
+            "category": "analog",
+            "functions": [
+              "GPIO52"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "A1",
+            "category": "analog",
+            "functions": [
+              "GPIO53"
+            ]
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "A0",
+            "category": "analog",
+            "functions": [
+              "GPIO54"
+            ],
+            "notes": [
+              "Outer end of the header"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "esp32-c5-serial-6-pin",
+        "name": "ESP32-C5 serial (6-pin)",
+        "layout": {
+          "rows": 6,
+          "columns": 1
+        },
+        "pins": [
+          {
+            "physical": 33,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "C5 RST",
+            "category": "reserved",
+            "functions": [
+              "RTS"
+            ],
+            "notes": [
+              "ESP32-C5 reset control"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "C5 TX",
+            "category": "special",
+            "notes": [
+              "ESP32-C5 UART"
+            ]
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "C5 RX",
+            "category": "special",
+            "notes": [
+              "ESP32-C5 UART"
+            ]
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "C5 BOOT",
+            "category": "reserved",
+            "functions": [
+              "DTR"
+            ],
+            "notes": [
+              "ESP32-C5 boot control"
+            ]
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "esp32-s31-function-coreboard-1",
+    "name": "ESP32-S31-Function-CoreBoard-1",
+    "manufacturer": "Espressif",
+    "aliases": [],
+    "description": "Espressif's ESP32-S31 board with Gigabit Ethernet, Wi-Fi 6, 802.15.4, and an audio codec.",
+    "warnings": [
+      {
+        "severity": "warning",
+        "text": "GPIO is 3.3 V only. Espressif limits a high input to VDD + 0.3 V."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO36, GPIO37, GPIO60, and GPIO61 are strapping pins, and all four are on the header. GPIO36 selects the flash supply voltage: low at reset selects 1.8 V."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO58 and GPIO59 carry the USB-to-UART console."
+      },
+      {
+        "severity": "warning",
+        "text": "GPIO4 is also wired to the Ethernet PHY's interrupt output, so it is not free while Ethernet is in use."
+      },
+      {
+        "severity": "warning",
+        "text": "This pin map follows schematic version 1.0 (May 2026). Check the version printed on the board."
+      },
+      {
+        "severity": "warning",
+        "text": "The ESP32-S31 datasheets are still marked preliminary."
+      },
+      {
+        "severity": "info",
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C (either port), 5 V header pins."
+      },
+      {
+        "severity": "info",
+        "text": "Viewed from the top with the header along the top edge and both USB-C connectors at the bottom."
+      },
+      {
+        "severity": "info",
+        "text": "Pin 1 is at the left end of the lower row. Odd pins are in the lower row and even pins are in the upper row, next to the board edge."
+      },
+      {
+        "severity": "info",
+        "text": "The board prints bare GPIO numbers and G for ground; labels here spell them out."
+      },
+      {
+        "severity": "info",
+        "text": "Espressif's pin table, schematic, and silkscreen agree on all 40 pins. No source outside Espressif covers every pin yet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "ESP32-S31-Function-CoreBoard-1 user guide",
+        "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s31/esp32-s31-function-coreboard-1/user_guide.html",
+        "official": true,
+        "type": "Pinout"
+      },
+      {
+        "title": "ESP32-S31-Function-CoreBoard-1 schematic",
+        "url": "https://dl.espressif.com/schematics/esp32-s31-function-coreboard-1-schematics.pdf",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
+        "title": "ESP32-S31-WROOM-3 datasheet",
+        "url": "https://documentation.espressif.com/esp32-s31-wroom-3_datasheet_en.pdf",
+        "official": true,
+        "type": "Datasheet"
+      },
+      {
+        "title": "ESP32-S31 datasheet",
+        "url": "https://documentation.espressif.com/esp32-s31_datasheet_en.pdf",
+        "official": true,
+        "type": "Datasheet"
+      }
+    ],
+    "headers": [
+      {
+        "id": "main",
+        "name": "2x20 header (J2)",
+        "layout": {
+          "rows": 20,
+          "columns": 2
+        },
+        "pins": [
+          {
+            "physical": 1,
+            "position": {
+              "row": 1,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 3,
+            "position": {
+              "row": 2,
+              "column": 1
+            },
+            "label": "TX0",
+            "category": "communication",
+            "functions": [
+              "GPIO58",
+              "U0TXD"
+            ],
+            "notes": [
+              "USB-to-UART console"
+            ]
+          },
+          {
+            "physical": 5,
+            "position": {
+              "row": 3,
+              "column": 1
+            },
+            "label": "GPIO61",
+            "category": "gpio",
+            "functions": [
+              "BOOT"
+            ],
+            "notes": [
+              "Strapping pin; BOOT button"
+            ]
+          },
+          {
+            "physical": 7,
+            "position": {
+              "row": 4,
+              "column": 1
+            },
+            "label": "GPIO2",
+            "category": "gpio"
+          },
+          {
+            "physical": 9,
+            "position": {
+              "row": 5,
+              "column": 1
+            },
+            "label": "GPIO0",
+            "category": "gpio",
+            "notes": [
+              "Reaches the header through 0-ohm resistor R6 or R7"
+            ]
+          },
+          {
+            "physical": 11,
+            "position": {
+              "row": 6,
+              "column": 1
+            },
+            "label": "GPIO49",
+            "category": "analog",
+            "notes": [
+              "ADC1"
+            ]
+          },
+          {
+            "physical": 13,
+            "position": {
+              "row": 7,
+              "column": 1
+            },
+            "label": "GPIO47",
+            "category": "analog",
+            "notes": [
+              "ADC1"
+            ]
+          },
+          {
+            "physical": 15,
+            "position": {
+              "row": 8,
+              "column": 1
+            },
+            "label": "GPIO45",
+            "category": "analog",
+            "notes": [
+              "ADC1"
+            ]
+          },
+          {
+            "physical": 17,
+            "position": {
+              "row": 9,
+              "column": 1
+            },
+            "label": "GPIO43",
+            "category": "analog",
+            "notes": [
+              "ADC1"
+            ]
+          },
+          {
+            "physical": 19,
+            "position": {
+              "row": 10,
+              "column": 1
+            },
+            "label": "GPIO40",
+            "category": "gpio"
+          },
+          {
+            "physical": 21,
+            "position": {
+              "row": 11,
+              "column": 1
+            },
+            "label": "GPIO39",
+            "category": "gpio"
+          },
+          {
+            "physical": 23,
+            "position": {
+              "row": 12,
+              "column": 1
+            },
+            "label": "GPIO37",
+            "category": "gpio",
+            "notes": [
+              "Strapping pin (JTAG source); floating by default"
+            ]
+          },
+          {
+            "physical": 25,
+            "position": {
+              "row": 13,
+              "column": 1
+            },
+            "label": "GPIO35",
+            "category": "gpio"
+          },
+          {
+            "physical": 27,
+            "position": {
+              "row": 14,
+              "column": 1
+            },
+            "label": "SD D1",
+            "category": "gpio",
+            "functions": [
+              "GPIO21"
+            ]
+          },
+          {
+            "physical": 29,
+            "position": {
+              "row": 15,
+              "column": 1
+            },
+            "label": "SD D3",
+            "category": "gpio",
+            "functions": [
+              "GPIO23"
+            ]
+          },
+          {
+            "physical": 31,
+            "position": {
+              "row": 16,
+              "column": 1
+            },
+            "label": "SD CMD",
+            "category": "gpio",
+            "functions": [
+              "GPIO25"
+            ]
+          },
+          {
+            "physical": 33,
+            "position": {
+              "row": 17,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 35,
+            "position": {
+              "row": 18,
+              "column": 1
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 37,
+            "position": {
+              "row": 19,
+              "column": 1
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 39,
+            "position": {
+              "row": 20,
+              "column": 1
+            },
+            "label": "5V",
+            "category": "power"
+          },
+          {
+            "physical": 2,
+            "position": {
+              "row": 1,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 4,
+            "position": {
+              "row": 2,
+              "column": 2
+            },
+            "label": "RX0",
+            "category": "communication",
+            "functions": [
+              "GPIO59",
+              "U0RXD"
+            ],
+            "notes": [
+              "USB-to-UART console"
+            ]
+          },
+          {
+            "physical": 6,
+            "position": {
+              "row": 3,
+              "column": 2
+            },
+            "label": "GPIO60",
+            "category": "gpio",
+            "notes": [
+              "Strapping pin; RGB LED"
+            ]
+          },
+          {
+            "physical": 8,
+            "position": {
+              "row": 4,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 10,
+            "position": {
+              "row": 5,
+              "column": 2
+            },
+            "label": "GPIO3",
+            "category": "gpio"
+          },
+          {
+            "physical": 12,
+            "position": {
+              "row": 6,
+              "column": 2
+            },
+            "label": "GPIO1",
+            "category": "gpio",
+            "notes": [
+              "Reaches the header through 0-ohm resistor R6 or R7"
+            ]
+          },
+          {
+            "physical": 14,
+            "position": {
+              "row": 7,
+              "column": 2
+            },
+            "label": "GPIO48",
+            "category": "analog",
+            "notes": [
+              "ADC1"
+            ]
+          },
+          {
+            "physical": 16,
+            "position": {
+              "row": 8,
+              "column": 2
+            },
+            "label": "GPIO46",
+            "category": "analog",
+            "notes": [
+              "ADC1"
+            ]
+          },
+          {
+            "physical": 18,
+            "position": {
+              "row": 9,
+              "column": 2
+            },
+            "label": "GPIO44",
+            "category": "analog",
+            "notes": [
+              "ADC1"
+            ]
+          },
+          {
+            "physical": 20,
+            "position": {
+              "row": 10,
+              "column": 2
+            },
+            "label": "GPIO42",
+            "category": "analog",
+            "notes": [
+              "ADC1"
+            ]
+          },
+          {
+            "physical": 22,
+            "position": {
+              "row": 11,
+              "column": 2
+            },
+            "label": "GPIO38",
+            "category": "gpio"
+          },
+          {
+            "physical": 24,
+            "position": {
+              "row": 12,
+              "column": 2
+            },
+            "label": "GPIO36",
+            "category": "gpio",
+            "notes": [
+              "Strapping pin (flash voltage); pulled up in the module; low at reset selects 1.8 V"
+            ]
+          },
+          {
+            "physical": 26,
+            "position": {
+              "row": 13,
+              "column": 2
+            },
+            "label": "SD D0",
+            "category": "gpio",
+            "functions": [
+              "GPIO20"
+            ]
+          },
+          {
+            "physical": 28,
+            "position": {
+              "row": 14,
+              "column": 2
+            },
+            "label": "SD D2",
+            "category": "gpio",
+            "functions": [
+              "GPIO22"
+            ]
+          },
+          {
+            "physical": 30,
+            "position": {
+              "row": 15,
+              "column": 2
+            },
+            "label": "SD CLK",
+            "category": "gpio",
+            "functions": [
+              "GPIO24"
+            ]
+          },
+          {
+            "physical": 32,
+            "position": {
+              "row": 16,
+              "column": 2
+            },
+            "label": "GPIO4",
+            "category": "analog",
+            "notes": [
+              "DAC channel 0; also the Ethernet PHY interrupt through resistor R83"
+            ]
+          },
+          {
+            "physical": 34,
+            "position": {
+              "row": 17,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 36,
+            "position": {
+              "row": 18,
+              "column": 2
+            },
+            "label": "3V3",
+            "category": "power"
+          },
+          {
+            "physical": 38,
+            "position": {
+              "row": 19,
+              "column": 2
+            },
+            "label": "GND",
+            "category": "ground"
+          },
+          {
+            "physical": 40,
+            "position": {
+              "row": 20,
+              "column": 2
+            },
+            "label": "5V",
+            "category": "power"
           }
         ]
       }
