@@ -1,0 +1,75 @@
+name: Docker CI
+
+# Web CI already builds the app on every source change. This one covers what
+# only the image exercises: the Dockerfile, the build context .dockerignore
+# leaves, dependencies installed on Linux, and the standalone server.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "docker-compose.yml"
+      - "next.config.ts"
+      - "postcss.config.mjs"
+      - "tsconfig.json"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/docker-ci.yml"
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "docker-compose.yml"
+      - "next.config.ts"
+      - "postcss.config.mjs"
+      - "tsconfig.json"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/docker-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    name: build and run the image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The same command docs/docker.md gives, plus --detach.
+      - name: Build and start with Docker Compose
+        run: docker compose up --build --detach
+      - name: Check that the running container serves the site
+        shell: bash
+        run: |
+          base=http://localhost:3000
+          fetch() { curl --fail --silent --show-error --max-time 20 "$@"; }
+
+          # Wait for the server to start accepting requests.
+          fetch --retry 30 --retry-delay 1 --retry-all-errors --output home.html "$base/"
+          grep -q "PinHub" home.html
+
+          for path in /boards/raspberry-pi-5 /api/boards/raspberry-pi-5 /api/prices /pinhub-logo.png; do
+            fetch --output /dev/null "$base$path"
+            echo "ok $path"
+          done
+
+          # Pages still return 200 when .next/static is missing from the image,
+          # so request the scripts and styles the home page links to.
+          grep -oE '/_next/static/[^"\\ ]+\.(js|css)' home.html | sort -u > assets.txt
+          test -s assets.txt
+          while read -r asset; do
+            fetch --output /dev/null "$base$asset"
+          done < assets.txt
+          echo "ok $(wc -l < assets.txt) scripts and styles"
+      - name: Show container logs
+        if: failure()
+        run: docker compose logs --no-color
