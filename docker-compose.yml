@@ -1,0 +1,9 @@
+services:
+  pinhub:
+    build: .
+    image: dheerajsom/pinhub:latest
+    container_name: pinhub
+    restart: unless-stopped
+    tty: true
+    ports:
+      - 3000:3000
