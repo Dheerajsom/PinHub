@@ -84,6 +84,9 @@ const looseFieldScore = 4;
 const bonusExactName = 1000;
 const bonusNamePrefix = 500;
 const bonusNameSubstring = 200;
+// Tie-breaker only: "pi5" matches the Pi 5 and its Plus, Pro, and Ultra
+// siblings equally, and the board whose name stops there is the likelier one.
+const bonusNameEnding = 1;
 
 const fieldOrder = Object.keys(fieldScores) as Exclude<
   BoardMatchField,
@@ -307,6 +310,9 @@ export function matchBoardSearchEntry(
     total += bonusNamePrefix;
   } else if (tokens.length > 1 && entry.normalizedName.includes(query)) {
     total += bonusNameSubstring;
+  }
+  if (/\d$/.test(query) && compact(entry.normalizedName).endsWith(compact(query))) {
+    total += bonusNameEnding;
   }
 
   return { score: total, matchedBy: best?.matchedBy ?? null };

@@ -233,8 +233,6 @@ describe("board catalog integrity", () => {
     for (const [pilot, sharer] of [
       ["raspberry-pi-5", "raspberry-pi-4-model-b"],
       ["raspberry-pi-pico", "raspberry-pi-pico-w"],
-      ["raspberry-pi-pico", "raspberry-pi-pico-2"],
-      ["raspberry-pi-pico", "raspberry-pi-pico-2-w"],
       ["arduino-uno-rev3", "arduino-uno-r4-minima"],
       ["raspberry-pi-4-model-b", "raspberry-pi-zero-2-w"],
       ["arduino-uno-r4-minima", "arduino-uno-r4-wifi"],
@@ -244,6 +242,19 @@ describe("board catalog integrity", () => {
       expect(withoutPlannerFields(byId(pilot)), pilot).toEqual(
         withoutPlannerFields(byId(sharer)),
       );
+    }
+    // Same pads, different chip: only the notes may differ.
+    for (const [rp2040, rp2350] of [
+      ["raspberry-pi-pico", "raspberry-pi-pico-2"],
+      ["raspberry-pi-pico", "raspberry-pi-pico-2-w"],
+      ["raspberry-pi-pico", "waveshare-rp2350-plus"],
+      ["waveshare-rp2040-zero", "waveshare-rp2350-zero"],
+    ]) {
+      expect(byId(rp2350), rp2350).toBeDefined();
+      expect({ ...withoutPlannerFields(byId(rp2350)), notes: undefined }, rp2350).toEqual({
+        ...withoutPlannerFields(byId(rp2040)),
+        notes: undefined,
+      });
     }
   });
 
@@ -263,6 +274,58 @@ describe("board catalog integrity", () => {
           `${id} ${pin.label}`,
         ).toMatch(busLine);
       }
+    }
+  });
+});
+
+describe("Waveshare Zero edge pads", () => {
+  // Schematic P1 on both boards. The catalog once numbered 5V as 21 and 3V3 as
+  // 23, so anyone counting pads would have swapped the two supplies.
+  it.each(["waveshare-rp2040-zero", "waveshare-rp2350-zero"])("numbers %s like the schematic", (id) => {
+    const pins = boards.find((board) => board.id === id)!.pinout!.groups!.flatMap((group) => group.pins);
+    expect(pins.map((pin) => pin.position)).toEqual(Array.from({ length: 23 }, (_, index) => index + 1));
+    expect(pins.map((pin) => pin.label).join(" ")).toBe(
+      "GP0 GP1 GP2 GP3 GP4 GP5 GP6 GP7 GP8 GP9 GP10 GP11 GP12 GP13 GP14 GP15 GP26 GP27 GP28 GP29 3V3 GND 5V",
+    );
+  });
+});
+
+describe("RP2350 and ESP32-H2 notes", () => {
+  const rp2350Boards = boards.filter((board) => /RP235\d/.test(board.processor));
+
+  // The Pico 2 boards and the RP2350-Zero reuse an RP2040 board's pads. They
+  // once reused its notes too, and called their own chip an RP2040.
+  it("never describes a board's pins with the other RP2 chip's name", () => {
+    for (const board of boards) {
+      const chip = board.processor.match(/RP2040|RP235\d/)?.[0];
+      if (!chip) continue;
+      const other = chip === "RP2040" ? /RP235\d/ : /RP2040/;
+      for (const note of board.pinout?.notes ?? []) expect(note, board.id).not.toMatch(other);
+    }
+  });
+
+  // Raspberry Pi's datasheet: 5 V tolerant while powered, 3.3 V failsafe when not.
+  it("does not state that RP2350 GPIO is never 5 V tolerant, and still advises caution", () => {
+    expect(rp2350Boards.length).toBeGreaterThan(0);
+    for (const board of rp2350Boards) {
+      const text = [board.logicLevel, ...board.warnings, ...(board.pinout?.notes ?? [])].join("\n");
+      expect(text, board.id).not.toMatch(/not 5 V tolerant/i);
+      expect(text, board.id).toMatch(/3\.3 V/);
+    }
+  });
+
+  it("warns about the RP2350 A2 input erratum on every RP2350 board", () => {
+    for (const board of rp2350Boards) expect(board.warnings.join("\n"), board.id).toMatch(/A2 stepping .*erratum \(E9\)/);
+  });
+
+  it("marks GPIO25 as a strapping pin on every ESP32-H2 board that exposes it", () => {
+    for (const board of boards.filter((candidate) => /ESP32-H2/.test(candidate.processor))) {
+      const pinout = board.pinout;
+      const pins = pinout?.pins ? [...pinout.pins.left, ...pinout.pins.right] : (pinout?.groups ?? []).flatMap((group) => group.pins);
+      const pin = pins.find((candidate) => [candidate.label, ...(candidate.aliases ?? [])].includes("GPIO25"));
+      if (!pin) continue;
+      expect(pin.note, board.id).toMatch(/Strapping pin/);
+      expect(board.warnings.join("\n"), board.id).toMatch(/GPIO25 is also a strapping pin/);
     }
   });
 });

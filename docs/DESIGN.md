@@ -220,10 +220,11 @@ Two presentations of one dataset, behind a persisted segmented control:
   412 × 915 and 844 × 390 in both themes. All 16 swipe checks and eight XIAO
   board-switch checks passed. The reviewer used Chrome touch emulation and
   the criteria in `AGENTS.md` because the mobile-mojo skill file was unavailable.
-- **Board renders.** All 196 catalog models have an identification drawing.
-  Selectable pins appear on 18 Raspberry Pi models, 69 dual-edge modules and
-  four Orange Pi boards with documented header positions. On the Orange Pi 5
-  the drawing locates all 26 contacts on the V1.3.2 component side. For 99
+- **Board renders.** All 253 catalog models have an identification drawing.
+  Selectable pins appear on 18 Raspberry Pi models, 83 dual-edge modules and
+  19 boards with a measured top header (10 Orange Pi, six Radxa, the BPI-F3,
+  the Fruit Jam and the ESP32-S31 core board). On the Orange Pi 5 the drawing
+  locates all 26 contacts on the V1.3.2 component side. For 127
   boards with rear headers or signals listed in catalog or function order, a
   separate selectable connector diagram follows the product illustration.
   Six boards awaiting pin maps show the product and its reference links.
@@ -234,7 +235,8 @@ Two presentations of one dataset, behind a persisted segmented control:
   edge the blue USER switch, user USB, RJ45 jack and black RESET switch. Its
   Zio connector diagram uses the same measured row heights
   (`firstRowMm` in `board-visuals.ts`). Nucleo-64 boards share the UM1724
-  header frame, with per-board ST-LINK sections. A dashed perforation is
+  header frame, with per-board ST-LINK sections. The NUCLEO-WBA65RI has its
+  own drawing, because a radio board covers that area. A dashed perforation is
   drawn only where the ST-LINK section breaks off.
 - **Hardware landmarks.** Each model has an explicit entry in
   `src/lib/board-portraits.ts`. Shared footprints use the same drawing when

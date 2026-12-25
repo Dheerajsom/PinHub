@@ -339,6 +339,8 @@ function Landmark({ kind, w, h, count: specifiedCount, paint, raised }: PartProp
         </g>
       );
     }
+    case "daughterboard":
+      return rect("#24518f", 2, "#16355f");
     case "proto":
       return <rect width={w} height={h} fill={paint(kind)} rx="1" />;
     case "switches":

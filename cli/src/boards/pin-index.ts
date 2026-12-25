@@ -10051,13 +10051,13 @@ export const pinIndex: PinIndexBoard[] = [
       {
         "key": "pR:7",
         "position": 16,
-        "label": "GPIO1_D4",
+        "label": "GPIO1_D3",
         "role": "uart",
         "gpio": true,
         "aliases": [
           "UART4 RX",
           "I2C1 SDA",
-          "PWM11"
+          "PWM1"
         ],
         "net": "UART4"
       },
@@ -10092,19 +10092,19 @@ export const pinIndex: PinIndexBoard[] = [
       {
         "key": "pR:11",
         "position": 24,
-        "label": "GPIO1_A3",
+        "label": "GPIO1_C4",
         "role": "spi",
         "gpio": true,
         "aliases": [
           "SPI4 CS1",
-          "PWM1"
+          "PWM11"
         ],
         "net": "SPI4"
       },
       {
         "key": "pR:12",
         "position": 26,
-        "label": "GPIO1_A2",
+        "label": "GPIO1_A3",
         "role": "pwm",
         "gpio": true,
         "aliases": [
@@ -41445,6 +41445,7 @@ export const pinIndex: PinIndexBoard[] = [
         "aliases": [
           "FSPICS3"
         ],
+        "note": "Strapping pin, sampled at reset.",
         "flags": [
           "strapping"
         ],
@@ -73405,7 +73406,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM0 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "UART0"
       },
       {
@@ -73436,7 +73437,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM0 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "UART0"
       },
       {
@@ -73456,7 +73457,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM1 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:3",
@@ -73475,7 +73476,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM1 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:4",
@@ -73500,7 +73501,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM2 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "I2C0"
       },
       {
@@ -73526,7 +73527,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM2 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "I2C0"
       },
       {
@@ -73551,7 +73552,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM3 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:7",
@@ -73575,7 +73576,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM3 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:8",
@@ -73600,7 +73601,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM4 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -73626,7 +73627,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM4 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -73654,7 +73655,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM5 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -73682,7 +73683,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM5 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -73710,7 +73711,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM6 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:13",
@@ -73737,7 +73738,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM6 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:14",
@@ -73756,7 +73757,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM7 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:15",
@@ -73775,10 +73776,10 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM7 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:0",
+        "key": "g0:16",
         "position": 17,
         "label": "GP26",
         "role": "adc",
@@ -73800,10 +73801,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH0",
           "ADC CH0"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:1",
+        "key": "g0:17",
         "position": 18,
         "label": "GP27",
         "role": "adc",
@@ -73825,10 +73826,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH1",
           "ADC CH1"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:2",
+        "key": "g0:18",
         "position": 19,
         "label": "GP28",
         "role": "adc",
@@ -73853,10 +73854,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH2",
           "ADC CH2"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:3",
+        "key": "g0:19",
         "position": 20,
         "label": "GP29",
         "role": "adc",
@@ -73881,34 +73882,34 @@ export const pinIndex: PinIndexBoard[] = [
           "CH3",
           "ADC CH3"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g2:0",
+        "key": "g0:20",
         "position": 21,
-        "label": "5V",
+        "label": "3V3",
         "role": "power",
         "gpio": false,
-        "group": "Top edge",
-        "net": "5V"
+        "group": "P1 edge pads",
+        "net": "3V3"
       },
       {
-        "key": "g2:1",
+        "key": "g0:21",
         "position": 22,
         "label": "GND",
         "role": "ground",
         "gpio": false,
-        "group": "Top edge",
+        "group": "P1 edge pads",
         "net": "GND"
       },
       {
-        "key": "g2:2",
+        "key": "g0:22",
         "position": 23,
-        "label": "3V3",
+        "label": "5V",
         "role": "power",
         "gpio": false,
-        "group": "Top edge",
-        "net": "3V3"
+        "group": "P1 edge pads",
+        "net": "5V"
       }
     ]
   },
@@ -108523,7 +108524,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM0 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "UART0"
       },
       {
@@ -108554,7 +108555,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM0 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "UART0"
       },
       {
@@ -108577,7 +108578,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM1 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:3",
@@ -108599,7 +108600,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM1 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:4",
@@ -108624,7 +108625,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM2 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "I2C0"
       },
       {
@@ -108650,7 +108651,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM2 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "I2C0"
       },
       {
@@ -108678,7 +108679,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM3 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:7",
@@ -108705,7 +108706,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM3 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:8",
@@ -108730,7 +108731,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM4 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -108756,7 +108757,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM4 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -108787,7 +108788,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM5 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -108818,7 +108819,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM5 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -108846,7 +108847,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM6 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:13",
@@ -108873,7 +108874,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM6 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:14",
@@ -108895,7 +108896,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM7 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:15",
@@ -108917,10 +108918,10 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM7 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:0",
+        "key": "g0:16",
         "position": 17,
         "label": "GP26",
         "role": "adc",
@@ -108945,10 +108946,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH0",
           "ADC CH0"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:1",
+        "key": "g0:17",
         "position": 18,
         "label": "GP27",
         "role": "adc",
@@ -108973,10 +108974,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH1",
           "ADC CH1"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:2",
+        "key": "g0:18",
         "position": 19,
         "label": "GP28",
         "role": "adc",
@@ -109001,10 +109002,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH2",
           "ADC CH2"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:3",
+        "key": "g0:19",
         "position": 20,
         "label": "GP29",
         "role": "adc",
@@ -109029,34 +109030,34 @@ export const pinIndex: PinIndexBoard[] = [
           "CH3",
           "ADC CH3"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g2:0",
+        "key": "g0:20",
         "position": 21,
-        "label": "5V",
+        "label": "3V3",
         "role": "power",
         "gpio": false,
-        "group": "Top edge",
-        "net": "5V"
+        "group": "P1 edge pads",
+        "net": "3V3"
       },
       {
-        "key": "g2:1",
+        "key": "g0:21",
         "position": 22,
         "label": "GND",
         "role": "ground",
         "gpio": false,
-        "group": "Top edge",
+        "group": "P1 edge pads",
         "net": "GND"
       },
       {
-        "key": "g2:2",
+        "key": "g0:22",
         "position": 23,
-        "label": "3V3",
+        "label": "5V",
         "role": "power",
         "gpio": false,
-        "group": "Top edge",
-        "net": "3V3"
+        "group": "P1 edge pads",
+        "net": "5V"
       }
     ]
   },
@@ -118649,6 +118650,22226 @@ export const pinIndex: PinIndexBoard[] = [
         "aliases": [
           "UART8_RX"
         ]
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-zero-3w",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "PB3",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI0_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "PB2",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI0_SCK"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "PB4",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_0"
+        ]
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "PB0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "PB1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "PE11",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "PE2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_MOSI",
+          "TWI2_SDA"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "PE3",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_MISO",
+          "TWI3_SCK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "PE1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CLK",
+          "TWI2_SCK",
+          "UART6_RX"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "PL5",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "PE12",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "PE13",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "PD3",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_3"
+        ]
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "PB6",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_8"
+        ]
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "PD4",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_4"
+        ]
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "PB9",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "PB10",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "PB5",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "PL2",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "PL3",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "PD0",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "PE0",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CS0",
+          "UART6_TX"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "PE4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CS1",
+          "TWI3_SDA"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "PL4",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "PD1",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_1"
+        ]
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "PD2",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_2"
+        ]
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "PB8",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI1_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "PB7",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI1_SCK",
+          "PWM0_9"
+        ],
+        "net": "I2C"
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-zero-4",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "PB3",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI0_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "PB2",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI0_SCK"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "PD0",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_0"
+        ]
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "PB0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "PB1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "PE11",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "PE2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_MOSI",
+          "TWI2_SDA"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "PE3",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_MISO",
+          "TWI3_SCK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "PE1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CLK",
+          "UART6_RX",
+          "TWI2_SCK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "PB9",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "PB10",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "PD1",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_1"
+        ]
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "PL2",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "PL3",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "PD2",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_2"
+        ]
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "PE0",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CS0",
+          "UART6_TX"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "PE4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CS1",
+          "TWI3_SDA"
+        ],
+        "net": "SPI"
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-4-pro",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "PB3",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI0_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "PB2",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI0_SCK"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "PL4",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "S_PWM0_2"
+        ]
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "PL9",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART8_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "PL12",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "PK24",
+        "role": "gpio",
+        "gpio": true,
+        "note": "Sources disagree: the user manual gives PK24, and wiringOP gives PK9."
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "PE2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_MOSI",
+          "TWI2_SDA"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "PE3",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_MISO",
+          "TWI3_SCK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "PE1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CLK",
+          "TWI2_SCK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "PB5",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI1_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "PD0",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_0"
+        ]
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "PD1",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "PD2",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_2"
+        ]
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "PD3",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_3"
+        ]
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "PD4",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_4"
+        ]
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "PL6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "PL7",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "PL8",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART8_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "PL5",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "PK25",
+        "role": "gpio",
+        "gpio": true,
+        "note": "Sources disagree: the user manual gives PK25, and wiringOP gives PL2."
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "PD23",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "PE12",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "PE4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CS1",
+          "TWI3_SDA"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "PB4",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI1_SCK"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "PD5",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_5"
+        ]
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "PD6",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_6"
+        ]
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "PD7",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_7"
+        ]
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "PL13",
+        "role": "gpio",
+        "gpio": true
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-5-pro",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "GPIO1_D3",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C1_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "GPIO1_D2",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C1_SCL"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "GPIO1_B7",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM13"
+        ]
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "GPIO4_B2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "CAN1_RX"
+        ]
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "GPIO4_B3",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "CAN1_TX"
+        ]
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "GPIO1_B6",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "GPIO1_B2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "GPIO1_B1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "GPIO1_B3",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_CLK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "GPIO1_A2",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C4_SDA",
+          "SPI4_CLK",
+          "PWM0"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "GPIO1_A4",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "GPIO1_A6",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "GPIO1_D7",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM15",
+          "I2C8_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "GPIO4_A7",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C5_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "GPIO4_A6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "I2C5_SCL",
+          "UART3_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "GPIO0_B5",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "GPIO0_B6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "GPIO1_A7",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM3"
+        ]
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "GPIO1_A1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART6_TX",
+          "SPI4_MOSI"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "GPIO1_A0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART6_RX",
+          "SPI4_MISO"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "GPIO1_B0",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "GPIO1_B4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_CS0",
+          "UART7_RX"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "GPIO1_B5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_CS1",
+          "UART7_TX"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "GPIO1_A3",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C4_SCL",
+          "SPI4_CS0",
+          "PWM1"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "GPIO1_D6",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM14",
+          "I2C8_SCL"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "GPIO4_A3",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "GPIO4_A4",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "GPIO4_A5",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART3_TX"
+        ],
+        "net": "UART"
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-5-ultra",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "GPIO0_C0",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C2_SDA",
+          "PWM1",
+          "CAN0_RX"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "GPIO0_B7",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C2_SCL",
+          "PWM0",
+          "CAN0_TX"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "GPIO1_A7",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM3"
+        ]
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "GPIO1_A0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART6_RX",
+          "SPI4_MISO"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "GPIO1_A1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART6_TX",
+          "SPI4_MOSI"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "GPIO1_A2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C4_SDA",
+          "SPI4_CLK",
+          "PWM0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "GPIO1_B2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_MOSI",
+          "UART4_RX"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "GPIO1_B1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "GPIO1_B3",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_CLK",
+          "UART4_TX"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "GPIO4_C1",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C8_SDA",
+          "PWM6"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "GPIO3_C1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_CLK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "GPIO3_B5",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "CAN1_RX",
+          "UART3_TX",
+          "PWM12"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "GPIO3_B6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "CAN1_TX",
+          "UART3_RX",
+          "PWM13"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "GPIO3_C2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_CS0",
+          "PWM14"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "GPIO4_A7",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C5_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "GPIO0_B5",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "GPIO0_B6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "GPIO4_A6",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C5_SCL"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "GPIO1_A3",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C4_SCL",
+          "SPI4_CS0",
+          "PWM1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "GPIO1_A4",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "GPIO1_B0",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "GPIO1_B4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_CS0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "GPIO1_B5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_CS1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "GPIO4_C0",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C8_SCL"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "GPIO4_B3",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "GPIO4_B7",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "GPIO3_C0",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "GPIO3_B7",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MOSI"
+        ],
+        "net": "SPI"
+      }
+    ]
+  },
+  {
+    "id": "orange-pi-rv2",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "GPIO52",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C4_SDA"
+        ],
+        "note": "Sources disagree on the GPIO number: the user manual gives 52, and wiringOP gives 127.",
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "GPIO51",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C4_SCL"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "GPIO74",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM9"
+        ]
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "GPIO71",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART5_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "GPIO72",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART9_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "GPIO73",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART9_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "GPIO77",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "GPIO78",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "GPIO75",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CLK",
+          "CAN_TX0",
+          "UART8_TX"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "GPIO47",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C3_SCL"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "GPIO48",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C3_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "GPIO70",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART5_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "GPIO91",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "GPIO92",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM7"
+        ]
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "GPIO49",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "GPIO76",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CS",
+          "CAN_RX0",
+          "UART8_RX"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "GPIO50",
+        "role": "gpio",
+        "gpio": true
+      }
+    ]
+  },
+  {
+    "id": "radxa-cubie-a5e",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "PB5",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI1_SDA",
+          "PWM0_9"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "PB4",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI1_SCK",
+          "PWM0_8"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "PI7",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART6_RX",
+          "PWM0_8",
+          "SPI2_CLK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "PI9",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI5_SDA",
+          "PWM0_10"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "PI10",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_11"
+        ]
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "PL12",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "S_TWI2_SCK",
+          "MCU_PWM0_6",
+          "S_UART0_TX",
+          "S_SPI0_MOSI"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "PB13",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "TWI4_SCK",
+          "UART7_TX",
+          "PWM0_4",
+          "SPI1_MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "PB14",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "TWI4_SDA",
+          "UART7_RX",
+          "SPI1_MISO",
+          "PWM0_5"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "PB12",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "TWI5_SDA",
+          "SPI1_CLK",
+          "PWM0_3"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "PI16",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI2_SDA",
+          "PWM1_1"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "PI8",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "TWI5_SCK",
+          "PWM0_9",
+          "SPI2_MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "PI12",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART3_RX",
+          "PWM0_13",
+          "SPI2_MISO"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "PI6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART6_TX",
+          "PWM0_7",
+          "SPI2_CS0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "PI13",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_14"
+        ]
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "GPADC2",
+        "role": "adc",
+        "gpio": false,
+        "note": "Analog input. Radxa's 3.3 V GPIO rating does not cover this pin."
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "PB9",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_TX",
+          "TWI0_SCK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "PB10",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_RX",
+          "TWI0_SDA",
+          "PWM0_1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "PI2",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART5_TX",
+          "SPI1_CS0",
+          "PWM0_3"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "PI11",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART3_TX",
+          "PWM0_12"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "PI14",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM0_15"
+        ]
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "PL13",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "S_TWI2_SDA",
+          "MCU_PWM0_7",
+          "S_UART0_RX",
+          "S_SPI0_MISO"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "PB11",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "TWI5_SCK",
+          "PWM0_2",
+          "SPI1_CS0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "PI0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "TWI4_SCK",
+          "UART4_TX",
+          "PWM0_1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "PI15",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI2_SCK",
+          "PWM1_0"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "PI1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "TWI4_SDA",
+          "UART4_RX",
+          "PWM0_2"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "PI3",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART5_RX",
+          "PWM0_4",
+          "SPI1_CLK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "PI5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MISO",
+          "PWM0_6"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "PI4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MOSI",
+          "PWM0_5"
+        ],
+        "net": "SPI"
+      }
+    ]
+  },
+  {
+    "id": "radxa-cubie-a7a",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "PJ23",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM1_5",
+          "UART3_RX",
+          "TWI7_SDA",
+          "TWI3_SDA",
+          "TWI11_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "PJ22",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM1_4",
+          "UART3_TX",
+          "TWI7_SCK",
+          "TWI3_SCK",
+          "TWI11_SCK"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "PB0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_TX",
+          "UART0_TX",
+          "SPI2_CS0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "PB1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_RX",
+          "UART0_RX",
+          "SPI2_CLK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "PL6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "S_UART0_TX",
+          "S_SPI0_MOSI",
+          "S_PWM0_4"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "PL7",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "S_UART0_RX",
+          "S_SPI0_MISO",
+          "S_PWM0_5"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "PD12",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MOSI",
+          "PWM1_2"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "PD13",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MISO",
+          "PWM1_3"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "PD11",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_CLK",
+          "PWM1_1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "PD17",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI2_SDA",
+          "UART3_RX"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "PK5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PWM1_8",
+          "PWM1_9",
+          "SPI3_CLK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "PK6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "TWI2_SCK",
+          "UART4_TX",
+          "SPI3_MOSI"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "PK7",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "TWI2_SDA",
+          "UART4_RX",
+          "SPI3_MISO"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "PK2",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI5_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "PK8",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_TX",
+          "SPI3_CS1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "PB9",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_TX",
+          "PWM1_1",
+          "TWI8_SCK",
+          "TWI0_SCK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "PB10",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_RX",
+          "PWM1_2",
+          "TWI8_SDA",
+          "TWI0_SDA"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "PK0",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI1_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "PJ24",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PWM1_6",
+          "UART4_TX",
+          "TWI4_SCK",
+          "SPI3_CLK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "PJ25",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PWM1_7",
+          "UART4_RX",
+          "TWI4_SDA",
+          "SPI3_MOSI"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "PL10",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "S_UART0_TX",
+          "S_TWI2_SCK",
+          "S_UART1_TX",
+          "S_PWM0_8"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "PD10",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_CS0",
+          "PWM1_0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "PD14",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "PD16",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI2_SCK",
+          "UART3_TX"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "PD20",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "TWI0_SCK",
+          "UART4_TX",
+          "TWI3_SCK",
+          "PWM0_2"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "PK1",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI1_SCK"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "PK3",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI5_SCK"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "PK4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CS0"
+        ],
+        "net": "SPI"
+      }
+    ]
+  },
+  {
+    "id": "radxa-cubie-a7z",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "PJ23",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM1_5",
+          "UART3_RX",
+          "TWI7_SDA",
+          "TWI3_SDA",
+          "TWI11_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "PJ22",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM1_4",
+          "UART3_TX",
+          "TWI7_SCK",
+          "TWI3_SCK",
+          "TWI11_SCK"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "PB0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_TX",
+          "UART0_TX",
+          "SPI2_CS0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "PB1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_RX",
+          "UART0_RX",
+          "SPI2_CLK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "PL6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "S_UART0_TX",
+          "S_SPI0_MOSI",
+          "S_PWM0_4"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "PL7",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "S_UART0_RX",
+          "S_SPI0_MISO",
+          "S_PWM0_5"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "PD12",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MOSI",
+          "PWM1_2"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "PD13",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MISO",
+          "PWM1_3"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "PD11",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_CLK",
+          "PWM1_1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "PD17",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI2_SDA",
+          "UART3_RX"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "PB2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI2_MOSI",
+          "TWI0_SCK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "PB3",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI2_MISO",
+          "TWI0_SDA"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "PM3",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "S_SPI0_MISO",
+          "S_UART0_RX",
+          "S_UART1_RX",
+          "S_PWM0_5"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "PB6",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI2_CS3",
+          "PWM0_2",
+          "PWM0_8"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "PM4",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "S_UART0_TX",
+          "S_TWI2_SCK",
+          "S_TWI1_SCK",
+          "S_UART1_TX",
+          "S_PWM0_0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "PB9",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_TX",
+          "PWM1_1",
+          "TWI8_SCK",
+          "TWI0_SCK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "PB10",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_RX",
+          "PWM1_2",
+          "TWI8_SDA",
+          "TWI0_SDA"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "PB5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI2_CS2",
+          "PWM0_1",
+          "TWI1_SDA"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "PJ24",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PWM1_6",
+          "UART4_TX",
+          "TWI4_SCK",
+          "SPI3_CLK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "PJ25",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PWM1_7",
+          "UART4_RX",
+          "TWI4_SDA",
+          "SPI3_MOSI"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "PL5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "S_TWI2_SDA",
+          "S_SPI0_CLK",
+          "S_PWM0_3"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "PD10",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_CS0",
+          "PWM1_0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "PD14",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "PD16",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "TWI2_SCK",
+          "UART3_TX"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "PM5",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "S_UART0_RX",
+          "S_TWI2_SDA",
+          "S_TWI1_SDA",
+          "S_UART1_RX",
+          "S_PWM0_1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "PB4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PWM0_0",
+          "SPI2_CS1",
+          "TWI1_SCK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "PB8",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM1_0",
+          "TWI1_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "PB7",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM0_9",
+          "TWI1_SCK"
+        ],
+        "net": "I2C"
+      }
+    ]
+  },
+  {
+    "id": "radxa-rock-4d",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "GPIO1_C7",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "UART2_RX_M0",
+          "I2C8_SDA_M1"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "GPIO1_C6",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "UART2_TX_M0",
+          "I2C8_SCL_M1"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "GPIO1_C3",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C6_SDA_M1",
+          "SPI2_CSN0_M1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "GPIO1_C4",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART4_TX_M1",
+          "SPI2_MOSI_M1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "GPIO2_C0",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM1_CH0_M2"
+        ]
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "GPIO1_C5",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART4_RX_M1",
+          "SPI2_MISO_M1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "GPIO1_B5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C9_SCL_M1",
+          "SPI1_MOSI_M0",
+          "PWM1_CH1_M1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "GPIO1_B6",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MISO_M0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "GPIO1_B4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C9_SDA_M1",
+          "SPI1_CLK_M0",
+          "PWM1_CH0_M1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "GPIO4_C7",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C6_SDA_M3",
+          "PWM2_CH3_M1",
+          "CAN1_RX_M1"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "GPIO3_A2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "CAN1_TX_M3"
+        ]
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "GPIO1_C1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART3_RX_M2"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "GPIO1_C2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C6_SCL_M1",
+          "SPI2_CSN1_M1",
+          "PWM1_CH2_M1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "GPIO1_D2",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I3C0_SCL_M1",
+          "PWM1_CH3_M1"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "GPIO3_A3",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "CAN1_RX_M3"
+        ]
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "GPIO0_D4",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_TX_M0_DEBUG"
+        ],
+        "note": "Debug console UART by default.",
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "GPIO0_D5",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_RX_M0_DEBUG"
+        ],
+        "note": "Debug console UART by default.",
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "GPIO1_D1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART10_RX_M1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "GPIO2_B6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_TX_M0",
+          "I2C8_SCL_M2"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "GPIO2_B7",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_RX_M0",
+          "I2C8_SDA_M2"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "GPIO2_D7",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM2_CH7_M2"
+        ]
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "GPIO1_B7",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_CSN0_M0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "GPIO1_C0",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "UART3_TX_M2",
+          "SPI1_CSN1_M0",
+          "PWM0_CH0_M1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "GPIO4_C6",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C6_SCL_M3",
+          "PWM2_CH2_M1",
+          "CAN1_TX_M1"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "GPIO1_D5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C5_SDA_M1",
+          "SPI2_CLK_M1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "GPIO1_D4",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C5_SCL_M1"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "GPIO1_D3",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I3C0_SDA_M1",
+          "PWM1_CH4_M1"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "GPIO1_D0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART10_TX_M1"
+        ],
+        "net": "UART"
+      }
+    ]
+  },
+  {
+    "id": "radxa-rock-5t",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "GPIO4_B3",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "CAN1_TX_M1",
+          "PWM15_IR_M1"
+        ]
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "GPIO4_B2",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "CAN1_RX_M1",
+          "PWM14_M1"
+        ]
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "GPIO3_C3",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PWM15_IR_M0",
+          "I2C8_SDA_M4",
+          "SPI1_CS1_M1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "GPIO3_C1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_RX_M1",
+          "SPI1_CLK_M1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "GPIO3_B7",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C3_SCL_M1",
+          "SPI1_MOSI_M1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "GPIO3_C0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_TX_M1",
+          "I2C3_SDA_M1",
+          "SPI1_MISO_M1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "GPIO1_B2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "UART4_RX_M2",
+          "SPI0_MOSI_M2"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "GPIO1_B1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_MISO_M2"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "GPIO1_B3",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "UART4_TX_M2",
+          "SPI0_CLK_M2"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "GPIO4_C6",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM7_IR_M3",
+          "I2C0_SDA_M1",
+          "SPI3_CLK_M0"
+        ],
+        "note": "GPIO2_B3 (I2C3_SDA_M3) on the industrial V2.01 board.",
+        "net": "I2C"
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "GPIO1_A3",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM1_M2",
+          "I2C4_SCL_M3"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "GPIO1_A2",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM0_M2",
+          "I2C4_SDA_M3"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "GPIO3_A7",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PWM8_M0"
+        ]
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "GPIO3_B6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "CAN1_TX_M0",
+          "PWM13_M0",
+          "UART3_RX_M1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "GPIO1_A7",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "GPIO0_B5",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_TX_M0",
+          "I2C1_SCL_M0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "GPIO0_B6",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART2_RX_M0",
+          "I2C1_SDA_M0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "GPIO3_B5",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "CAN1_RX_M0",
+          "PWM12_M0",
+          "UART3_TX_M1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "GPIO3_A4",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "GPIO4_C4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PWM5_M2",
+          "SPI3_MISO_M0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "SARADC_IN4",
+        "role": "adc",
+        "gpio": false,
+        "note": "Analog input: 1.8 V range, 1.98 V maximum."
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "GPIO1_B4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "UART7_RX_M2",
+          "SPI0_CS0_M2"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "GPIO1_B5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "UART7_TX_M2",
+          "SPI0_CS1_M2"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "GPIO4_C5",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PWM6_M2",
+          "I2C0_SCL_M1",
+          "SPI3_MOSI_M0"
+        ],
+        "note": "GPIO2_B2 (I2C3_SCL_M3) on the industrial V2.01 board.",
+        "net": "I2C"
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "GPIO3_C2",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PWM14_M0",
+          "I2C8_SCL_M4",
+          "SPI1_CS0_M1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "GPIO3_B1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PWM2_M1",
+          "UART2_TX_M2"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "GPIO3_B2",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PWM3_IR_M1",
+          "UART2_RX_M2"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "GPIO3_B3",
+        "role": "gpio",
+        "gpio": true
+      }
+    ]
+  },
+  {
+    "id": "radxa-dragon-q6a",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "GPIO_24",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C6_SDA",
+          "SPI6_MISO"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "GPIO_25",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C6_SCL",
+          "SPI6_MOSI"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "GPIO_96",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "GPIO_29",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C7_SCL",
+          "SPI7_MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "GPIO_0",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C0_SDA",
+          "SPI0_MISO",
+          "I3C0_SDA"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "GPIO_1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C0_SCL",
+          "SPI0_MOSI",
+          "I3C0_SCL"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "GPIO_49",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C12_SCL",
+          "SPI12_MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "GPIO_48",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C12_SDA",
+          "SPI12_MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "GPIO_50",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "UART12_TX",
+          "SPI12_SCLK",
+          "SPI14_CS_3"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "GPIO_8",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C2_SDA",
+          "SPI2_MISO"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "GPIO_31",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_RX",
+          "SPI7_CS_0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "GPIO_28",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C7_SDA",
+          "SPI7_MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "GPIO_56",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C14_SDA",
+          "SPI14_MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "GPIO_100",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "GPIO_58",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART14_TX",
+          "SPI14_SCLK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "GPIO_22",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART5_TX",
+          "SPI5_SCLK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "GPIO_23",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART5_RX",
+          "SPI5_CS_0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "GPIO_97",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "GPIO_26",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART6_TX",
+          "SPI6_SCLK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "GPIO_27",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART6_RX",
+          "SPI6_CS_0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "GPIO_57",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "I2C14_SCL",
+          "SPI14_MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "GPIO_51",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "UART12_RX",
+          "SPI12_CS_0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "GPIO_55",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "UART13_RX",
+          "SPI13_CS_0",
+          "SPI12_CS_1"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "GPIO_9",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C2_SCL",
+          "SPI2_MOSI"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "GPIO_30",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART7_TX",
+          "SPI7_SCLK"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "GPIO_59",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART14_RX",
+          "SPI14_CS_0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "GPIO_98",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "GPIO_99",
+        "role": "gpio",
+        "gpio": true
+      }
+    ]
+  },
+  {
+    "id": "banana-pi-bpi-f3",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "GPIO52",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C4_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "GPIO51",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C4_SCL"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "GPIO70",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "GPIO71",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "GPIO72",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "GPIO73",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "GPIO77",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "GPIO78",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "GPIO75",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_SCLK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "GPIO47",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "GPIO48",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "GPIO74",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "GPIO91",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "GPIO92",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "GPIO49",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "GPIO76",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI3_CS"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "GPIO50",
+        "role": "gpio",
+        "gpio": true
+      }
+    ]
+  },
+  {
+    "id": "adafruit-feather-esp32-c6",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "EN"
+        ],
+        "note": "Reset"
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "note": "Regulator output, 500 mA peak",
+        "net": "3V3"
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "note": "Regulator output, 500 mA peak",
+        "net": "3V3"
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ]
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "note": "Strapping pin (MTMS)"
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ],
+        "note": "Same signal as the IO6 pad"
+      },
+      {
+        "key": "pL:7",
+        "position": 8,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "note": "Strapping pin (MTDI); same signal as the IO5 pad"
+      },
+      {
+        "key": "pL:8",
+        "position": 9,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO3"
+        ]
+      },
+      {
+        "key": "pL:9",
+        "position": 10,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO2"
+        ]
+      },
+      {
+        "key": "pL:10",
+        "position": 11,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO21"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 12,
+        "label": "MO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO22",
+          "MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 13,
+        "label": "MI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO23",
+          "MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:13",
+        "position": 14,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO17"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:14",
+        "position": 15,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO16"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:15",
+        "position": 16,
+        "label": "IO9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "note": "Strapping pin; shared with the Boot button and NeoPixel"
+      },
+      {
+        "key": "pR:0",
+        "position": 17,
+        "label": "BAT",
+        "role": "power",
+        "gpio": false,
+        "note": "LiPo battery",
+        "net": "BAT"
+      },
+      {
+        "key": "pR:1",
+        "position": 18,
+        "label": "EN",
+        "role": "system",
+        "gpio": false,
+        "note": "3.3 V regulator enable; pull low to turn it off"
+      },
+      {
+        "key": "pR:2",
+        "position": 19,
+        "label": "USB",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VBUS"
+        ],
+        "note": "USB 5 V",
+        "net": "USB"
+      },
+      {
+        "key": "pR:3",
+        "position": 20,
+        "label": "IO15",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO15"
+        ],
+        "note": "Strapping pin; red LED"
+      },
+      {
+        "key": "pR:4",
+        "position": 21,
+        "label": "IO14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO14"
+        ]
+      },
+      {
+        "key": "pR:5",
+        "position": 22,
+        "label": "IO0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ]
+      },
+      {
+        "key": "pR:6",
+        "position": 23,
+        "label": "IO8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "note": "Strapping pin"
+      },
+      {
+        "key": "pR:7",
+        "position": 24,
+        "label": "IO7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ]
+      },
+      {
+        "key": "pR:8",
+        "position": 25,
+        "label": "IO6",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ],
+        "note": "Same signal as A2"
+      },
+      {
+        "key": "pR:9",
+        "position": 26,
+        "label": "IO5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "note": "Strapping pin (MTDI); same signal as A3"
+      },
+      {
+        "key": "pR:10",
+        "position": 27,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO18"
+        ],
+        "note": "STEMMA QT bus",
+        "net": "I2C"
+      },
+      {
+        "key": "pR:11",
+        "position": 28,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO19"
+        ],
+        "note": "STEMMA QT bus",
+        "net": "I2C"
+      }
+    ]
+  },
+  {
+    "id": "adafruit-itsybitsy-esp32",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "EN"
+        ],
+        "note": "Reset"
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "3V",
+        "role": "power",
+        "gpio": false,
+        "note": "Regulator output, 500 mA",
+        "net": "3V"
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "EN",
+        "role": "system",
+        "gpio": false,
+        "note": "Regulator enable"
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "VHI",
+        "role": "power",
+        "gpio": false,
+        "note": "Output from the higher of BAT and USB",
+        "net": "VHI"
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "A0",
+        "role": "dac",
+        "gpio": true,
+        "aliases": [
+          "GPIO25"
+        ],
+        "note": "DAC1; ADC2"
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "A1",
+        "role": "dac",
+        "gpio": true,
+        "aliases": [
+          "GPIO26"
+        ],
+        "note": "DAC2; ADC2"
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "note": "ADC2"
+      },
+      {
+        "key": "pL:7",
+        "position": 8,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO38"
+        ],
+        "note": "Input only; ADC1"
+      },
+      {
+        "key": "pL:8",
+        "position": 9,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO37"
+        ],
+        "note": "Input only; ADC1"
+      },
+      {
+        "key": "pL:9",
+        "position": 10,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO36"
+        ],
+        "note": "Input only; ADC1"
+      },
+      {
+        "key": "pL:10",
+        "position": 11,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO19"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 12,
+        "label": "MO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO21",
+          "MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 13,
+        "label": "MI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO22",
+          "MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:13",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 15,
+        "label": "BAT",
+        "role": "power",
+        "gpio": false,
+        "note": "Battery input, 3.5-6 V",
+        "net": "BAT"
+      },
+      {
+        "key": "pR:1",
+        "position": 16,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:2",
+        "position": 17,
+        "label": "USB",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VBUS"
+        ],
+        "note": "USB 5 V output",
+        "net": "USB"
+      },
+      {
+        "key": "pR:3",
+        "position": 18,
+        "label": "D13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO13"
+        ],
+        "note": "ADC2"
+      },
+      {
+        "key": "pR:4",
+        "position": 19,
+        "label": "D12",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO12"
+        ],
+        "note": "Strapping pin (MTDI); keep low at power-on"
+      },
+      {
+        "key": "pR:5",
+        "position": 20,
+        "label": "D14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO14"
+        ],
+        "note": "ADC2"
+      },
+      {
+        "key": "pR:6",
+        "position": 21,
+        "label": "D33",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO33"
+        ],
+        "note": "ADC1"
+      },
+      {
+        "key": "pR:7",
+        "position": 22,
+        "label": "D32",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO32"
+        ],
+        "note": "ADC1"
+      },
+      {
+        "key": "pR:8",
+        "position": 23,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ]
+      },
+      {
+        "key": "pR:9",
+        "position": 24,
+        "label": "D5",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "note": "Output only, buffered to the VHI voltage; strapping pin"
+      },
+      {
+        "key": "pR:10",
+        "position": 25,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO27"
+        ],
+        "note": "STEMMA QT bus",
+        "net": "I2C"
+      },
+      {
+        "key": "pR:11",
+        "position": 26,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO15"
+        ],
+        "note": "STEMMA QT bus; strapping pin (MTDO)",
+        "net": "I2C"
+      },
+      {
+        "key": "pR:12",
+        "position": 27,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO20"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "net": "UART"
+      }
+    ]
+  },
+  {
+    "id": "adafruit-qt-py-ch32v203",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PB1"
+        ]
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PB0"
+        ]
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA1"
+        ]
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA0"
+        ]
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB7"
+        ],
+        "note": "STEMMA QT bus; no on-board pull-up",
+        "net": "I2C"
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB6"
+        ],
+        "note": "STEMMA QT bus; no on-board pull-up",
+        "net": "I2C"
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PA2"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:0",
+        "position": 8,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "note": "USB 5 V",
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:2",
+        "position": 10,
+        "label": "3V",
+        "role": "power",
+        "gpio": false,
+        "note": "Regulator output, 600 mA peak",
+        "net": "3V"
+      },
+      {
+        "key": "pR:3",
+        "position": 11,
+        "label": "MO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA7",
+          "MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:4",
+        "position": 12,
+        "label": "MI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA6",
+          "MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:5",
+        "position": 13,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA5"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PA3"
+        ],
+        "net": "UART"
+      }
+    ]
+  },
+  {
+    "id": "adafruit-metro-rp2350",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO21"
+        ],
+        "note": "STEMMA QT bus",
+        "group": "Digital (top edge)",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO20"
+        ],
+        "note": "STEMMA QT bus",
+        "group": "Digital (top edge)",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "note": "AREF position on an Uno",
+        "group": "Digital (top edge)",
+        "net": "3V3"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Digital (top edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "GPIO23",
+        "role": "gpio",
+        "gpio": true,
+        "note": "Red LED; D13 position on an Uno",
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GPIO22",
+        "role": "gpio",
+        "gpio": true,
+        "note": "D12 position on an Uno",
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "GPIO11",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "GPIO10",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "GPIO9",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "GPIO8",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "GPIO7",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "GPIO6",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "GPIO5",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "GPIO4",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GPIO3",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "GPIO2",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "note": "GPIO0 when the switch is to the right",
+        "group": "Digital (top edge)",
+        "net": "UART"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "note": "GPIO1 when the switch is to the right",
+        "group": "Digital (top edge)",
+        "net": "UART"
+      },
+      {
+        "key": "g1:0",
+        "position": 19,
+        "label": "NC",
+        "role": "special",
+        "gpio": false,
+        "note": "Not connected",
+        "group": "Power (bottom edge)"
+      },
+      {
+        "key": "g1:1",
+        "position": 20,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "note": "3.3 V",
+        "group": "Power (bottom edge)",
+        "net": "IOREF"
+      },
+      {
+        "key": "g1:2",
+        "position": 21,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "RUN"
+        ],
+        "note": "Reset",
+        "group": "Power (bottom edge)"
+      },
+      {
+        "key": "g1:3",
+        "position": 22,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:4",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "5V"
+      },
+      {
+        "key": "g1:5",
+        "position": 24,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g1:6",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g1:7",
+        "position": 26,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "VIN"
+      },
+      {
+        "key": "g2:0",
+        "position": 27,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO41"
+        ],
+        "note": "Next to VIN",
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:1",
+        "position": 28,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO42"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:2",
+        "position": 29,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO43"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:3",
+        "position": 30,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO44"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:4",
+        "position": 31,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO45"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:5",
+        "position": 32,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO46"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g3:0",
+        "position": 33,
+        "label": "MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO28"
+        ],
+        "group": "SPI (2x3 header)",
+        "net": "SPI"
+      },
+      {
+        "key": "g3:1",
+        "position": 34,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "SPI (2x3 header)",
+        "net": "5V"
+      },
+      {
+        "key": "g3:2",
+        "position": 35,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO30"
+        ],
+        "group": "SPI (2x3 header)",
+        "net": "SPI"
+      },
+      {
+        "key": "g3:3",
+        "position": 36,
+        "label": "MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO31"
+        ],
+        "group": "SPI (2x3 header)",
+        "net": "SPI"
+      },
+      {
+        "key": "g3:4",
+        "position": 37,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "RUN"
+        ],
+        "group": "SPI (2x3 header)"
+      },
+      {
+        "key": "g3:5",
+        "position": 38,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "SPI (2x3 header)",
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "adafruit-metro-esp32-p4",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO32"
+        ],
+        "note": "STEMMA QT bus",
+        "group": "Digital (top edge)",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO33"
+        ],
+        "note": "STEMMA QT bus",
+        "group": "Digital (top edge)",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "note": "AREF position on an Uno",
+        "group": "Digital (top edge)",
+        "net": "3V3"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Digital (top edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO13"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D12",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO12"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO11"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D10",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO10"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "D9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "D5",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "D3",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO3"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO2"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "group": "Digital (top edge)",
+        "net": "UART"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "group": "Digital (top edge)",
+        "net": "UART"
+      },
+      {
+        "key": "g1:0",
+        "position": 19,
+        "label": "NC",
+        "role": "special",
+        "gpio": false,
+        "note": "Not connected",
+        "group": "Power (bottom edge)"
+      },
+      {
+        "key": "g1:1",
+        "position": 20,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "note": "3.3 V",
+        "group": "Power (bottom edge)",
+        "net": "IOREF"
+      },
+      {
+        "key": "g1:2",
+        "position": 21,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "note": "Reset",
+        "group": "Power (bottom edge)"
+      },
+      {
+        "key": "g1:3",
+        "position": 22,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "note": "Up to 400 mA for accessories",
+        "group": "Power (bottom edge)",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:4",
+        "position": 23,
+        "label": "VCC",
+        "role": "power",
+        "gpio": false,
+        "note": "5 V on USB or DC; 3.7-4.2 V on battery",
+        "group": "Power (bottom edge)",
+        "net": "VCC"
+      },
+      {
+        "key": "g1:5",
+        "position": 24,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g1:6",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g1:7",
+        "position": 26,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "VIN"
+      },
+      {
+        "key": "g2:0",
+        "position": 27,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO49"
+        ],
+        "note": "Next to VIN",
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:1",
+        "position": 28,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO50"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:2",
+        "position": 29,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO51"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:3",
+        "position": 30,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO52"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:4",
+        "position": 31,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO53"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:5",
+        "position": 32,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO54"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g3:0",
+        "position": 33,
+        "label": "MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO17"
+        ],
+        "group": "SPI (2x3 header)",
+        "net": "SPI"
+      },
+      {
+        "key": "g3:1",
+        "position": 34,
+        "label": "VCC",
+        "role": "power",
+        "gpio": false,
+        "note": "5 V on USB or DC; 3.7-4.2 V on battery",
+        "group": "SPI (2x3 header)",
+        "net": "VCC"
+      },
+      {
+        "key": "g3:2",
+        "position": 35,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO15"
+        ],
+        "group": "SPI (2x3 header)",
+        "net": "SPI"
+      },
+      {
+        "key": "g3:3",
+        "position": 36,
+        "label": "MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO16"
+        ],
+        "group": "SPI (2x3 header)",
+        "net": "SPI"
+      },
+      {
+        "key": "g3:4",
+        "position": 37,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "group": "SPI (2x3 header)"
+      },
+      {
+        "key": "g3:5",
+        "position": 38,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "SPI (2x3 header)",
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "adafruit-fruit-jam",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "note": "About 500 mA peak",
+        "net": "5V"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "3V",
+        "role": "power",
+        "gpio": false,
+        "note": "500 mA peak",
+        "net": "3V"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "D10",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO10"
+        ]
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "D9 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "note": "Shared with the ESP32-C6",
+        "net": "UART"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "D8 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "note": "Shared with the ESP32-C6",
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ]
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "D6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ]
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO45"
+        ]
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO44"
+        ]
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO43"
+        ]
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO42"
+        ]
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO41"
+        ]
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "3V",
+        "role": "power",
+        "gpio": false,
+        "note": "500 mA peak",
+        "net": "3V"
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "note": "About 500 mA peak",
+        "net": "5V"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "note": "About 500 mA peak",
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "3V",
+        "role": "power",
+        "gpio": false,
+        "note": "500 mA peak",
+        "net": "3V"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO21"
+        ],
+        "note": "STEMMA QT bus",
+        "net": "I2C"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO20"
+        ],
+        "note": "STEMMA QT bus",
+        "net": "I2C"
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "BOOT / BTN1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "note": "Button 1 and boot-mode button"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "D-",
+        "role": "special",
+        "gpio": false,
+        "note": "USB hub port 3, data minus"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "D+",
+        "role": "special",
+        "gpio": false,
+        "note": "USB hub port 3, data plus"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO31"
+        ],
+        "note": "Shared with the ESP32-C6",
+        "net": "SPI"
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO28"
+        ],
+        "note": "Shared with the ESP32-C6",
+        "net": "SPI"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO30"
+        ],
+        "note": "Shared with the ESP32-C6",
+        "net": "SPI"
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "PRST",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "GPIO22"
+        ],
+        "note": "Peripheral reset for the ESP32-C6 and audio codec"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "RUN"
+        ],
+        "note": "Reset"
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "3V",
+        "role": "power",
+        "gpio": false,
+        "note": "500 mA peak",
+        "net": "3V"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "note": "About 500 mA peak",
+        "net": "5V"
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-thing-plus-esp32-c5",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "note": "Reset"
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "3.3V",
+        "role": "power",
+        "gpio": false,
+        "note": "Regulator output, 500 mA",
+        "net": "3V3"
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "NC",
+        "role": "special",
+        "gpio": false,
+        "note": "Open by default; closing jumper JP11 connects it to the RGB LED data output"
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "IO1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO1",
+          "A0"
+        ]
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "IO2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO2",
+          "A1"
+        ],
+        "note": "Strapping pin (MTMS)"
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "IO3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO3",
+          "A2"
+        ],
+        "note": "Strapping pin (MTDI)"
+      },
+      {
+        "key": "pL:7",
+        "position": 8,
+        "label": "IO4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO4",
+          "A3"
+        ]
+      },
+      {
+        "key": "pL:8",
+        "position": 9,
+        "label": "IO5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO5",
+          "A4"
+        ]
+      },
+      {
+        "key": "pL:9",
+        "position": 10,
+        "label": "IO6",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO6",
+          "A5"
+        ],
+        "note": "Can carry the charger status signal through a jumper that is open by default"
+      },
+      {
+        "key": "pL:10",
+        "position": 11,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO10"
+        ],
+        "note": "Shared with microSD",
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 12,
+        "label": "PICO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO8",
+          "MOSI"
+        ],
+        "note": "Shared with microSD",
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 13,
+        "label": "POCI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO9",
+          "MISO"
+        ],
+        "note": "Shared with microSD",
+        "net": "SPI"
+      },
+      {
+        "key": "pL:13",
+        "position": 14,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO12"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:14",
+        "position": 15,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO11"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:15",
+        "position": 16,
+        "label": "NC",
+        "role": "special",
+        "gpio": false,
+        "note": "Not connected"
+      },
+      {
+        "key": "pR:0",
+        "position": 17,
+        "label": "VBATT",
+        "role": "power",
+        "gpio": false,
+        "note": "LiPo battery",
+        "net": "VBATT"
+      },
+      {
+        "key": "pR:1",
+        "position": 18,
+        "label": "EN",
+        "role": "system",
+        "gpio": false,
+        "note": "Regulator enable"
+      },
+      {
+        "key": "pR:2",
+        "position": 19,
+        "label": "VUSB",
+        "role": "power",
+        "gpio": false,
+        "note": "USB 5 V; 5.5 V max",
+        "net": "VUSB"
+      },
+      {
+        "key": "pR:3",
+        "position": 20,
+        "label": "IO0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "note": "Can carry the fuel gauge alert through a jumper that is open by default"
+      },
+      {
+        "key": "pR:4",
+        "position": 21,
+        "label": "IO7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "note": "Strapping pin; can carry microSD card detect through a jumper that is open by default"
+      },
+      {
+        "key": "pR:5",
+        "position": 22,
+        "label": "IO25",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO25",
+          "SS"
+        ],
+        "note": "Strapping pin; microSD chip select",
+        "net": "SPI"
+      },
+      {
+        "key": "pR:6",
+        "position": 23,
+        "label": "IO26",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO26"
+        ],
+        "note": "Strapping pin"
+      },
+      {
+        "key": "pR:7",
+        "position": 24,
+        "label": "IO27",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO27"
+        ],
+        "note": "Strapping pin; drives the RGB LED"
+      },
+      {
+        "key": "pR:8",
+        "position": 25,
+        "label": "IO28",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO28"
+        ],
+        "note": "Strapping pin; BOOT button"
+      },
+      {
+        "key": "pR:9",
+        "position": 26,
+        "label": "NC",
+        "role": "special",
+        "gpio": false,
+        "note": "Not connected"
+      },
+      {
+        "key": "pR:10",
+        "position": 27,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO24"
+        ],
+        "note": "Qwiic bus, 2.2 k pull-up",
+        "net": "I2C"
+      },
+      {
+        "key": "pR:11",
+        "position": 28,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO23"
+        ],
+        "note": "Qwiic bus, 2.2 k pull-up",
+        "net": "I2C"
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-thing-plus-esp32-c6",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "ESP_EN"
+        ],
+        "note": "Module enable; pulls the ESP32-C6 into reset when low"
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "3.3V",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "NC",
+        "role": "special",
+        "gpio": false,
+        "note": "Open by default; closing the RGB jumper connects it to the RGB LED data output"
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "IO0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO0",
+          "A0"
+        ]
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "IO1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO1",
+          "A1"
+        ]
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "IO2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO2",
+          "A2"
+        ]
+      },
+      {
+        "key": "pL:7",
+        "position": 8,
+        "label": "IO3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO3",
+          "A3"
+        ]
+      },
+      {
+        "key": "pL:8",
+        "position": 9,
+        "label": "IO4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO4",
+          "A4"
+        ],
+        "note": "Strapping pin (MTMS)"
+      },
+      {
+        "key": "pL:9",
+        "position": 10,
+        "label": "IO5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO5",
+          "A5"
+        ],
+        "note": "Strapping pin (MTDI)"
+      },
+      {
+        "key": "pL:10",
+        "position": 11,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO19"
+        ],
+        "note": "Shared with microSD",
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 12,
+        "label": "PICO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO20",
+          "MOSI"
+        ],
+        "note": "Shared with microSD",
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 13,
+        "label": "POCI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO21",
+          "MISO"
+        ],
+        "note": "Shared with microSD",
+        "net": "SPI"
+      },
+      {
+        "key": "pL:13",
+        "position": 14,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO17"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:14",
+        "position": 15,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO16"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:15",
+        "position": 16,
+        "label": "IO9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "note": "Strapping pin; BOOT button"
+      },
+      {
+        "key": "pR:0",
+        "position": 17,
+        "label": "V_BATT",
+        "role": "power",
+        "gpio": false,
+        "note": "LiPo battery",
+        "net": "V_BATT"
+      },
+      {
+        "key": "pR:1",
+        "position": 18,
+        "label": "EN",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "VREG_EN"
+        ],
+        "note": "Regulator enable"
+      },
+      {
+        "key": "pR:2",
+        "position": 19,
+        "label": "V_USB",
+        "role": "power",
+        "gpio": false,
+        "note": "USB 5 V",
+        "net": "V_USB"
+      },
+      {
+        "key": "pR:3",
+        "position": 20,
+        "label": "IO18",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO18"
+        ],
+        "note": "microSD chip select",
+        "net": "SPI"
+      },
+      {
+        "key": "pR:4",
+        "position": 21,
+        "label": "IO22",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO22"
+        ],
+        "note": "microSD card detect (jumper closed by default)"
+      },
+      {
+        "key": "pR:5",
+        "position": 22,
+        "label": "IO11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO11"
+        ],
+        "note": "Battery alert (jumper closed by default)"
+      },
+      {
+        "key": "pR:6",
+        "position": 23,
+        "label": "IO10",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO10"
+        ]
+      },
+      {
+        "key": "pR:7",
+        "position": 24,
+        "label": "IO8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "note": "Strapping pin"
+      },
+      {
+        "key": "pR:8",
+        "position": 25,
+        "label": "IO23",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO23"
+        ],
+        "note": "Drives the RGB status LED"
+      },
+      {
+        "key": "pR:9",
+        "position": 26,
+        "label": "IO15",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO15"
+        ],
+        "note": "Strapping pin; low-power control signal (LP)"
+      },
+      {
+        "key": "pR:10",
+        "position": 27,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "note": "Qwiic bus",
+        "net": "I2C"
+      },
+      {
+        "key": "pR:11",
+        "position": 28,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO6",
+          "A6"
+        ],
+        "note": "Qwiic bus",
+        "net": "I2C"
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-thing-plus-rp2350",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "RUN"
+        ],
+        "note": "Reset"
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "3.3V",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "VDDA",
+        "role": "power",
+        "gpio": false,
+        "note": "RP2350 analog supply rail",
+        "net": "VDDA"
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO26"
+        ]
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO27"
+        ]
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO28"
+        ]
+      },
+      {
+        "key": "pL:7",
+        "position": 8,
+        "label": "GPIO5",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:8",
+        "position": 9,
+        "label": "GPIO11",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:9",
+        "position": 10,
+        "label": "GPIO12",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:10",
+        "position": 11,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO2"
+        ],
+        "note": "Shared with microSD",
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 12,
+        "label": "PICO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO3",
+          "MOSI"
+        ],
+        "note": "Shared with microSD",
+        "net": "SPI"
+      },
+      {
+        "key": "pL:12",
+        "position": 13,
+        "label": "POCI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO4",
+          "MISO"
+        ],
+        "note": "Shared with microSD",
+        "net": "SPI"
+      },
+      {
+        "key": "pL:13",
+        "position": 14,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:14",
+        "position": 15,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:15",
+        "position": 16,
+        "label": "LED_OUT",
+        "role": "special",
+        "gpio": false,
+        "note": "RGB LED data output for chaining more WS2812 LEDs"
+      },
+      {
+        "key": "pR:0",
+        "position": 17,
+        "label": "V_BATT",
+        "role": "power",
+        "gpio": false,
+        "note": "LiPo battery",
+        "net": "V_BATT"
+      },
+      {
+        "key": "pR:1",
+        "position": 18,
+        "label": "EN",
+        "role": "system",
+        "gpio": false,
+        "note": "Regulator enable"
+      },
+      {
+        "key": "pR:2",
+        "position": 19,
+        "label": "V_USB",
+        "role": "power",
+        "gpio": false,
+        "note": "USB 5 V",
+        "net": "V_USB"
+      },
+      {
+        "key": "pR:3",
+        "position": 20,
+        "label": "GPIO16",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:4",
+        "position": 21,
+        "label": "GPIO17",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:5",
+        "position": 22,
+        "label": "GPIO18",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:6",
+        "position": 23,
+        "label": "GPIO19",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:7",
+        "position": 24,
+        "label": "GPIO20",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:8",
+        "position": 25,
+        "label": "GPIO21",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:9",
+        "position": 26,
+        "label": "GPIO22",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:10",
+        "position": 27,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "note": "Qwiic bus",
+        "net": "I2C"
+      },
+      {
+        "key": "pR:11",
+        "position": 28,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ],
+        "note": "Qwiic bus",
+        "net": "I2C"
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-pro-micro-rp2350",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "TX0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "net": "UART0"
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "RX0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "net": "UART0"
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "GPIO2",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "GPIO3",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "GPIO4",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:7",
+        "position": 8,
+        "label": "GPIO5",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:8",
+        "position": 9,
+        "label": "GPIO6",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:9",
+        "position": 10,
+        "label": "GPIO7",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:10",
+        "position": 11,
+        "label": "TX1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "net": "UART1"
+      },
+      {
+        "key": "pL:11",
+        "position": 12,
+        "label": "RX1",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "net": "UART1"
+      },
+      {
+        "key": "pR:0",
+        "position": 13,
+        "label": "RAW",
+        "role": "power",
+        "gpio": false,
+        "note": "5.3 V max",
+        "net": "RAW"
+      },
+      {
+        "key": "pR:1",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:2",
+        "position": 15,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "RUN"
+        ],
+        "note": "Reset"
+      },
+      {
+        "key": "pR:3",
+        "position": 16,
+        "label": "3.3V",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pR:4",
+        "position": 17,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO29"
+        ]
+      },
+      {
+        "key": "pR:5",
+        "position": 18,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO28"
+        ]
+      },
+      {
+        "key": "pR:6",
+        "position": 19,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO27"
+        ]
+      },
+      {
+        "key": "pR:7",
+        "position": 20,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO26"
+        ]
+      },
+      {
+        "key": "pR:8",
+        "position": 21,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO22"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:9",
+        "position": 22,
+        "label": "POCI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO20",
+          "MISO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:10",
+        "position": 23,
+        "label": "PICO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO23",
+          "MOSI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "CS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO21"
+        ],
+        "net": "SPI"
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-iot-redboard-rp2350",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D19 / SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "note": "Qwiic bus",
+        "group": "Digital (top edge)",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D18 / SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "note": "Qwiic bus",
+        "group": "Digital (top edge)",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "AREF",
+        "role": "power",
+        "gpio": false,
+        "note": "Tied to 3.3 V on this board",
+        "group": "Digital (top edge)",
+        "net": "AREF"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Digital (top edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO22"
+        ],
+        "group": "Digital (top edge)",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D12 / POCI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO20",
+          "MISO"
+        ],
+        "group": "Digital (top edge)",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D11 / PICO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO23",
+          "MOSI"
+        ],
+        "group": "Digital (top edge)",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D10 / CS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO21"
+        ],
+        "group": "Digital (top edge)",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "D9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO35"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO34"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO33"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO32"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "D5",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO31"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO30"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "D3",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO29"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO28"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "group": "Digital (top edge)",
+        "net": "UART"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "group": "Digital (top edge)",
+        "net": "UART"
+      },
+      {
+        "key": "g1:0",
+        "position": 19,
+        "label": "LEDO",
+        "role": "special",
+        "gpio": false,
+        "note": "RGB LED data output; this position is unused on an Uno",
+        "group": "Power (bottom edge)"
+      },
+      {
+        "key": "g1:1",
+        "position": 20,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "note": "3.3 V",
+        "group": "Power (bottom edge)",
+        "net": "IOREF"
+      },
+      {
+        "key": "g1:2",
+        "position": 21,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "RUN"
+        ],
+        "note": "Reset",
+        "group": "Power (bottom edge)"
+      },
+      {
+        "key": "g1:3",
+        "position": 22,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:4",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "5V"
+      },
+      {
+        "key": "g1:5",
+        "position": 24,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g1:6",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g1:7",
+        "position": 26,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "VIN"
+      },
+      {
+        "key": "g2:0",
+        "position": 27,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO45"
+        ],
+        "note": "Next to VIN",
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:1",
+        "position": 28,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO44"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:2",
+        "position": 29,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO43"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:3",
+        "position": 30,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO42"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:4",
+        "position": 31,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO41"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:5",
+        "position": 32,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO40"
+        ],
+        "note": "Outer end of the header",
+        "group": "Analog (bottom edge)"
+      }
+    ]
+  },
+  {
+    "id": "sparkfun-iot-redboard-esp32-p4",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D19 / SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO27"
+        ],
+        "note": "Qwiic bus",
+        "group": "Digital (top edge)",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D18 / SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO26"
+        ],
+        "note": "Qwiic bus",
+        "group": "Digital (top edge)",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "AREF",
+        "role": "power",
+        "gpio": false,
+        "note": "Tied to 3.3 V on this board",
+        "group": "Digital (top edge)",
+        "net": "AREF"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Digital (top edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "group": "Digital (top edge)",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D12 / POCI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO10",
+          "MISO"
+        ],
+        "group": "Digital (top edge)",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D11 / PICO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO8",
+          "MOSI"
+        ],
+        "group": "Digital (top edge)",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D10 / CS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "group": "Digital (top edge)",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "D9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO3"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "D5",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO2"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "D3",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO11"
+        ],
+        "group": "Digital (top edge)"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO37"
+        ],
+        "note": "Strapping pin; UART0 console",
+        "group": "Digital (top edge)",
+        "net": "UART"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO38"
+        ],
+        "note": "Strapping pin; UART0 console",
+        "group": "Digital (top edge)",
+        "net": "UART"
+      },
+      {
+        "key": "g1:0",
+        "position": 19,
+        "label": "LEDO",
+        "role": "special",
+        "gpio": false,
+        "note": "RGB LED data output; this position is unused on an Uno",
+        "group": "Power (bottom edge)"
+      },
+      {
+        "key": "g1:1",
+        "position": 20,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "note": "3.3 V",
+        "group": "Power (bottom edge)",
+        "net": "IOREF"
+      },
+      {
+        "key": "g1:2",
+        "position": 21,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "note": "Reset",
+        "group": "Power (bottom edge)"
+      },
+      {
+        "key": "g1:3",
+        "position": 22,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:4",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "5V"
+      },
+      {
+        "key": "g1:5",
+        "position": 24,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g1:6",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "GND"
+      },
+      {
+        "key": "g1:7",
+        "position": 26,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "group": "Power (bottom edge)",
+        "net": "VIN"
+      },
+      {
+        "key": "g2:0",
+        "position": 27,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO49"
+        ],
+        "note": "Next to VIN",
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:1",
+        "position": 28,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO50"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:2",
+        "position": 29,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO51"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:3",
+        "position": 30,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO52"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:4",
+        "position": 31,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO53"
+        ],
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g2:5",
+        "position": 32,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO54"
+        ],
+        "note": "Outer end of the header",
+        "group": "Analog (bottom edge)"
+      },
+      {
+        "key": "g3:0",
+        "position": 33,
+        "label": "C5 RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "RTS"
+        ],
+        "note": "ESP32-C5 reset control",
+        "group": "ESP32-C5 serial (6-pin)",
+        "net": "UART"
+      },
+      {
+        "key": "g3:1",
+        "position": 34,
+        "label": "C5 TX",
+        "role": "special",
+        "gpio": false,
+        "note": "ESP32-C5 UART",
+        "group": "ESP32-C5 serial (6-pin)",
+        "net": "UART"
+      },
+      {
+        "key": "g3:2",
+        "position": 35,
+        "label": "C5 RX",
+        "role": "special",
+        "gpio": false,
+        "note": "ESP32-C5 UART",
+        "group": "ESP32-C5 serial (6-pin)",
+        "net": "UART"
+      },
+      {
+        "key": "g3:3",
+        "position": 36,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "ESP32-C5 serial (6-pin)",
+        "net": "3V3"
+      },
+      {
+        "key": "g3:4",
+        "position": 37,
+        "label": "C5 BOOT",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "DTR"
+        ],
+        "note": "ESP32-C5 boot control",
+        "group": "ESP32-C5 serial (6-pin)"
+      },
+      {
+        "key": "g3:5",
+        "position": 38,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "ESP32-C5 serial (6-pin)",
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "esp32-s31-function-coreboard-1",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:1",
+        "position": 3,
+        "label": "TX0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO58",
+          "U0TXD"
+        ],
+        "note": "USB-to-UART console",
+        "net": "UART0"
+      },
+      {
+        "key": "pL:2",
+        "position": 5,
+        "label": "GPIO61",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "BOOT"
+        ],
+        "note": "Strapping pin; BOOT button"
+      },
+      {
+        "key": "pL:3",
+        "position": 7,
+        "label": "GPIO2",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:4",
+        "position": 9,
+        "label": "GPIO0",
+        "role": "gpio",
+        "gpio": true,
+        "note": "Reaches the header through 0-ohm resistor R6 or R7"
+      },
+      {
+        "key": "pL:5",
+        "position": 11,
+        "label": "GPIO49",
+        "role": "adc",
+        "gpio": true,
+        "note": "ADC1"
+      },
+      {
+        "key": "pL:6",
+        "position": 13,
+        "label": "GPIO47",
+        "role": "adc",
+        "gpio": true,
+        "note": "ADC1"
+      },
+      {
+        "key": "pL:7",
+        "position": 15,
+        "label": "GPIO45",
+        "role": "adc",
+        "gpio": true,
+        "note": "ADC1"
+      },
+      {
+        "key": "pL:8",
+        "position": 17,
+        "label": "GPIO43",
+        "role": "adc",
+        "gpio": true,
+        "note": "ADC1"
+      },
+      {
+        "key": "pL:9",
+        "position": 19,
+        "label": "GPIO40",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:10",
+        "position": 21,
+        "label": "GPIO39",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:11",
+        "position": 23,
+        "label": "GPIO37",
+        "role": "gpio",
+        "gpio": true,
+        "note": "Strapping pin (JTAG source); floating by default"
+      },
+      {
+        "key": "pL:12",
+        "position": 25,
+        "label": "GPIO35",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:13",
+        "position": 27,
+        "label": "SD D1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO21"
+        ]
+      },
+      {
+        "key": "pL:14",
+        "position": 29,
+        "label": "SD D3",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO23"
+        ]
+      },
+      {
+        "key": "pL:15",
+        "position": 31,
+        "label": "SD CMD",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO25"
+        ]
+      },
+      {
+        "key": "pL:16",
+        "position": 33,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:17",
+        "position": 35,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:18",
+        "position": 37,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:19",
+        "position": 39,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:0",
+        "position": 2,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:1",
+        "position": 4,
+        "label": "RX0",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO59",
+          "U0RXD"
+        ],
+        "note": "USB-to-UART console",
+        "net": "UART0"
+      },
+      {
+        "key": "pR:2",
+        "position": 6,
+        "label": "GPIO60",
+        "role": "gpio",
+        "gpio": true,
+        "note": "Strapping pin; RGB LED"
+      },
+      {
+        "key": "pR:3",
+        "position": 8,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:4",
+        "position": 10,
+        "label": "GPIO3",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:5",
+        "position": 12,
+        "label": "GPIO1",
+        "role": "gpio",
+        "gpio": true,
+        "note": "Reaches the header through 0-ohm resistor R6 or R7"
+      },
+      {
+        "key": "pR:6",
+        "position": 14,
+        "label": "GPIO48",
+        "role": "adc",
+        "gpio": true,
+        "note": "ADC1"
+      },
+      {
+        "key": "pR:7",
+        "position": 16,
+        "label": "GPIO46",
+        "role": "adc",
+        "gpio": true,
+        "note": "ADC1"
+      },
+      {
+        "key": "pR:8",
+        "position": 18,
+        "label": "GPIO44",
+        "role": "adc",
+        "gpio": true,
+        "note": "ADC1"
+      },
+      {
+        "key": "pR:9",
+        "position": 20,
+        "label": "GPIO42",
+        "role": "adc",
+        "gpio": true,
+        "note": "ADC1"
+      },
+      {
+        "key": "pR:10",
+        "position": 22,
+        "label": "GPIO38",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:11",
+        "position": 24,
+        "label": "GPIO36",
+        "role": "gpio",
+        "gpio": true,
+        "note": "Strapping pin (flash voltage); pulled up in the module; low at reset selects 1.8 V"
+      },
+      {
+        "key": "pR:12",
+        "position": 26,
+        "label": "SD D0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO20"
+        ]
+      },
+      {
+        "key": "pR:13",
+        "position": 28,
+        "label": "SD D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO22"
+        ]
+      },
+      {
+        "key": "pR:14",
+        "position": 30,
+        "label": "SD CLK",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO24"
+        ]
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "GPIO4",
+        "role": "dac",
+        "gpio": true,
+        "note": "DAC channel 0; also the Ethernet PHY interrupt through resistor R83"
+      },
+      {
+        "key": "pR:16",
+        "position": 34,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:17",
+        "position": 36,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pR:18",
+        "position": 38,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      }
+    ]
+  },
+  {
+    "id": "stm32-nucleo-c562re",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PB15"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PB14"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA10"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB3"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PC1"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB4"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB10"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA8"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA9"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PC6"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "D10 / CS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PC9"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D11 / MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA7"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "D12 / MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA6"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA5"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN9/CN5 digital",
+        "net": "GND"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "AREF",
+        "role": "power",
+        "gpio": false,
+        "note": "Not joined to the MCU's VREFP by default: solder bridge SB13 is open.",
+        "group": "CN9/CN5 digital",
+        "net": "AREF"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "D14 / SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB7"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "D15 / SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB6"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g1:0",
+        "position": 19,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:1",
+        "position": 20,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "IOREF"
+      },
+      {
+        "key": "g1:2",
+        "position": 21,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "NRST"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:3",
+        "position": 22,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:4",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "5V"
+      },
+      {
+        "key": "g1:5",
+        "position": 24,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:6",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:7",
+        "position": 26,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "note": "7-12 V input.",
+        "group": "CN6/CN8 power and analog",
+        "net": "VIN"
+      },
+      {
+        "key": "g1:8",
+        "position": 27,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:9",
+        "position": 28,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA1"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:10",
+        "position": 29,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA4"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:11",
+        "position": 30,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PB0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:12",
+        "position": 31,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PC5"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:13",
+        "position": 32,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PC0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      }
+    ]
+  },
+  {
+    "id": "stm32-nucleo-c542rc",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PB15"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PB14"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA10"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB3"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PC1"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB4"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB10"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA8"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA9"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PC6"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "D10 / CS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PC9"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D11 / MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA7"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "D12 / MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA6"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA5"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN9/CN5 digital",
+        "net": "GND"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "AREF",
+        "role": "power",
+        "gpio": false,
+        "note": "Not joined to the MCU's VREFP by default: solder bridge SB13 is open.",
+        "group": "CN9/CN5 digital",
+        "net": "AREF"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "D14 / SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB7"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "D15 / SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB6"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g1:0",
+        "position": 19,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:1",
+        "position": 20,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "IOREF"
+      },
+      {
+        "key": "g1:2",
+        "position": 21,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "NRST"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:3",
+        "position": 22,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:4",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "5V"
+      },
+      {
+        "key": "g1:5",
+        "position": 24,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:6",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:7",
+        "position": 26,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "note": "7-12 V input.",
+        "group": "CN6/CN8 power and analog",
+        "net": "VIN"
+      },
+      {
+        "key": "g1:8",
+        "position": 27,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:9",
+        "position": 28,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA1"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:10",
+        "position": 29,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA4"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:11",
+        "position": 30,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PB0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:12",
+        "position": 31,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PC5"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:13",
+        "position": 32,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PC0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      }
+    ]
+  },
+  {
+    "id": "stm32-nucleo-c092rc",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PB7"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PB6"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA10"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PC7"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PB5"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB4"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PC8"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA8"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA9"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB3"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "D10 / CS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA15"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D11 / MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA7"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "D12 / MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA6"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA5"
+        ],
+        "note": "Also drives user LED LD1.",
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN9/CN5 digital",
+        "net": "GND"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "AREF",
+        "role": "power",
+        "gpio": false,
+        "group": "CN9/CN5 digital",
+        "net": "AREF"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "D14 / SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB9"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "D15 / SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB8"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g1:0",
+        "position": 19,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:1",
+        "position": 20,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "IOREF"
+      },
+      {
+        "key": "g1:2",
+        "position": 21,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "NRST"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:3",
+        "position": 22,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:4",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "5V"
+      },
+      {
+        "key": "g1:5",
+        "position": 24,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:6",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:7",
+        "position": 26,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "note": "7-12 V input.",
+        "group": "CN6/CN8 power and analog",
+        "net": "VIN"
+      },
+      {
+        "key": "g1:8",
+        "position": 27,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:9",
+        "position": 28,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA1"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:10",
+        "position": 29,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA4"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:11",
+        "position": 30,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PB0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:12",
+        "position": 31,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PC4"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:13",
+        "position": 32,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PC5"
+        ],
+        "group": "CN6/CN8 power and analog"
+      }
+    ]
+  },
+  {
+    "id": "stm32-nucleo-u385rg-q",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PA3",
+          "LPUART1_RX"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PA2",
+          "LPUART1_TX"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PC8"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB3"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PB5"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB4"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB10"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA8"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PC7"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PC6"
+        ],
+        "group": "CN9/CN5 digital"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "D10 / CS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PC9"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D11 / MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA7"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "D12 / MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA6"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA5"
+        ],
+        "group": "CN9/CN5 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN9/CN5 digital",
+        "net": "GND"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "AREF",
+        "role": "power",
+        "gpio": false,
+        "group": "CN9/CN5 digital",
+        "net": "AREF"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "D14 / SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB14"
+        ],
+        "note": "PB14 on MB1841E and F. PB7 on MB1841D.",
+        "group": "CN9/CN5 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "D15 / SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB13"
+        ],
+        "note": "PB13 on MB1841E and F. PB6 on MB1841D.",
+        "group": "CN9/CN5 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g1:0",
+        "position": 19,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:1",
+        "position": 20,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "note": "Follows the VDD jumper JP5: 3.3 V by default, 1.8 V when moved.",
+        "group": "CN6/CN8 power and analog",
+        "net": "IOREF"
+      },
+      {
+        "key": "g1:2",
+        "position": 21,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "NRST"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:3",
+        "position": 22,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:4",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "5V"
+      },
+      {
+        "key": "g1:5",
+        "position": 24,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:6",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN6/CN8 power and analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:7",
+        "position": 26,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "note": "7-12 V input.",
+        "group": "CN6/CN8 power and analog",
+        "net": "VIN"
+      },
+      {
+        "key": "g1:8",
+        "position": 27,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:9",
+        "position": 28,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA1"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:10",
+        "position": 29,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA4"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:11",
+        "position": 30,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PB0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:12",
+        "position": 31,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PC1"
+        ],
+        "group": "CN6/CN8 power and analog"
+      },
+      {
+        "key": "g1:13",
+        "position": 32,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PC0"
+        ],
+        "group": "CN6/CN8 power and analog"
+      }
+    ]
+  },
+  {
+    "id": "stm32-nucleo-wba65ri",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PA11",
+          "USART2_RX"
+        ],
+        "group": "CN8/CN6 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PA12",
+          "USART2_TX"
+        ],
+        "group": "CN8/CN6 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PE0"
+        ],
+        "group": "CN8/CN6 digital"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB13"
+        ],
+        "group": "CN8/CN6 digital"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA3"
+        ],
+        "group": "CN8/CN6 digital"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB14"
+        ],
+        "group": "CN8/CN6 digital"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB0"
+        ],
+        "group": "CN8/CN6 digital"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PD14"
+        ],
+        "note": "PD14 by default; a solder bridge can select PA12 instead.",
+        "group": "CN8/CN6 digital"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PA10"
+        ],
+        "group": "CN8/CN6 digital"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB11"
+        ],
+        "group": "CN8/CN6 digital"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "D10 / CS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PB9"
+        ],
+        "group": "CN8/CN6 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D11 / MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PC3"
+        ],
+        "group": "CN8/CN6 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "D12 / MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA9"
+        ],
+        "group": "CN8/CN6 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PB10"
+        ],
+        "group": "CN8/CN6 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN8/CN6 digital",
+        "net": "GND"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "AREF",
+        "role": "power",
+        "gpio": false,
+        "group": "CN8/CN6 digital",
+        "net": "AREF"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "D14 / SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB1"
+        ],
+        "group": "CN8/CN6 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "D15 / SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB2"
+        ],
+        "group": "CN8/CN6 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g1:0",
+        "position": 19,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false,
+        "group": "CN5/CN7 power and analog"
+      },
+      {
+        "key": "g1:1",
+        "position": 20,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "group": "CN5/CN7 power and analog",
+        "net": "IOREF"
+      },
+      {
+        "key": "g1:2",
+        "position": 21,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "NRST"
+        ],
+        "group": "CN5/CN7 power and analog"
+      },
+      {
+        "key": "g1:3",
+        "position": 22,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "CN5/CN7 power and analog",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:4",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "CN5/CN7 power and analog",
+        "net": "5V"
+      },
+      {
+        "key": "g1:5",
+        "position": 24,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN5/CN7 power and analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:6",
+        "position": 25,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "CN5/CN7 power and analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:7",
+        "position": 26,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "note": "7-12 V input.",
+        "group": "CN5/CN7 power and analog",
+        "net": "VIN"
+      },
+      {
+        "key": "g1:8",
+        "position": 27,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA4"
+        ],
+        "group": "CN5/CN7 power and analog"
+      },
+      {
+        "key": "g1:9",
+        "position": 28,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA6"
+        ],
+        "group": "CN5/CN7 power and analog"
+      },
+      {
+        "key": "g1:10",
+        "position": 29,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA2"
+        ],
+        "group": "CN5/CN7 power and analog"
+      },
+      {
+        "key": "g1:11",
+        "position": 30,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA1"
+        ],
+        "group": "CN5/CN7 power and analog"
+      },
+      {
+        "key": "g1:12",
+        "position": 31,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA5"
+        ],
+        "group": "CN5/CN7 power and analog"
+      },
+      {
+        "key": "g1:13",
+        "position": 32,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA0"
+        ],
+        "group": "CN5/CN7 power and analog"
+      }
+    ]
+  },
+  {
+    "id": "nxp-frdm-mcxa346",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "P1_1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_HOME"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P2_3",
+          "LPUART2_RXD"
+        ],
+        "group": "J1 digital and motor",
+        "net": "UART"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "P4_7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_C"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P2_2",
+          "LPUART2_TXD"
+        ],
+        "group": "J1 digital and motor",
+        "net": "UART"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "P3_17",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_AB"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P3_31"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "P3_16",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_AT"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_14",
+          "PWM1_A1"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "P3_15",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_BB"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P4_7"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "P3_14",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_BT"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_1",
+          "PWM0_B0"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "P3_13",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_CB"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_17",
+          "PWM1_B0"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "P3_12",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_CT"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P3_22"
+        ],
+        "group": "J1 digital and motor"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "P2_7",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_BEMF/CUR_A",
+          "ADC0_A7"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P4_3"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "P1_10",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_BEMF/CUR_B",
+          "ADC1_A8"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_13",
+          "PWM1_B2"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:4",
+        "position": 5,
+        "label": "P3_30",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_BEMF/CUR_C",
+          "ADC1_A21"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:5",
+        "position": 6,
+        "label": "D10 / CS",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_11",
+          "LPSPI1_PCS0"
+        ],
+        "group": "J2 digital and motor analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:6",
+        "position": 7,
+        "label": "P1_4",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_VOLT_DCB",
+          "ADC0_A20"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:7",
+        "position": 8,
+        "label": "D11 / MOSI",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_8",
+          "LPSPI1_SDO"
+        ],
+        "group": "J2 digital and motor analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:8",
+        "position": 9,
+        "label": "P2_4",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_CUR_DCB",
+          "ADC0_A1"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:9",
+        "position": 10,
+        "label": "D12 / MISO",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_9",
+          "LPSPI1_SDI"
+        ],
+        "group": "J2 digital and motor analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:10",
+        "position": 11,
+        "label": "P1_6",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_BEMF/CUR_A",
+          "ADC0_A22"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:11",
+        "position": 12,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_10",
+          "LPSPI1_SCK"
+        ],
+        "group": "J2 digital and motor analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:12",
+        "position": 13,
+        "label": "P1_14",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_BEMF/CUR_B",
+          "ADC1_A12"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:13",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J2 digital and motor analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:14",
+        "position": 15,
+        "label": "P2_5",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_BEMF/CUR_C",
+          "ADC1_A1"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:15",
+        "position": 16,
+        "label": "VDD_MCU_ANA",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "AREF"
+        ],
+        "note": "The MCU analog supply, where an Uno has AREF. Do not drive it.",
+        "group": "J2 digital and motor analog",
+        "net": "VDD_MCU_ANA"
+      },
+      {
+        "key": "g1:16",
+        "position": 17,
+        "label": "P1_3",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_VOLT_DCB",
+          "ADC0_A19"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:17",
+        "position": 18,
+        "label": "D18 / SDA",
+        "role": "i2c",
+        "gpio": false,
+        "aliases": [
+          "P1_8",
+          "LPI2C2_SDA",
+          "D14"
+        ],
+        "group": "J2 digital and motor analog",
+        "net": "I2C"
+      },
+      {
+        "key": "g1:18",
+        "position": 19,
+        "label": "P1_5",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_CUR_DCB",
+          "ADC0_A21"
+        ],
+        "group": "J2 digital and motor analog"
+      },
+      {
+        "key": "g1:19",
+        "position": 20,
+        "label": "D19 / SCL",
+        "role": "i2c",
+        "gpio": false,
+        "aliases": [
+          "P1_9",
+          "LPI2C2_SCL",
+          "D15"
+        ],
+        "group": "J2 digital and motor analog",
+        "net": "I2C"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "P3_31",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_B"
+        ],
+        "group": "J3 power and motor PWM"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "P1_11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "ARD_NC"
+        ],
+        "group": "J3 power and motor PWM"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "P1_13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_A"
+        ],
+        "group": "J3 power and motor PWM"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "VDD_BOARD",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "IOREF"
+        ],
+        "group": "J3 power and motor PWM",
+        "net": "VDD_BOARD"
+      },
+      {
+        "key": "g2:4",
+        "position": 5,
+        "label": "P3_11",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_CB"
+        ],
+        "group": "J3 power and motor PWM"
+      },
+      {
+        "key": "g2:5",
+        "position": 6,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "P1_29"
+        ],
+        "group": "J3 power and motor PWM"
+      },
+      {
+        "key": "g2:6",
+        "position": 7,
+        "label": "P3_10",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_CT"
+        ],
+        "group": "J3 power and motor PWM"
+      },
+      {
+        "key": "g2:7",
+        "position": 8,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "P3V3"
+        ],
+        "group": "J3 power and motor PWM",
+        "net": "3V3"
+      },
+      {
+        "key": "g2:8",
+        "position": 9,
+        "label": "P3_9",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_BB"
+        ],
+        "group": "J3 power and motor PWM"
+      },
+      {
+        "key": "g2:9",
+        "position": 10,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "P5V0"
+        ],
+        "group": "J3 power and motor PWM",
+        "net": "5V"
+      },
+      {
+        "key": "g2:10",
+        "position": 11,
+        "label": "P3_8",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_BT"
+        ],
+        "group": "J3 power and motor PWM"
+      },
+      {
+        "key": "g2:11",
+        "position": 12,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J3 power and motor PWM",
+        "net": "GND"
+      },
+      {
+        "key": "g2:12",
+        "position": 13,
+        "label": "P3_1",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_AB"
+        ],
+        "group": "J3 power and motor PWM"
+      },
+      {
+        "key": "g2:13",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J3 power and motor PWM",
+        "net": "GND"
+      },
+      {
+        "key": "g2:14",
+        "position": 15,
+        "label": "P3_0",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_AT"
+        ],
+        "group": "J3 power and motor PWM"
+      },
+      {
+        "key": "g2:15",
+        "position": 16,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "P5-9V_VIN"
+        ],
+        "note": "5-9 V input only.",
+        "group": "J3 power and motor PWM",
+        "net": "VIN"
+      },
+      {
+        "key": "g3:0",
+        "position": 1,
+        "label": "P1_0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC2_ENC_A",
+          "RSHUNT_CURA_P"
+        ],
+        "note": "Resistor option: motor shunt sense instead.",
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:1",
+        "position": 2,
+        "label": "A0",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P1_14",
+          "ADC1_A12"
+        ],
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:2",
+        "position": 3,
+        "label": "P3_7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC2_ENC_B",
+          "RSHUNT_CURA_N"
+        ],
+        "note": "Resistor option: motor shunt sense instead.",
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:3",
+        "position": 4,
+        "label": "A1",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P2_5",
+          "ADC1_A1"
+        ],
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:4",
+        "position": 5,
+        "label": "P4_6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC2_ENC_C",
+          "RSHUNT_CURB_P"
+        ],
+        "note": "Resistor option: motor shunt sense instead.",
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:5",
+        "position": 6,
+        "label": "A2",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P2_7",
+          "ADC0_A7"
+        ],
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:6",
+        "position": 7,
+        "label": "RSHUNT_CURB_N",
+        "role": "special",
+        "gpio": false,
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:7",
+        "position": 8,
+        "label": "A3",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P3_30",
+          "ADC1_A21"
+        ],
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:8",
+        "position": 9,
+        "label": "RSHUNT_CURC_P",
+        "role": "special",
+        "gpio": false,
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:9",
+        "position": 10,
+        "label": "A4",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P1_0",
+          "ADC0_A16",
+          "LPI2C1_SDA"
+        ],
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:10",
+        "position": 11,
+        "label": "RSHUNT_CURC_N",
+        "role": "special",
+        "gpio": false,
+        "group": "J4 analog and motor sense"
+      },
+      {
+        "key": "g3:11",
+        "position": 12,
+        "label": "A5",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P1_1",
+          "ADC0_A17",
+          "LPI2C1_SCL"
+        ],
+        "group": "J4 analog and motor sense"
+      }
+    ]
+  },
+  {
+    "id": "seeed-xiao-stm32c5",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D0 / A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA0"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D1 / A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA1"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "D2 / A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA2"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D3 / A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA3"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D4 / SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB7",
+          "I2C1_SDA"
+        ],
+        "group": "Left edge",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D5 / SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB6",
+          "I2C1_SCL"
+        ],
+        "group": "Left edge",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D6 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PA9"
+        ],
+        "group": "Left edge",
+        "net": "UART"
+      },
+      {
+        "key": "g1:0",
+        "position": 14,
+        "label": "VBUS",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "5V"
+        ],
+        "group": "Right edge",
+        "net": "5V"
+      },
+      {
+        "key": "g1:1",
+        "position": 13,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge",
+        "net": "GND"
+      },
+      {
+        "key": "g1:2",
+        "position": 12,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:3",
+        "position": 11,
+        "label": "D10 / MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PB15"
+        ],
+        "group": "Right edge",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:4",
+        "position": 10,
+        "label": "D9 / MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PB0"
+        ],
+        "group": "Right edge",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:5",
+        "position": 9,
+        "label": "D8 / SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PE2"
+        ],
+        "group": "Right edge",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:6",
+        "position": 8,
+        "label": "D7 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PA10"
+        ],
+        "group": "Right edge",
+        "net": "UART"
+      },
+      {
+        "key": "g2:0",
+        "position": 15,
+        "label": "D11",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "PB8",
+          "FDCAN1_RX"
+        ],
+        "group": "Back pads: CAN FD"
+      },
+      {
+        "key": "g2:1",
+        "position": 16,
+        "label": "D12",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "PB9",
+          "FDCAN1_TX"
+        ],
+        "group": "Back pads: CAN FD"
+      },
+      {
+        "key": "g2:2",
+        "position": 17,
+        "label": "D13",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "PB5",
+          "FDCAN2_RX"
+        ],
+        "note": "Wired to the on-board CAN transceiver.",
+        "group": "Back pads: CAN FD"
+      },
+      {
+        "key": "g2:3",
+        "position": 18,
+        "label": "D14",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "PB13",
+          "FDCAN2_TX"
+        ],
+        "note": "Wired to the on-board CAN transceiver.",
+        "group": "Back pads: CAN FD"
+      },
+      {
+        "key": "g2:4",
+        "position": 19,
+        "label": "D15",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "PB14",
+          "CAN_STB",
+          "D18"
+        ],
+        "note": "Standby control of the on-board CAN transceiver. Zephyr calls this pad D18.",
+        "group": "Back pads: CAN FD"
+      },
+      {
+        "key": "g2:5",
+        "position": 20,
+        "label": "CAN_H",
+        "role": "special",
+        "gpio": false,
+        "note": "CAN bus line from the on-board transceiver, not a GPIO.",
+        "group": "Back pads: CAN FD",
+        "net": "CAN"
+      },
+      {
+        "key": "g2:6",
+        "position": 21,
+        "label": "CAN_L",
+        "role": "special",
+        "gpio": false,
+        "note": "CAN bus line from the on-board transceiver, not a GPIO.",
+        "group": "Back pads: CAN FD",
+        "net": "CAN"
+      },
+      {
+        "key": "g3:0",
+        "position": 22,
+        "label": "BAT+",
+        "role": "power",
+        "gpio": false,
+        "group": "Back pads: battery, USB, and debug",
+        "net": "BAT+"
+      },
+      {
+        "key": "g3:1",
+        "position": 23,
+        "label": "BAT-",
+        "role": "ground",
+        "gpio": false,
+        "group": "Back pads: battery, USB, and debug",
+        "net": "GND"
+      },
+      {
+        "key": "g3:2",
+        "position": 24,
+        "label": "SWDIO",
+        "role": "debug",
+        "gpio": true,
+        "aliases": [
+          "PA13"
+        ],
+        "group": "Back pads: battery, USB, and debug",
+        "net": "SWD"
+      },
+      {
+        "key": "g3:3",
+        "position": 25,
+        "label": "SWCLK",
+        "role": "debug",
+        "gpio": true,
+        "aliases": [
+          "PA14"
+        ],
+        "group": "Back pads: battery, USB, and debug",
+        "net": "SWD"
+      },
+      {
+        "key": "g3:4",
+        "position": 26,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "NRST"
+        ],
+        "group": "Back pads: battery, USB, and debug"
+      },
+      {
+        "key": "g3:5",
+        "position": 27,
+        "label": "BOOT",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "PH2"
+        ],
+        "group": "Back pads: battery, USB, and debug"
+      },
+      {
+        "key": "g3:6",
+        "position": 28,
+        "label": "USB_D+",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "PA12"
+        ],
+        "note": "Shared with USB-C.",
+        "group": "Back pads: battery, USB, and debug"
+      },
+      {
+        "key": "g3:7",
+        "position": 29,
+        "label": "USB_D-",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "PA11"
+        ],
+        "note": "Shared with USB-C.",
+        "group": "Back pads: battery, USB, and debug"
+      },
+      {
+        "key": "g3:8",
+        "position": 30,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "Back pads: battery, USB, and debug",
+        "net": "3V3"
+      },
+      {
+        "key": "g3:9",
+        "position": 31,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Back pads: battery, USB, and debug",
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "seeed-xiao-nrf52840-plus",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D0 / A0",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P0.02",
+          "AIN0"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D1 / A1",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P0.03",
+          "AIN1"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "D2 / A2",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P0.28",
+          "AIN4"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D3 / A3",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P0.29",
+          "AIN5"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D4 / SDA",
+        "role": "i2c",
+        "gpio": false,
+        "aliases": [
+          "P0.04",
+          "AIN2",
+          "A4"
+        ],
+        "group": "Left edge",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D5 / SCL",
+        "role": "i2c",
+        "gpio": false,
+        "aliases": [
+          "P0.05",
+          "AIN3",
+          "A5"
+        ],
+        "group": "Left edge",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D6 / TX",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P1.11"
+        ],
+        "group": "Left edge",
+        "net": "UART"
+      },
+      {
+        "key": "g1:0",
+        "position": 14,
+        "label": "VBUS",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "5V"
+        ],
+        "group": "Right edge",
+        "net": "5V"
+      },
+      {
+        "key": "g1:1",
+        "position": 13,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge",
+        "net": "GND"
+      },
+      {
+        "key": "g1:2",
+        "position": 12,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:3",
+        "position": 11,
+        "label": "D10 / MOSI",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P1.15"
+        ],
+        "group": "Right edge",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:4",
+        "position": 10,
+        "label": "D9 / MISO",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P1.14"
+        ],
+        "group": "Right edge",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:5",
+        "position": 9,
+        "label": "D8 / SCK",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P1.13"
+        ],
+        "group": "Right edge",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:6",
+        "position": 8,
+        "label": "D7 / RX",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P1.12"
+        ],
+        "group": "Right edge",
+        "net": "UART"
+      },
+      {
+        "key": "g2:0",
+        "position": 15,
+        "label": "D11",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "P0.15",
+          "I2S SD"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "I2S"
+      },
+      {
+        "key": "g2:1",
+        "position": 16,
+        "label": "D12",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "P0.19",
+          "I2S SCK"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "I2S"
+      },
+      {
+        "key": "g2:2",
+        "position": 17,
+        "label": "D13",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "P1.01",
+          "I2S WS"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "I2S"
+      },
+      {
+        "key": "g2:3",
+        "position": 18,
+        "label": "D14 / RX1",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P0.09",
+          "NFC1"
+        ],
+        "note": "NFC antenna pin on the nRF52840 until firmware releases it.",
+        "group": "Back pads D11-D19",
+        "net": "UART1"
+      },
+      {
+        "key": "g2:4",
+        "position": 19,
+        "label": "D15 / TX1",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P0.10",
+          "NFC2"
+        ],
+        "note": "NFC antenna pin on the nRF52840 until firmware releases it.",
+        "group": "Back pads D11-D19",
+        "net": "UART1"
+      },
+      {
+        "key": "g2:5",
+        "position": 20,
+        "label": "D16",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P0.31",
+          "AIN7",
+          "BAT_ADC"
+        ],
+        "note": "Wired to the battery-voltage divider. Keep P0.14 low while it is in use.",
+        "group": "Back pads D11-D19"
+      },
+      {
+        "key": "g2:6",
+        "position": 21,
+        "label": "D17 / SCK1",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P1.03"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "SPI1"
+      },
+      {
+        "key": "g2:7",
+        "position": 22,
+        "label": "D18 / MISO1",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P1.05"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "SPI1"
+      },
+      {
+        "key": "g2:8",
+        "position": 23,
+        "label": "D19 / MOSI1",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P1.07"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "SPI1"
+      },
+      {
+        "key": "g3:0",
+        "position": 24,
+        "label": "BAT+",
+        "role": "power",
+        "gpio": false,
+        "group": "Back pads: battery and debug",
+        "net": "BAT+"
+      },
+      {
+        "key": "g3:1",
+        "position": 25,
+        "label": "BAT-",
+        "role": "ground",
+        "gpio": false,
+        "group": "Back pads: battery and debug",
+        "net": "GND"
+      },
+      {
+        "key": "g3:2",
+        "position": 26,
+        "label": "SWDIO",
+        "role": "debug",
+        "gpio": false,
+        "group": "Back pads: battery and debug",
+        "net": "SWD"
+      },
+      {
+        "key": "g3:3",
+        "position": 27,
+        "label": "SWCLK",
+        "role": "debug",
+        "gpio": false,
+        "group": "Back pads: battery and debug",
+        "net": "SWD"
+      },
+      {
+        "key": "g3:4",
+        "position": 28,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "P0.18"
+        ],
+        "group": "Back pads: battery and debug"
+      },
+      {
+        "key": "g3:5",
+        "position": 29,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Back pads: battery and debug",
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "seeed-xiao-esp32s3-plus",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D0 / A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D1 / A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO2"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "D2 / A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO3"
+        ],
+        "note": "Strapping pin: selects the JTAG signal source at reset.",
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D3 / A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "group": "Left edge"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D4 / SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO5",
+          "A4"
+        ],
+        "group": "Left edge",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D5 / SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO6",
+          "A5"
+        ],
+        "group": "Left edge",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D6 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO43"
+        ],
+        "group": "Left edge",
+        "net": "UART"
+      },
+      {
+        "key": "g1:0",
+        "position": 14,
+        "label": "VBUS",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "5V"
+        ],
+        "group": "Right edge",
+        "net": "5V"
+      },
+      {
+        "key": "g1:1",
+        "position": 13,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge",
+        "net": "GND"
+      },
+      {
+        "key": "g1:2",
+        "position": 12,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:3",
+        "position": 11,
+        "label": "D10 / MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO9",
+          "A10"
+        ],
+        "group": "Right edge",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:4",
+        "position": 10,
+        "label": "D9 / MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO8",
+          "A9"
+        ],
+        "group": "Right edge",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:5",
+        "position": 9,
+        "label": "D8 / SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO7",
+          "A8"
+        ],
+        "group": "Right edge",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:6",
+        "position": 8,
+        "label": "D7 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO44"
+        ],
+        "group": "Right edge",
+        "net": "UART"
+      },
+      {
+        "key": "g2:0",
+        "position": 15,
+        "label": "D11",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "GPIO38",
+          "I2S SD"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "I2S"
+      },
+      {
+        "key": "g2:1",
+        "position": 16,
+        "label": "D12",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "GPIO39",
+          "I2S SCK",
+          "MTCK"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "I2S"
+      },
+      {
+        "key": "g2:2",
+        "position": 17,
+        "label": "D13",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "GPIO40",
+          "I2S WS",
+          "MTDO"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "I2S"
+      },
+      {
+        "key": "g2:3",
+        "position": 18,
+        "label": "D14",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "GPIO41",
+          "PDM DATA",
+          "MTDI"
+        ],
+        "group": "Back pads D11-D19"
+      },
+      {
+        "key": "g2:4",
+        "position": 19,
+        "label": "D15",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "GPIO42",
+          "PDM CLK",
+          "MTMS"
+        ],
+        "group": "Back pads D11-D19"
+      },
+      {
+        "key": "g2:5",
+        "position": 20,
+        "label": "D16",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO10",
+          "BAT_ADC"
+        ],
+        "group": "Back pads D11-D19"
+      },
+      {
+        "key": "g2:6",
+        "position": 21,
+        "label": "D17 / SCK1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO13"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "SPI1"
+      },
+      {
+        "key": "g2:7",
+        "position": 22,
+        "label": "D18 / MISO1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO12"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "SPI1"
+      },
+      {
+        "key": "g2:8",
+        "position": 23,
+        "label": "D19 / MOSI1",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "GPIO11"
+        ],
+        "group": "Back pads D11-D19",
+        "net": "SPI1"
+      },
+      {
+        "key": "g3:0",
+        "position": 24,
+        "label": "BAT+",
+        "role": "power",
+        "gpio": false,
+        "group": "Back pads: battery, USB, and debug",
+        "net": "BAT+"
+      },
+      {
+        "key": "g3:1",
+        "position": 25,
+        "label": "BAT-",
+        "role": "ground",
+        "gpio": false,
+        "group": "Back pads: battery, USB, and debug",
+        "net": "GND"
+      },
+      {
+        "key": "g3:2",
+        "position": 26,
+        "label": "EN",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "CHIP_PU"
+        ],
+        "group": "Back pads: battery, USB, and debug"
+      },
+      {
+        "key": "g3:3",
+        "position": 27,
+        "label": "USB_D+",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "GPIO20"
+        ],
+        "note": "Shared with USB-C.",
+        "group": "Back pads: battery, USB, and debug"
+      },
+      {
+        "key": "g3:4",
+        "position": 28,
+        "label": "USB_D-",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "GPIO19"
+        ],
+        "note": "Shared with USB-C.",
+        "group": "Back pads: battery, USB, and debug"
+      },
+      {
+        "key": "g3:5",
+        "position": 29,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Back pads: battery, USB, and debug",
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "weact-rp2350b-core",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "VBUS",
+        "role": "power",
+        "gpio": false,
+        "group": "H1",
+        "net": "VBUS"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "H1",
+        "net": "5V"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H1",
+        "net": "GND"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H1",
+        "net": "GND"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "VREF",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "ADC_VREF"
+        ],
+        "group": "H1",
+        "net": "VREF"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GPIO0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_RX",
+          "I2C0_SDA",
+          "UART0_TX"
+        ],
+        "note": "Chip select for the optional second flash or PSRAM.",
+        "group": "H1"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "GPIO1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_CSn",
+          "I2C0_SCL",
+          "UART0_RX"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "GPIO2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_SCK",
+          "I2C1_SDA"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "GPIO3",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_TX",
+          "I2C1_SCL"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "GPIO4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_RX",
+          "I2C0_SDA",
+          "UART1_TX"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "GPIO5",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_CSn",
+          "I2C0_SCL",
+          "UART1_RX"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "GPIO6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_SCK",
+          "I2C1_SDA"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "GPIO7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_TX",
+          "I2C1_SCL"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "GPIO8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI1_RX",
+          "I2C0_SDA",
+          "UART1_TX"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GPIO9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI1_CSn",
+          "I2C0_SCL",
+          "UART1_RX"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "GPIO10",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI1_SCK",
+          "I2C1_SDA"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "GPIO11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI1_TX",
+          "I2C1_SCL"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "GPIO12",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI1_RX",
+          "I2C0_SDA",
+          "UART0_TX"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:18",
+        "position": 19,
+        "label": "GPIO13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI1_CSn",
+          "I2C0_SCL",
+          "UART0_RX"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:19",
+        "position": 20,
+        "label": "GPIO14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI1_SCK",
+          "I2C1_SDA"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:20",
+        "position": 21,
+        "label": "GPIO15",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI1_TX",
+          "I2C1_SCL"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:21",
+        "position": 22,
+        "label": "GPIO16",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_RX",
+          "I2C0_SDA",
+          "UART0_TX"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:22",
+        "position": 23,
+        "label": "GPIO17",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_CSn",
+          "I2C0_SCL",
+          "UART0_RX"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:23",
+        "position": 24,
+        "label": "GPIO18",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_SCK",
+          "I2C1_SDA"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:24",
+        "position": 25,
+        "label": "GPIO19",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "SPI0_TX",
+          "I2C1_SCL"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:25",
+        "position": 26,
+        "label": "GPIO20",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "I2C0_SDA"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:26",
+        "position": 27,
+        "label": "GPIO21",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "I2C0_SCL"
+        ],
+        "group": "H1"
+      },
+      {
+        "key": "g0:27",
+        "position": 28,
+        "label": "GPIO22",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H1"
+      },
+      {
+        "key": "g0:28",
+        "position": 29,
+        "label": "GPIO23",
+        "role": "gpio",
+        "gpio": true,
+        "note": "Also the KEY button.",
+        "group": "H1"
+      },
+      {
+        "key": "g0:29",
+        "position": 30,
+        "label": "GPIO24",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H1"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H2",
+        "net": "GND"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H2",
+        "net": "GND"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "3V3_EN",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "EN"
+        ],
+        "group": "H2"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H2",
+        "net": "GND"
+      },
+      {
+        "key": "g1:4",
+        "position": 5,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "H2",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:5",
+        "position": 6,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "H2",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:6",
+        "position": 7,
+        "label": "GPIO47",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC7"
+        ],
+        "group": "H2"
+      },
+      {
+        "key": "g1:7",
+        "position": 8,
+        "label": "RUN",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "RST"
+        ],
+        "group": "H2"
+      },
+      {
+        "key": "g1:8",
+        "position": 9,
+        "label": "GPIO45",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC5"
+        ],
+        "group": "H2"
+      },
+      {
+        "key": "g1:9",
+        "position": 10,
+        "label": "GPIO46",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC6"
+        ],
+        "group": "H2"
+      },
+      {
+        "key": "g1:10",
+        "position": 11,
+        "label": "GPIO43",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC3"
+        ],
+        "group": "H2"
+      },
+      {
+        "key": "g1:11",
+        "position": 12,
+        "label": "GPIO44",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC4"
+        ],
+        "group": "H2"
+      },
+      {
+        "key": "g1:12",
+        "position": 13,
+        "label": "GPIO41",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1"
+        ],
+        "group": "H2"
+      },
+      {
+        "key": "g1:13",
+        "position": 14,
+        "label": "GPIO42",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC2"
+        ],
+        "group": "H2"
+      },
+      {
+        "key": "g1:14",
+        "position": 15,
+        "label": "GPIO39",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:15",
+        "position": 16,
+        "label": "GPIO40",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC0"
+        ],
+        "group": "H2"
+      },
+      {
+        "key": "g1:16",
+        "position": 17,
+        "label": "GPIO37",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:17",
+        "position": 18,
+        "label": "GPIO38",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:18",
+        "position": 19,
+        "label": "GPIO35",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:19",
+        "position": 20,
+        "label": "GPIO36",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:20",
+        "position": 21,
+        "label": "GPIO33",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:21",
+        "position": 22,
+        "label": "GPIO34",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:22",
+        "position": 23,
+        "label": "GPIO31",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:23",
+        "position": 24,
+        "label": "GPIO32",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:24",
+        "position": 25,
+        "label": "GPIO29",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:25",
+        "position": 26,
+        "label": "GPIO30",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:26",
+        "position": 27,
+        "label": "GPIO27",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:27",
+        "position": 28,
+        "label": "GPIO28",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g1:28",
+        "position": 29,
+        "label": "GPIO25",
+        "role": "gpio",
+        "gpio": true,
+        "note": "Also the on-board LED.",
+        "group": "H2"
+      },
+      {
+        "key": "g1:29",
+        "position": 30,
+        "label": "GPIO26",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H2"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "H4 debug",
+        "net": "3V3"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "SWDIO",
+        "role": "debug",
+        "gpio": false,
+        "aliases": [
+          "DIO"
+        ],
+        "group": "H4 debug",
+        "net": "SWD"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "SWCLK",
+        "role": "debug",
+        "gpio": false,
+        "aliases": [
+          "CLK"
+        ],
+        "group": "H4 debug",
+        "net": "SWD"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H4 debug",
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "weact-mspm0g3507-core",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 18,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:1",
+        "position": 17,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:2",
+        "position": 16,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pL:3",
+        "position": 15,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pL:4",
+        "position": 14,
+        "label": "PA13",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "CAN_RX"
+        ]
+      },
+      {
+        "key": "pL:5",
+        "position": 13,
+        "label": "PA14",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "A0_12"
+        ]
+      },
+      {
+        "key": "pL:6",
+        "position": 12,
+        "label": "PA15",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "A1_0"
+        ]
+      },
+      {
+        "key": "pL:7",
+        "position": 11,
+        "label": "PA16",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "A1_1"
+        ]
+      },
+      {
+        "key": "pL:8",
+        "position": 10,
+        "label": "PA17",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "A1_2"
+        ]
+      },
+      {
+        "key": "pL:9",
+        "position": 9,
+        "label": "PA18",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "A1_3",
+          "BSL"
+        ],
+        "note": "Bootloader button. A high level at reset starts the bootloader."
+      },
+      {
+        "key": "pL:10",
+        "position": 8,
+        "label": "PA21",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "A1_7",
+          "VREF-"
+        ]
+      },
+      {
+        "key": "pL:11",
+        "position": 7,
+        "label": "PA22",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "A0_7"
+        ]
+      },
+      {
+        "key": "pL:12",
+        "position": 6,
+        "label": "PA23",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "VREF+"
+        ]
+      },
+      {
+        "key": "pL:13",
+        "position": 5,
+        "label": "PA24",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "A0_3"
+        ]
+      },
+      {
+        "key": "pL:14",
+        "position": 4,
+        "label": "PA25",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "A0_2"
+        ]
+      },
+      {
+        "key": "pL:15",
+        "position": 3,
+        "label": "PA26",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "A0_1"
+        ]
+      },
+      {
+        "key": "pL:16",
+        "position": 2,
+        "label": "PA27",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "A0_0"
+        ]
+      },
+      {
+        "key": "pL:17",
+        "position": 1,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 36,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:1",
+        "position": 35,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:2",
+        "position": 34,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pR:3",
+        "position": 33,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pR:4",
+        "position": 32,
+        "label": "PA12",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "CAN_TX"
+        ]
+      },
+      {
+        "key": "pR:5",
+        "position": 31,
+        "label": "PA11",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_RX"
+        ],
+        "note": "Joined to the on-board USB-serial chip through 470 ohms.",
+        "net": "UART"
+      },
+      {
+        "key": "pR:6",
+        "position": 30,
+        "label": "PA10",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "UART0_TX"
+        ],
+        "note": "Joined to the on-board USB-serial chip through 470 ohms.",
+        "net": "UART"
+      },
+      {
+        "key": "pR:7",
+        "position": 29,
+        "label": "PA9",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:8",
+        "position": 28,
+        "label": "PA8",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:9",
+        "position": 27,
+        "label": "PA7",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:10",
+        "position": 26,
+        "label": "PA6",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_SCLK"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:11",
+        "position": 25,
+        "label": "PA5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_PICO"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:12",
+        "position": 24,
+        "label": "PA4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI0_POCI"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pR:13",
+        "position": 23,
+        "label": "PA3",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:14",
+        "position": 22,
+        "label": "NRST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "NR"
+        ]
+      },
+      {
+        "key": "pR:15",
+        "position": 21,
+        "label": "PA1",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:16",
+        "position": 20,
+        "label": "PA0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "LED"
+        ],
+        "note": "Also the on-board LED."
+      },
+      {
+        "key": "pR:17",
+        "position": 19,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "weact-stm32h523-core",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "PB12",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "PB13",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "PB14",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "PB15",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "PA8",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "PA9",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "USART1_TX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "PA10",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "USART1_RX"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pL:7",
+        "position": 8,
+        "label": "PA11",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D-"
+        ],
+        "note": "Shared with USB-C."
+      },
+      {
+        "key": "pL:8",
+        "position": 9,
+        "label": "PA12",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D+"
+        ],
+        "note": "Shared with USB-C."
+      },
+      {
+        "key": "pL:9",
+        "position": 10,
+        "label": "PA15",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:10",
+        "position": 11,
+        "label": "PB3",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:11",
+        "position": 12,
+        "label": "PB4",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:12",
+        "position": 13,
+        "label": "PB5",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:13",
+        "position": 14,
+        "label": "PB6",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C1_SCL"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:14",
+        "position": 15,
+        "label": "PB7",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "I2C1_SDA"
+        ],
+        "net": "I2C"
+      },
+      {
+        "key": "pL:15",
+        "position": 16,
+        "label": "PB8",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:16",
+        "position": 17,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:17",
+        "position": 18,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pL:18",
+        "position": 19,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:19",
+        "position": 20,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pR:0",
+        "position": 21,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 22,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:2",
+        "position": 23,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pR:3",
+        "position": 24,
+        "label": "PB10",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:4",
+        "position": 25,
+        "label": "PB2",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:5",
+        "position": 26,
+        "label": "PB1",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:6",
+        "position": 27,
+        "label": "PB0",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:7",
+        "position": 28,
+        "label": "PA7",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MOSI"
+        ],
+        "note": "On the pads for the optional SPI flash.",
+        "net": "SPI"
+      },
+      {
+        "key": "pR:8",
+        "position": 29,
+        "label": "PA6",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_MISO"
+        ],
+        "note": "On the pads for the optional SPI flash.",
+        "net": "SPI"
+      },
+      {
+        "key": "pR:9",
+        "position": 30,
+        "label": "PA5",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_SCK"
+        ],
+        "note": "On the pads for the optional SPI flash.",
+        "net": "SPI"
+      },
+      {
+        "key": "pR:10",
+        "position": 31,
+        "label": "PA4",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "SPI1_NSS"
+        ],
+        "note": "On the pads for the optional SPI flash.",
+        "net": "SPI"
+      },
+      {
+        "key": "pR:11",
+        "position": 32,
+        "label": "PA3",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:12",
+        "position": 33,
+        "label": "PA2",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:13",
+        "position": 34,
+        "label": "PA1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_INP1"
+        ]
+      },
+      {
+        "key": "pR:14",
+        "position": 35,
+        "label": "PA0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "KEY"
+        ],
+        "note": "Also the KEY button."
+      },
+      {
+        "key": "pR:15",
+        "position": 36,
+        "label": "NRST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "R"
+        ]
+      },
+      {
+        "key": "pR:16",
+        "position": 37,
+        "label": "PC15",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "OSC32_OUT"
+        ],
+        "note": "Wired to the 32.768 kHz crystal."
+      },
+      {
+        "key": "pR:17",
+        "position": 38,
+        "label": "PC14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "OSC32_IN"
+        ],
+        "note": "Wired to the 32.768 kHz crystal."
+      },
+      {
+        "key": "pR:18",
+        "position": 39,
+        "label": "PC13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "LED"
+        ],
+        "note": "On-board LED, active low."
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "VB",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VBAT"
+        ],
+        "note": "Backup supply input for the clock.",
+        "net": "VB"
+      }
+    ]
+  },
+  {
+    "id": "weact-stm32c552-core",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "PB12",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "PB13",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "PB14",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "PB15",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "PA8",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "PA9",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "PA10",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:7",
+        "position": 8,
+        "label": "PA11",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D-"
+        ],
+        "note": "Shared with USB-C."
+      },
+      {
+        "key": "pL:8",
+        "position": 9,
+        "label": "PA12",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D+"
+        ],
+        "note": "Shared with USB-C."
+      },
+      {
+        "key": "pL:9",
+        "position": 10,
+        "label": "PA15",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:10",
+        "position": 11,
+        "label": "PB3",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:11",
+        "position": 12,
+        "label": "PB4",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:12",
+        "position": 13,
+        "label": "PB5",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:13",
+        "position": 14,
+        "label": "PB6",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:14",
+        "position": 15,
+        "label": "PB7",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:15",
+        "position": 16,
+        "label": "PB8",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:16",
+        "position": 17,
+        "label": "PB9",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pL:17",
+        "position": 18,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pL:18",
+        "position": 19,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:19",
+        "position": 20,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pR:0",
+        "position": 21,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:1",
+        "position": 22,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:2",
+        "position": 23,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pR:3",
+        "position": 24,
+        "label": "PB10",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:4",
+        "position": 25,
+        "label": "PB2",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:5",
+        "position": 26,
+        "label": "PB1",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:6",
+        "position": 27,
+        "label": "PB0",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:7",
+        "position": 28,
+        "label": "PA7",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:8",
+        "position": 29,
+        "label": "PA6",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:9",
+        "position": 30,
+        "label": "PA5",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:10",
+        "position": 31,
+        "label": "PA4",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:11",
+        "position": 32,
+        "label": "PA3",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:12",
+        "position": 33,
+        "label": "PA2",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:13",
+        "position": 34,
+        "label": "PA1",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:14",
+        "position": 35,
+        "label": "PA0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "KEY"
+        ],
+        "note": "Also the KEY button."
+      },
+      {
+        "key": "pR:15",
+        "position": 36,
+        "label": "NRST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "R"
+        ]
+      },
+      {
+        "key": "pR:16",
+        "position": 37,
+        "label": "PC15",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "OSC32_OUT"
+        ],
+        "note": "Wired to the 32.768 kHz crystal."
+      },
+      {
+        "key": "pR:17",
+        "position": 38,
+        "label": "PC14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "OSC32_IN"
+        ],
+        "note": "Wired to the 32.768 kHz crystal."
+      },
+      {
+        "key": "pR:18",
+        "position": 39,
+        "label": "PC13",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:19",
+        "position": 40,
+        "label": "PE2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "LED"
+        ],
+        "note": "On-board LED, active low."
+      }
+    ]
+  },
+  {
+    "id": "weact-esp32-c5-a",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "CHIP_PU"
+        ]
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "GPIO2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "MTMS",
+          "ADC1_CH1",
+          "LP_I2C_SDA",
+          "FSPIQ"
+        ],
+        "note": "Strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "GPIO3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "MTDI",
+          "ADC1_CH2",
+          "LP_I2C_SCL"
+        ],
+        "note": "Strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "GPIO0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "XTAL_32K_P",
+          "LP_GPIO0"
+        ]
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "GPIO1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "XTAL_32K_N",
+          "ADC1_CH0",
+          "LP_GPIO1"
+        ]
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "GPIO6",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH5",
+          "FSPICLK",
+          "LP_GPIO6"
+        ]
+      },
+      {
+        "key": "pL:7",
+        "position": 8,
+        "label": "GPIO7",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "FSPID"
+        ],
+        "note": "Strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:8",
+        "position": 9,
+        "label": "GPIO8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PAD_COMP0"
+        ]
+      },
+      {
+        "key": "pL:9",
+        "position": 10,
+        "label": "GPIO9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PAD_COMP1"
+        ]
+      },
+      {
+        "key": "pL:10",
+        "position": 11,
+        "label": "GPIO10",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "FSPICS0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 12,
+        "label": "GPIO26",
+        "role": "system",
+        "gpio": true,
+        "note": "Boot-mode strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:12",
+        "position": 13,
+        "label": "GPIO25",
+        "role": "system",
+        "gpio": true,
+        "note": "Strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:13",
+        "position": 14,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pL:14",
+        "position": 15,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:15",
+        "position": 16,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false
+      },
+      {
+        "key": "pR:0",
+        "position": 17,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:1",
+        "position": 18,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO11",
+          "U0TXD"
+        ],
+        "note": "Joined to the on-board USB-serial chip.",
+        "net": "UART"
+      },
+      {
+        "key": "pR:2",
+        "position": 19,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO12",
+          "U0RXD"
+        ],
+        "note": "Joined to the on-board USB-serial chip.",
+        "net": "UART"
+      },
+      {
+        "key": "pR:3",
+        "position": 20,
+        "label": "GPIO24",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:4",
+        "position": 21,
+        "label": "GPIO23",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:5",
+        "position": 22,
+        "label": "NC / GPIO15",
+        "role": "reserved",
+        "gpio": false,
+        "note": "Not usable when the module has PSRAM."
+      },
+      {
+        "key": "pR:6",
+        "position": 23,
+        "label": "GPIO27",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "RGB LED"
+        ],
+        "note": "Strapping pin, shared with the RGB LED."
+      },
+      {
+        "key": "pR:7",
+        "position": 24,
+        "label": "GPIO4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "MTCK",
+          "ADC1_CH3",
+          "LP_UART_RXD",
+          "FSPIHD"
+        ]
+      },
+      {
+        "key": "pR:8",
+        "position": 25,
+        "label": "GPIO5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "MTDO",
+          "ADC1_CH4",
+          "LP_UART_TXD",
+          "FSPIWP"
+        ]
+      },
+      {
+        "key": "pR:9",
+        "position": 26,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false
+      },
+      {
+        "key": "pR:10",
+        "position": 27,
+        "label": "GPIO28",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "BOOT"
+        ],
+        "note": "Boot-mode strapping pin, shared with the BOOT button."
+      },
+      {
+        "key": "pR:11",
+        "position": 28,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:12",
+        "position": 29,
+        "label": "GPIO14",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D+"
+        ],
+        "note": "Shared with the native USB port."
+      },
+      {
+        "key": "pR:13",
+        "position": 30,
+        "label": "GPIO13",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D-"
+        ],
+        "note": "Shared with the native USB port."
+      },
+      {
+        "key": "pR:14",
+        "position": 31,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false
+      }
+    ]
+  },
+  {
+    "id": "waveshare-esp32-c5-wifi6-kit",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:1",
+        "position": 2,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "CHIP_PU"
+        ]
+      },
+      {
+        "key": "pL:2",
+        "position": 3,
+        "label": "GPIO2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "MTMS",
+          "ADC1_CH1",
+          "LP_I2C_SDA",
+          "FSPIQ"
+        ],
+        "note": "Strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:3",
+        "position": 4,
+        "label": "GPIO3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "MTDI",
+          "ADC1_CH2",
+          "LP_I2C_SCL"
+        ],
+        "note": "Strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:4",
+        "position": 5,
+        "label": "GPIO0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "XTAL_32K_P",
+          "LP_GPIO0"
+        ],
+        "note": "Pads for an optional 32.768 kHz crystal."
+      },
+      {
+        "key": "pL:5",
+        "position": 6,
+        "label": "GPIO1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "XTAL_32K_N",
+          "ADC1_CH0",
+          "LP_GPIO1"
+        ],
+        "note": "Pads for an optional 32.768 kHz crystal."
+      },
+      {
+        "key": "pL:6",
+        "position": 7,
+        "label": "GPIO6",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH5",
+          "FSPICLK",
+          "BAT_ADC"
+        ],
+        "note": "Also wired to the battery-voltage divider."
+      },
+      {
+        "key": "pL:7",
+        "position": 8,
+        "label": "GPIO7",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "FSPID"
+        ],
+        "note": "Strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:8",
+        "position": 9,
+        "label": "GPIO8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PAD_COMP0"
+        ]
+      },
+      {
+        "key": "pL:9",
+        "position": 10,
+        "label": "GPIO9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PAD_COMP1"
+        ]
+      },
+      {
+        "key": "pL:10",
+        "position": 11,
+        "label": "GPIO10",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "FSPICS0"
+        ],
+        "net": "SPI"
+      },
+      {
+        "key": "pL:11",
+        "position": 12,
+        "label": "GPIO26",
+        "role": "system",
+        "gpio": true,
+        "note": "Boot-mode strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:12",
+        "position": 13,
+        "label": "GPIO25",
+        "role": "system",
+        "gpio": true,
+        "note": "Strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:13",
+        "position": 14,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pL:14",
+        "position": 15,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pL:15",
+        "position": 16,
+        "label": "VBAT",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "BAT"
+        ],
+        "net": "VBAT"
+      },
+      {
+        "key": "pR:0",
+        "position": 17,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:1",
+        "position": 18,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO11",
+          "U0TXD"
+        ],
+        "note": "Joined to the on-board USB-serial chip.",
+        "net": "UART"
+      },
+      {
+        "key": "pR:2",
+        "position": 19,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO12",
+          "U0RXD"
+        ],
+        "note": "Joined to the on-board USB-serial chip.",
+        "net": "UART"
+      },
+      {
+        "key": "pR:3",
+        "position": 20,
+        "label": "GPIO24",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:4",
+        "position": 21,
+        "label": "GPIO23",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:5",
+        "position": 22,
+        "label": "NC / GPIO15",
+        "role": "reserved",
+        "gpio": false,
+        "note": "Not usable when the module has PSRAM."
+      },
+      {
+        "key": "pR:6",
+        "position": 23,
+        "label": "GPIO27",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "RGB LED"
+        ],
+        "note": "Strapping pin, shared with the RGB LED."
+      },
+      {
+        "key": "pR:7",
+        "position": 24,
+        "label": "GPIO4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "MTCK",
+          "ADC1_CH3",
+          "LP_UART_RXD",
+          "FSPIHD"
+        ]
+      },
+      {
+        "key": "pR:8",
+        "position": 25,
+        "label": "GPIO5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "MTDO",
+          "ADC1_CH4",
+          "LP_UART_TXD",
+          "FSPIWP"
+        ]
+      },
+      {
+        "key": "pR:9",
+        "position": 26,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false
+      },
+      {
+        "key": "pR:10",
+        "position": 27,
+        "label": "GPIO28",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "BOOT"
+        ],
+        "note": "Boot-mode strapping pin, shared with the BOOT button."
+      },
+      {
+        "key": "pR:11",
+        "position": 28,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:12",
+        "position": 29,
+        "label": "GPIO14",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D+"
+        ],
+        "note": "Shared with the native USB port."
+      },
+      {
+        "key": "pR:13",
+        "position": 30,
+        "label": "GPIO13",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D-"
+        ],
+        "note": "Shared with the native USB port."
+      },
+      {
+        "key": "pR:14",
+        "position": 31,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:15",
+        "position": 32,
+        "label": "VBAT",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "BAT"
+        ],
+        "net": "VBAT"
+      }
+    ]
+  },
+  {
+    "id": "heltec-wifi-lora-32-v4",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 18,
+        "label": "GPIO7",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH6",
+          "VFEM_Ctrl"
+        ],
+        "note": "Switches power to the LoRa front end."
+      },
+      {
+        "key": "pL:1",
+        "position": 17,
+        "label": "GPIO6",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH5"
+        ]
+      },
+      {
+        "key": "pL:2",
+        "position": 16,
+        "label": "GPIO5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH4",
+          "FEM_CTX"
+        ],
+        "note": "V4.3 uses it for the LoRa front end. Free on V4.2."
+      },
+      {
+        "key": "pL:3",
+        "position": 15,
+        "label": "GPIO4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH3"
+        ]
+      },
+      {
+        "key": "pL:4",
+        "position": 14,
+        "label": "GPIO3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH2"
+        ],
+        "note": "Strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:5",
+        "position": 13,
+        "label": "GPIO2",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH1",
+          "FEM_EN"
+        ],
+        "note": "Enables the LoRa front end."
+      },
+      {
+        "key": "pL:6",
+        "position": 12,
+        "label": "GPIO1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH0",
+          "VBAT_Read"
+        ],
+        "note": "Wired to the battery-voltage divider."
+      },
+      {
+        "key": "pL:7",
+        "position": 11,
+        "label": "GPIO38",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GNSS_RX"
+        ]
+      },
+      {
+        "key": "pL:8",
+        "position": 10,
+        "label": "GPIO39",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GNSS_TX",
+          "MTCK"
+        ]
+      },
+      {
+        "key": "pL:9",
+        "position": 9,
+        "label": "GPIO40",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GNSS_Wake",
+          "MTDO"
+        ]
+      },
+      {
+        "key": "pL:10",
+        "position": 8,
+        "label": "GPIO41",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GNSS_PPS",
+          "MTDI"
+        ]
+      },
+      {
+        "key": "pL:11",
+        "position": 7,
+        "label": "GPIO42",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GNSS_RST",
+          "MTMS"
+        ]
+      },
+      {
+        "key": "pL:12",
+        "position": 6,
+        "label": "GPIO45",
+        "role": "system",
+        "gpio": true,
+        "note": "Strapping pin: selects the flash supply voltage at reset."
+      },
+      {
+        "key": "pL:13",
+        "position": 5,
+        "label": "GPIO46",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "FEM_PA"
+        ],
+        "note": "Strapping pin. V4.2 also uses it for the LoRa amplifier."
+      },
+      {
+        "key": "pL:14",
+        "position": 4,
+        "label": "GPIO37",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "ADC_Ctrl"
+        ],
+        "note": "High enables the battery-voltage divider."
+      },
+      {
+        "key": "pL:15",
+        "position": 3,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:16",
+        "position": 2,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:17",
+        "position": 1,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 36,
+        "label": "GPIO19",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D-"
+        ],
+        "note": "Shared with USB-C."
+      },
+      {
+        "key": "pR:1",
+        "position": 35,
+        "label": "GPIO20",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D+"
+        ],
+        "note": "Shared with USB-C."
+      },
+      {
+        "key": "pR:2",
+        "position": 34,
+        "label": "GPIO21",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "OLED_RST"
+        ],
+        "note": "Resets the on-board display."
+      },
+      {
+        "key": "pR:3",
+        "position": 33,
+        "label": "GPIO26",
+        "role": "reserved",
+        "gpio": false,
+        "aliases": [
+          "SPICS1"
+        ],
+        "note": "Chip select of the ESP32-S3R2's internal PSRAM. Do not use."
+      },
+      {
+        "key": "pR:4",
+        "position": 32,
+        "label": "GPIO48",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:5",
+        "position": 31,
+        "label": "GPIO47",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:6",
+        "position": 30,
+        "label": "GPIO33",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:7",
+        "position": 29,
+        "label": "GPIO34",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "VGNSS_Ctrl"
+        ],
+        "note": "Low turns on the GNSS socket supply."
+      },
+      {
+        "key": "pR:8",
+        "position": 28,
+        "label": "GPIO35",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "LED"
+        ],
+        "note": "Also the white LED."
+      },
+      {
+        "key": "pR:9",
+        "position": 27,
+        "label": "GPIO36",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "Vext_Ctrl"
+        ],
+        "note": "Low turns on the Ve supply."
+      },
+      {
+        "key": "pR:10",
+        "position": 26,
+        "label": "GPIO0",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "BOOT"
+        ],
+        "note": "USER button and boot-mode strapping pin."
+      },
+      {
+        "key": "pR:11",
+        "position": 25,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "CHIP_PU"
+        ]
+      },
+      {
+        "key": "pR:12",
+        "position": 24,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO43",
+          "U0TXD"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:13",
+        "position": 23,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO44",
+          "U0RXD"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:14",
+        "position": 22,
+        "label": "Ve",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "Vext"
+        ],
+        "net": "VE"
+      },
+      {
+        "key": "pR:15",
+        "position": 21,
+        "label": "Ve",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "Vext"
+        ],
+        "net": "VE"
+      },
+      {
+        "key": "pR:16",
+        "position": 20,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:17",
+        "position": 19,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "arduino-nano-xl-link",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "SPI5 SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA25",
+          "D13"
+        ],
+        "group": "J3",
+        "net": "SPI5"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "USB_FS_D+",
+        "role": "special",
+        "gpio": false,
+        "group": "J3"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "note": "Output.",
+        "group": "J3",
+        "net": "3V3"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "USB_FS_D-",
+        "role": "special",
+        "gpio": false,
+        "group": "J3"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "AREF",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "PB1"
+        ],
+        "group": "J3",
+        "net": "AREF"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "SPI2 MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PC21"
+        ],
+        "group": "J3",
+        "net": "SPI2"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "A0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PB12"
+        ],
+        "group": "J3"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "SPI2 MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PC23"
+        ],
+        "group": "J3",
+        "net": "SPI2"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "A1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA5"
+        ],
+        "group": "J3"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "SPI2 SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PC22"
+        ],
+        "group": "J3",
+        "net": "SPI2"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA6"
+        ],
+        "group": "J3"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "SPI2 CS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PC14"
+        ],
+        "group": "J3",
+        "net": "SPI2"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA7"
+        ],
+        "group": "J3"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "I2C3 SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB21"
+        ],
+        "group": "J3",
+        "net": "I2C3"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA12"
+        ],
+        "group": "J3"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "I2C3 SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB22"
+        ],
+        "group": "J3",
+        "net": "I2C3"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA11"
+        ],
+        "group": "J3"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "I2S CK",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "PD14"
+        ],
+        "group": "J3",
+        "net": "I2S"
+      },
+      {
+        "key": "g0:18",
+        "position": 19,
+        "label": "A6",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA9"
+        ],
+        "group": "J3"
+      },
+      {
+        "key": "g0:19",
+        "position": 20,
+        "label": "I2S WS",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "PD13"
+        ],
+        "group": "J3",
+        "net": "I2S"
+      },
+      {
+        "key": "g0:20",
+        "position": 21,
+        "label": "A7",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "PA10"
+        ],
+        "group": "J3"
+      },
+      {
+        "key": "g0:21",
+        "position": 22,
+        "label": "I2S SDI",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "PD16"
+        ],
+        "group": "J3",
+        "net": "I2S"
+      },
+      {
+        "key": "g0:22",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VBUS"
+        ],
+        "note": "Joined to the USB-C 5 V line.",
+        "group": "J3",
+        "net": "5V"
+      },
+      {
+        "key": "g0:23",
+        "position": 24,
+        "label": "I2S SDO",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "PD17"
+        ],
+        "group": "J3",
+        "net": "I2S"
+      },
+      {
+        "key": "g0:24",
+        "position": 25,
+        "label": "SWDIO",
+        "role": "debug",
+        "gpio": true,
+        "aliases": [
+          "PA2"
+        ],
+        "group": "J3",
+        "net": "SWD"
+      },
+      {
+        "key": "g0:25",
+        "position": 26,
+        "label": "SWCLK",
+        "role": "debug",
+        "gpio": true,
+        "aliases": [
+          "PA3"
+        ],
+        "group": "J3",
+        "net": "SWD"
+      },
+      {
+        "key": "g0:26",
+        "position": 27,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J3",
+        "net": "GND"
+      },
+      {
+        "key": "g0:27",
+        "position": 28,
+        "label": "UART1 TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PD8"
+        ],
+        "group": "J3",
+        "net": "UART1"
+      },
+      {
+        "key": "g0:28",
+        "position": 29,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "note": "7-24 V input.",
+        "group": "J3",
+        "net": "VIN"
+      },
+      {
+        "key": "g0:29",
+        "position": 30,
+        "label": "UART1 RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PD9"
+        ],
+        "group": "J3",
+        "net": "UART1"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "USB_HS_D+",
+        "role": "special",
+        "gpio": false,
+        "group": "J4"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "SPI5 MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA24",
+          "D12"
+        ],
+        "group": "J4",
+        "net": "SPI5"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "USB_HS_D-",
+        "role": "special",
+        "gpio": false,
+        "group": "J4"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "SPI5 MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA27",
+          "D11"
+        ],
+        "group": "J4",
+        "net": "SPI5"
+      },
+      {
+        "key": "g1:4",
+        "position": 5,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J4",
+        "net": "GND"
+      },
+      {
+        "key": "g1:5",
+        "position": 6,
+        "label": "SPI5 CS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PA26",
+          "D10"
+        ],
+        "group": "J4",
+        "net": "SPI5"
+      },
+      {
+        "key": "g1:6",
+        "position": 7,
+        "label": "ETH_TX+",
+        "role": "special",
+        "gpio": false,
+        "group": "J4"
+      },
+      {
+        "key": "g1:7",
+        "position": 8,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB24"
+        ],
+        "group": "J4"
+      },
+      {
+        "key": "g1:8",
+        "position": 9,
+        "label": "ETH_TX-",
+        "role": "special",
+        "gpio": false,
+        "group": "J4"
+      },
+      {
+        "key": "g1:9",
+        "position": 10,
+        "label": "D8",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PA23"
+        ],
+        "group": "J4"
+      },
+      {
+        "key": "g1:10",
+        "position": 11,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J4",
+        "net": "GND"
+      },
+      {
+        "key": "g1:11",
+        "position": 12,
+        "label": "D7",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PD11"
+        ],
+        "group": "J4"
+      },
+      {
+        "key": "g1:12",
+        "position": 13,
+        "label": "ETH_RX+",
+        "role": "special",
+        "gpio": false,
+        "group": "J4"
+      },
+      {
+        "key": "g1:13",
+        "position": 14,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB11"
+        ],
+        "group": "J4"
+      },
+      {
+        "key": "g1:14",
+        "position": 15,
+        "label": "ETH_RX-",
+        "role": "special",
+        "gpio": false,
+        "group": "J4"
+      },
+      {
+        "key": "g1:15",
+        "position": 16,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PA20"
+        ],
+        "group": "J4"
+      },
+      {
+        "key": "g1:16",
+        "position": 17,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J4",
+        "net": "GND"
+      },
+      {
+        "key": "g1:17",
+        "position": 18,
+        "label": "D4",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PA21"
+        ],
+        "group": "J4"
+      },
+      {
+        "key": "g1:18",
+        "position": 19,
+        "label": "LED_ACT",
+        "role": "special",
+        "gpio": false,
+        "note": "Ethernet activity LED signal.",
+        "group": "J4"
+      },
+      {
+        "key": "g1:19",
+        "position": 20,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PC20"
+        ],
+        "group": "J4"
+      },
+      {
+        "key": "g1:20",
+        "position": 21,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false,
+        "group": "J4"
+      },
+      {
+        "key": "g1:21",
+        "position": 22,
+        "label": "D2",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PC19"
+        ],
+        "group": "J4"
+      },
+      {
+        "key": "g1:22",
+        "position": 23,
+        "label": "CAN_H",
+        "role": "special",
+        "gpio": false,
+        "note": "CAN bus line, not a GPIO.",
+        "group": "J4",
+        "net": "CAN"
+      },
+      {
+        "key": "g1:23",
+        "position": 24,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J4",
+        "net": "GND"
+      },
+      {
+        "key": "g1:24",
+        "position": 25,
+        "label": "CAN_L",
+        "role": "special",
+        "gpio": false,
+        "note": "CAN bus line, not a GPIO.",
+        "group": "J4",
+        "net": "CAN"
+      },
+      {
+        "key": "g1:25",
+        "position": 26,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "NRST"
+        ],
+        "group": "J4"
+      },
+      {
+        "key": "g1:26",
+        "position": 27,
+        "label": "RS485 A",
+        "role": "special",
+        "gpio": false,
+        "note": "RS-485 bus line, not a GPIO.",
+        "group": "J4"
+      },
+      {
+        "key": "g1:27",
+        "position": 28,
+        "label": "UART6 RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PA1",
+          "D1"
+        ],
+        "group": "J4",
+        "net": "UART6"
+      },
+      {
+        "key": "g1:28",
+        "position": 29,
+        "label": "RS485 B",
+        "role": "special",
+        "gpio": false,
+        "note": "RS-485 bus line, not a GPIO.",
+        "group": "J4"
+      },
+      {
+        "key": "g1:29",
+        "position": 30,
+        "label": "UART6 TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PA0",
+          "D0"
+        ],
+        "group": "J4",
+        "net": "UART6"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Qwiic",
+        "net": "GND"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "note": "Output.",
+        "group": "Qwiic",
+        "net": "3V3"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB4",
+          "I2C4 SDA"
+        ],
+        "group": "Qwiic",
+        "net": "I2C4"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PB5",
+          "I2C4 SCL"
+        ],
+        "group": "Qwiic",
+        "net": "I2C4"
+      }
+    ]
+  },
+  {
+    "id": "waveshare-rp2350-one",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "GP0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "GP1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "GP2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO2"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GP3",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO3"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "GP4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GP5",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "GP6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "GP7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "GP8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "GP9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "GP10",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO10"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "GP11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO11"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "GP12",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO12"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "GP13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO13"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GP14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO14"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "GP15",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO15"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "GP26",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO26",
+          "ADC0"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "GP27",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO27",
+          "ADC1"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:18",
+        "position": 19,
+        "label": "GP28",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO28",
+          "ADC2"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:19",
+        "position": 20,
+        "label": "GP29",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO29",
+          "ADC3"
+        ],
+        "group": "P1 edge pads"
+      },
+      {
+        "key": "g0:20",
+        "position": 21,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "P1 edge pads",
+        "net": "3V3"
+      },
+      {
+        "key": "g0:21",
+        "position": 22,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "P1 edge pads",
+        "net": "GND"
+      },
+      {
+        "key": "g0:22",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VSYS"
+        ],
+        "group": "P1 edge pads",
+        "net": "5V"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "GP17",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO17"
+        ],
+        "group": "P2 back pads"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "GP18",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO18"
+        ],
+        "group": "P2 back pads"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "GP19",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO19"
+        ],
+        "group": "P2 back pads"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "GP20",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO20"
+        ],
+        "group": "P2 back pads"
+      },
+      {
+        "key": "g1:4",
+        "position": 5,
+        "label": "GP21",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO21"
+        ],
+        "group": "P2 back pads"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "GP22",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO22"
+        ],
+        "group": "P3 back pads"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "GP23",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO23"
+        ],
+        "group": "P3 back pads"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "GP24",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO24"
+        ],
+        "group": "P3 back pads"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "GP25",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO25"
+        ],
+        "group": "P3 back pads"
+      },
+      {
+        "key": "g2:4",
+        "position": 5,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "P3 back pads",
+        "net": "GND"
+      },
+      {
+        "key": "g3:0",
+        "position": 1,
+        "label": "SWCLK",
+        "role": "debug",
+        "gpio": false,
+        "aliases": [
+          "CLK"
+        ],
+        "group": "J2 SWD pads",
+        "net": "SWD"
+      },
+      {
+        "key": "g3:1",
+        "position": 2,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J2 SWD pads",
+        "net": "GND"
+      },
+      {
+        "key": "g3:2",
+        "position": 3,
+        "label": "SWDIO",
+        "role": "debug",
+        "gpio": false,
+        "aliases": [
+          "DIO"
+        ],
+        "group": "J2 SWD pads",
+        "net": "SWD"
+      }
+    ]
+  },
+  {
+    "id": "waveshare-rp2350-tiny",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "GP0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "GP1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "GP2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO2"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GP3",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO3"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "GP4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GP5",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "GP6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "GP7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "GP8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "GP9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "GP10",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO10"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "GP11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO11"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "GP12",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO12"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "GP13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO13"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GP14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO14"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "GP15",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO15"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "GP26",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO26",
+          "ADC0"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "GP27",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO27",
+          "ADC1"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:18",
+        "position": 19,
+        "label": "GP28",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO28",
+          "ADC2"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:19",
+        "position": 20,
+        "label": "GP29",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO29",
+          "ADC3"
+        ],
+        "group": "P3 edge pads"
+      },
+      {
+        "key": "g0:20",
+        "position": 21,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "P3 edge pads",
+        "net": "3V3"
+      },
+      {
+        "key": "g0:21",
+        "position": 22,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "P3 edge pads",
+        "net": "GND"
+      },
+      {
+        "key": "g0:22",
+        "position": 23,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VSYS"
+        ],
+        "group": "P3 edge pads",
+        "net": "5V"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "P1 back pads",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "GP23",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO23"
+        ],
+        "group": "P1 back pads"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "GP22",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO22"
+        ],
+        "group": "P1 back pads"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "GP21",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO21"
+        ],
+        "group": "P1 back pads"
+      },
+      {
+        "key": "g1:4",
+        "position": 5,
+        "label": "GP20",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO20"
+        ],
+        "group": "P1 back pads"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "P2 back pads",
+        "net": "GND"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "GP16",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO16"
+        ],
+        "note": "Also drives the WS2812 RGB LED.",
+        "group": "P2 back pads"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "GP17",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO17"
+        ],
+        "group": "P2 back pads"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "GP18",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO18"
+        ],
+        "group": "P2 back pads"
+      },
+      {
+        "key": "g2:4",
+        "position": 5,
+        "label": "GP19",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO19"
+        ],
+        "group": "P2 back pads"
+      },
+      {
+        "key": "g3:0",
+        "position": 1,
+        "label": "SWCLK",
+        "role": "debug",
+        "gpio": false,
+        "aliases": [
+          "CLK"
+        ],
+        "group": "J2 SWD pads",
+        "net": "SWD"
+      },
+      {
+        "key": "g3:1",
+        "position": 2,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J2 SWD pads",
+        "net": "GND"
+      },
+      {
+        "key": "g3:2",
+        "position": 3,
+        "label": "SWDIO",
+        "role": "debug",
+        "gpio": false,
+        "aliases": [
+          "DIO"
+        ],
+        "group": "J2 SWD pads",
+        "net": "SWD"
+      }
+    ]
+  },
+  {
+    "id": "waveshare-rp2350b-plus-w",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "GP0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO0"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "GP1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GP2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO2"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "GP3",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO3"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GP4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "GP5",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "GP6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "GP7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "GP8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "GP9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "GP10",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO10"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GP11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO11"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "GP12",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO12"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "GP13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO13"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:18",
+        "position": 19,
+        "label": "GP14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO14"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:19",
+        "position": 20,
+        "label": "GP15",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO15"
+        ],
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g1:0",
+        "position": 40,
+        "label": "VBUS",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "VBUS"
+      },
+      {
+        "key": "g1:1",
+        "position": 39,
+        "label": "VSYS",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "VSYS"
+      },
+      {
+        "key": "g1:2",
+        "position": 38,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:3",
+        "position": 37,
+        "label": "3V3_EN",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "PWR_EN"
+        ],
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:4",
+        "position": 36,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "3V3(OUT)"
+        ],
+        "group": "Right edge, pins 40-21",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:5",
+        "position": 35,
+        "label": "ADC_VREF",
+        "role": "special",
+        "gpio": false,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:6",
+        "position": 34,
+        "label": "GP42",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO42",
+          "ADC2"
+        ],
+        "note": "The Pico's GP28 position.",
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:7",
+        "position": 33,
+        "label": "AGND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "AGND"
+      },
+      {
+        "key": "g1:8",
+        "position": 32,
+        "label": "GP41",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO41",
+          "ADC1"
+        ],
+        "note": "The Pico's GP27 position.",
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:9",
+        "position": 31,
+        "label": "GP40",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO40",
+          "ADC0"
+        ],
+        "note": "The Pico's GP26 position.",
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:10",
+        "position": 30,
+        "label": "RUN",
+        "role": "system",
+        "gpio": false,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:11",
+        "position": 29,
+        "label": "GP22",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO22"
+        ],
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:12",
+        "position": 28,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:13",
+        "position": 27,
+        "label": "GP21",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO21"
+        ],
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:14",
+        "position": 26,
+        "label": "GP20",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO20"
+        ],
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:15",
+        "position": 25,
+        "label": "GP19",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO19"
+        ],
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:16",
+        "position": 24,
+        "label": "GP18",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO18"
+        ],
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:17",
+        "position": 23,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:18",
+        "position": 22,
+        "label": "GP17",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO17"
+        ],
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:19",
+        "position": 21,
+        "label": "GP16",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO16"
+        ],
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "GP24",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO24"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "GP32",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO32"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "GP25",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO25"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "GP33",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO33"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:4",
+        "position": 5,
+        "label": "GP26",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO26"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:5",
+        "position": 6,
+        "label": "GP34",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO34"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:6",
+        "position": 7,
+        "label": "GP27",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO27"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:7",
+        "position": 8,
+        "label": "GP35",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO35"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:8",
+        "position": 9,
+        "label": "GP28",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO28"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:9",
+        "position": 10,
+        "label": "GP43",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO43",
+          "ADC3"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:10",
+        "position": 11,
+        "label": "GP29",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO29"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:11",
+        "position": 12,
+        "label": "GP44",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO44",
+          "ADC4"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:12",
+        "position": 13,
+        "label": "GP30",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO30"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:13",
+        "position": 14,
+        "label": "GP45",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "GPIO45",
+          "ADC5"
+        ],
+        "group": "Back pads P1-P15"
+      },
+      {
+        "key": "g2:14",
+        "position": 15,
+        "label": "GP31",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO31"
+        ],
+        "group": "Back pads P1-P15"
+      }
+    ]
+  },
+  {
+    "id": "waveshare-esp32-h2-zero",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VCC_5V"
+        ],
+        "group": "P8 edge pads",
+        "net": "5V"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "P8 edge pads",
+        "net": "GND"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "P8 edge pads",
+        "net": "3V3"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GPIO0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "FSPIQ"
+        ],
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "GPIO1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH0",
+          "FSPICS0"
+        ],
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GPIO2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH1",
+          "MTMS",
+          "FSPIWP"
+        ],
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "GPIO3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH2",
+          "MTDO",
+          "FSPIHD"
+        ],
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "GPIO4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH3",
+          "MTCK",
+          "FSPICLK"
+        ],
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "GPIO5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH4",
+          "MTDI",
+          "FSPID"
+        ],
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "GPIO10",
+        "role": "gpio",
+        "gpio": true,
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "GPIO11",
+        "role": "gpio",
+        "gpio": true,
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "GPIO12",
+        "role": "gpio",
+        "gpio": true,
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "GPIO13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "XTAL_32K_P"
+        ],
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "GPIO14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "XTAL_32K_N"
+        ],
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GPIO22",
+        "role": "gpio",
+        "gpio": true,
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "GPIO25",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "FSPICS3"
+        ],
+        "note": "Strapping pin, sampled at reset.",
+        "group": "P8 edge pads"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO23",
+          "U0RXD",
+          "FSPICS1"
+        ],
+        "group": "P8 edge pads",
+        "net": "UART"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO24",
+          "U0TXD",
+          "FSPICS2"
+        ],
+        "note": "Through a 499-ohm resistor.",
+        "group": "P8 edge pads",
+        "net": "UART"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "GPIO27",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D+",
+          "FSPICS5"
+        ],
+        "note": "Shared with the USB-C port.",
+        "group": "Back test points"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "GPIO26",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D-",
+          "FSPICS4"
+        ],
+        "note": "Shared with the USB-C port.",
+        "group": "Back test points"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "GPIO9",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "BOOT"
+        ],
+        "note": "Strapping pin and the BOOT button.",
+        "group": "Back test points"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "GPIO8",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "LOG",
+          "RGB LED"
+        ],
+        "note": "Strapping pin. Also drives the RGB LED.",
+        "group": "Back test points"
+      }
+    ]
+  },
+  {
+    "id": "waveshare-esp32-c5-zero",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VCC_5V"
+        ],
+        "group": "H1 edge pads",
+        "net": "5V"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H1 edge pads",
+        "net": "GND"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "3V3(OUT)"
+        ],
+        "group": "H1 edge pads",
+        "net": "3V3"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GPIO0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "XTAL_32K_P"
+        ],
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "GPIO1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH0",
+          "XTAL_32K_N",
+          "A0"
+        ],
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GPIO2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH1",
+          "MTMS",
+          "A1"
+        ],
+        "note": "Strapping pin, sampled at reset.",
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "GPIO3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH2",
+          "MTDI",
+          "A2"
+        ],
+        "note": "Strapping pin, sampled at reset.",
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "GPIO4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH3",
+          "MTCK",
+          "A3"
+        ],
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "GPIO5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH4",
+          "MTDO",
+          "A4"
+        ],
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "GPIO6",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH5",
+          "A5"
+        ],
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "GPIO7",
+        "role": "system",
+        "gpio": true,
+        "note": "Strapping pin, sampled at reset.",
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "GPIO8",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "GPIO9",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "GPIO10",
+        "role": "gpio",
+        "gpio": true,
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GPIO14",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D+"
+        ],
+        "note": "Shared with the USB-C port.",
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "GPIO13",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D-"
+        ],
+        "note": "Shared with the USB-C port.",
+        "group": "H1 edge pads"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO12",
+          "U0RXD"
+        ],
+        "group": "H1 edge pads",
+        "net": "UART"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO11",
+          "U0TXD"
+        ],
+        "note": "Through a 499-ohm resistor.",
+        "group": "H1 edge pads",
+        "net": "UART"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "GPIO23",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Back test points"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "GPIO24",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Back test points"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "GPIO25",
+        "role": "system",
+        "gpio": true,
+        "note": "Strapping pin, sampled at reset.",
+        "group": "Back test points"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "GPIO28",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "BOOT"
+        ],
+        "note": "Strapping pin and the BOOT button.",
+        "group": "Back test points"
+      }
+    ]
+  },
+  {
+    "id": "waveshare-esp32-p4-eth",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "GPIO54",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "GPIO19",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GPIO18",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "GPIO17",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GPIO16",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "GPIO15",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "GPIO14",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "GPIO6",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "GPIO5",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "GPIO4",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "GPIO3",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GPIO2",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "group": "Left edge, pins 1-20",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "group": "Left edge, pins 1-20",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:18",
+        "position": 19,
+        "label": "GPIO24",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB1P1_N",
+          "USB_DM"
+        ],
+        "note": "Full-speed USB D-.",
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:19",
+        "position": 20,
+        "label": "GPIO25",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB1P1_P",
+          "USB_DP"
+        ],
+        "note": "Full-speed USB D+.",
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g1:0",
+        "position": 40,
+        "label": "VBUS",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "VBUS"
+      },
+      {
+        "key": "g1:1",
+        "position": 39,
+        "label": "VSYS",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "VSYS"
+      },
+      {
+        "key": "g1:2",
+        "position": 38,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:3",
+        "position": 37,
+        "label": "EN",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "3V3_EN"
+        ],
+        "note": "The schematic's 3V3_EN net, at the Pico's 3V3_EN position.",
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:4",
+        "position": 36,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:5",
+        "position": 35,
+        "label": "GPIO20",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:6",
+        "position": 34,
+        "label": "GPIO21",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:7",
+        "position": 33,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:8",
+        "position": 32,
+        "label": "GPIO22",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:9",
+        "position": 31,
+        "label": "GPIO23",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:10",
+        "position": 30,
+        "label": "RUN",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "ESP_EN"
+        ],
+        "note": "The chip enable line.",
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:11",
+        "position": 29,
+        "label": "GPIO26",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:12",
+        "position": 28,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:13",
+        "position": 27,
+        "label": "GPIO27",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:14",
+        "position": 26,
+        "label": "GPIO32",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:15",
+        "position": 25,
+        "label": "GPIO33",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:16",
+        "position": 24,
+        "label": "GPIO46",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:17",
+        "position": 23,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:18",
+        "position": 22,
+        "label": "GPIO47",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:19",
+        "position": 21,
+        "label": "GPIO48",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VCC_5V"
+        ],
+        "group": "J3 USB header",
+        "net": "5V"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "D-",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "USBD_N"
+        ],
+        "note": "High-speed USB, not a GPIO.",
+        "group": "J3 USB header"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "D+",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "USBD_P"
+        ],
+        "note": "High-speed USB, not a GPIO.",
+        "group": "J3 USB header"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J3 USB header",
+        "net": "GND"
+      },
+      {
+        "key": "g3:0",
+        "position": 1,
+        "label": "RJ78",
+        "role": "special",
+        "gpio": false,
+        "note": "From the RJ45 jack, for a PoE module. Not a GPIO.",
+        "group": "H7 PoE header"
+      },
+      {
+        "key": "g3:1",
+        "position": 2,
+        "label": "RJ45",
+        "role": "special",
+        "gpio": false,
+        "note": "From the RJ45 jack, for a PoE module. Not a GPIO.",
+        "group": "H7 PoE header"
+      },
+      {
+        "key": "g3:2",
+        "position": 3,
+        "label": "RJ36",
+        "role": "special",
+        "gpio": false,
+        "note": "From the RJ45 jack, for a PoE module. Not a GPIO.",
+        "group": "H7 PoE header"
+      },
+      {
+        "key": "g3:3",
+        "position": 4,
+        "label": "RJ12",
+        "role": "special",
+        "gpio": false,
+        "note": "From the RJ45 jack, for a PoE module. Not a GPIO.",
+        "group": "H7 PoE header"
+      },
+      {
+        "key": "g3:4",
+        "position": 5,
+        "label": "VCC",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VCC1_5V",
+          "VBUS"
+        ],
+        "group": "H7 PoE header",
+        "net": "VCC"
+      },
+      {
+        "key": "g3:5",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H7 PoE header",
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "waveshare-esp32-p4-wifi6",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "GPIO52",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "GPIO51",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "GPIO31",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "GPIO30",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GPIO29",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "GPIO28",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "GPIO50",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "GPIO49",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "GPIO5",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "GPIO4",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "GPIO3",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GPIO2",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "group": "Left edge, pins 1-20",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "group": "Left edge, pins 1-20",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pins 1-20",
+        "net": "GND"
+      },
+      {
+        "key": "g0:18",
+        "position": 19,
+        "label": "GPIO24",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB1P1_N",
+          "USB_DM"
+        ],
+        "note": "Full-speed USB D-.",
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g0:19",
+        "position": 20,
+        "label": "GPIO25",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB1P1_P",
+          "USB_DP"
+        ],
+        "note": "Full-speed USB D+.",
+        "group": "Left edge, pins 1-20"
+      },
+      {
+        "key": "g1:0",
+        "position": 40,
+        "label": "VBUS",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "VBUS"
+      },
+      {
+        "key": "g1:1",
+        "position": 39,
+        "label": "VSYS",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "VSYS"
+      },
+      {
+        "key": "g1:2",
+        "position": 38,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:3",
+        "position": 37,
+        "label": "EN",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "3V3_EN"
+        ],
+        "note": "The schematic's 3V3_EN net, at the Pico's 3V3_EN position.",
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:4",
+        "position": 36,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:5",
+        "position": 35,
+        "label": "GPIO20",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:6",
+        "position": 34,
+        "label": "GPIO21",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:7",
+        "position": 33,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:8",
+        "position": 32,
+        "label": "GPIO22",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:9",
+        "position": 31,
+        "label": "GPIO23",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:10",
+        "position": 30,
+        "label": "RUN",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "ESP_EN"
+        ],
+        "note": "The chip enable line.",
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:11",
+        "position": 29,
+        "label": "GPIO26",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:12",
+        "position": 28,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:13",
+        "position": 27,
+        "label": "GPIO27",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:14",
+        "position": 26,
+        "label": "GPIO32",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:15",
+        "position": 25,
+        "label": "GPIO33",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:16",
+        "position": 24,
+        "label": "GPIO46",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:17",
+        "position": 23,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pins 40-21",
+        "net": "GND"
+      },
+      {
+        "key": "g1:18",
+        "position": 22,
+        "label": "GPIO47",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g1:19",
+        "position": 21,
+        "label": "GPIO48",
+        "role": "gpio",
+        "gpio": true,
+        "group": "Right edge, pins 40-21"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VCC_5V"
+        ],
+        "group": "P1 USB header",
+        "net": "5V"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "D-",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "USBD_N"
+        ],
+        "note": "High-speed USB, not a GPIO.",
+        "group": "P1 USB header"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "D+",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "USBD_P"
+        ],
+        "note": "High-speed USB, not a GPIO.",
+        "group": "P1 USB header"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "P1 USB header",
+        "net": "GND"
+      },
+      {
+        "key": "g3:0",
+        "position": 1,
+        "label": "C6 IO9",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "C6_IO9"
+        ],
+        "note": "The ESP32-C6's boot pin.",
+        "group": "H4 ESP32-C6 pads"
+      },
+      {
+        "key": "g3:1",
+        "position": 2,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H4 ESP32-C6 pads",
+        "net": "GND"
+      },
+      {
+        "key": "g3:2",
+        "position": 3,
+        "label": "C6 RXD",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "C6_U0RXD"
+        ],
+        "note": "The ESP32-C6's serial port.",
+        "group": "H4 ESP32-C6 pads",
+        "net": "UART"
+      },
+      {
+        "key": "g3:3",
+        "position": 4,
+        "label": "C6 TXD",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "C6_U0TXD"
+        ],
+        "note": "The ESP32-C6's serial port.",
+        "group": "H4 ESP32-C6 pads",
+        "net": "UART"
+      }
+    ]
+  },
+  {
+    "id": "nxp-frdm-mcxa266",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "P1_1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_HOME"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P2_3"
+        ],
+        "group": "J1 digital and FRDM",
+        "net": "UART"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "P4_7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_I"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P2_2"
+        ],
+        "group": "J1 digital and FRDM",
+        "net": "UART"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "P3_17",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_AB"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P3_31",
+          "RTS"
+        ],
+        "group": "J1 digital and FRDM",
+        "net": "UART"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "P3_16",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_AT"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_14"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "P3_15",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_BB"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P4_7",
+          "CTS"
+        ],
+        "group": "J1 digital and FRDM",
+        "net": "UART"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "P3_14",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_BT"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_1"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "P3_13",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_CB"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_17"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "P3_12",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_CT"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P3_22"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "P2_7",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_BEMF_A"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P4_3"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "P1_10",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_BEMF_B"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_13"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:4",
+        "position": 5,
+        "label": "P3_30",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_BEMF_C"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:5",
+        "position": 6,
+        "label": "D10 / SS",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_11"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:6",
+        "position": 7,
+        "label": "P1_4",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_VOLT_DCB"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:7",
+        "position": 8,
+        "label": "D11 / SDO",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_8"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:8",
+        "position": 9,
+        "label": "P2_4",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_CUR_DCB"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:9",
+        "position": 10,
+        "label": "D12 / SDI",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_9"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:10",
+        "position": 11,
+        "label": "P1_6",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_BEMF_A"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:11",
+        "position": 12,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_10"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:12",
+        "position": 13,
+        "label": "P1_14",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_BEMF_B"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:13",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J2 digital and FRDM analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:14",
+        "position": 15,
+        "label": "P2_5",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_BEMF_C"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:15",
+        "position": 16,
+        "label": "VDDA",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "AREF"
+        ],
+        "note": "The MCU analog supply, where an Uno has AREF. Do not drive it.",
+        "group": "J2 digital and FRDM analog",
+        "net": "VDDA"
+      },
+      {
+        "key": "g1:16",
+        "position": 17,
+        "label": "P1_3",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_VOLT_DCB"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:17",
+        "position": 18,
+        "label": "D18 / SDA",
+        "role": "i2c",
+        "gpio": false,
+        "aliases": [
+          "P1_8",
+          "D14"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "I2C"
+      },
+      {
+        "key": "g1:18",
+        "position": 19,
+        "label": "P1_5",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_CUR_DCB"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:19",
+        "position": 20,
+        "label": "D19 / SCL",
+        "role": "i2c",
+        "gpio": false,
+        "aliases": [
+          "P1_9",
+          "D15"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "I2C"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "P3_31",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_B"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "P1_11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "ARD_NC"
+        ],
+        "note": "The Arduino NC position.",
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "P1_13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_A"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "LDO_3V3"
+        ],
+        "group": "J3 power and FRDM PWM",
+        "net": "IOREF"
+      },
+      {
+        "key": "g2:4",
+        "position": 5,
+        "label": "P3_11",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_CB"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:5",
+        "position": 6,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "P1_29"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:6",
+        "position": 7,
+        "label": "P3_10",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_CT"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:7",
+        "position": 8,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "LDO_3V3"
+        ],
+        "group": "J3 power and FRDM PWM",
+        "net": "3V3"
+      },
+      {
+        "key": "g2:8",
+        "position": 9,
+        "label": "P3_9",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_BB"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:9",
+        "position": 10,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "SYS_5V0"
+        ],
+        "group": "J3 power and FRDM PWM",
+        "net": "5V"
+      },
+      {
+        "key": "g2:10",
+        "position": 11,
+        "label": "P3_8",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_BT"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:11",
+        "position": 12,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J3 power and FRDM PWM",
+        "net": "GND"
+      },
+      {
+        "key": "g2:12",
+        "position": 13,
+        "label": "P3_1",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_AB"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:13",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J3 power and FRDM PWM",
+        "net": "GND"
+      },
+      {
+        "key": "g2:14",
+        "position": 15,
+        "label": "P3_0",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_AT"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:15",
+        "position": 16,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "P5-9V_VIN"
+        ],
+        "note": "5-9 V input.",
+        "group": "J3 power and FRDM PWM",
+        "net": "VIN"
+      },
+      {
+        "key": "g3:0",
+        "position": 1,
+        "label": "P1_0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC2_ENC_A"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:1",
+        "position": 2,
+        "label": "A0",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P1_14"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:2",
+        "position": 3,
+        "label": "P3_7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC2_ENC_B"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:3",
+        "position": 4,
+        "label": "A1",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P2_5"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:4",
+        "position": 5,
+        "label": "P4_6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC2_ENC_I"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:5",
+        "position": 6,
+        "label": "A2",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P2_7"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:6",
+        "position": 7,
+        "label": "P2_17",
+        "role": "gpio",
+        "gpio": true,
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:7",
+        "position": 8,
+        "label": "A3",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P3_30"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:8",
+        "position": 9,
+        "label": "P2_0",
+        "role": "gpio",
+        "gpio": true,
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:9",
+        "position": 10,
+        "label": "A4",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P1_0"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:10",
+        "position": 11,
+        "label": "P2_1",
+        "role": "gpio",
+        "gpio": true,
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:11",
+        "position": 12,
+        "label": "A5",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P1_1"
+        ],
+        "group": "J4 analog and FRDM"
+      }
+    ]
+  },
+  {
+    "id": "nxp-frdm-mcxa366",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "P1_1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_HOME"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P2_3"
+        ],
+        "group": "J1 digital and FRDM",
+        "net": "UART"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "P4_7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_I"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P2_2"
+        ],
+        "group": "J1 digital and FRDM",
+        "net": "UART"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "P3_17",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_AB"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P3_31",
+          "RTS"
+        ],
+        "group": "J1 digital and FRDM",
+        "net": "UART"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "P3_16",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_AT"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_14"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "P3_15",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_BB"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P4_7",
+          "CTS"
+        ],
+        "group": "J1 digital and FRDM",
+        "net": "UART"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "P3_14",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_BT"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_1"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "P3_13",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_CB"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_17"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "P3_12",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC2_PWM_CT"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P3_22"
+        ],
+        "group": "J1 digital and FRDM"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "P2_7",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_BEMF_A"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P4_3"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "P1_10",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_BEMF_B"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P3_13"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:4",
+        "position": 5,
+        "label": "P3_30",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_BEMF_C"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:5",
+        "position": 6,
+        "label": "D10 / SS",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_11"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:6",
+        "position": 7,
+        "label": "P1_4",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_VOLT_DCB"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:7",
+        "position": 8,
+        "label": "D11 / SDO",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_8"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:8",
+        "position": 9,
+        "label": "P2_4",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC1_CUR_DCB"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:9",
+        "position": 10,
+        "label": "D12 / SDI",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_9"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:10",
+        "position": 11,
+        "label": "P1_6",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_BEMF_A"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:11",
+        "position": 12,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P3_10"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "SPI"
+      },
+      {
+        "key": "g1:12",
+        "position": 13,
+        "label": "P1_14",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_BEMF_B"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:13",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J2 digital and FRDM analog",
+        "net": "GND"
+      },
+      {
+        "key": "g1:14",
+        "position": 15,
+        "label": "P2_5",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_BEMF_C"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:15",
+        "position": 16,
+        "label": "VDDA",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "AREF"
+        ],
+        "note": "The MCU analog supply, where an Uno has AREF. Do not drive it.",
+        "group": "J2 digital and FRDM analog",
+        "net": "VDDA"
+      },
+      {
+        "key": "g1:16",
+        "position": 17,
+        "label": "P1_3",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_VOLT_DCB"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:17",
+        "position": 18,
+        "label": "D18 / SDA",
+        "role": "i2c",
+        "gpio": false,
+        "aliases": [
+          "P1_8",
+          "D14"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "I2C"
+      },
+      {
+        "key": "g1:18",
+        "position": 19,
+        "label": "P1_5",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "MC2_CUR_DCB"
+        ],
+        "group": "J2 digital and FRDM analog"
+      },
+      {
+        "key": "g1:19",
+        "position": 20,
+        "label": "D19 / SCL",
+        "role": "i2c",
+        "gpio": false,
+        "aliases": [
+          "P1_9",
+          "D15"
+        ],
+        "group": "J2 digital and FRDM analog",
+        "net": "I2C"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "P3_31",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_B"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "P1_11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "ARD_NC"
+        ],
+        "note": "The Arduino NC position.",
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "P1_13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC1_ENC_A"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "LDO_3V3"
+        ],
+        "group": "J3 power and FRDM PWM",
+        "net": "IOREF"
+      },
+      {
+        "key": "g2:4",
+        "position": 5,
+        "label": "P3_11",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_CB"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:5",
+        "position": 6,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "P1_29"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:6",
+        "position": 7,
+        "label": "P3_10",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_CT"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:7",
+        "position": 8,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "LDO_3V3"
+        ],
+        "group": "J3 power and FRDM PWM",
+        "net": "3V3"
+      },
+      {
+        "key": "g2:8",
+        "position": 9,
+        "label": "P3_9",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_BB"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:9",
+        "position": 10,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "SYS_5V0"
+        ],
+        "group": "J3 power and FRDM PWM",
+        "net": "5V"
+      },
+      {
+        "key": "g2:10",
+        "position": 11,
+        "label": "P3_8",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_BT"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:11",
+        "position": 12,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J3 power and FRDM PWM",
+        "net": "GND"
+      },
+      {
+        "key": "g2:12",
+        "position": 13,
+        "label": "P3_1",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_AB"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:13",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J3 power and FRDM PWM",
+        "net": "GND"
+      },
+      {
+        "key": "g2:14",
+        "position": 15,
+        "label": "P3_0",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "MC1_PWM_AT"
+        ],
+        "group": "J3 power and FRDM PWM"
+      },
+      {
+        "key": "g2:15",
+        "position": 16,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "P5-9V_VIN"
+        ],
+        "note": "5-9 V input.",
+        "group": "J3 power and FRDM PWM",
+        "net": "VIN"
+      },
+      {
+        "key": "g3:0",
+        "position": 1,
+        "label": "P1_0",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC2_ENC_A"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:1",
+        "position": 2,
+        "label": "A0",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P1_14"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:2",
+        "position": 3,
+        "label": "P3_7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC2_ENC_B"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:3",
+        "position": 4,
+        "label": "A1",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P2_5"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:4",
+        "position": 5,
+        "label": "P4_6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "MC2_ENC_I"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:5",
+        "position": 6,
+        "label": "A2",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P2_7"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:6",
+        "position": 7,
+        "label": "P2_1",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "OPAMP2_INN"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:7",
+        "position": 8,
+        "label": "A3",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P3_30"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:8",
+        "position": 9,
+        "label": "P2_20",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "OPAMP3_INP"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:9",
+        "position": 10,
+        "label": "A4",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P1_0"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:10",
+        "position": 11,
+        "label": "P2_21",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "OPAMP3_INN"
+        ],
+        "group": "J4 analog and FRDM"
+      },
+      {
+        "key": "g3:11",
+        "position": 12,
+        "label": "A5",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P1_1"
+        ],
+        "group": "J4 analog and FRDM"
+      }
+    ]
+  },
+  {
+    "id": "arduino-ventuno-q",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PB11",
+          "USART3_RX"
+        ],
+        "group": "JDIGITAL",
+        "net": "UART"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "PB10",
+          "USART3_TX"
+        ],
+        "group": "JDIGITAL",
+        "net": "UART"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PB0"
+        ],
+        "group": "JDIGITAL"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB1"
+        ],
+        "group": "JDIGITAL"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PB6",
+          "CAN TX",
+          "FDCAN2_TX"
+        ],
+        "group": "JDIGITAL",
+        "net": "CAN"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB5",
+          "CAN RX",
+          "FDCAN2_RX"
+        ],
+        "group": "JDIGITAL",
+        "net": "CAN"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB2"
+        ],
+        "group": "JDIGITAL"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PB3"
+        ],
+        "group": "JDIGITAL"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "PB4"
+        ],
+        "group": "JDIGITAL"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": true,
+        "aliases": [
+          "PB7"
+        ],
+        "group": "JDIGITAL"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "D10 / SS",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PB12",
+          "SPI2_CS"
+        ],
+        "group": "JDIGITAL",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "D11 / MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PB15",
+          "SPI2_MOSI"
+        ],
+        "group": "JDIGITAL",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "D12 / MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PB14",
+          "SPI2_MISO"
+        ],
+        "group": "JDIGITAL",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PB13",
+          "SPI2_SCK"
+        ],
+        "group": "JDIGITAL",
+        "net": "SPI"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "JDIGITAL",
+        "net": "GND"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "AREF",
+        "role": "special",
+        "gpio": false,
+        "note": "Not a GPIO.",
+        "group": "JDIGITAL"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "D20 / SDA",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PH12",
+          "I2C4_SDA"
+        ],
+        "note": "The Arduino Zephyr core calls this pin D21.",
+        "group": "JDIGITAL",
+        "net": "I2C"
+      },
+      {
+        "key": "g0:17",
+        "position": 18,
+        "label": "D21 / SCL",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "PH11",
+          "I2C4_SCL"
+        ],
+        "note": "The Arduino Zephyr core calls this pin D20.",
+        "group": "JDIGITAL",
+        "net": "I2C"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "BOOT",
+        "role": "system",
+        "gpio": false,
+        "note": "MCU BOOT strap, where a classic UNO header has NC.",
+        "group": "JANALOG"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "group": "JANALOG",
+        "net": "IOREF"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "group": "JANALOG"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "note": "Output.",
+        "group": "JANALOG",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:4",
+        "position": 5,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "note": "Output.",
+        "group": "JANALOG",
+        "net": "5V"
+      },
+      {
+        "key": "g1:5",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "JANALOG",
+        "net": "GND"
+      },
+      {
+        "key": "g1:6",
+        "position": 7,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "JANALOG",
+        "net": "GND"
+      },
+      {
+        "key": "g1:7",
+        "position": 8,
+        "label": "VIN",
+        "role": "power",
+        "gpio": false,
+        "note": "7-24 V input, 1 A max.",
+        "group": "JANALOG",
+        "net": "VIN"
+      },
+      {
+        "key": "g1:8",
+        "position": 9,
+        "label": "A0 / DAC0",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "D14",
+          "PA4",
+          "DAC0"
+        ],
+        "group": "JANALOG"
+      },
+      {
+        "key": "g1:9",
+        "position": 10,
+        "label": "A1 / DAC1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "D15",
+          "PA5",
+          "DAC1"
+        ],
+        "group": "JANALOG"
+      },
+      {
+        "key": "g1:10",
+        "position": 11,
+        "label": "A2",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "D16",
+          "PE12"
+        ],
+        "group": "JANALOG"
+      },
+      {
+        "key": "g1:11",
+        "position": 12,
+        "label": "A3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "D17",
+          "PE13"
+        ],
+        "group": "JANALOG"
+      },
+      {
+        "key": "g1:12",
+        "position": 13,
+        "label": "A4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "D18",
+          "PE14"
+        ],
+        "group": "JANALOG"
+      },
+      {
+        "key": "g1:13",
+        "position": 14,
+        "label": "A5",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "D19",
+          "PE15"
+        ],
+        "group": "JANALOG"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "MISO",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PF14",
+          "SPI3_MISO"
+        ],
+        "group": "JSPI",
+        "net": "SPI"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "note": "Output.",
+        "group": "JSPI",
+        "net": "5V"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "SCK",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PC10",
+          "SPI3_SCK"
+        ],
+        "group": "JSPI",
+        "net": "SPI"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "MOSI",
+        "role": "spi",
+        "gpio": true,
+        "aliases": [
+          "PC12",
+          "SPI3_MOSI"
+        ],
+        "group": "JSPI",
+        "net": "SPI"
+      },
+      {
+        "key": "g2:4",
+        "position": 5,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "group": "JSPI"
+      },
+      {
+        "key": "g2:5",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "JSPI",
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "heltec-wifi-lora-32-v4-r8",
+    "pins": [
+      {
+        "key": "pL:0",
+        "position": 18,
+        "label": "GPIO7",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH6",
+          "VFEM_Ctrl"
+        ],
+        "note": "Switches power to the LoRa front end."
+      },
+      {
+        "key": "pL:1",
+        "position": 17,
+        "label": "GPIO6",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH5"
+        ]
+      },
+      {
+        "key": "pL:2",
+        "position": 16,
+        "label": "GPIO5",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH4",
+          "PA_CTX"
+        ],
+        "note": "Controls the LoRa front end."
+      },
+      {
+        "key": "pL:3",
+        "position": 15,
+        "label": "GPIO4",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH3"
+        ]
+      },
+      {
+        "key": "pL:4",
+        "position": 14,
+        "label": "GPIO3",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH2"
+        ],
+        "note": "Strapping pin, sampled at reset."
+      },
+      {
+        "key": "pL:5",
+        "position": 13,
+        "label": "GPIO2",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH1",
+          "FEM_EN"
+        ],
+        "note": "Enables the LoRa front end."
+      },
+      {
+        "key": "pL:6",
+        "position": 12,
+        "label": "GPIO1",
+        "role": "adc",
+        "gpio": true,
+        "aliases": [
+          "ADC1_CH0",
+          "VBAT_Read"
+        ],
+        "note": "Wired to the battery-voltage divider."
+      },
+      {
+        "key": "pL:7",
+        "position": 11,
+        "label": "GPIO38",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GNSS_RX"
+        ]
+      },
+      {
+        "key": "pL:8",
+        "position": 10,
+        "label": "GPIO39",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GNSS_TX",
+          "MTCK"
+        ]
+      },
+      {
+        "key": "pL:9",
+        "position": 9,
+        "label": "GPIO40",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "Vext_Ctrl",
+          "MTDO"
+        ],
+        "note": "Switches the Ve supply."
+      },
+      {
+        "key": "pL:10",
+        "position": 8,
+        "label": "GPIO41",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GNSS_PPS",
+          "MTDI"
+        ]
+      },
+      {
+        "key": "pL:11",
+        "position": 7,
+        "label": "GPIO42",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "VGNSS_Ctrl",
+          "MTMS"
+        ],
+        "note": "Switches the GNSS socket supply."
+      },
+      {
+        "key": "pL:12",
+        "position": 6,
+        "label": "GPIO45",
+        "role": "system",
+        "gpio": true,
+        "note": "Strapping pin: selects the flash supply voltage at reset."
+      },
+      {
+        "key": "pL:13",
+        "position": 5,
+        "label": "GPIO46",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "LED"
+        ],
+        "note": "Strapping pin. Also the white LED."
+      },
+      {
+        "key": "pL:14",
+        "position": 4,
+        "label": "GPIO37",
+        "role": "reserved",
+        "gpio": false,
+        "aliases": [
+          "SPIDQS"
+        ],
+        "note": "Used by the ESP32-S3R8's octal PSRAM. Do not use."
+      },
+      {
+        "key": "pL:15",
+        "position": 3,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:16",
+        "position": 2,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "net": "3V3"
+      },
+      {
+        "key": "pL:17",
+        "position": 1,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      },
+      {
+        "key": "pR:0",
+        "position": 36,
+        "label": "GPIO19",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D-"
+        ],
+        "note": "Shared with USB-C."
+      },
+      {
+        "key": "pR:1",
+        "position": 35,
+        "label": "GPIO20",
+        "role": "special",
+        "gpio": true,
+        "aliases": [
+          "USB_D+"
+        ],
+        "note": "Shared with USB-C."
+      },
+      {
+        "key": "pR:2",
+        "position": 34,
+        "label": "GPIO21",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "OLED_RST"
+        ],
+        "note": "Resets the on-board display."
+      },
+      {
+        "key": "pR:3",
+        "position": 33,
+        "label": "GPIO26",
+        "role": "reserved",
+        "gpio": false,
+        "aliases": [
+          "SPICS1"
+        ],
+        "note": "Chip select of the ESP32-S3R8's internal PSRAM. Do not use."
+      },
+      {
+        "key": "pR:4",
+        "position": 32,
+        "label": "GPIO48",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:5",
+        "position": 31,
+        "label": "GPIO47",
+        "role": "gpio",
+        "gpio": true
+      },
+      {
+        "key": "pR:6",
+        "position": 30,
+        "label": "GPIO33",
+        "role": "reserved",
+        "gpio": false,
+        "aliases": [
+          "SPIIO4"
+        ],
+        "note": "Used by the octal PSRAM. Do not use."
+      },
+      {
+        "key": "pR:7",
+        "position": 29,
+        "label": "GPIO34",
+        "role": "reserved",
+        "gpio": false,
+        "aliases": [
+          "SPIIO5"
+        ],
+        "note": "Used by the octal PSRAM. Do not use."
+      },
+      {
+        "key": "pR:8",
+        "position": 28,
+        "label": "GPIO35",
+        "role": "reserved",
+        "gpio": false,
+        "aliases": [
+          "SPIIO6"
+        ],
+        "note": "Used by the octal PSRAM. Do not use."
+      },
+      {
+        "key": "pR:9",
+        "position": 27,
+        "label": "GPIO36",
+        "role": "reserved",
+        "gpio": false,
+        "aliases": [
+          "SPIIO7"
+        ],
+        "note": "Used by the octal PSRAM. Do not use."
+      },
+      {
+        "key": "pR:10",
+        "position": 26,
+        "label": "GPIO0",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "BOOT"
+        ],
+        "note": "USER button and boot-mode strapping pin."
+      },
+      {
+        "key": "pR:11",
+        "position": 25,
+        "label": "RST",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "CHIP_PU"
+        ]
+      },
+      {
+        "key": "pR:12",
+        "position": 24,
+        "label": "TX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO43",
+          "U0TXD"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:13",
+        "position": 23,
+        "label": "RX",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO44",
+          "U0RXD"
+        ],
+        "net": "UART"
+      },
+      {
+        "key": "pR:14",
+        "position": 22,
+        "label": "Ve",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "Vext"
+        ],
+        "net": "VE"
+      },
+      {
+        "key": "pR:15",
+        "position": 21,
+        "label": "Ve",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "Vext"
+        ],
+        "net": "VE"
+      },
+      {
+        "key": "pR:16",
+        "position": 20,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "net": "5V"
+      },
+      {
+        "key": "pR:17",
+        "position": 19,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "m5stack-stamp-s3bat",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "G1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "group": "J3 left pads"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "G2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO2"
+        ],
+        "group": "J3 left pads"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "G3",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "GPIO3"
+        ],
+        "note": "Strapping pin, sampled at reset.",
+        "group": "J3 left pads"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "G4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "group": "J3 left pads"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "G5",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "group": "J3 left pads"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J3 left pads",
+        "net": "GND"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "5VOUT",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "EXT_5V_OUT"
+        ],
+        "note": "Switched by the M5PM1 power chip.",
+        "group": "J3 left pads",
+        "net": "5VOUT"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "G6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ],
+        "group": "J3 left pads"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "G7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "group": "J3 left pads"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "5VIN",
+        "role": "power",
+        "gpio": false,
+        "group": "J5 right pads",
+        "net": "5VIN"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "3V3_L2"
+        ],
+        "group": "J5 right pads",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "BAT",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VBAT"
+        ],
+        "group": "J5 right pads",
+        "net": "BAT"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "G8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "group": "J5 right pads"
+      },
+      {
+        "key": "g1:4",
+        "position": 5,
+        "label": "G9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "group": "J5 right pads"
+      },
+      {
+        "key": "g1:5",
+        "position": 6,
+        "label": "G10",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO10"
+        ],
+        "group": "J5 right pads"
+      },
+      {
+        "key": "g1:6",
+        "position": 7,
+        "label": "G11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO11"
+        ],
+        "group": "J5 right pads"
+      },
+      {
+        "key": "g1:7",
+        "position": 8,
+        "label": "WAKE",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "PY_G4_WAKE"
+        ],
+        "note": "An M5PM1 pin, not an ESP32-S3 GPIO.",
+        "group": "J5 right pads"
+      },
+      {
+        "key": "g1:8",
+        "position": 9,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J5 right pads",
+        "net": "GND"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "G40",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO40"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "G46",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "GPIO46"
+        ],
+        "note": "Strapping pin, sampled at reset.",
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "G38",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO38"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "G45",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "GPIO45"
+        ],
+        "note": "Strapping pin, sampled at reset.",
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:4",
+        "position": 5,
+        "label": "G12",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO12"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:5",
+        "position": 6,
+        "label": "G41",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO41"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:6",
+        "position": 7,
+        "label": "G13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO13"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:7",
+        "position": 8,
+        "label": "G43",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO43",
+          "U0TXD"
+        ],
+        "note": "Through a 499-ohm resistor.",
+        "group": "H1 board-to-board",
+        "net": "UART"
+      },
+      {
+        "key": "g2:8",
+        "position": 9,
+        "label": "G14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO14"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:9",
+        "position": 10,
+        "label": "G42",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO42"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:10",
+        "position": 11,
+        "label": "G15",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO15"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:11",
+        "position": 12,
+        "label": "G39",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO39"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:12",
+        "position": 13,
+        "label": "G16",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO16"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:13",
+        "position": 14,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H1 board-to-board",
+        "net": "GND"
+      },
+      {
+        "key": "g2:14",
+        "position": 15,
+        "label": "G18",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO18"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:15",
+        "position": 16,
+        "label": "G17",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO17"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:16",
+        "position": 17,
+        "label": "G21",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO21"
+        ],
+        "group": "H1 board-to-board"
+      },
+      {
+        "key": "g2:17",
+        "position": 18,
+        "label": "G44",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO44",
+          "U0RXD"
+        ],
+        "group": "H1 board-to-board",
+        "net": "UART"
+      },
+      {
+        "key": "g2:18",
+        "position": 19,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "3V3_L2"
+        ],
+        "group": "H1 board-to-board",
+        "net": "3V3"
+      },
+      {
+        "key": "g2:19",
+        "position": 20,
+        "label": "G47",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO47",
+          "SCL"
+        ],
+        "note": "Shared with the M5PM1 power chip.",
+        "group": "H1 board-to-board",
+        "net": "I2C"
+      },
+      {
+        "key": "g2:20",
+        "position": 21,
+        "label": "SYS_VBUS",
+        "role": "power",
+        "gpio": false,
+        "group": "H1 board-to-board",
+        "net": "SYS_VBUS"
+      },
+      {
+        "key": "g2:21",
+        "position": 22,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "H1 board-to-board",
+        "net": "GND"
+      },
+      {
+        "key": "g2:22",
+        "position": 23,
+        "label": "SYS_VBUS",
+        "role": "power",
+        "gpio": false,
+        "group": "H1 board-to-board",
+        "net": "SYS_VBUS"
+      },
+      {
+        "key": "g2:23",
+        "position": 24,
+        "label": "G48",
+        "role": "i2c",
+        "gpio": true,
+        "aliases": [
+          "GPIO48",
+          "SDA"
+        ],
+        "note": "Shared with the M5PM1 power chip.",
+        "group": "H1 board-to-board",
+        "net": "I2C"
+      }
+    ]
+  },
+  {
+    "id": "m5stack-stamp-s3a",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "G1",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO1"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "G2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO2"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "G3",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "GPIO3"
+        ],
+        "note": "Strapping pin, sampled at reset.",
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "G4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO4"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "G5",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO5"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "G6",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO6"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "G7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO7"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "G8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO8"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:8",
+        "position": 9,
+        "label": "G9",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO9"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:9",
+        "position": 10,
+        "label": "G10",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO10"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:10",
+        "position": 11,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Left edge, pads 1-17",
+        "net": "GND"
+      },
+      {
+        "key": "g0:11",
+        "position": 12,
+        "label": "G11",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO11"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:12",
+        "position": 13,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "VIN_5V"
+        ],
+        "group": "Left edge, pads 1-17",
+        "net": "5V"
+      },
+      {
+        "key": "g0:13",
+        "position": 14,
+        "label": "G12",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO12"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:14",
+        "position": 15,
+        "label": "G13",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO13"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:15",
+        "position": 16,
+        "label": "G14",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO14"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g0:16",
+        "position": 17,
+        "label": "G15",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO15"
+        ],
+        "group": "Left edge, pads 1-17"
+      },
+      {
+        "key": "g1:0",
+        "position": 28,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "Right edge, pads 28-18",
+        "net": "3V3"
+      },
+      {
+        "key": "g1:1",
+        "position": 27,
+        "label": "G46",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "GPIO46"
+        ],
+        "note": "Strapping pin. Do not pull it high before the chip boots.",
+        "group": "Right edge, pads 28-18"
+      },
+      {
+        "key": "g1:2",
+        "position": 26,
+        "label": "G43",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO43",
+          "U0TXD"
+        ],
+        "note": "Through a 510-ohm resistor.",
+        "group": "Right edge, pads 28-18",
+        "net": "UART"
+      },
+      {
+        "key": "g1:3",
+        "position": 25,
+        "label": "G42",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO42",
+          "MTMS"
+        ],
+        "group": "Right edge, pads 28-18"
+      },
+      {
+        "key": "g1:4",
+        "position": 24,
+        "label": "G44",
+        "role": "uart",
+        "gpio": true,
+        "aliases": [
+          "GPIO44",
+          "U0RXD"
+        ],
+        "group": "Right edge, pads 28-18",
+        "net": "UART"
+      },
+      {
+        "key": "g1:5",
+        "position": 23,
+        "label": "G41",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO41",
+          "MTDI"
+        ],
+        "group": "Right edge, pads 28-18"
+      },
+      {
+        "key": "g1:6",
+        "position": 22,
+        "label": "EN",
+        "role": "system",
+        "gpio": false,
+        "aliases": [
+          "CHIP_PU"
+        ],
+        "group": "Right edge, pads 28-18"
+      },
+      {
+        "key": "g1:7",
+        "position": 21,
+        "label": "G40",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO40",
+          "MTDO"
+        ],
+        "group": "Right edge, pads 28-18"
+      },
+      {
+        "key": "g1:8",
+        "position": 20,
+        "label": "G0",
+        "role": "system",
+        "gpio": true,
+        "aliases": [
+          "GPIO0",
+          "BOOT"
+        ],
+        "note": "Boot-mode strapping pin and the user button.",
+        "group": "Right edge, pads 28-18"
+      },
+      {
+        "key": "g1:9",
+        "position": 19,
+        "label": "G39",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "GPIO39",
+          "MTCK"
+        ],
+        "group": "Right edge, pads 28-18"
+      },
+      {
+        "key": "g1:10",
+        "position": 18,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "Right edge, pads 28-18",
+        "net": "GND"
+      }
+    ]
+  },
+  {
+    "id": "renesas-ek-ra4l1",
+    "pins": [
+      {
+        "key": "g0:0",
+        "position": 1,
+        "label": "NC",
+        "role": "reserved",
+        "gpio": false,
+        "group": "J18 power"
+      },
+      {
+        "key": "g0:1",
+        "position": 2,
+        "label": "IOREF",
+        "role": "power",
+        "gpio": false,
+        "aliases": [
+          "+3.3V"
+        ],
+        "group": "J18 power",
+        "net": "3V3"
+      },
+      {
+        "key": "g0:2",
+        "position": 3,
+        "label": "RESET",
+        "role": "system",
+        "gpio": false,
+        "note": "Controlled by switch S4-7 (Arduino reset), which is off by default.",
+        "group": "J18 power"
+      },
+      {
+        "key": "g0:3",
+        "position": 4,
+        "label": "3V3",
+        "role": "power",
+        "gpio": false,
+        "group": "J18 power",
+        "net": "3V3"
+      },
+      {
+        "key": "g0:4",
+        "position": 5,
+        "label": "5V",
+        "role": "power",
+        "gpio": false,
+        "group": "J18 power",
+        "net": "5V"
+      },
+      {
+        "key": "g0:5",
+        "position": 6,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J18 power",
+        "net": "GND"
+      },
+      {
+        "key": "g0:6",
+        "position": 7,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J18 power",
+        "net": "GND"
+      },
+      {
+        "key": "g0:7",
+        "position": 8,
+        "label": "VIN",
+        "role": "reserved",
+        "gpio": false,
+        "aliases": [
+          "NC"
+        ],
+        "note": "Not connected on this board.",
+        "group": "J18 power"
+      },
+      {
+        "key": "g1:0",
+        "position": 1,
+        "label": "A0",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P510",
+          "AN025"
+        ],
+        "group": "J19 analog"
+      },
+      {
+        "key": "g1:1",
+        "position": 2,
+        "label": "A1",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P511",
+          "AN024"
+        ],
+        "group": "J19 analog"
+      },
+      {
+        "key": "g1:2",
+        "position": 3,
+        "label": "A2",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P512",
+          "AN023"
+        ],
+        "group": "J19 analog"
+      },
+      {
+        "key": "g1:3",
+        "position": 4,
+        "label": "A3",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P513",
+          "AN022"
+        ],
+        "group": "J19 analog"
+      },
+      {
+        "key": "g1:4",
+        "position": 5,
+        "label": "A4",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P003",
+          "AN001"
+        ],
+        "group": "J19 analog"
+      },
+      {
+        "key": "g1:5",
+        "position": 6,
+        "label": "A5",
+        "role": "adc",
+        "gpio": false,
+        "aliases": [
+          "P004",
+          "AN002",
+          "DA0"
+        ],
+        "group": "J19 analog"
+      },
+      {
+        "key": "g2:0",
+        "position": 1,
+        "label": "D0 / RX",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P608",
+          "RXD1"
+        ],
+        "group": "J23 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g2:1",
+        "position": 2,
+        "label": "D1 / TX",
+        "role": "uart",
+        "gpio": false,
+        "aliases": [
+          "P115",
+          "TXD1"
+        ],
+        "group": "J23 digital",
+        "net": "UART"
+      },
+      {
+        "key": "g2:2",
+        "position": 3,
+        "label": "D2",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P415",
+          "IRQ8"
+        ],
+        "group": "J23 digital"
+      },
+      {
+        "key": "g2:3",
+        "position": 4,
+        "label": "D3",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P414",
+          "IRQ9",
+          "GTIOC0B"
+        ],
+        "group": "J23 digital"
+      },
+      {
+        "key": "g2:4",
+        "position": 5,
+        "label": "D4",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P404",
+          "IRQ15"
+        ],
+        "group": "J23 digital"
+      },
+      {
+        "key": "g2:5",
+        "position": 6,
+        "label": "D5",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P405",
+          "GTIOC1A"
+        ],
+        "group": "J23 digital"
+      },
+      {
+        "key": "g2:6",
+        "position": 7,
+        "label": "D6",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P406",
+          "GTIOC1B"
+        ],
+        "group": "J23 digital"
+      },
+      {
+        "key": "g2:7",
+        "position": 8,
+        "label": "D7",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P107"
+        ],
+        "group": "J23 digital"
+      },
+      {
+        "key": "g3:0",
+        "position": 1,
+        "label": "D8",
+        "role": "gpio",
+        "gpio": true,
+        "aliases": [
+          "P602"
+        ],
+        "group": "J24 digital"
+      },
+      {
+        "key": "g3:1",
+        "position": 2,
+        "label": "D9",
+        "role": "pwm",
+        "gpio": false,
+        "aliases": [
+          "P600",
+          "GTIOC2B"
+        ],
+        "group": "J24 digital"
+      },
+      {
+        "key": "g3:2",
+        "position": 3,
+        "label": "D10 / SS",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P204",
+          "SSLA0"
+        ],
+        "group": "J24 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g3:3",
+        "position": 4,
+        "label": "D11 / MOSI",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P211",
+          "MOSIA"
+        ],
+        "group": "J24 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g3:4",
+        "position": 5,
+        "label": "D12 / MISO",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P210",
+          "MISOA"
+        ],
+        "group": "J24 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g3:5",
+        "position": 6,
+        "label": "D13 / SCK",
+        "role": "spi",
+        "gpio": false,
+        "aliases": [
+          "P209",
+          "RSPCKA"
+        ],
+        "group": "J24 digital",
+        "net": "SPI"
+      },
+      {
+        "key": "g3:6",
+        "position": 7,
+        "label": "GND",
+        "role": "ground",
+        "gpio": false,
+        "group": "J24 digital",
+        "net": "GND"
+      },
+      {
+        "key": "g3:7",
+        "position": 8,
+        "label": "AREF",
+        "role": "special",
+        "gpio": false,
+        "aliases": [
+          "ARDUINO_AREF"
+        ],
+        "note": "Joined to the MCU's VREFH0 through jumper E43, closed by default.",
+        "group": "J24 digital"
+      },
+      {
+        "key": "g3:8",
+        "position": 9,
+        "label": "SDA",
+        "role": "i2c",
+        "gpio": false,
+        "aliases": [
+          "P401",
+          "SDA0",
+          "D14"
+        ],
+        "group": "J24 digital",
+        "net": "I2C"
+      },
+      {
+        "key": "g3:9",
+        "position": 10,
+        "label": "SCL",
+        "role": "i2c",
+        "gpio": false,
+        "aliases": [
+          "P400",
+          "SCL0",
+          "D15"
+        ],
+        "group": "J24 digital",
+        "net": "I2C"
       }
     ]
   }

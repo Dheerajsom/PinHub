@@ -13,6 +13,8 @@ export type PartKind =
   | "dpad"
   | "joystick"
   | "shield"
+  /** A second circuit board plugged onto the first, in the same scale. */
+  | "daughterboard"
   | "posts-2x"
   | "keys"
   | "spreader"
@@ -208,7 +210,7 @@ const nucleo64Buttons: Part[] = [
   ["button-blue", 33.7, 31.2, 9.2, 7.8],
   ["button", 57, 31.2, 9.3, 7.8],
 ];
-type Nucleo64 = "mb1136" | "mb1367" | "mb1717" | "mb1814";
+type Nucleo64 = "mb1136" | "mb1367" | "mb1717" | "mb1814" | "mb2213" | "mb2046" | "mb1841";
 function nucleo64(layout: Nucleo64): BoardPortrait {
   const parts: Record<Nucleo64, Part[]> = {
     // UM1724 Figure: mini-B ST-LINK USB right of centre, SWD header CN4 at the
@@ -266,6 +268,52 @@ function nucleo64(layout: Nucleo64): BoardPortrait {
       ["led", 81, 3, 3, 3],
       ["header", 44.5, 50, 6, 3, 2],
       ["chip", 42, 61.5, 17, 14.5],
+    ],
+    // MB2213 (NUCLEO-C562RE, C542RC), UM3615 Figure 5: STLINK-V3EC, a small
+    // BOOT switch beside USER, and the user USB-C and CAN FD terminal below.
+    mb2213: [
+      ["usb-c", 54, -1, 13, 10],
+      ["bga", 25, 11, 14, 13],
+      ["header-2x", 3.5, 16, 7, 10, 5],
+      ["header-2x", 89, 11.5, 6.5, 14, 4],
+      ["led", 74, 3, 3, 3],
+      ["led", 81.5, 3, 3, 3],
+      ["button", 21, 34, 6, 4.5],
+      ["header", 70, 32.5, 6.5, 3, 2],
+      ["chip", 42, 54, 16.5, 14.5],
+      ["usb-c", 21, 91, 12.5, 12],
+      ["jst", 38.6, 89, 13.6, 11],
+      ["header", 55, 89, 3, 4.5, 2],
+    ],
+    // MB2046 (NUCLEO-C092RC), UM3353 Figure 4. The CAN FD connector is an
+    // unpopulated footprint, so it is not drawn.
+    mb2046: [
+      ["usb-c", 55, -1, 13, 10],
+      ["chip", 40.5, 12.5, 11, 10],
+      ["header-2x", 2.5, 15.5, 9, 11, 5],
+      ["header-2x", 19.5, 9, 7.5, 20, 7],
+      ["header-2x", 91, 12, 6, 13, 4],
+      ["led", 84, 4, 3, 3],
+      ["button", 21.5, 35, 6, 4],
+      ["chip", 45, 30, 9.5, 7.5],
+      ["header", 71.5, 33, 7, 3, 2],
+      ["chip", 45, 55, 14, 12.5],
+      ["usb-c", 21, 91, 13, 12],
+    ],
+    // MB1841 (NUCLEO-U385RG-Q), UM3062 Figure 5: supply jumpers JP4 and JP5
+    // sit between the switches and the MCU.
+    mb1841: [
+      ["usb-c", 62, -1, 13, 13],
+      ["bga", 35, 12.5, 14.5, 12.5],
+      ["header-2x", 4.5, 17, 9, 11, 5],
+      ["header-2x", 80, 16, 7, 16, 5],
+      ["led", 80, 4, 4, 4],
+      ["led", 87, 4, 4, 4],
+      ["chip", 28.5, 45, 5.5, 8],
+      ["header", 43.5, 51, 7.5, 3, 2],
+      ["header", 52.5, 51, 11.5, 3, 4],
+      ["chip", 41, 65, 18, 15],
+      ["usb-c", 25.5, 91, 13, 12],
     ],
   };
   return {
@@ -1283,6 +1331,407 @@ models(
     ["socket", 83, 37, 17, 24],
   ]),
 );
+
+// December 2026 boards. Every position below is read from the vendor's
+// component-side photo, or from its PCB file for the Adafruit and SparkFun
+// boards, turned so the header (or USB, on modules) faces the usual way.
+// Ports that overhang past the drawing's margin are cut short to stay in frame.
+function cornerHoles(xs: [number, number], ys: [number, number], w: number, h: number): Part[] {
+  return xs.flatMap((x) => ys.map((y): Part => ["hole", x - w / 2, y - h / 2, w, h]));
+}
+models(["orange-pi-zero-3w"], {
+  ...board(65 / 32, blue, [
+    ...cornerHoles([5, 95], [13, 86], 6, 12),
+    ["chip", 5, 38, 13, 26], ["bga", 29.5, 37, 24, 48, "A733"], ["memory", 60, 27, 15, 47],
+    ["shield", 80, 39, 17, 35], ["mini-hdmi", 10.5, 79, 16, 25],
+    ["usb-c", 57, 78, 14, 26], ["usb-c", 76.5, 81, 13, 23],
+  ]),
+  topHeader: { boardWidth: 65, firstX: 8.4, outerY: 2.3, columns: 20 },
+});
+models(["radxa-cubie-a7z"], {
+  ...board(65 / 30, green, [
+    ...cornerHoles([5, 95], [12, 88], 6, 13),
+    ["shield", 10, 26, 17, 41], ["bga", 32, 35, 24, 50, "A733"], ["memory", 58, 23, 16, 51],
+    ["chip", 80, 35, 13, 27], ["micro-hdmi", 14, 82, 10, 23],
+    ["usb-c", 57.5, 82, 13, 23], ["usb-c", 77, 82, 13, 23],
+  ]),
+  topHeader: { boardWidth: 65, firstX: 8.4, outerY: 2.2, columns: 20 },
+});
+models(["orange-pi-zero-4"], {
+  ...board(50 / 55, blue, [
+    ...cornerHoles([5, 95], [4, 96], 8, 7),
+    ["hole", 20, 17, 7, 6], ["hole", 90, 17, 7, 6], ["hole", 63.5, 52, 7, 6], ["hole", 53.5, 86, 7, 6],
+    ["bga", 25.5, 27, 30.5, 27.5, "A733"], ["memory", 60, 21, 25, 28],
+    ["usb-c", -1.5, 10, 15, 16], ["mini-hdmi", -2, 33, 16, 21], ["ethernet", -2, 57, 33, 33],
+    ["usb-c", 86, 44, 18, 16], ["shield", 68, 67, 22, 21], ["chip", 35, 69, 10, 10],
+    ["header", 18, 95.5, 65, 4, 13],
+  ]),
+  topHeader: { boardWidth: 50, firstX: 10, outerY: 2.5, columns: 13 },
+});
+models(["orange-pi-4-pro"], {
+  ...board(89 / 56, blue, [
+    ...cornerHoles([8.5, 75], [6, 94], 5, 8),
+    ["shield", 7, 14, 13, 20], ["ribbon", 2, 32, 5, 38], ["chip", 15, 55, 7, 14],
+    ["memory", 33, 28, 14, 27], ["bga", 56, 27, 18, 28, "A733"], ["chip", 38, 67, 8, 9],
+    ["usb-a2", 85, 2, 21, 25, 2], ["usb-a3", 85, 35, 21, 25, 2], ["ethernet", 82, 68, 24, 30],
+    ["usb-c", 13, 90, 10, 15], ["hdmi", 30, 84, 19, 21], ["ribbon", 52, 60, 5, 41], ["jack", 61.5, 80, 8, 25],
+  ]),
+  topHeader: { boardWidth: 89, firstX: 12.5, outerY: 2.2, columns: 20 },
+});
+models(["orange-pi-5-pro"], {
+  ...board(89 / 56, blue, [
+    ...cornerHoles([8.5, 74], [6, 94], 5, 8), ["hole", 22.5, 19, 5, 8], ["hole", 60.5, 70, 5, 8],
+    ["shield", 6.5, 13, 13, 22], ["ribbon", 2, 34, 4, 34], ["memory", 11.5, 41, 16, 24],
+    ["bga", 35, 37, 20, 32, "RK3588S"], ["chip", 71, 36, 8, 14], ["chip", 71, 67, 5, 8],
+    ["usb-a2", 85, 1, 21, 26, 2], ["usb-a3", 85, 34, 20, 27, 2], ["ethernet", 81, 68, 25, 30],
+    ["hdmi", 12, 85, 18, 20], ["jack", 33.5, 80, 7, 25], ["hdmi", 44, 85, 18, 20], ["usb-c", 65, 80, 6, 25],
+  ]),
+  topHeader: { boardWidth: 89, firstX: 12.5, outerY: 2.2, columns: 20 },
+});
+models(["orange-pi-5-ultra"], {
+  ...board(89 / 57, blue, [
+    ...cornerHoles([8, 73.5], [7.5, 94], 5, 8),
+    ["memory", 12, 25, 16, 23], ["spreader", 33.5, 26, 26, 41, "RK3588"], ["shield", 70, 15, 13, 21],
+    ["ribbon", 2, 35, 4.5, 33], ["jst", 0, 12, 5, 15], ["mezzanine", 63, 27, 4, 15], ["mezzanine", 77.5, 50, 4, 15],
+    ["chip", 71, 75, 7, 11], ["usb-a2", 85, 4, 20, 25, 2], ["usb-a3", 83, 37, 21, 25, 2], ["ethernet", 80, 69, 24, 29],
+    ["hdmi", 11.5, 85, 17, 20], ["jack", 33, 80, 7, 25], ["hdmi", 43.5, 85, 17, 20], ["usb-c", 65, 81, 6, 24],
+  ]),
+  topHeader: { boardWidth: 89, firstX: 12.4, outerY: 2.3, columns: 20 },
+});
+models(["orange-pi-rv2"], {
+  ...board(56 / 89, blue, [
+    ["hole", 1, 17.5, 8, 5], ["hole", 91.5, 1.5, 8, 5], ["hole", 1, 87.5, 8, 5], ["hole", 91.5, 94.5, 8, 5],
+    ["memory", 56, 71.5, 27, 13], ["bga", 52, 47, 31, 20, "X1"], ["shield", 65, 16, 21, 13],
+    ["chip", 47, 23.5, 13, 8.5], ["chip", 33, 41, 10, 6], ["chip", 33, 56, 10, 6],
+    ["mezzanine", 32, 75, 16, 24], ["mezzanine", 92, 51, 5, 10], ["mezzanine", 92, 64.5, 5, 10],
+    ["usb-a3", -6, 0.5, 30, 16, 2], ["hdmi", -6, 24, 40, 8], ["ethernet", -6, 34, 36, 17.5], ["ethernet", -6, 52, 36, 17.5],
+    ["usb-a3", -6, 72, 29, 15, 2], ["usb-c", -6, 94, 24, 5], ["jack", 80, 33, 25, 7],
+  ]),
+  topHeader: { boardWidth: 56, firstX: 18.5, outerY: 4.2, columns: 13 },
+});
+models(["radxa-cubie-a5e"], {
+  ...board(65 / 55, green, [
+    ...cornerHoles([5, 95], [5, 94], 6, 7),
+    ["mezzanine", 12, 16, 14, 39], ["shield", 3, 58, 17, 21], ["chip", 53, 31, 7, 9], ["chip", 61, 46, 10, 12],
+    ["usb-c", 88, 14.5, 18, 7], ["ethernet", 77, 25, 29, 30], ["ethernet", 77, 58, 29, 30],
+    ["usb-a3", 10, 80, 20, 25, 1], ["hdmi", 41, 84, 22, 21],
+  ]),
+  topHeader: { boardWidth: 65, firstX: 8.4, outerY: 2, columns: 20 },
+});
+models(["radxa-cubie-a7a"], {
+  ...board(85 / 56, green, [
+    ...cornerHoles([4.3, 72], [6, 94], 5, 8),
+    ["shield", 12, 17, 15, 21], ["ribbon", 1, 12, 5, 26], ["ribbon", 2, 43, 4, 23], ["chip", 13, 54, 10, 15],
+    ["bga", 35, 47, 18, 27, "A733"], ["memory", 62, 47, 15, 27], ["chip", 67, 23, 6, 10],
+    ["ethernet", 81, 2, 25, 29], ["usb-a3", 86, 39, 20, 25, 2], ["usb-a2", 86, 73, 20, 25, 2],
+    ["usb-c", 8, 88, 10, 14], ["hdmi", 29, 84, 17, 21], ["jst", 48.5, 91, 10, 8], ["jack", 59.5, 79, 8, 26],
+  ]),
+  topHeader: { boardWidth: 85, firstX: 8.4, outerY: 2.2, columns: 20 },
+});
+models(["radxa-rock-4d"], {
+  ...board(85 / 56, green, [
+    ...cornerHoles([4, 72], [6, 94], 5, 8),
+    ["shield", 8.5, 14, 14, 22], ["memory", 25, 22, 15, 28], ["bga", 48, 20, 19, 31, "RK3576"],
+    ["ribbon", 1, 36, 5, 24], ["chip", 18, 62, 8, 15], ["chip", 61, 60, 6, 11],
+    ["usb-a2", 84, 2, 21, 25, 2], ["usb-a3", 84, 35, 21, 25, 2], ["ethernet", 78, 67, 27, 30],
+    ["usb-c", 8, 88, 11, 15], ["hdmi", 28, 85, 18, 20], ["ribbon", 50, 61, 6, 41], ["jack", 60, 77, 7, 28],
+    ["jst", 71, 74, 5, 14],
+  ]),
+  topHeader: { boardWidth: 85, firstX: 8.4, outerY: 2.3, columns: 20 },
+});
+models(["radxa-rock-5t"], {
+  ...board(110 / 82, green, [
+    ["hole", 1.5, 1, 4, 5.5], ["hole", 54, 1, 4, 5.5], ["hole", 94.5, 1, 4, 5.5], ["hole", 1.5, 61, 4, 5.5], ["hole", 94.5, 70.5, 4, 5.5],
+    ["mezzanine", 3, 10, 21, 11], ["memory", 45, 10, 15, 17], ["memory", 29, 34, 13, 21],
+    ["spreader", 46.5, 33, 22, 30, "RK3588"], ["memory", 66.5, 16, 10.5, 16], ["shield", 82, 21, 11, 20],
+    ["chip", 15, 68, 10, 12], ["chip", 19, 30, 7, 9], ["usb-c", 66.5, -3, 8, 11], ["jack", 80, -2, 6, 18],
+    ["ribbon", 96, 9, 3, 11], ["ribbon", 96, 22, 3, 16], ["ribbon", 96, 40, 3, 12], ["ribbon", 96, 55, 3, 12],
+    ["hdmi", -2, 40, 9, 19], ["jack", 0, 87, 9.5, 18], ["usb-a3", 10.5, 85, 14, 20, 2], ["usb-a2", 28, 85, 13.5, 20, 2],
+    ["hdmi", 46, 77, 6, 28], ["hdmi", 59, 77, 6, 28], ["ethernet", 68, 79, 15.5, 26], ["ethernet", 85.5, 79, 15.5, 26],
+  ]),
+  topHeader: { boardWidth: 110, firstX: 8.4, outerY: 2.4, columns: 20 },
+});
+models(["radxa-dragon-q6a"], {
+  ...board(85 / 56, green, [
+    ...cornerHoles([4.5, 73], [6, 94], 5, 8),
+    ["mezzanine", 2, 16, 26, 16], ["shield", 11, 41, 14, 20], ["bga", 46, 25, 16, 26, "QCS6490"], ["memory", 45, 51, 19, 24],
+    ["chip", 34.5, 20, 5, 11], ["chip", 70, 42, 8, 11],
+    ["ethernet", 82, 2, 24, 29], ["usb-a3", 87, 38, 19, 25, 2], ["usb-a2", 87, 73, 19, 25, 2],
+    ["usb-c", 8, 88, 10, 15], ["jst", 21, 90, 8, 9], ["hdmi", 30, 85, 17, 20], ["jack", 61, 79, 7, 26],
+  ]),
+  topHeader: { boardWidth: 85, firstX: 8.4, outerY: 2.3, columns: 20 },
+});
+models(["banana-pi-bpi-f3"], {
+  ...board(100 / 148, black, [
+    ...cornerHoles([4.5, 77.5], [2, 97.5], 5, 3.4),
+    ["jack", -1, 4, 15, 6.5], ["microsd", 0, 12.5, 15, 9.5], ["mezzanine", 13, 24, 10, 21], ["shield", 27, 10.5, 12, 9.5],
+    ["memory", 27.5, 38, 10.5, 9], ["memory", 15, 59, 10, 10], ["bga", 34, 57, 18, 13, "K1"],
+    ["chip", 73, 62, 9, 7], ["chip", 18, 82, 8, 6], ["usb-c", -1, 88.5, 9, 6], ["jack", 88, 2.5, 15, 7],
+    ["ethernet", 84, 18.5, 22, 11.5], ["ethernet", 84, 36.5, 22, 11.5],
+    ["usb-a3", 88, 53, 18, 9.5, 2], ["usb-a3", 88, 71, 18, 9.5, 2], ["hdmi", 93, 82, 12, 11],
+    ["jst", 80, 94, 9, 5.5], ["jst", 91, 94, 9, 5.5], ["ribbon", 32, 96, 10, 3], ["ribbon", 44, 96, 10, 3], ["ribbon", 59, 94.5, 10, 3],
+  ]),
+  topHeader: { boardWidth: 100, firstX: 37.3, outerY: 2.3, columns: 13 },
+});
+models(["esp32-s31-function-coreboard-1"], {
+  ...board(65 / 55, black, [
+    ...cornerHoles([5, 95], [6, 94], 7, 8),
+    ["antenna", -6, 43, 6, 40], ["shield", 0, 43, 36.5, 40, "ESP32-S31"],
+    ["button", 30, 14, 5, 6], ["button", 30, 23.5, 5, 6], ["jst", 0, 15, 6, 15], ["led", 1, 35, 6, 6], ["chip", 13, 32, 6, 7],
+    ["chip", 60, 46, 12, 18], ["ethernet", 83, 30, 22, 35], ["usb-a2", 78, 70, 28, 12, 1],
+    ["usb-c", 42, 85.5, 14, 16], ["usb-c", 61.5, 85.5, 14, 16],
+  ]),
+  topHeader: { boardWidth: 65, firstX: 8.4, outerY: 1.7, columns: 20 },
+});
+// Shown with the 2x16 socket at the top, so USB-C and video face down.
+models(["adafruit-fruit-jam"], {
+  ...board(85.725 / 53.98, black, [
+    ["usb-a2", 24, -4, 17, 16, 1], ["usb-a2", 59, -4, 17, 16, 1],
+    ["bga", 44, 47, 12, 19, "RP2350B"], ["shield", 75, 67, 18, 25], ["chip", 15, 49, 6, 9], ["chip", 20, 21, 5, 7],
+    ["memory", 46, 26, 8, 8], ["memory", 57, 27, 8, 8], ["microsd", 58, 70, 15, 28],
+    ["button", 1.5, 16, 9, 9], ["button", 1.5, 32, 9, 9], ["button", 1.5, 47, 9, 9], ["button", 89, 16, 9, 9],
+    ["led", 93, 28, 4, 7], ["led", 93, 39, 4, 7], ["led", 93, 51, 4, 7], ["led", 93, 63, 4, 7], ["led", 93, 74, 4, 7],
+    ["jack", -2, 68, 16, 15], ["hdmi", 16, 83, 19, 19], ["usb-c", 43.5, 87, 13, 15],
+  ]),
+  topHeader: { boardWidth: 85.725, firstX: 23.8, outerY: 8.255, columns: 16 },
+});
+
+models(["adafruit-feather-esp32-c6"], feather(
+  black, usbC, ["button", 16, 68, 10, 15], ["button", 27, 68, 10, 15], ["jst-sh", 41, 36, 8, 28],
+  ["shield", 66, 21, 23, 58], ["antenna", 90, 21, 9, 58],
+));
+models(["adafruit-itsybitsy-esp32"], moduleBoard(2, black, [
+  usb, ["button", 18, 22, 12, 14], ["button", 18, 64, 12, 14], ["jst-sh", 40, 32, 9, 36],
+  ["shield", 53, 16, 32, 68], ["antenna", 86, 16, 13, 68],
+], 14));
+models(["adafruit-qt-py-ch32v203"], moduleBoard(1.16, black, [
+  ["usb-c", -3, 24, 40, 51], ["jst-sh", 76, 16, 25, 38], ["chip", 41, 56, 18, 22],
+  ["button", 64, 56, 12, 25], ["button", 84, 56, 12, 25], ["led", 63, 40, 6, 8],
+], 7));
+models(["adafruit-metro-rp2350"], shieldBoard(1.29, black, [smallUsbC, barrel], [
+  ["bga", 32, 36, 17, 21, "RP2350"], ["chip", 64, 36, 9, 14], ["microsd", 81, 56, 20, 26],
+  ["ribbon", 3, 45, 8, 27], ["header-2x", 90, 41, 7, 14, 3], ["jst-sh", 8, -1, 9, 11],
+]));
+models(["adafruit-metro-esp32-p4"], shieldBoard(1.29, black, [smallUsbC, barrel], [
+  ["bga", 48, 46, 17, 22, "ESP32-P4"], ["shield", 6, 43, 19, 27], ["microsd", 28, 46, 13, 22], ["chip", 68, 36, 10, 10],
+  ["ribbon", 44, 13, 5, 28], ["ribbon", 55, 13, 5, 28], ["jst", 86, 12, 13, 16],
+  ["header-2x", 90, 40, 7, 14, 3], ["usb-a2", 83, 57, 21, 24, 1], ["jst-sh", 8, -1, 9, 11],
+]));
+
+// Thing Plus boards put Qwiic, then the LiPo socket, ahead of the 12-pin row.
+function thingPlus(...parts: Part[]) {
+  return moduleBoard(58.42 / 22.86, red, [
+    ["usb-c", -1, 31, 13, 38], ["jst-sh", 8, 1, 9, 22], ["jst", 18, 1, 9.5, 26], ...parts,
+  ], [["pads", 22, 88, 69, 8, 16], ["pads", 39.5, 4, 51.5, 8, 12]]);
+}
+models(["sparkfun-thing-plus-esp32-c5"], thingPlus(
+  ["button", 13.5, 61, 4.5, 17], ["button", 19.5, 61, 4.5, 17], ["led", 46.5, 66, 4, 8],
+  ["shield", 57, 17, 25, 66], ["antenna", 83, 17, 16, 66],
+));
+models(["sparkfun-thing-plus-esp32-c6"], thingPlus(
+  ["button", 13.5, 61, 4.5, 17], ["button", 19.5, 61, 4.5, 17], ["led", 50, 62, 4, 8],
+  ["shield", 57, 17, 25, 66], ["antenna", 83, 17, 16, 66],
+));
+models(["sparkfun-thing-plus-rp2350"], thingPlus(
+  ["button", 14, 53, 8, 11], ["button", 14, 67, 8, 11], ["bga", 47, 34, 13, 32, "RP2350"],
+  ["header", 65, 37, 3.5, 27, 3], ["shield", 72, 19, 18, 62], ["antenna", 91, 19, 8, 62],
+));
+models(["sparkfun-pro-micro-rp2350"], moduleBoard(33.02 / 17.78, red, [
+  ["usb-c", -2, 26, 22, 48], ["memory", 32, 48, 13, 32], ["bga", 51, 31, 20, 38, "RP2350"],
+  ["jst-sh", 84, 33, 17, 34], ["button", 85, 15, 12, 14], ["button", 85, 71, 12, 14],
+], 12));
+models(["sparkfun-iot-redboard-rp2350"], shieldBoard(68.58 / 58.42, red, [["usb-c", -2, 20, 12, 15], barrel], [
+  ["microsd", 0, 39, 21, 27], ["chip", 34, 34, 7, 11], ["bga", 47, 25, 16, 19, "RP2350"], ["ribbon", 83, 20, 6, 25],
+  ["shield", 74, 52, 18, 25], ["antenna", 92, 52, 8, 25],
+  ["button", 8, 2, 9, 10], ["button", 17, 17, 9, 10], ["button", 31, 17, 9, 10],
+  ["jst", 25, 86, 13, 15], ["jst-sh", -1, 2, 8, 11],
+]));
+models(["sparkfun-iot-redboard-esp32-p4"], shieldBoard(68.58 / 58.42, red, [["usb-c", -2, 2, 12, 15], ["usb-c", -2, 25, 12, 15], barrel], [
+  ["microsd", 2, 42, 20, 27], ["ribbon", 30, 16, 5, 24], ["ribbon", 41, 16, 5, 24], ["bga", 31, 52, 15, 17, "ESP32-P4"],
+  ["chip", 50, 47, 7, 11], ["shield", 62, 43, 25, 30], ["antenna", 88, 43, 10, 30],
+  ["button", 18, 13, 7, 5], ["button", 18, 20, 7, 5], ["button", 64, 16, 7, 5], ["button", 64, 22, 7, 5],
+  ["jst", 25, 86, 13, 15], ["jst-sh", 11.5, 1, 5, 12],
+]));
+
+models(["stm32-nucleo-c562re", "stm32-nucleo-c542rc"], nucleo64("mb2213"));
+models(["stm32-nucleo-c092rc"], nucleo64("mb2046"));
+models(["stm32-nucleo-u385rg-q"], nucleo64("mb1841"));
+// NUCLEO-WBA65RI, UM3448 Figure 3: an MB2130 radio board with a PCB antenna
+// over an MB1801 base. USER switches B1-B3 and RESET line the bottom edge.
+models(["stm32-nucleo-wba65ri"], board(1.05, white, [
+  ["header-2x", 2.5, 23, 7, 70, 19],
+  ["header-2x", 90.5, 23, 7, 70, 19],
+  ["header", 11.5, 38, 3.5, 32, 8],
+  ["header", 11.5, 71.5, 3.5, 23, 6],
+  ["header", 83, 23, 3.5, 40, 10],
+  ["header", 83, 64.5, 3.5, 30, 8],
+  ["daughterboard", 18, 8, 62, 66],
+  ["antenna", 35, 0, 23, 9],
+  ["bga", 45, 26, 12, 13, "STM32WBA"],
+  ["header-2x", 40, 63, 20, 9, 10],
+  ["header-2x", 27, 79, 14, 8, 5],
+  ["led", 69, 81, 3, 3],
+  ["led", 74, 81, 3, 3],
+  ["button-blue", 19, 93, 5, 5],
+  ["button-blue", 28, 93, 5, 5],
+  ["button-blue", 37, 93, 5, 5],
+  ["button", 49, 93, 5, 5],
+]));
+// FRDM-MCXA346, UM12348 Figure 2. Unpopulated footprints are left out.
+models(["nxp-frdm-mcxa346"], board(2.14, black, [
+  ["usb-c", -3, 16, 10, 17],
+  ["header-2x", 10.5, 1, 22.5, 10, 10],
+  ["header-2x", 34, 1, 18, 10, 8],
+  ["header-2x", 64.5, 1, 23, 10, 10],
+  ["header-2x", 6.5, 87, 5, 10, 2],
+  ["header-2x", 17, 87, 19.5, 10, 8],
+  ["header-2x", 38, 87, 14, 10, 6],
+  ["header", 71.5, 19, 19, 6, 8],
+  ["header", 71.5, 64, 19, 6, 8],
+  ["header-2x", 4.5, 42, 3.5, 12, 5],
+  ["chip", 19.8, 38, 4.5, 9],
+  ["chip", 30.5, 35, 17, 37, "MCX A346"],
+  ["crystal", 38.5, 18, 4.5, 7],
+  ["button", 5.5, 2, 3.5, 7],
+  ["button", 91, 2, 3.5, 7],
+  ["button", 92, 89, 3.5, 7],
+]));
+// The Plus boards swap the far-end antenna parts; pads D11-D19 sit between
+// the main seven and are too small to draw as a row.
+models(["seeed-xiao-nrf52840-plus"], moduleBoard(1.18, black, [
+  ["usb-c", -3, 25, 33, 50], ["shield", 33, 15, 50, 70], ["button", 3, 76, 11, 9],
+  ["led", 13, 15, 5, 5], ["ceramic-antenna", 89, 49, 8, 22],
+], 7));
+models(["seeed-xiao-esp32s3-plus"], moduleBoard(1.18, black, [
+  ["usb-c", -3, 25, 32, 50], ["shield", 32, 15, 50, 70], ["button", 3, 76, 11, 9], ["button", 3, 15, 11, 9],
+  ["rf-socket", 86, 68, 12, 15], ["mezzanine", 88, 17, 9, 42],
+], 7));
+models(["seeed-xiao-stm32c5"], moduleBoard(1.18, black, [
+  ["usb-c", -3, 25, 31, 50], ["shield", 29, 15, 68, 70], ["button", 4, 76, 9, 9], ["button", 4, 15, 9, 9],
+], 7));
+models(["weact-rp2350b-core"], board(1, black, [
+  ["header-2x", 3, 1.5, 94, 11, 15], ["header-2x", 3, 87, 94, 11, 15],
+  ["usb-c", -1, 40, 20, 21], ["memory", 18, 63, 17, 17], ["bga", 38, 32, 30, 30, "RP2350B"],
+  ["crystal", 65, 19, 9, 9], ["button", 87, 20, 10, 7], ["button", 87, 30, 10, 7], ["button", 87, 41, 10, 7],
+  ["header", 74, 60, 4, 21, 4],
+]));
+models(["weact-mspm0g3507-core"], moduleBoard(2.53, black, [
+  ["usb-c", -1, 25, 17, 50], ["chip", 23, 38, 6, 15], ["button", 38, 28, 9, 18], ["button", 38, 54, 9, 18],
+  ["chip", 51, 31, 15, 38, "MSPM0"], ["led", 69, 45, 3, 9], ["header", 78, 27, 4, 47, 4],
+], 18));
+models(["weact-stm32h523-core"], moduleBoard(2.54, black, [
+  ["usb-c", -1, 26, 16, 48], ["button", 24, 24, 9, 19], ["button", 24, 57, 9, 19],
+  ["chip", 39, 27, 18, 46, "STM32H523"], ["crystal", 65, 27, 4.5, 17], ["crystal", 65, 54, 4.5, 14],
+  ["button", 73, 54, 9, 19], ["header", 86, 28, 4, 44, 4],
+], 20));
+models(["weact-stm32c552-core"], moduleBoard(2.53, blue, [
+  ["usb-c", -1, 26, 16, 48], ["button", 24, 28, 9, 19], ["button", 24, 53, 9, 19],
+  ["chip", 39, 27, 18, 46, "STM32C552"], ["crystal", 64.5, 30, 5, 20],
+  ["button", 74, 40, 8, 20], ["header", 86, 28, 4, 44, 4],
+], 20));
+models(["weact-esp32-c5-a"], moduleBoard(2.53, black, [
+  ["usb-c", -1, 15, 14, 31], ["usb-c", -1, 54, 14, 31], ["button", 20, 20, 7, 18], ["button", 20, 62, 7, 18],
+  ["led", 31, 41, 7, 18], ["chip", 41, 60, 7, 17], ["shield", 56, 18, 32, 64], ["antenna", 88, 18, 11, 64],
+], 16));
+models(["waveshare-esp32-c5-wifi6-kit"], moduleBoard(2.48, black, [
+  ["usb-c", -1, 15, 14, 30], ["usb-c", -1, 55, 14, 30], ["jst", 14, 38, 9, 24], ["button", 18, 17, 7, 14], ["button", 18, 69, 7, 14],
+  ["led", 6, 47, 3, 6], ["chip", 43, 41, 7, 17], ["shield", 55, 17, 34, 66], ["antenna", 89, 17, 10, 66],
+], 16));
+models(["heltec-wifi-lora-32-v4"], moduleBoard(51.7 / 25.4, black, [
+  ["usb-c", -2, 32, 17, 36], ["button", 4, 15, 9, 11], ["button", 4, 74, 9, 11],
+  ["chip", 20, 24, 6, 13], ["chip", 20, 62, 6, 13], ["screen", 30, 16, 60, 68], ["rf-socket", 92, 43, 7, 14],
+], [["pads", 9, 2, 84, 10, 18], ["pads", 9, 88, 84, 10, 18]]));
+models(["arduino-nano-xl-link"], board(43 / 23, teal, [
+  ["header-2x", 7, 2, 86, 18, 15], ["header-2x", 7, 80, 86, 18, 15],
+  ["usb-c", -2, 27, 16, 46], ["button", 22, 38, 7, 21], ["chip", 33, 25, 9, 18], ["chip", 53, 58, 7, 15],
+  ["chip", 63, 27, 23, 46, "PIC32CK"], ["jst-sh", 90, 37, 11, 26],
+]));
+
+// December 2026 follow-up. Placed from each vendor's photo or pinout drawing;
+// long modules are viewed with USB to the left.
+models(["waveshare-rp2350-one"], moduleBoard(1.75, blue, [
+  ["test-pads", 2, 26, 20, 48, 4], ["button", 33, 14, 8, 14], ["button", 33, 72, 8, 14],
+  ["led", 35, 45, 5, 10], ["chip", 50, 30, 20, 40, "RP2350"],
+], [["pads", 28, 3, 62, 10, 9], ["pads", 28, 87, 62, 10, 9], ["pads", 90, 18, 8, 64, 5]]));
+models(["waveshare-rp2350-tiny"], moduleBoard(1.3, blue, [
+  ["ribbon", 2, 22, 13, 56], ["memory", 20, 20, 12, 18], ["chip", 38, 30, 26, 36, "RP2350"],
+  ["crystal", 20, 64, 8, 14], ["led", 70, 44, 6, 10],
+], [["pads", 4, 3, 84, 10, 9], ["pads", 4, 87, 84, 10, 9], ["pads", 88, 18, 10, 64, 5]]));
+models(["waveshare-rp2350b-plus-w"], moduleBoard(51 / 21, blue, [
+  usbC, ["button", 18, 22, 8, 15], ["button", 18, 63, 8, 15], ["chip", 36, 30, 18, 40, "RP2350B"],
+  ["shield", 66, 24, 21, 52], ["antenna", 89, 26, 9, 48],
+], [["pads", 0, 1, 100, 12, 20], ["pads", 0, 87, 100, 12, 20]]));
+models(["waveshare-esp32-h2-zero"], moduleBoard(1.31, blue, [
+  ["usb-c", -2, 24, 30, 52], ["button", 34, 12, 11, 16], ["button", 34, 72, 11, 16],
+  ["led", 37, 45, 6, 10], ["chip", 52, 34, 20, 30, "ESP32-H2"], ["ceramic-antenna", 84, 22, 11, 56],
+], 9));
+models(["waveshare-esp32-c5-zero"], moduleBoard(1.31, blue, [
+  ["usb-c", -2, 24, 30, 52], ["shield", 32, 14, 46, 72], ["rf-socket", 82, 12, 13, 18],
+  ["ceramic-antenna", 84, 42, 11, 40],
+], 9));
+models(["waveshare-esp32-p4-eth"], moduleBoard(3.2, black, [
+  ["usb-c", -1, 31, 11, 38], ["ribbon", 13, 15, 5, 70], ["jst-sh", 21, 30, 7, 40], ["ribbon", 30, 15, 5, 70],
+  ["chip", 38, 30, 12, 40, "ESP32-P4"], ["memory", 52, 34, 8, 30], ["header", 64, 30, 4, 40, 6],
+  ["ethernet", 72, 8, 28, 84],
+], [["pads", 0, 1, 70, 12, 20], ["pads", 0, 87, 70, 12, 20]]));
+models(["waveshare-esp32-p4-wifi6"], moduleBoard(2.9, black, [
+  ["usb-c", -1, 31, 11, 38], ["ribbon", 13, 15, 5, 70], ["ribbon", 23, 15, 5, 70],
+  ["chip", 33, 30, 12, 40, "ESP32-P4"], ["memory", 47, 34, 8, 30], ["jst-sh", 58, 30, 7, 40],
+  ["shield", 74, 18, 19, 64], ["antenna", 94, 18, 5, 64],
+], [["pads", 0, 1, 72, 12, 20], ["pads", 0, 87, 72, 12, 20]]));
+// FRDM-MCXA266 and A366 keep the FRDM-MCXA346's socket positions (Zephyr
+// describes all three as one MCXAxx6 board), so the drawing repeats them.
+function frdmMcxaxx6(chip: string) {
+  return board(2.14, black, [
+    ["usb-c", -3, 16, 10, 17],
+    ["header-2x", 10.5, 1, 22.5, 10, 10],
+    ["header-2x", 34, 1, 18, 10, 8],
+    ["header-2x", 64.5, 1, 23, 10, 10],
+    ["header-2x", 17, 87, 19.5, 10, 8],
+    ["header-2x", 38, 87, 14, 10, 6],
+    ["header", 71.5, 19, 19, 6, 8],
+    ["header", 71.5, 64, 19, 6, 8],
+    ["chip", 30.5, 35, 17, 37, chip],
+    ["button", 5.5, 2, 3.5, 7],
+    ["button", 91, 2, 3.5, 7],
+    ["button", 92, 89, 3.5, 7],
+  ]);
+}
+models(["nxp-frdm-mcxa266"], frdmMcxaxx6("MCX A266"));
+models(["nxp-frdm-mcxa366"], frdmMcxaxx6("MCX A366"));
+// VENTUNO Q, Arduino's full pinout: the UNO-style section at the left, the
+// Dragonwing module and the 40-pin MPU header across the rest.
+models(["arduino-ventuno-q"], board(1.57, teal, [
+  ["header", 3, 3, 32, 5, 18], ["header", 6, 92, 25, 5, 14], ["header-2x", 16, 72, 6, 9, 3],
+  ["usb-c", -1, 12, 8, 12], ["usb-a3", -1, 30, 12, 20, 2], ["ethernet", -1, 55, 14, 22],
+  ["chip", 18, 32, 12, 14, "STM32H5"], ["header-2x", 42, 3, 40, 8, 20],
+  ["bga", 50, 28, 24, 32, "IQ8"], ["shield", 80, 40, 15, 25], ["mezzanine", 42, 72, 34, 12],
+]));
+models(["heltec-wifi-lora-32-v4-r8"], moduleBoard(51.7 / 25.4, black, [
+  ["usb-c", -2, 32, 17, 36], ["button", 4, 15, 9, 11], ["button", 4, 74, 9, 11],
+  ["chip", 20, 24, 6, 13], ["chip", 20, 62, 6, 13], ["screen", 30, 16, 60, 68], ["rf-socket", 92, 43, 7, 14],
+], [["pads", 9, 2, 84, 10, 18], ["pads", 9, 88, 84, 10, 18]]));
+models(["m5stack-stamp-s3bat"], moduleBoard(1.45, black, [
+  ["usb-c", -2, 30, 22, 40], ["chip", 50, 24, 26, 40, "ESP32-S3"], ["rf-socket", 86, 6, 11, 16],
+  ["socket", 86, 30, 11, 52],
+], [["pads", 22, 3, 60, 10, 9], ["pads", 22, 87, 60, 10, 9]]));
+models(["m5stack-stamp-s3a"], moduleBoard(1.45, black, [
+  ["usb-c", -2, 30, 22, 40], ["led", 27, 18, 6, 10], ["button", 27, 70, 8, 14],
+  ["chip", 42, 28, 26, 40, "ESP32-S3"], ["antenna", 76, 10, 21, 80],
+], [["pads", 4, 3, 92, 10, 17], ["pads", 4, 87, 58, 10, 11]]));
+// EK-RA4L1 user's manual Figure 1, board upright: Pmod sockets in the top
+// corners, Arduino power and analog headers on the left, digital on the right,
+// the segment-LCD header along the bottom. Unpopulated footprints are left out.
+models(["renesas-ek-ra4l1"], board(380 / 700, "#1e3a8a", [
+  ["header-2x", 0, 7, 16, 9, 6], ["header-2x", 84, 7, 16, 9, 6],
+  ["header", 19, 8, 4, 14, 8], ["header", 19, 24, 4, 9.5, 6],
+  ["header", 78, 2, 4, 14, 10], ["header", 78, 18, 4, 15, 8],
+  ["button", 3, 19, 9, 3.5], ["button", 3, 25, 9, 3.5], ["button", 3, 31, 9, 3.5],
+  ["usb-c", -1, 41, 11, 7], ["usb-c", 88, 43, 12, 7],
+  ["header-2x", 87, 22, 10, 9, 10], ["header-2x", 87, 33, 10, 6, 5],
+  ["memory", 28, 53, 8, 5], ["switches", 43, 53, 12, 3, 8], ["chip", 42, 71, 17, 10, "RA4L1"],
+  ["header", 10.5, 91.5, 77, 3.5],
+]));
 
 export function boardPortrait(id: string): BoardPortrait | undefined {
   return Object.hasOwn(portraitModels, id) ? portraitModels[id] : undefined;

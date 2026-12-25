@@ -32,6 +32,9 @@ const vendorDomains: Record<string, string[]> = {
   Hardkernel: ["hardkernel.com", "odroid.com"],
   "Texas Instruments": ["ti.com"],
   "NXP Semiconductors": ["nxp.com"],
+  Heltec: ["heltec.org", "heltec.cn"],
+  Renesas: ["renesas.com"],
+  M5Stack: ["m5stack.com"],
   Terasic: ["terasic.com", "terasic.com.tw"],
   Pine64: ["pine64.org"],
   LOLIN: ["wemos.cc"],
@@ -39,7 +42,9 @@ const vendorDomains: Record<string, string[]> = {
   "Banana Pi": ["banana-pi.org"],
   Waveshare: ["waveshare.com"],
   "Silicon Labs": ["silabs.com"],
-  "Orange Pi": ["orangepi.org", "orangepi.net"],
+  // orangepi.net is left out on purpose: it calls itself an official
+  // distributor (T&T Trading Company Ltd), so it is not the board's maker.
+  "Orange Pi": ["orangepi.org"],
   "Milk-V": ["milkv.io"],
   "Micro:bit Educational Foundation": ["microbit.org"],
   "Libre Computer": ["libre.computer"],
@@ -65,6 +70,9 @@ const vendorGitHubOrgs: Record<string, string[]> = {
   NodeMCU: ["nodemcu"],
   SparkFun: ["sparkfun"],
   Adafruit: ["adafruit"],
+  // Orange Pi's own code host. orangepi.org refuses HTTPS connections, so
+  // records link here and to the manuals its support pages point at instead.
+  "Orange Pi": ["orangepi-xunlong"],
   "Raspberry Pi": ["raspberrypi"],
   Digilent: ["digilent"],
   "Flipper Devices": ["flipperdevices"],

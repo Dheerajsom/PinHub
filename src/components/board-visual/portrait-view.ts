@@ -45,6 +45,7 @@ function relief(kind: PartKind, w: number, h: number, count?: number | string) {
     case "battery-holder":
     case "keys":
     case "test-pads":
+    case "daughterboard":
     case "pads":
     case "antenna":
     case "contacts":

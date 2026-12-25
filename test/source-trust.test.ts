@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { classifySource, isSafeExternalUrl } from "@/lib/source-trust";
+import { boards } from "@/lib/boards";
+import {
+  classifySource,
+  isOfficialVerificationSource,
+  isSafeExternalUrl,
+  verificationSourceFor,
+} from "@/lib/source-trust";
 
 describe("external source trust", () => {
   it.each(["constructor", "__proto__", "toString"])("treats unknown vendor %s as third-party", (vendor) => {
@@ -43,5 +49,44 @@ describe("external source trust", () => {
     expect(
       classifySource("Arduino", "https://docs.arduino.cc.example.com/uno"),
     ).toBe("third-party");
+  });
+
+  it("treats the distributor site orangepi.net as third-party", () => {
+    // orangepi.net describes itself as an official distributor owned by T&T
+    // Trading Company Ltd, not as the board's maker.
+    expect(classifySource("Orange Pi", "https://orangepi.net/index.html")).toBe("third-party");
+    expect(classifySource("Orange Pi", "https://www.orangepi.net/")).toBe("third-party");
+    expect(
+      classifySource("Orange Pi", "https://github.com/orangepi-xunlong/wiringOP"),
+    ).toBe("official");
+  });
+
+  describe("Orange Pi source links", () => {
+    const orangePiBoards = boards.filter((board) => board.vendor === "Orange Pi");
+
+    it("covers the boards whose links were replaced", () => {
+      expect(orangePiBoards.map((board) => board.id)).toEqual(
+        expect.arrayContaining([
+          "orange-pi-5", "orange-pi-5-plus", "orange-pi-3b", "orange-pi-zero-2w",
+        ]),
+      );
+    });
+
+    it.each(orangePiBoards.map((board) => [board.id, board] as const))(
+      "gives %s reachable hosts, its own manual, and an official pin table",
+      (_id, board) => {
+        // orangepi.org refuses HTTPS, and the manual once linked on
+        // orangepi.net now answers 404.
+        const hosts = board.sourceLinks.map((source) => new URL(source.url).hostname);
+        expect(hosts.filter((host) => /(^|\.)orangepi\.(org|net)$/.test(host))).toEqual([]);
+
+        const manual = board.sourceLinks.find((source) => source.type === "Manual");
+        expect(manual?.label.startsWith(`${board.name} user manual`)).toBe(true);
+
+        const verification = verificationSourceFor(board);
+        expect(verification?.type).toBe("Pinout");
+        expect(isOfficialVerificationSource(board, verification)).toBe(true);
+      },
+    );
   });
 });

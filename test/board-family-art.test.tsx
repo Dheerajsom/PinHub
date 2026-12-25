@@ -182,7 +182,7 @@ describe("render coverage inventory", () => {
   it("accounts for every catalog board in exactly one tier", () => {
     const coverage = renderCoverage(boards);
     const counts = Object.fromEntries(Object.entries(coverage).map(([tier, ids]) => [tier, ids.length]));
-    expect(counts).toEqual({ pi: 18, module: 69, header: 4, separate: 99, portraitOnly: 6, missing: 0 });
+    expect(counts).toEqual({ pi: 18, module: 83, header: 19, separate: 127, portraitOnly: 6, missing: 0 });
     expect(Object.values(coverage).flat().sort()).toEqual(boards.map((board) => board.id).sort());
     expect(coverage.separate).toContain("digilent-nexys-a7-100t");
     expect(coverage.portraitOnly).toContain("digilent-basys-3");
