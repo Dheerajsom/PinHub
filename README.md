@@ -74,6 +74,7 @@ locally: without Blob credentials the app uses the bundled dated snapshot (see
 - [CONTRIBUTING.md](CONTRIBUTING.md) — adding boards, reporting pinout errors
 - [docs/DESIGN.md](docs/DESIGN.md) — design language and UI reference
 - [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) — rules for automated contributors
+- [docker.md](docs/docker.md) - Containerization guide
 
 ## Accuracy and license
 
