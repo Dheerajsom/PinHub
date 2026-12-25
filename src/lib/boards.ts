@@ -5954,13 +5954,13 @@ const baseBoards: Board[] = [
     ],
     sourceLinks: [
       {
-        label: "Orange Pi 5 product page",
-        url: "https://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5.html",
-        type: "Docs",
+        label: "Orange Pi wiringOP gpio readall table (readall.c)",
+        url: "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c",
+        type: "Pinout",
       },
       {
-        label: "Orange Pi 5 user manual",
-        url: "https://orangepi.net/wp-content/uploads/2024/09/OrangePi_5_RK3588S_User-Manual_v2.1.1.pdf",
+        label: "Orange Pi 5 user manual v2.4 (Orange Pi's Google Drive copy)",
+        url: "https://drive.google.com/file/d/1vkLacoP3UiOWDQ3Z0vA9xyLeo9nIkiTi/view",
         type: "Manual",
       },
     ],
@@ -15488,7 +15488,7 @@ const november2026Boards: Board[] = [
     interfaces: ["GPIO", "I2C", "SPI", "UART", "PWM", "USB", "Wi-Fi"],
     highlights: ["Header names come from Orange Pi's own wiringOP table."],
     warnings: ["Unverified pinout: this map has only one checked vendor source and has not been cross-checked against a second source. Confirm every connection against the schematic or manual for your exact board revision before wiring.", "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT.", "GPIO is not stated as 5 V tolerant; keep it at 3.3 V.", "Bus numbers depend on the device-tree overlay you enable."],
-    sourceLinks: [{"label": "Orange Pi product documentation", "url": "https://www.orangepi.org/", "type": "Docs"}, {"label": "wiringOP gpio readall table (readall.c)", "url": "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c", "type": "Pinout"}],
+    sourceLinks: [{"label": "Orange Pi Zero 2W user manual v1.3 (Orange Pi's Google Drive copy)", "url": "https://drive.google.com/file/d/1rclZ2n7aX3lXFfKDQcPA__dyArAxVkJ7/view", "type": "Manual"}, {"label": "wiringOP gpio readall table (readall.c)", "url": "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c", "type": "Pinout"}],
     pinout: orangePiZero2WHeader,
   },
   {
@@ -15506,7 +15506,7 @@ const november2026Boards: Board[] = [
     interfaces: ["GPIO", "I2C", "SPI", "UART", "PWM", "USB", "Wi-Fi"],
     highlights: ["Header names come from Orange Pi's own wiringOP table."],
     warnings: ["Unverified pin 26: Orange Pi's wiringOP tables give GPIO3_D6, and Adafruit Blinka gives GPIO4_A7. The other 39 pins agree. Confirm pin 26 against the schematic or manual for your exact board revision before wiring.", "Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT.", "GPIO is not stated as 5 V tolerant; keep it at 3.3 V.", "Bus numbers depend on the device-tree overlay you enable."],
-    sourceLinks: [{"label": "Orange Pi product documentation", "url": "https://www.orangepi.org/", "type": "Docs"}, {"label": "wiringOP gpio readall table (readall.c)", "url": "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c", "type": "Pinout"}, {"label": "Adafruit Blinka orangepi3b.py (third party): second source for the header map", "url": "https://github.com/adafruit/Adafruit_Blinka/blob/8.70.0/src/adafruit_blinka/board/orangepi/orangepi3b.py", "type": "Docs"}],
+    sourceLinks: [{"label": "Orange Pi 3B user manual v1.9 (Orange Pi's Google Drive copy)", "url": "https://drive.google.com/file/d/1TLjb4mcZCYJlg-C-gFahKmhCy8fhk4Cv/view", "type": "Manual"}, {"label": "wiringOP gpio readall table (readall.c)", "url": "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c", "type": "Pinout"}, {"label": "Adafruit Blinka orangepi3b.py (third party): second source for the header map", "url": "https://github.com/adafruit/Adafruit_Blinka/blob/8.70.0/src/adafruit_blinka/board/orangepi/orangepi3b.py", "type": "Docs"}],
     pinout: orangePi3BHeader,
   },
   {
@@ -15524,7 +15524,7 @@ const november2026Boards: Board[] = [
     interfaces: ["GPIO", "I2C", "SPI", "UART", "PWM", "USB", "Wi-Fi"],
     highlights: ["Header names come from Orange Pi's own wiringOP table."],
     warnings: ["Pins do not match a Raspberry Pi function for function; verify the board schematic before using a Pi HAT.", "GPIO is not stated as 5 V tolerant; keep it at 3.3 V.", "Bus numbers depend on the device-tree overlay you enable."],
-    sourceLinks: [{"label": "Orange Pi product documentation", "url": "https://www.orangepi.org/", "type": "Docs"}, {"label": "wiringOP gpio readall table (readall.c)", "url": "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c", "type": "Pinout"}, {"label": "Adafruit Blinka orangepi5plus.py (third party): second source for the header map, with UART and I2C pins", "url": "https://github.com/adafruit/Adafruit_Blinka/blob/8.70.0/src/adafruit_blinka/board/orangepi/orangepi5plus.py", "type": "Docs"}],
+    sourceLinks: [{"label": "Orange Pi 5 Plus user manual v2.0 (Orange Pi's Google Drive copy)", "url": "https://drive.google.com/file/d/1LDZuK176kcy7pbf9lGb-yNEZEttZ-VEE/view", "type": "Manual"}, {"label": "wiringOP gpio readall table (readall.c)", "url": "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c", "type": "Pinout"}, {"label": "Adafruit Blinka orangepi5plus.py (third party): second source for the header map, with UART and I2C pins", "url": "https://github.com/adafruit/Adafruit_Blinka/blob/8.70.0/src/adafruit_blinka/board/orangepi/orangepi5plus.py", "type": "Docs"}],
     pinout: orangePi5PlusHeader,
   },
 ];

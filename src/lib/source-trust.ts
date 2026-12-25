@@ -39,7 +39,9 @@ const vendorDomains: Record<string, string[]> = {
   "Banana Pi": ["banana-pi.org"],
   Waveshare: ["waveshare.com"],
   "Silicon Labs": ["silabs.com"],
-  "Orange Pi": ["orangepi.org", "orangepi.net"],
+  // orangepi.net is left out on purpose: it calls itself an official
+  // distributor (T&T Trading Company Ltd), so it is not the board's maker.
+  "Orange Pi": ["orangepi.org"],
   "Milk-V": ["milkv.io"],
   "Micro:bit Educational Foundation": ["microbit.org"],
   "Libre Computer": ["libre.computer"],
@@ -65,7 +67,8 @@ const vendorGitHubOrgs: Record<string, string[]> = {
   NodeMCU: ["nodemcu"],
   SparkFun: ["sparkfun"],
   Adafruit: ["adafruit"],
-  // Orange Pi's own code host. orangepi.org does not answer over HTTPS.
+  // Orange Pi's own code host. orangepi.org refuses HTTPS connections, so
+  // records link here and to the manuals its support pages point at instead.
   "Orange Pi": ["orangepi-xunlong"],
   "Raspberry Pi": ["raspberrypi"],
   Digilent: ["digilent"],

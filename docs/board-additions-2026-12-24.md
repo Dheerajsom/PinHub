@@ -85,6 +85,26 @@ A separate parser read all 12 files again and gave the same order.
   vendor photos and, for the Fruit Jam, its PCB file. Ports that stick out past
   the frame are cut short.
 
+## Orange Pi source links (follow-up, same day)
+
+- `https://www.orangepi.org/` still refused connections on port 443 when
+  rechecked. The site answers over plain HTTP only, which PinHub does not link.
+- `orangepi.net` calls itself an "Official Distributor" and part of T&T Trading
+  Company Ltd, so it is no longer registered as an official Orange Pi domain.
+  The Orange Pi 5 manual PinHub linked there now returns 404.
+- The Orange Pi 5, 5 Plus, 3B, and Zero 2W records now link their own user
+  manual (v2.4, v2.0, v1.9, and v1.3). Each file sits in the Google Drive folder
+  that the board's support page on orangepi.org links as "User Manual". Drive
+  links keep the third-party badge, because anyone can publish there.
+- The official source on all ten Orange Pi records is the `wiringOP` table in
+  Orange Pi's own GitHub account. The Orange Pi 5 did not link it before.
+- All 16 distinct links on Orange Pi records answered with HTTP 200 over HTTPS.
+  The manuals were matched by file name and folder; their pages were not read.
+- `test/source-trust.test.ts` covers the hosts, manuals, and trust labels.
+- No pin map changed.
+- Checks: lint, typecheck, 3,083 unit tests, audit, build, the CLI checks (217
+  boards, 151 tests), and 245 of 245 browser tests against the production build.
+
 ## Considered and left out
 
 - **Conflicting sources:** Banana Pi BPI-M4 Zero (header pins 15, 22, and 36
@@ -128,7 +148,16 @@ A separate parser read all 12 files again and gave the same order.
 - The 26 boards have no auto-assign data in the pin planner and no prices.
 - Portraits show the arrangement of the main parts, not exact dimensions.
 - Alternate functions on Linux boards depend on the overlay in use.
-- Older Orange Pi records still link `https://www.orangepi.org/`, which refuses
-  HTTPS connections, and `source-trust.ts` treats `orangepi.net` as official
-  although that site calls itself an authorized distributor. Neither was
-  changed here.
+- **Orange Pi 5 pin map (not fixed).** PinHub's older map gives different GPIO
+  names from two sources that agree with each other: Orange Pi's `wiringOP`
+  (`physToGpio_5`) and Adafruit Blinka 8.70.0 (`orangepi5.py`).
+
+  | Pin | PinHub | Both sources |
+  | --- | --- | --- |
+  | 16 | GPIO1_D4 | GPIO1_D3 |
+  | 24 | GPIO1_A3 | GPIO1_C4 |
+  | 26 | GPIO1_A2 | GPIO1_A3 |
+
+  The Linux RK3588 pin-control file also puts UART4 RX on GPIO1_D3, SPI4 CS1 on
+  GPIO1_C4, and PWM1 on GPIO1_A3. Separately, `readall.c` labels pins 8 and 10
+  as RXD and TXD, the reverse of PinHub, Blinka, and the pin-control file.

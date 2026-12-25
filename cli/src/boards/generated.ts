@@ -5415,15 +5415,15 @@ export const generatedBoards: Board[] = [
     ],
     "sources": [
       {
-        "title": "Orange Pi 5 product page",
-        "url": "https://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5.html",
+        "title": "Orange Pi wiringOP gpio readall table (readall.c)",
+        "url": "https://github.com/orangepi-xunlong/wiringOP/blob/a7921ca2f5c1/gpio/readall.c",
         "official": true,
-        "type": "Docs"
+        "type": "Pinout"
       },
       {
-        "title": "Orange Pi 5 user manual",
-        "url": "https://orangepi.net/wp-content/uploads/2024/09/OrangePi_5_RK3588S_User-Manual_v2.1.1.pdf",
-        "official": true,
+        "title": "Orange Pi 5 user manual v2.4 (Orange Pi's Google Drive copy)",
+        "url": "https://drive.google.com/file/d/1vkLacoP3UiOWDQ3Z0vA9xyLeo9nIkiTi/view",
+        "official": false,
         "type": "Manual"
       }
     ],
@@ -86829,10 +86829,10 @@ export const generatedBoards: Board[] = [
     ],
     "sources": [
       {
-        "title": "Orange Pi product documentation",
-        "url": "https://www.orangepi.org/",
-        "official": true,
-        "type": "Docs"
+        "title": "Orange Pi Zero 2W user manual v1.3 (Orange Pi's Google Drive copy)",
+        "url": "https://drive.google.com/file/d/1rclZ2n7aX3lXFfKDQcPA__dyArAxVkJ7/view",
+        "official": false,
+        "type": "Manual"
       },
       {
         "title": "wiringOP gpio readall table (readall.c)",
@@ -87264,10 +87264,10 @@ export const generatedBoards: Board[] = [
     ],
     "sources": [
       {
-        "title": "Orange Pi product documentation",
-        "url": "https://www.orangepi.org/",
-        "official": true,
-        "type": "Docs"
+        "title": "Orange Pi 3B user manual v1.9 (Orange Pi's Google Drive copy)",
+        "url": "https://drive.google.com/file/d/1TLjb4mcZCYJlg-C-gFahKmhCy8fhk4Cv/view",
+        "official": false,
+        "type": "Manual"
       },
       {
         "title": "wiringOP gpio readall table (readall.c)",
@@ -87700,10 +87700,10 @@ export const generatedBoards: Board[] = [
     ],
     "sources": [
       {
-        "title": "Orange Pi product documentation",
-        "url": "https://www.orangepi.org/",
-        "official": true,
-        "type": "Docs"
+        "title": "Orange Pi 5 Plus user manual v2.0 (Orange Pi's Google Drive copy)",
+        "url": "https://drive.google.com/file/d/1LDZuK176kcy7pbf9lGb-yNEZEttZ-VEE/view",
+        "official": false,
+        "type": "Manual"
       },
       {
         "title": "wiringOP gpio readall table (readall.c)",
