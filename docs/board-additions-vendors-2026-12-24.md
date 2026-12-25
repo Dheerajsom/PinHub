@@ -291,3 +291,34 @@ Each of these is a warning in the record.
   user manuals need an NXP sign-in.
 - The 14 boards have no auto-assign data in the pin planner and no prices.
 - Portraits show the arrangement of the main parts, not exact dimensions.
+
+## Verification pass, 25 December 2026
+
+All 57 boards on this branch were checked again against vendor documents and
+board support files. No pin assignment was wrong. These records changed:
+
+- **ESP32-H2-Zero, GPIO25** and **Stamp-S3Bat, G3** are now marked as strapping
+  pins. Each can select the JTAG source at reset, but only once an eFuse has
+  been burned (Espressif's ESP32-H2 datasheet section 3 and ESP32-S3-PICO-1
+  datasheet section 2.3).
+- **RP2350-One, RP2350-Tiny, and RP2350B-Plus-W** no longer say "not 5 V
+  tolerant". Raspberry Pi's RP2350 datasheet calls the GPIOs 5 V tolerant while
+  powered and 3.3 V failsafe when not, and Waveshare states no limit. The pages
+  still say to treat them as not 5 V tolerant.
+- **RP2350 erratum E9** (A2 stepping) is now a warning on all nine new RP2350
+  boards. Seven lacked it: those three, the three SparkFun boards, and the WeAct
+  RP2350B.
+
+Tests in `test/december-2026-follow-up-boards.test.ts` cover each change. Lint,
+typecheck, 3,240 unit tests, the dependency audit, the build, and the CLI checks
+pass. The nine changed pages loaded without overflow or console errors at
+1440 x 900, 360 x 800, 390 x 844, 412 x 915, and 844 x 390 in both themes. The
+full `mobile-mojo` gate was not rerun.
+
+Found on older boards and not changed here:
+
+- `raspberry-pi-pico-2`, `raspberry-pi-pico-2-w`, `adafruit-feather-rp2350`,
+  `waveshare-rp2350-plus`, and `waveshare-rp2350-zero` also say "not 5 V
+  tolerant". All but the Feather also lack the E9 warning, as does
+  `seeed-xiao-rp2350`.
+- `esp32-h2-devkitm-1` does not mention GPIO25 as a strapping pin.

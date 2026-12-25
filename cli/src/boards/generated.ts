@@ -98305,6 +98305,10 @@ export const generatedBoards: Board[] = [
         "text": "On-board parts use GPIO8 (PSRAM), GPIO9 and GPIO10 (microSD), GPIO13 (peripheral power), GPIO14 (RGB LED), GPIO15 (battery alert), and GPIO23, 24, 25, and 29 (radio). None of these are on the header."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
         "text": "Logic level: 3.3 V GPIO. Power: USB-C, LiPo connector, V_USB pin."
       },
@@ -98714,6 +98718,10 @@ export const generatedBoards: Board[] = [
         "text": "GPIO19 (PSRAM) and GPIO25 (RGB LED) are used on the board and are not on the edge pads."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
         "text": "Logic level: 3.3 V GPIO. Power: USB-C, RAW pin (5.3 V max)."
       },
@@ -99064,6 +99072,10 @@ export const generatedBoards: Board[] = [
       {
         "severity": "warning",
         "text": "The guide gives 7-15 V for the barrel jack, while the board photo is printed 6-15 V. Use 7 V or more."
+      },
+      {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
       },
       {
         "severity": "info",
@@ -105268,6 +105280,10 @@ export const generatedBoards: Board[] = [
         "text": "The headers are two rows deep, so the board does not fit a breadboard."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
         "text": "Logic level: 3.3 V GPIO. Power: USB-C or VBUS pin (3.6-6.5 V)."
       },
@@ -109954,8 +109970,12 @@ export const generatedBoards: Board[] = [
         "text": "The back pads (P2 and P3) are small surface pads, not castellations."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
-        "text": "Logic level: 3.3 V GPIO; not 5 V tolerant. Power: USB-A plug or the 5V pad."
+        "text": "Logic level: 3.3 V GPIO. Power: USB-A plug or the 5V pad."
       },
       {
         "severity": "info",
@@ -110478,8 +110498,12 @@ export const generatedBoards: Board[] = [
         "text": "GP27-GP29 pass through 47-ohm resistors on the way to their pads."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
-        "text": "Logic level: 3.3 V GPIO; not 5 V tolerant. Power: USB-C or the 5V pad."
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C or the 5V pad."
       },
       {
         "severity": "info",
@@ -111006,8 +111030,12 @@ export const generatedBoards: Board[] = [
         "text": "Zephyr's board notes call GPIO0 the PSRAM chip select; its own pin setup and Waveshare's schematic use GPIO47."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
-        "text": "Logic level: 3.3 V GPIO; not 5 V tolerant. Power: USB-C, VBUS, or VSYS."
+        "text": "Logic level: 3.3 V GPIO. Power: USB-C, VBUS, or VSYS."
       },
       {
         "severity": "info",
@@ -111728,6 +111756,10 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "warning",
+        "text": "GPIO25 is also a strapping pin. It can select the JTAG source at reset, but the chip ignores it unless the JTAG_SEL_ENABLE eFuse has been burned."
+      },
+      {
+        "severity": "warning",
         "text": "TX (GPIO24) reaches its pad through a 499-ohm resistor."
       },
       {
@@ -111962,6 +111994,9 @@ export const generatedBoards: Board[] = [
             "category": "gpio",
             "functions": [
               "FSPICS3"
+            ],
+            "notes": [
+              "Strapping pin, sampled at reset."
             ]
           },
           {
@@ -116557,6 +116592,10 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "warning",
+        "text": "G3 is also a strapping pin. It can select the JTAG source at reset, but the chip ignores it unless the STRAP_JTAG_SEL eFuse has been burned."
+      },
+      {
+        "severity": "warning",
         "text": "The 5VOUT pad is switched by the M5PM1. It is not a direct copy of the USB supply."
       },
       {
@@ -116641,9 +116680,12 @@ export const generatedBoards: Board[] = [
               "column": 1
             },
             "label": "G3",
-            "category": "gpio",
+            "category": "reserved",
             "functions": [
               "GPIO3"
+            ],
+            "notes": [
+              "Strapping pin, sampled at reset."
             ]
           },
           {

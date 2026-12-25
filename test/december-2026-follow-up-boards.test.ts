@@ -3,6 +3,7 @@ import { boards, type Board, type Pin } from "@/lib/boards";
 import { busSignalsForPin } from "@/lib/board-link";
 import { getBoardDiscoveryProfile } from "@/lib/board-discovery";
 import { boardPortrait } from "@/lib/board-portraits";
+import { fiveVoltCaution } from "@/lib/board-utilities";
 import { boardVisuals } from "@/lib/board-visuals";
 import { validateBoardVisuals } from "@/lib/board-visual-validation";
 import { classifySource } from "@/lib/source-trust";
@@ -261,5 +262,33 @@ describe("December 2026 follow-up boards", () => {
       ...groupPins("waveshare-esp32-p4-eth", "J3"),
     ];
     expect(lines.flatMap(busSignalsForPin)).toEqual([]);
+  });
+
+  // Espressif's ESP32-H2 datasheet table 3-1 and ESP32-S3-PICO-1 datasheet
+  // table 2-2 list these as strapping pins for the JTAG source.
+  it("marks the JTAG-select strapping pins on the pin and in the warnings", () => {
+    const h2 = groupPins("waveshare-esp32-h2-zero", "P8").find((pin) => pin.label === "GPIO25");
+    expect(h2?.note).toMatch(/Strapping pin/);
+    expect(warns("waveshare-esp32-h2-zero")).toMatch(/GPIO25 is also a strapping pin/);
+    const s3 = groupPins("m5stack-stamp-s3bat", "J3").find((pin) => pin.label === "G3");
+    expect(s3?.note).toMatch(/Strapping pin/);
+    expect(warns("m5stack-stamp-s3bat")).toMatch(/G3 is also a strapping pin/);
+  });
+
+  // Raspberry Pi's datasheet calls RP2350 GPIOs 5 V tolerant while powered, and
+  // Waveshare states no limit, so "not 5 V tolerant" had no source.
+  it("does not claim a 5 V limit no source states for the Waveshare RP2350 boards", () => {
+    for (const id of ["waveshare-rp2350-one", "waveshare-rp2350-tiny", "waveshare-rp2350b-plus-w"]) {
+      expect(board(id).logicLevel, id).toBe("3.3 V GPIO");
+      expect(fiveVoltCaution(board(id)), id).toBe("Treat as not 5 V tolerant");
+    }
+  });
+
+  it("warns about the RP2350 A2 input erratum on every December RP2350 board", () => {
+    for (const id of [
+      "adafruit-metro-rp2350", "adafruit-fruit-jam", "sparkfun-thing-plus-rp2350", "sparkfun-pro-micro-rp2350",
+      "sparkfun-iot-redboard-rp2350", "weact-rp2350b-core", "waveshare-rp2350-one", "waveshare-rp2350-tiny",
+      "waveshare-rp2350b-plus-w",
+    ]) expect(warns(id), id).toMatch(/A2 stepping .* erratum \(E9\)/);
   });
 });

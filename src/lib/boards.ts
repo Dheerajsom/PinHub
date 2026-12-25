@@ -17430,6 +17430,7 @@ const december2026Microcontrollers: Board[] = [
       "Hardware v10 (DD-27675) has a reversed LiPo connector. Version v11 (WRL-25134) fixes it, so check the board version before plugging in a battery.",
       "GPIO2, GPIO3, and GPIO4 are shared with the microSD slot. SparkFun says to keep the SPI pins low while microSD power is off.",
       "On-board parts use GPIO8 (PSRAM), GPIO9 and GPIO10 (microSD), GPIO13 (peripheral power), GPIO14 (RGB LED), GPIO15 (battery alert), and GPIO23, 24, 25, and 29 (radio). None of these are on the header.",
+      "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs.",
     ],
     sourceLinks: [
       { label: "SparkFun Thing Plus RP2350 product page", url: "https://www.sparkfun.com/sparkfun-thing-plus-rp2350.html", type: "Docs" },
@@ -17459,6 +17460,7 @@ const december2026Microcontrollers: Board[] = [
       "Keep RAW at 5.3 V or below, because it feeds the RGB LED directly.",
       "I2C is on the Qwiic connector (SDA GPIO16, SCL GPIO17), not on the edge pads. SparkFun's guide swaps the two in its text; the PCB, CircuitPython, and the Pico SDK agree on this order.",
       "GPIO19 (PSRAM) and GPIO25 (RGB LED) are used on the board and are not on the edge pads.",
+      "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs.",
     ],
     sourceLinks: [
       { label: "SparkFun Pro Micro RP2350 product page", url: "https://www.sparkfun.com/sparkfun-pro-micro-rp2350.html", type: "Docs" },
@@ -17490,6 +17492,7 @@ const december2026Microcontrollers: Board[] = [
       "GPIO2, 3, 6 to 19, 24 to 27, 36 to 39, 46, and 47 are used on the board and are not on the headers.",
       "SparkFun's guide gives GPIO36 for the user button. The PCB, the silkscreen, and the Pico SDK use GPIO39.",
       "The guide gives 7-15 V for the barrel jack, while the board photo is printed 6-15 V. Use 7 V or more.",
+      "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs.",
     ],
     sourceLinks: [
       { label: "SparkFun IoT RedBoard RP2350 product page", url: "https://www.sparkfun.com/sparkfun-iot-redboard-rp2350.html", type: "Docs" },
@@ -18885,6 +18888,7 @@ const december2026VendorBoards: Board[] = [
       "GPIO23 is also the user key and GPIO25 is also the LED.",
       "Analog inputs start at GPIO40, not GPIO26 as on a Pico.",
       "The headers are two rows deep, so the board does not fit a breadboard.",
+      "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs.",
     ],
     sourceLinks: [
       { label: "WeAct RP2350B pinout diagram", url: "https://github.com/WeActStudio/WeActStudio.RP2350BCoreBoard/blob/5b165b5c0ad4b4432137721ac10e469205e8e350/HDK/RP2350B_PINOUT.png", type: "Pinout" },
@@ -19333,7 +19337,7 @@ const waveshareEsp32H2ZeroPinout: Pinout = {
         { position: 13, label: "GPIO13", role: "gpio", aliases: ["XTAL_32K_P"] },
         { position: 14, label: "GPIO14", role: "gpio", aliases: ["XTAL_32K_N"] },
         { position: 15, label: "GPIO22", role: "gpio" },
-        { position: 16, label: "GPIO25", role: "gpio", aliases: ["FSPICS3"] },
+        { position: 16, label: "GPIO25", role: "gpio", aliases: ["FSPICS3"], note: "Strapping pin, sampled at reset." },
         { position: 17, label: "RX", role: "uart", aliases: ["GPIO23", "U0RXD", "FSPICS1"] },
         { position: 18, label: "TX", role: "uart", aliases: ["GPIO24", "U0TXD", "FSPICS2"], note: "Through a 499-ohm resistor." },
       ],
@@ -19743,7 +19747,8 @@ const m5stackStampS3BatPinout: Pinout = {
     {
       label: "J3 left pads",
       pins: [
-        ...[1, 2, 3, 4, 5].map((gpio, i) => m5Pad(i + 1, gpio)),
+        m5Pad(1, 1), m5Pad(2, 2), m5Pad(3, 3, { role: "system", note: "Strapping pin, sampled at reset." }),
+        m5Pad(4, 4), m5Pad(5, 5),
         { position: 6, label: "GND", role: "ground" },
         { position: 7, label: "5VOUT", role: "power", aliases: ["EXT_5V_OUT"], note: "Switched by the M5PM1 power chip." },
         m5Pad(8, 6),
@@ -19902,7 +19907,7 @@ const december2026FollowUpBoards: Board[] = [
     category: "Microcontroller",
     family: "RP2350",
     processor: "RP2350A dual-core Cortex-M33",
-    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    logicLevel: "3.3 V GPIO",
     power: "USB-A plug or the 5V pad",
     formFactor: "USB-A plug board with castellated pads and back pads",
     description: "Thumb-drive-shaped RP2350 board that plugs straight into a USB-A port.",
@@ -19917,6 +19922,7 @@ const december2026FollowUpBoards: Board[] = [
       "GP16 drives the RGB LED and does not reach a pad.",
       "The Pico SDK's board file names GPIO23 as a power-supply mode pin. On this board GPIO23 is a free pad on the back and the regulator is an LDO, so that setting does nothing useful here.",
       "The back pads (P2 and P3) are small surface pads, not castellations.",
+      "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs.",
     ],
     sourceLinks: [
       { label: "RP2350-One wiki with pinout drawing (Waveshare)", url: "https://www.waveshare.com/wiki/RP2350-One", type: "Pinout" },
@@ -19932,7 +19938,7 @@ const december2026FollowUpBoards: Board[] = [
     category: "Microcontroller",
     family: "RP2350",
     processor: "RP2350A dual-core Cortex-M33",
-    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    logicLevel: "3.3 V GPIO",
     power: "USB-C or the 5V pad",
     formFactor: "Small castellated board with back pads and an FPC socket for a USB adapter",
     description: "Small RP2350 board with castellated edges, back pads, and a separate USB adapter board.",
@@ -19947,6 +19953,7 @@ const december2026FollowUpBoards: Board[] = [
       "GP16 drives the RGB LED and also reaches back pad P2-2. Anything on that pad shares the LED's data line.",
       "The Pico SDK's board file names GPIO23 as a power-supply mode pin. On this board GPIO23 is back pad P1-2 and the regulator is an LDO, so that setting does nothing useful here.",
       "GP27-GP29 pass through 47-ohm resistors on the way to their pads.",
+      "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs.",
     ],
     sourceLinks: [
       { label: "RP2350-Tiny wiki with pinout drawing (Waveshare)", url: "https://www.waveshare.com/wiki/RP2350-Tiny", type: "Pinout" },
@@ -19962,7 +19969,7 @@ const december2026FollowUpBoards: Board[] = [
     category: "Microcontroller",
     family: "Pico",
     processor: "RP2350B dual-core Cortex-M33",
-    logicLevel: "3.3 V GPIO; not 5 V tolerant",
+    logicLevel: "3.3 V GPIO",
     power: "USB-C, VBUS, or VSYS",
     formFactor: "Pico footprint with 15 extra pads on the back",
     description: "Pico-sized RP2350B board with Wi-Fi, Bluetooth, and the B package's extra GPIOs on back pads.",
@@ -19977,6 +19984,7 @@ const december2026FollowUpBoards: Board[] = [
       "The Pico's GP26-GP28 positions (pins 31, 32, 34) carry GPIO40-GPIO42 on this board. Code written for a Pico must use the new numbers.",
       "GPIO23 drives the red LED, GPIO36-GPIO39 run the wireless module, GPIO46 senses VSYS, and GPIO47 is the PSRAM chip select. None of these reach a pad.",
       "Zephyr's board notes call GPIO0 the PSRAM chip select; its own pin setup and Waveshare's schematic use GPIO47.",
+      "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs.",
     ],
     sourceLinks: [
       { label: "RP2350B-Plus-W wiki with pinout drawing (Waveshare)", url: "https://www.waveshare.com/wiki/RP2350B-Plus-W", type: "Pinout" },
@@ -20005,6 +20013,7 @@ const december2026FollowUpBoards: Board[] = [
     ],
     warnings: [
       "GPIO8 and GPIO9 are strapping pins and sit on back test points. GPIO9 is also the BOOT button and GPIO8 also drives the RGB LED.",
+      "GPIO25 is also a strapping pin. It can select the JTAG source at reset, but the chip ignores it unless the JTAG_SEL_ENABLE eFuse has been burned.",
       "TX (GPIO24) reaches its pad through a 499-ohm resistor.",
       "GPIO26 and GPIO27 are the USB data lines. The test points share them with the USB-C port.",
     ],
@@ -20261,6 +20270,7 @@ const december2026FollowUpBoards: Board[] = [
       "G47 and G48 carry the I2C bus to the M5PM1 power chip at address 0x6E. Other parts on them share that bus.",
       "The WAKE pad is an M5PM1 pin, not an ESP32-S3 GPIO.",
       "G45 and G46 are strapping pins. External pulls can change how the chip boots.",
+      "G3 is also a strapping pin. It can select the JTAG source at reset, but the chip ignores it unless the STRAP_JTAG_SEL eFuse has been burned.",
       "The 5VOUT pad is switched by the M5PM1. It is not a direct copy of the USB supply.",
       "The board-to-board connector has 0.4 mm pitch. It needs a mating connector, not jumper wires.",
     ],

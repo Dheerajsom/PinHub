@@ -136191,6 +136191,7 @@ export const pinIndex: PinIndexBoard[] = [
         "aliases": [
           "FSPICS3"
         ],
+        "note": "Strapping pin, sampled at reset.",
         "group": "P8 edge pads"
       },
       {
@@ -139729,11 +139730,12 @@ export const pinIndex: PinIndexBoard[] = [
         "key": "g0:2",
         "position": 3,
         "label": "G3",
-        "role": "gpio",
+        "role": "system",
         "gpio": true,
         "aliases": [
           "GPIO3"
         ],
+        "note": "Strapping pin, sampled at reset.",
         "group": "J3 left pads"
       },
       {
