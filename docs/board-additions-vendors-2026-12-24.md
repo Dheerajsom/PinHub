@@ -346,3 +346,18 @@ order. The pad names were right, but anyone counting pads would have swapped the
 supplies. Both records now follow P1, name the edges correctly, and say that
 GP17 to GP25 are on back pads. The RP2040-Zero schematic link was dead and now
 points to the file Waveshare's wiki links.
+
+### Checks before release
+
+With `main` merged in: lint, typecheck, 3,248 unit tests, the dependency audit,
+the build, the CLI checks (248 boards, 151 tests), and 245 of 245 browser tests
+with no retries.
+
+The `mobile-mojo` gate ran on 28 board pages: the 17 vendor-pass boards that had
+skipped it, seven corrected boards, and four from the first pass. At 360 x 800,
+390 x 844, 412 x 915, and 844 x 390 in both themes there was no overflow and no
+console error, and three other colorways were clean. Search, filters, zoom, pin
+taps, Compare, and the planner worked. It found nothing that blocks release. One
+existing limit shows more often now: at 360 px the 80 px Signal column cuts off
+long names, such as `RSHUNT_CURB_N` on the FRDM-MCXA346. Source links were not
+opened, and no real phone was used.
