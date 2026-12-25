@@ -3079,3 +3079,65 @@ button {
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 3px),
     linear-gradient(90deg, #d5d9e1 0%, #e8eaef 30%, #f3f4f7 50%, #e8eaef 70%, #d5d9e1 100%);
 }
+
+/* ---------------------------------------------------------------------------
+   What's new (/updates). Surfaces and text come from the theme variables, so
+   both themes and every colorway follow without separate rules.
+   --------------------------------------------------------------------------- */
+.ph-update-filter {
+  display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 14px;
+  border: 1px solid var(--panel-border); border-radius: 8px; background: var(--panel);
+  font-size: 13px; font-weight: 500; color: var(--foreground);
+  transition: border-color 150ms;
+}
+.ph-update-filter span { font-family: var(--font-mono), monospace; font-size: 12px; opacity: 0.75; }
+.ph-update-filter:hover { border-color: var(--signal); }
+.ph-update-filter[aria-current] { border-color: var(--signal); background: var(--selection); }
+.ph-update-filter[aria-current] span { opacity: 1; }
+
+.ph-releases { margin-top: 24px; }
+.ph-release { display: grid; gap: 16px; padding: 28px 0; border-top: 1px solid var(--panel-border); }
+.ph-release-date { min-width: 0; }
+.ph-release-date h2 { font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--foreground); }
+.ph-release-date ul { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--foreground); opacity: 0.78; }
+@media (min-width: 1024px) {
+  .ph-release { grid-template-columns: 13rem minmax(0, 1fr); gap: 32px; }
+  /* The date stays beside a long list of boards. */
+  .ph-release-date { position: sticky; top: 24px; align-self: start; }
+  .ph-release-date ul { display: grid; }
+}
+
+.ph-update-board {
+  display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: 6px 12px;
+  border: 1px solid var(--panel-border); border-radius: 6px; background: var(--well);
+  font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--foreground);
+  overflow-wrap: anywhere; transition: border-color 150ms;
+}
+.ph-update-board:hover { border-color: var(--signal); }
+
+.ph-update-vendors > div { display: grid; gap: 8px; padding: 14px 16px; }
+.ph-update-vendors > div + div { border-top: 1px solid var(--panel-border); }
+.ph-update-vendors dt { display: flex; min-height: 24px; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--foreground); }
+@media (min-width: 640px) {
+  .ph-update-vendors > div { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 16px; }
+  .ph-update-vendors dt { min-height: 44px; }
+}
+
+.ph-update-notes > article { padding: 14px 16px; }
+.ph-update-notes > article + article { border-top: 1px solid var(--panel-border); }
+@media (min-width: 640px) { .ph-update-notes > article { padding: 16px 20px; } }
+
+/* A corrected pin, redlined: pad number, old name struck out, new name. */
+.ph-correction-body { display: grid; gap: 16px; }
+@media (min-width: 768px) { .ph-correction-body { grid-template-columns: minmax(0, 34rem) auto; gap: 40px; } }
+.ph-redline { align-self: start; justify-self: start; border-collapse: collapse; font-family: var(--font-mono), monospace; font-size: 14px; color: var(--foreground); }
+.ph-redline thead th { padding: 0 20px 6px 0; text-align: left; font-family: var(--font-sans), sans-serif; font-size: 12px; font-weight: 500; opacity: 0.78; }
+.ph-redline tbody :is(th, td) { padding: 6px 20px 6px 0; text-align: left; vertical-align: middle; font-weight: 500; }
+.ph-redline :is(th, td):last-child { padding-right: 0; }
+.ph-redline-pad {
+  display: inline-grid; place-items: center; width: 32px; height: 32px;
+  border: 2px solid; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--well);
+}
+.ph-redline del { opacity: 0.8; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #f87171; }
+.ph-redline ins { display: inline-block; padding: 3px 9px; border: 1px solid; border-radius: 5px; font-weight: 600; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .ph-update-filter, .ph-update-board { transition: none; } }

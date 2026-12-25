@@ -24,10 +24,12 @@ links to official documentation, and most carry an interactive pin map.
 | `/link` | **Connect two boards.** Wire two boards over UART or I2C, with board cautions and logic-level mismatch warnings |
 | `/prices` | Dated USD prices and stock for 29 curated listings (Adafruit and the Arduino store), refreshed hourly |
 | `/collections` | Shareable board sets from your local library, with explicit four-board comparison subsets |
+| `/updates` | **What's new.** Boards added, records corrected (with the old and new name of each changed pin), and site changes, by date; filter with `?show=corrections`, `boards`, or `site` |
 | `/privacy` | What PinHub stores (only in your browser, key by key), what it doesn't collect, and the no-warranty terms for pinout data |
 
 The header links to Pin Maps, Compare, and Prices; the **Tools** menu lists
-Board finder, Pin planner, Code check, and Connect two boards, each with a one-line summary.
+Board finder, Pin planner, Code check, and Connect two boards, each with a
+one-line summary, then **What's new**.
 
 Favorites and collections use local storage; if the browser refuses a write,
 PinHub identifies changes kept for this visit only. Nothing requires an account.

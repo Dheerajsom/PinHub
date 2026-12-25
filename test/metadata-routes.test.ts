@@ -14,9 +14,10 @@ describe("discovery metadata", () => {
 
   it("publishes every board page once in the canonical sitemap", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(boards.length + 8);
+    expect(entries).toHaveLength(boards.length + 9);
     expect(entries).toContainEqual(expect.objectContaining({ url: new URL("/privacy", siteUrl).toString() }));
     expect(entries).toContainEqual(expect.objectContaining({ url: new URL("/prices", siteUrl).toString() }));
+    expect(entries).toContainEqual(expect.objectContaining({ url: new URL("/updates", siteUrl).toString() }));
     expect(entries[0]?.url).toBe(siteUrl.toString());
     expect(entries).toContainEqual(expect.objectContaining({ url: new URL("/compare", siteUrl).toString() }));
     expect(entries).toContainEqual(expect.objectContaining({ url: new URL("/planner", siteUrl).toString() }));

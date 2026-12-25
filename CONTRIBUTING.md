@@ -157,6 +157,13 @@ Usually one line reusing the preset of a similar board is enough:
 
 The build also checks that every pin in the map can be placed on the drawing.
 
+### What's new
+
+Add the board's id to `addedBoardIds` in the newest release in
+[`src/lib/updates.ts`](src/lib/updates.ts), or start a release dated the day it
+ships. A test fails when a board is missing there. If you correct a pin on an
+existing board, add a correction with its old and new name.
+
 ### CLI catalog
 
 The `ph` CLI ships a generated copy of the catalog, and CI fails when it is

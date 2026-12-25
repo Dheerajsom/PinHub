@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Brand } from "@/components/Brand";
 import { SettingsMenu } from "@/components/SettingsMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -29,6 +30,14 @@ export function CatalogHeader({
             <Readout label="Interfaces" value={interfaceCount} />
             <Readout label="Sources" value={sourceCount} />
           </dl>
+          {/* Narrower screens reach it from the Tools menu and the footer: at
+              768 px it pushed the board count against the wordmark. */}
+          <Link
+            href="/updates"
+            className="ph-chrome-button mr-1 hidden min-h-11 items-center rounded-xl px-3 text-sm font-medium text-zinc-200 transition hover:text-white lg:inline-flex"
+          >
+            What&apos;s new
+          </Link>
           <ThemeToggle />
           <SettingsMenu />
           <GitHubButton />

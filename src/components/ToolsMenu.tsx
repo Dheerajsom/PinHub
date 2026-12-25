@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { clsx } from "clsx";
-import { ChevronDown, Wrench } from "lucide-react";
+import { ChevronDown, History, Wrench } from "lucide-react";
 import { siteTools } from "@/components/site-sections";
 import { usePopoverPlacement } from "@/components/usePopoverPlacement";
 
@@ -104,6 +104,17 @@ export function ToolsMenu({ current }: { current: string }) {
               </li>
             ))}
           </ul>
+          {/* Not a tool, so it sits apart; it is here because this menu is on
+              every page at every width. */}
+          <Link
+            href="/updates"
+            aria-current={current === "/updates" ? "page" : undefined}
+            onClick={() => setOpen(false)}
+            className="ph-tools-item ph-tools-updates mt-1.5 flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70"
+          >
+            <History className="size-4 shrink-0 text-cyan-200" aria-hidden="true" />
+            What&apos;s new
+          </Link>
         </div>
       ) : null}
     </div>

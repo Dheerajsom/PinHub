@@ -858,3 +858,25 @@ previews a colorway; there is no Save step.
   pin keys, pin numbers or electrical assignments belong in it. The workbench
   registers its own positions to the sourced pinout. Check both themes, the
   catalog and the board page when adding a footprint.
+
+## 25. What's new (2026-12-25)
+
+`/updates` answers two questions: is a board I want here now, and did a page I
+wired from change? The second can damage hardware, so corrections come first in
+each release.
+
+- **Redlines.** A corrected pin is drawn the way an engineer marks up a
+  schematic: pad number, old name struck through, new name in its role colour.
+  This is the page's one loud element. The colour comes from the catalog record,
+  and a test holds each new name to the pin map, so the page and the map cannot
+  disagree.
+- **"Check your wiring"** and the caution panel are only for wrong pin data.
+  Changed notes and warnings share one quiet panel below.
+- **Added boards** are grouped by vendor, in alphabetical order. Nothing is
+  picked out as a highlight.
+- **Filters** are plain links (`?show=corrections`, `boards`, or `site`), so the
+  page needs no script of its own and a filtered list can be shared.
+- **Entry points:** the catalog header from 1024 px, the end of the Tools menu,
+  and the footer on every page.
+- `src/lib/updates.ts` holds the log. `test/updates.test.tsx` fails when a board
+  joins the catalog without being listed there.

@@ -1,0 +1,124 @@
+// @vitest-environment jsdom
+
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { ReleaseList } from "@/components/updates/ReleaseList";
+import { boards } from "@/lib/boards";
+import {
+  boardsBeforeFirstRelease,
+  countUpdates,
+  formatReleaseDate,
+  parseUpdateView,
+  releases,
+  releasesFor,
+  type Release,
+} from "@/lib/updates";
+
+afterEach(cleanup);
+
+const byId = new Map(boards.map((board) => [board.id, board]));
+const added = releases.flatMap((release) => release.addedBoardIds ?? []);
+const corrections = releases.flatMap((release) => release.corrections ?? []);
+
+function pinsAt(id: string, position: number) {
+  const pinout = byId.get(id)?.pinout;
+  return [
+    ...(pinout?.pins?.left ?? []),
+    ...(pinout?.pins?.right ?? []),
+    ...(pinout?.groups ?? []).flatMap((group) => group.pins),
+  ].filter((pin) => pin.position === position);
+}
+
+describe("the update log", () => {
+  it("lists each release once, newest first, on a real day that has passed", () => {
+    const dates = releases.map((release) => release.date);
+    for (const date of dates) {
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10)).toBe(date);
+    }
+    expect(dates).toEqual([...new Set(dates)].sort().reverse());
+  });
+
+  it("names only boards that are in the catalog", () => {
+    const ids = [...added, ...corrections.flatMap((item) => item.boardIds)];
+    expect(ids.filter((id) => !byId.has(id))).toEqual([]);
+    for (const item of corrections) expect(item.boardIds.length, item.title).toBeGreaterThan(0);
+  });
+
+  it("accounts for every board, so a new one cannot ship unannounced", () => {
+    expect(new Set(added).size, "a board is listed as added twice").toBe(added.length);
+    expect(
+      boardsBeforeFirstRelease + added.length,
+      "add new boards to a release in src/lib/updates.ts",
+    ).toBe(boards.length);
+  });
+
+  it("shows corrected pins as the catalog has them now", () => {
+    for (const { title, boardIds, pins } of corrections) {
+      for (const id of boardIds) {
+        for (const pin of pins ?? []) {
+          expect(pin.was, title).not.toBe(pin.now);
+          expect(pinsAt(id, pin.position).map((entry) => entry.label), `${id} pin ${pin.position}`).toEqual([pin.now]);
+        }
+      }
+    }
+  });
+
+  it("asks for a wiring check only when it can say which pins", () => {
+    for (const item of corrections) expect(Boolean(item.recheck), item.title).toBe(Boolean(item.pins?.length));
+  });
+
+  it("links site changes to PinHub pages or the repository, with a label", () => {
+    for (const change of releases.flatMap((release) => release.site ?? [])) {
+      expect(Boolean(change.href), change.title).toBe(Boolean(change.linkLabel));
+      if (change.href) expect(change.href).toMatch(/^(\/[a-z]+|https:\/\/github\.com\/Dheerajsom\/PinHub\/.+)$/);
+    }
+  });
+});
+
+describe("the update filter", () => {
+  it("falls back to everything for an unknown, repeated, or missing value", () => {
+    for (const value of [undefined, "", "BOARDS", "__proto__", ["boards", "site"]]) {
+      expect(parseUpdateView(value)).toBe("all");
+    }
+    expect(parseUpdateView("corrections")).toBe("corrections");
+  });
+
+  it("keeps only the asked-for part and drops releases without one", () => {
+    const shown = releasesFor("boards");
+    expect(shown.length).toBeGreaterThan(0);
+    for (const release of shown) {
+      expect(release.addedBoardIds?.length).toBeGreaterThan(0);
+      expect(release.corrections ?? release.site).toBeUndefined();
+    }
+    expect(shown.flatMap((release) => release.addedBoardIds)).toHaveLength(countUpdates().boards);
+    expect(releasesFor("all")).toHaveLength(releases.length);
+  });
+});
+
+describe("the update list", () => {
+  it("dates a release the same in every time zone", () => {
+    expect(formatReleaseDate("2026-12-25")).toBe("December 25, 2026");
+  });
+
+  it("redlines a corrected pin and links each board to its pin map", () => {
+    const release: Release = { date: "2026-12-25", corrections: corrections.filter((item) => item.recheck) };
+    render(<ReleaseList releases={[release]} boards={byId} />);
+    const table = screen.getByRole("table", { name: /Waveshare RP2040-Zero/ });
+    const row = within(table).getByRole("row", { name: /^21/ });
+    expect(row.querySelector("del")?.textContent).toBe("5V");
+    expect(row.querySelector("ins")?.textContent).toBe("3V3");
+    expect(screen.getByRole("link", { name: "Waveshare RP2040-Zero" }).getAttribute("href")).toBe(
+      "/boards/waveshare-rp2040-zero#pins",
+    );
+    expect(screen.getAllByText("Check your wiring")).toHaveLength(release.corrections!.length);
+  });
+
+  it("groups added boards by vendor and keeps the full name for screen readers", () => {
+    render(<ReleaseList releases={releasesFor("boards").slice(0, 1)} boards={byId} />);
+    const link = screen.getByRole("link", { name: "Waveshare RP2350-One" });
+    expect(link.textContent).toBe("RP2350-One");
+    expect(link.getAttribute("href")).toBe("/boards/waveshare-rp2350-one");
+    expect(screen.getAllByRole("link")).toHaveLength(releases[0].addedBoardIds!.length);
+  });
+});

@@ -45,6 +45,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: new URL("/updates", siteUrl).toString(),
+      changeFrequency: "weekly",
+      priority: 0.5,
+    },
+    {
       url: new URL("/privacy", siteUrl).toString(),
       changeFrequency: "yearly",
       priority: 0.2,
