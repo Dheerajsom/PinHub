@@ -13,6 +13,8 @@ export type PartKind =
   | "dpad"
   | "joystick"
   | "shield"
+  /** A second circuit board plugged onto the first, in the same scale. */
+  | "daughterboard"
   | "posts-2x"
   | "keys"
   | "spreader"
@@ -208,7 +210,7 @@ const nucleo64Buttons: Part[] = [
   ["button-blue", 33.7, 31.2, 9.2, 7.8],
   ["button", 57, 31.2, 9.3, 7.8],
 ];
-type Nucleo64 = "mb1136" | "mb1367" | "mb1717" | "mb1814";
+type Nucleo64 = "mb1136" | "mb1367" | "mb1717" | "mb1814" | "mb2213" | "mb2046" | "mb1841";
 function nucleo64(layout: Nucleo64): BoardPortrait {
   const parts: Record<Nucleo64, Part[]> = {
     // UM1724 Figure: mini-B ST-LINK USB right of centre, SWD header CN4 at the
@@ -266,6 +268,52 @@ function nucleo64(layout: Nucleo64): BoardPortrait {
       ["led", 81, 3, 3, 3],
       ["header", 44.5, 50, 6, 3, 2],
       ["chip", 42, 61.5, 17, 14.5],
+    ],
+    // MB2213 (NUCLEO-C562RE, C542RC), UM3615 Figure 5: STLINK-V3EC, a small
+    // BOOT switch beside USER, and the user USB-C and CAN FD terminal below.
+    mb2213: [
+      ["usb-c", 54, -1, 13, 10],
+      ["bga", 25, 11, 14, 13],
+      ["header-2x", 3.5, 16, 7, 10, 5],
+      ["header-2x", 89, 11.5, 6.5, 14, 4],
+      ["led", 74, 3, 3, 3],
+      ["led", 81.5, 3, 3, 3],
+      ["button", 21, 34, 6, 4.5],
+      ["header", 70, 32.5, 6.5, 3, 2],
+      ["chip", 42, 54, 16.5, 14.5],
+      ["usb-c", 21, 91, 12.5, 12],
+      ["jst", 38.6, 89, 13.6, 11],
+      ["header", 55, 89, 3, 4.5, 2],
+    ],
+    // MB2046 (NUCLEO-C092RC), UM3353 Figure 4. The CAN FD connector is an
+    // unpopulated footprint, so it is not drawn.
+    mb2046: [
+      ["usb-c", 55, -1, 13, 10],
+      ["chip", 40.5, 12.5, 11, 10],
+      ["header-2x", 2.5, 15.5, 9, 11, 5],
+      ["header-2x", 19.5, 9, 7.5, 20, 7],
+      ["header-2x", 91, 12, 6, 13, 4],
+      ["led", 84, 4, 3, 3],
+      ["button", 21.5, 35, 6, 4],
+      ["chip", 45, 30, 9.5, 7.5],
+      ["header", 71.5, 33, 7, 3, 2],
+      ["chip", 45, 55, 14, 12.5],
+      ["usb-c", 21, 91, 13, 12],
+    ],
+    // MB1841 (NUCLEO-U385RG-Q), UM3062 Figure 5: supply jumpers JP4 and JP5
+    // sit between the switches and the MCU.
+    mb1841: [
+      ["usb-c", 62, -1, 13, 13],
+      ["bga", 35, 12.5, 14.5, 12.5],
+      ["header-2x", 4.5, 17, 9, 11, 5],
+      ["header-2x", 80, 16, 7, 16, 5],
+      ["led", 80, 4, 4, 4],
+      ["led", 87, 4, 4, 4],
+      ["chip", 28.5, 45, 5.5, 8],
+      ["header", 43.5, 51, 7.5, 3, 2],
+      ["header", 52.5, 51, 11.5, 3, 4],
+      ["chip", 41, 65, 18, 15],
+      ["usb-c", 25.5, 91, 13, 12],
     ],
   };
   return {
@@ -1503,6 +1551,100 @@ models(["sparkfun-iot-redboard-esp32-p4"], shieldBoard(68.58 / 58.42, red, [["us
   ["chip", 50, 47, 7, 11], ["shield", 62, 43, 25, 30], ["antenna", 88, 43, 10, 30],
   ["button", 18, 13, 7, 5], ["button", 18, 20, 7, 5], ["button", 64, 16, 7, 5], ["button", 64, 22, 7, 5],
   ["jst", 25, 86, 13, 15], ["jst-sh", 11.5, 1, 5, 12],
+]));
+
+models(["stm32-nucleo-c562re", "stm32-nucleo-c542rc"], nucleo64("mb2213"));
+models(["stm32-nucleo-c092rc"], nucleo64("mb2046"));
+models(["stm32-nucleo-u385rg-q"], nucleo64("mb1841"));
+// NUCLEO-WBA65RI, UM3448 Figure 3: an MB2130 radio board with a PCB antenna
+// over an MB1801 base. USER switches B1-B3 and RESET line the bottom edge.
+models(["stm32-nucleo-wba65ri"], board(1.05, white, [
+  ["header-2x", 2.5, 23, 7, 70, 19],
+  ["header-2x", 90.5, 23, 7, 70, 19],
+  ["header", 11.5, 38, 3.5, 32, 8],
+  ["header", 11.5, 71.5, 3.5, 23, 6],
+  ["header", 83, 23, 3.5, 40, 10],
+  ["header", 83, 64.5, 3.5, 30, 8],
+  ["daughterboard", 18, 8, 62, 66],
+  ["antenna", 35, 0, 23, 9],
+  ["bga", 45, 26, 12, 13, "STM32WBA"],
+  ["header-2x", 40, 63, 20, 9, 10],
+  ["header-2x", 27, 79, 14, 8, 5],
+  ["led", 69, 81, 3, 3],
+  ["led", 74, 81, 3, 3],
+  ["button-blue", 19, 93, 5, 5],
+  ["button-blue", 28, 93, 5, 5],
+  ["button-blue", 37, 93, 5, 5],
+  ["button", 49, 93, 5, 5],
+]));
+// FRDM-MCXA346, UM12348 Figure 2. Unpopulated footprints are left out.
+models(["nxp-frdm-mcxa346"], board(2.14, black, [
+  ["usb-c", -3, 16, 10, 17],
+  ["header-2x", 10.5, 1, 22.5, 10, 10],
+  ["header-2x", 34, 1, 18, 10, 8],
+  ["header-2x", 64.5, 1, 23, 10, 10],
+  ["header-2x", 6.5, 87, 5, 10, 2],
+  ["header-2x", 17, 87, 19.5, 10, 8],
+  ["header-2x", 38, 87, 14, 10, 6],
+  ["header", 71.5, 19, 19, 6, 8],
+  ["header", 71.5, 64, 19, 6, 8],
+  ["header-2x", 4.5, 42, 3.5, 12, 5],
+  ["chip", 19.8, 38, 4.5, 9],
+  ["chip", 30.5, 35, 17, 37, "MCX A346"],
+  ["crystal", 38.5, 18, 4.5, 7],
+  ["button", 5.5, 2, 3.5, 7],
+  ["button", 91, 2, 3.5, 7],
+  ["button", 92, 89, 3.5, 7],
+]));
+// The Plus boards swap the far-end antenna parts; pads D11-D19 sit between
+// the main seven and are too small to draw as a row.
+models(["seeed-xiao-nrf52840-plus"], moduleBoard(1.18, black, [
+  ["usb-c", -3, 25, 33, 50], ["shield", 33, 15, 50, 70], ["button", 3, 76, 11, 9],
+  ["led", 13, 15, 5, 5], ["ceramic-antenna", 89, 49, 8, 22],
+], 7));
+models(["seeed-xiao-esp32s3-plus"], moduleBoard(1.18, black, [
+  ["usb-c", -3, 25, 32, 50], ["shield", 32, 15, 50, 70], ["button", 3, 76, 11, 9], ["button", 3, 15, 11, 9],
+  ["rf-socket", 86, 68, 12, 15], ["mezzanine", 88, 17, 9, 42],
+], 7));
+models(["seeed-xiao-stm32c5"], moduleBoard(1.18, black, [
+  ["usb-c", -3, 25, 31, 50], ["shield", 29, 15, 68, 70], ["button", 4, 76, 9, 9], ["button", 4, 15, 9, 9],
+], 7));
+models(["weact-rp2350b-core"], board(1, black, [
+  ["header-2x", 3, 1.5, 94, 11, 15], ["header-2x", 3, 87, 94, 11, 15],
+  ["usb-c", -1, 40, 20, 21], ["memory", 18, 63, 17, 17], ["bga", 38, 32, 30, 30, "RP2350B"],
+  ["crystal", 65, 19, 9, 9], ["button", 87, 20, 10, 7], ["button", 87, 30, 10, 7], ["button", 87, 41, 10, 7],
+  ["header", 74, 60, 4, 21, 4],
+]));
+models(["weact-mspm0g3507-core"], moduleBoard(2.53, black, [
+  ["usb-c", -1, 25, 17, 50], ["chip", 23, 38, 6, 15], ["button", 38, 28, 9, 18], ["button", 38, 54, 9, 18],
+  ["chip", 51, 31, 15, 38, "MSPM0"], ["led", 69, 45, 3, 9], ["header", 78, 27, 4, 47, 4],
+], 18));
+models(["weact-stm32h523-core"], moduleBoard(2.54, black, [
+  ["usb-c", -1, 26, 16, 48], ["button", 24, 24, 9, 19], ["button", 24, 57, 9, 19],
+  ["chip", 39, 27, 18, 46, "STM32H523"], ["crystal", 65, 27, 4.5, 17], ["crystal", 65, 54, 4.5, 14],
+  ["button", 73, 54, 9, 19], ["header", 86, 28, 4, 44, 4],
+], 20));
+models(["weact-stm32c552-core"], moduleBoard(2.53, blue, [
+  ["usb-c", -1, 26, 16, 48], ["button", 24, 28, 9, 19], ["button", 24, 53, 9, 19],
+  ["chip", 39, 27, 18, 46, "STM32C552"], ["crystal", 64.5, 30, 5, 20],
+  ["button", 74, 40, 8, 20], ["header", 86, 28, 4, 44, 4],
+], 20));
+models(["weact-esp32-c5-a"], moduleBoard(2.53, black, [
+  ["usb-c", -1, 15, 14, 31], ["usb-c", -1, 54, 14, 31], ["button", 20, 20, 7, 18], ["button", 20, 62, 7, 18],
+  ["led", 31, 41, 7, 18], ["chip", 41, 60, 7, 17], ["shield", 56, 18, 32, 64], ["antenna", 88, 18, 11, 64],
+], 16));
+models(["waveshare-esp32-c5-wifi6-kit"], moduleBoard(2.48, black, [
+  ["usb-c", -1, 15, 14, 30], ["usb-c", -1, 55, 14, 30], ["jst", 14, 38, 9, 24], ["button", 18, 17, 7, 14], ["button", 18, 69, 7, 14],
+  ["led", 6, 47, 3, 6], ["chip", 43, 41, 7, 17], ["shield", 55, 17, 34, 66], ["antenna", 89, 17, 10, 66],
+], 16));
+models(["heltec-wifi-lora-32-v4"], moduleBoard(51.7 / 25.4, black, [
+  ["usb-c", -2, 32, 17, 36], ["button", 4, 15, 9, 11], ["button", 4, 74, 9, 11],
+  ["chip", 20, 24, 6, 13], ["chip", 20, 62, 6, 13], ["screen", 30, 16, 60, 68], ["rf-socket", 92, 43, 7, 14],
+], [["pads", 9, 2, 84, 10, 18], ["pads", 9, 88, 84, 10, 18]]));
+models(["arduino-nano-xl-link"], board(43 / 23, teal, [
+  ["header-2x", 7, 2, 86, 18, 15], ["header-2x", 7, 80, 86, 18, 15],
+  ["usb-c", -2, 27, 16, 46], ["button", 22, 38, 7, 21], ["chip", 33, 25, 9, 18], ["chip", 53, 58, 7, 15],
+  ["chip", 63, 27, 23, 46, "PIC32CK"], ["jst-sh", 90, 37, 11, 26],
 ]));
 
 export function boardPortrait(id: string): BoardPortrait | undefined {

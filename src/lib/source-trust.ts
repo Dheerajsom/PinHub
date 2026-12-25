@@ -32,6 +32,7 @@ const vendorDomains: Record<string, string[]> = {
   Hardkernel: ["hardkernel.com", "odroid.com"],
   "Texas Instruments": ["ti.com"],
   "NXP Semiconductors": ["nxp.com"],
+  Heltec: ["heltec.org", "heltec.cn"],
   Terasic: ["terasic.com", "terasic.com.tw"],
   Pine64: ["pine64.org"],
   LOLIN: ["wemos.cc"],

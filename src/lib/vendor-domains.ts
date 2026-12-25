@@ -8,6 +8,7 @@ export const vendorDomains: Record<string, string> = {
   Arduino: "arduino.cc",
   "Banana Pi": "banana-pi.org",
   Hardkernel: "hardkernel.com",
+  Heltec: "heltec.org",
   "Lattice Semiconductor": "latticesemi.com",
   "Libre Computer": "libre.computer",
   LilyGO: "lilygo.cc",

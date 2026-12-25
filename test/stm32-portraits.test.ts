@@ -56,6 +56,9 @@ describe("STM32 board illustrations", () => {
     expect(zio(15)[2] + zio(15)[4]).toBeCloseTo(zio(17)[2] + zio(17)[4], 0);
   });
 
+  // MB2213 (UM3615 Figure 5) and MB2046 (UM3353 Figure 4) add a small BOOT switch.
+  const bootSwitch = ["stm32-nucleo-c562re", "stm32-nucleo-c542rc", "stm32-nucleo-c092rc"];
+
   it("gives every Nucleo-64 the shared shield header frame and colour-coded buttons", () => {
     const nucleo64 = stmIds.filter((id) => id.startsWith("stm32-nucleo-") && boardVisuals[id]?.template === "nucleo-64");
     expect(nucleo64.length).toBeGreaterThanOrEqual(18);
@@ -65,9 +68,21 @@ describe("STM32 board illustrations", () => {
       const blue = ofKind(id, "button-blue");
       const black = ofKind(id, "button");
       expect(blue, id).toHaveLength(1);
-      expect(black, id).toHaveLength(1);
-      expect(blue[0][1], id).toBeLessThan(black[0][1]);
+      expect(black, id).toHaveLength(bootSwitch.includes(id) ? 2 : 1);
+      const reset = black.reduce((right, part) => (part[1] > right[1] ? part : right));
+      expect(blue[0][1], id).toBeLessThan(reset[1]);
     }
+  });
+
+  // UM3448 Figure 3: the radio board covers the space the ST-LINK section and
+  // buttons take on other Nucleo-64 boards.
+  it("puts the NUCLEO-WBA65RI switches on the bottom edge, below its radio board", () => {
+    const id = "stm32-nucleo-wba65ri";
+    const [radio] = ofKind(id, "daughterboard");
+    const switches = ofKind(id, "button", "button-blue");
+    expect(switches.map(([kind]) => kind)).toEqual(["button-blue", "button-blue", "button-blue", "button"]);
+    for (const [, , y] of switches) expect(y).toBeGreaterThan(radio[2] + radio[4]);
+    expect(boardVisuals[id].template).toBe("grouped-schematic");
   });
 
   it("marks a snap-off line only where the ST-LINK section breaks off", () => {

@@ -727,6 +727,33 @@ export const boardVisuals: Record<string, BoardVisual> = {
     accent: "#334155",
     revisionNote: "Map follows schematic v1.0 (May 2026).",
   }),
+  "stm32-nucleo-c562re": preset("nucleo", { accent: "#155e75" }),
+  "stm32-nucleo-c542rc": preset("nucleo", { accent: "#155e75" }),
+  "stm32-nucleo-c092rc": preset("nucleo", { accent: "#155e75" }),
+  "stm32-nucleo-u385rg-q": preset("nucleo", {
+    accent: "#155e75",
+    revisionNote: "Map is for MB1841E and F. On MB1841D, D14 is PB7 and D15 is PB6.",
+  }),
+  // The radio board covers the space where other Nucleo-64 boards carry their
+  // ST-LINK section and buttons, so this one stays off the Nucleo template.
+  "stm32-nucleo-wba65ri": preset("grouped", { accent: "#155e75" }),
+  "nxp-frdm-mcxa346": preset("grouped", { accent: "#0066a1" }),
+  "seeed-xiao-stm32c5": preset("grouped", { ports: ["usb-c"] }),
+  "seeed-xiao-nrf52840-plus": preset("grouped", { ports: ["usb-c"] }),
+  "seeed-xiao-esp32s3-plus": preset("grouped", { ports: ["usb-c"] }),
+  "weact-rp2350b-core": preset("grouped", { accent: "#27272a", ports: ["usb-c"] }),
+  "weact-mspm0g3507-core": preset("moduleDip", { accent: "#27272a", aspect: 0.4, ports: ["usb-c"] }),
+  "weact-stm32h523-core": preset("stm32Pill", { accent: "#27272a", ports: ["usb-c"] }),
+  "weact-stm32c552-core": preset("stm32Pill", { accent: "#1d4ed8", ports: ["usb-c"] }),
+  "weact-esp32-c5-a": preset("esp32Devkit", { accent: "#27272a", ports: ["usb-c", "usb-c"] }),
+  "waveshare-esp32-c5-wifi6-kit": preset("esp32Devkit", { accent: "#27272a", ports: ["usb-c", "usb-c"] }),
+  "heltec-wifi-lora-32-v4": preset("esp32Devkit", {
+    accent: "#27272a",
+    aspect: 25.4 / 51.7,
+    ports: ["usb-c"],
+    revisionNote: "Radio amplifier control is GPIO46 on V4.2 and GPIO5 on V4.3.",
+  }),
+  "arduino-nano-xl-link": preset("grouped", { accent: "#0e7c86", ports: ["usb-c"] }),
 };
 
 // Default PCB accent by vendor, used when a visual does not specify one.
