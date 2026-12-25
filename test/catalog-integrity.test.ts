@@ -278,6 +278,18 @@ describe("board catalog integrity", () => {
   });
 });
 
+describe("Waveshare Zero edge pads", () => {
+  // Schematic P1 on both boards. The catalog once numbered 5V as 21 and 3V3 as
+  // 23, so anyone counting pads would have swapped the two supplies.
+  it.each(["waveshare-rp2040-zero", "waveshare-rp2350-zero"])("numbers %s like the schematic", (id) => {
+    const pins = boards.find((board) => board.id === id)!.pinout!.groups!.flatMap((group) => group.pins);
+    expect(pins.map((pin) => pin.position)).toEqual(Array.from({ length: 23 }, (_, index) => index + 1));
+    expect(pins.map((pin) => pin.label).join(" ")).toBe(
+      "GP0 GP1 GP2 GP3 GP4 GP5 GP6 GP7 GP8 GP9 GP10 GP11 GP12 GP13 GP14 GP15 GP26 GP27 GP28 GP29 3V3 GND 5V",
+    );
+  });
+});
+
 describe("RP2350 and ESP32-H2 notes", () => {
   const rp2350Boards = boards.filter((board) => /RP235\d/.test(board.processor));
 

@@ -4633,18 +4633,19 @@ const sparkfunEsp32ThingPinout: Pinout = {
 };
 
 const waveshareRp2040ZeroPinout: Pinout = {
-  connector: "Castellated pads on three edges",
+  connector: "Castellated pads P1 on three edges",
   layout: "grouped",
   notes: [
-    "RP2040 at 133 MHz; pin data from the Waveshare RP2040-Zero wiki.",
+    "Positions are the schematic's P1 pin numbers. Waveshare's pinout drawing shows the same order.",
+    "USB-C at the top: P1 runs down the right edge from GP0, along the bottom from GP9 to GP13, and up the left edge to 5V.",
     "GPIO is 3.3 V only and not 5 V tolerant.",
     "Onboard WS2812 RGB LED is on GP16 (not exposed as a pad).",
-    "GP23, GP24, GP25 are used internally and are only accessible via test points.",
+    "GP17 through GP25 are on solder pads on the back, which this map does not show.",
     "ADC_VREF is tied to 3.3 V and is not exposed as a separate pad.",
   ],
   groups: [
     {
-      label: "Left/bottom edge (GP0–GP15)",
+      label: "P1 edge pads",
       pins: [
         { position: 1, label: "GP0", role: "uart", aliases: ["UART0 TX"] },
         { position: 2, label: "GP1", role: "uart", aliases: ["UART0 RX"] },
@@ -4662,34 +4663,25 @@ const waveshareRp2040ZeroPinout: Pinout = {
         { position: 14, label: "GP13", role: "gpio" },
         { position: 15, label: "GP14", role: "gpio" },
         { position: 16, label: "GP15", role: "gpio" },
-      ],
-    },
-    {
-      label: "Bottom-right edge (GP26–GP29)",
-      pins: [
         { position: 17, label: "GP26", role: "adc", aliases: ["ADC0"] },
         { position: 18, label: "GP27", role: "adc", aliases: ["ADC1"] },
         { position: 19, label: "GP28", role: "adc", aliases: ["ADC2"] },
         { position: 20, label: "GP29", role: "adc", aliases: ["ADC3"] },
-      ],
-    },
-    {
-      label: "Top edge",
-      pins: [
-        { position: 21, label: "5V", role: "power" },
+        { position: 21, label: "3V3", role: "power" },
         { position: 22, label: "GND", role: "ground" },
-        { position: 23, label: "3V3", role: "power" },
+        { position: 23, label: "5V", role: "power" },
       ],
     },
   ],
 };
 
-// Same edge pads as the RP2040-Zero, with notes from Waveshare's RP2350-Zero
-// pinout drawing.
+// Same P1 edge pads as the RP2040-Zero, per Waveshare's RP2350-Zero schematic
+// and pinout drawing.
 const waveshareRp2350ZeroPinout: Pinout = {
   ...waveshareRp2040ZeroPinout,
   notes: [
-    "Pad names match Waveshare's RP2350-Zero pinout drawing, and GPIO numbers match CircuitPython's pins.c.",
+    "Positions are the schematic's P1 pin numbers. Waveshare's pinout drawing shows the same order.",
+    "USB-C at the top: P1 runs down the right edge from GP0, along the bottom from GP9 to GP13, and up the left edge to 5V.",
     "Treat GPIO as 3.3 V only.",
     "Onboard WS2812 RGB LED is on GP16 (not exposed as a pad).",
     "GP17 through GP25 are on solder pads on the back, which this map does not show.",
@@ -9750,7 +9742,7 @@ const expansionBoards: Board[] = [
     ],
     warnings: [
       "GPIO is 3.3 V only.",
-      "GP23, GP24, GP25 are accessible only via test points, not castellated pads.",
+      "GP17 through GP25 are on solder pads on the back, not on the castellated edges.",
       "No onboard LiPo charger or battery connector.",
     ],
     sourceLinks: [
@@ -9761,7 +9753,7 @@ const expansionBoards: Board[] = [
       },
       {
         label: "Waveshare RP2040-Zero schematic",
-        url: "https://www.waveshare.com/w/upload/2/21/RP2040-Zero-Schematic.pdf",
+        url: "https://files.waveshare.com/upload/4/4c/RP2040_Zero.pdf",
         type: "Schematic",
       },
     ],
@@ -15245,7 +15237,7 @@ const november2026Boards: Board[] = [
     interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB"],
     highlights: ["Same edge pads as the RP2040-Zero."],
     warnings: ["GPIO is 3.3 V only.", "GP16 drives the onboard RGB LED; it is not on the mapped edges.", "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."],
-    sourceLinks: [{"label": "Waveshare RP2350-Zero wiki", "url": "https://www.waveshare.com/wiki/RP2350-Zero", "type": "Pinout"}, {"label": "CircuitPython waveshare_rp2350_zero/pins.c", "url": "https://github.com/adafruit/circuitpython/blob/10.3.1/ports/raspberrypi/boards/waveshare_rp2350_zero/pins.c", "type": "Docs"}],
+    sourceLinks: [{"label": "Waveshare RP2350-Zero wiki", "url": "https://www.waveshare.com/wiki/RP2350-Zero", "type": "Pinout"}, {"label": "Waveshare RP2350-Zero schematic", "url": "https://files.waveshare.com/wiki/RP2350-Zero/RP2350_Zero.pdf", "type": "Schematic"}, {"label": "CircuitPython waveshare_rp2350_zero/pins.c", "url": "https://github.com/adafruit/circuitpython/blob/10.3.1/ports/raspberrypi/boards/waveshare_rp2350_zero/pins.c", "type": "Docs"}],
     ...rp2PinFunctions("waveshare-rp2350-zero", waveshareRp2350ZeroPinout),
   },
   {

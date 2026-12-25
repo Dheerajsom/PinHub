@@ -50677,7 +50677,7 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "warning",
-        "text": "GP23, GP24, GP25 are accessible only via test points, not castellated pads."
+        "text": "GP17 through GP25 are on solder pads on the back, not on the castellated edges."
       },
       {
         "severity": "warning",
@@ -50689,7 +50689,11 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "info",
-        "text": "RP2040 at 133 MHz; pin data from the Waveshare RP2040-Zero wiki."
+        "text": "Positions are the schematic's P1 pin numbers. Waveshare's pinout drawing shows the same order."
+      },
+      {
+        "severity": "info",
+        "text": "USB-C at the top: P1 runs down the right edge from GP0, along the bottom from GP9 to GP13, and up the left edge to 5V."
       },
       {
         "severity": "info",
@@ -50701,7 +50705,7 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "info",
-        "text": "GP23, GP24, GP25 are used internally and are only accessible via test points."
+        "text": "GP17 through GP25 are on solder pads on the back, which this map does not show."
       },
       {
         "severity": "info",
@@ -50717,18 +50721,18 @@ export const generatedBoards: Board[] = [
       },
       {
         "title": "Waveshare RP2040-Zero schematic",
-        "url": "https://www.waveshare.com/w/upload/2/21/RP2040-Zero-Schematic.pdf",
+        "url": "https://files.waveshare.com/upload/4/4c/RP2040_Zero.pdf",
         "official": true,
         "type": "Schematic"
       }
     ],
     "headers": [
       {
-        "id": "left-bottom-edge-gp0-gp15",
-        "name": "Left/bottom edge (GP0–GP15)",
-        "description": "Castellated pads on three edges",
+        "id": "p1-edge-pads",
+        "name": "P1 edge pads",
+        "description": "Castellated pads P1 on three edges",
         "layout": {
-          "rows": 16,
+          "rows": 23,
           "columns": 1
         },
         "pins": [
@@ -50899,21 +50903,11 @@ export const generatedBoards: Board[] = [
             },
             "label": "GP15",
             "category": "gpio"
-          }
-        ]
-      },
-      {
-        "id": "bottom-right-edge-gp26-gp29",
-        "name": "Bottom-right edge (GP26–GP29)",
-        "layout": {
-          "rows": 4,
-          "columns": 1
-        },
-        "pins": [
+          },
           {
             "physical": 17,
             "position": {
-              "row": 1,
+              "row": 17,
               "column": 1
             },
             "label": "GP26",
@@ -50925,7 +50919,7 @@ export const generatedBoards: Board[] = [
           {
             "physical": 18,
             "position": {
-              "row": 2,
+              "row": 18,
               "column": 1
             },
             "label": "GP27",
@@ -50937,7 +50931,7 @@ export const generatedBoards: Board[] = [
           {
             "physical": 19,
             "position": {
-              "row": 3,
+              "row": 19,
               "column": 1
             },
             "label": "GP28",
@@ -50949,7 +50943,7 @@ export const generatedBoards: Board[] = [
           {
             "physical": 20,
             "position": {
-              "row": 4,
+              "row": 20,
               "column": 1
             },
             "label": "GP29",
@@ -50957,30 +50951,20 @@ export const generatedBoards: Board[] = [
             "functions": [
               "ADC3"
             ]
-          }
-        ]
-      },
-      {
-        "id": "top-edge",
-        "name": "Top edge",
-        "layout": {
-          "rows": 3,
-          "columns": 1
-        },
-        "pins": [
+          },
           {
             "physical": 21,
             "position": {
-              "row": 1,
+              "row": 21,
               "column": 1
             },
-            "label": "5V",
+            "label": "3V3",
             "category": "power"
           },
           {
             "physical": 22,
             "position": {
-              "row": 2,
+              "row": 22,
               "column": 1
             },
             "label": "GND",
@@ -50989,10 +50973,10 @@ export const generatedBoards: Board[] = [
           {
             "physical": 23,
             "position": {
-              "row": 3,
+              "row": 23,
               "column": 1
             },
-            "label": "3V3",
+            "label": "5V",
             "category": "power"
           }
         ]
@@ -81378,7 +81362,11 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "info",
-        "text": "Pad names match Waveshare's RP2350-Zero pinout drawing, and GPIO numbers match CircuitPython's pins.c."
+        "text": "Positions are the schematic's P1 pin numbers. Waveshare's pinout drawing shows the same order."
+      },
+      {
+        "severity": "info",
+        "text": "USB-C at the top: P1 runs down the right edge from GP0, along the bottom from GP9 to GP13, and up the left edge to 5V."
       },
       {
         "severity": "info",
@@ -81401,6 +81389,12 @@ export const generatedBoards: Board[] = [
         "type": "Pinout"
       },
       {
+        "title": "Waveshare RP2350-Zero schematic",
+        "url": "https://files.waveshare.com/wiki/RP2350-Zero/RP2350_Zero.pdf",
+        "official": true,
+        "type": "Schematic"
+      },
+      {
         "title": "CircuitPython waveshare_rp2350_zero/pins.c",
         "url": "https://github.com/adafruit/circuitpython/blob/10.3.1/ports/raspberrypi/boards/waveshare_rp2350_zero/pins.c",
         "official": false,
@@ -81409,11 +81403,11 @@ export const generatedBoards: Board[] = [
     ],
     "headers": [
       {
-        "id": "left-bottom-edge-gp0-gp15",
-        "name": "Left/bottom edge (GP0–GP15)",
-        "description": "Castellated pads on three edges",
+        "id": "p1-edge-pads",
+        "name": "P1 edge pads",
+        "description": "Castellated pads P1 on three edges",
         "layout": {
-          "rows": 16,
+          "rows": 23,
           "columns": 1
         },
         "pins": [
@@ -81584,21 +81578,11 @@ export const generatedBoards: Board[] = [
             },
             "label": "GP15",
             "category": "gpio"
-          }
-        ]
-      },
-      {
-        "id": "bottom-right-edge-gp26-gp29",
-        "name": "Bottom-right edge (GP26–GP29)",
-        "layout": {
-          "rows": 4,
-          "columns": 1
-        },
-        "pins": [
+          },
           {
             "physical": 17,
             "position": {
-              "row": 1,
+              "row": 17,
               "column": 1
             },
             "label": "GP26",
@@ -81610,7 +81594,7 @@ export const generatedBoards: Board[] = [
           {
             "physical": 18,
             "position": {
-              "row": 2,
+              "row": 18,
               "column": 1
             },
             "label": "GP27",
@@ -81622,7 +81606,7 @@ export const generatedBoards: Board[] = [
           {
             "physical": 19,
             "position": {
-              "row": 3,
+              "row": 19,
               "column": 1
             },
             "label": "GP28",
@@ -81634,7 +81618,7 @@ export const generatedBoards: Board[] = [
           {
             "physical": 20,
             "position": {
-              "row": 4,
+              "row": 20,
               "column": 1
             },
             "label": "GP29",
@@ -81642,30 +81626,20 @@ export const generatedBoards: Board[] = [
             "functions": [
               "ADC3"
             ]
-          }
-        ]
-      },
-      {
-        "id": "top-edge",
-        "name": "Top edge",
-        "layout": {
-          "rows": 3,
-          "columns": 1
-        },
-        "pins": [
+          },
           {
             "physical": 21,
             "position": {
-              "row": 1,
+              "row": 21,
               "column": 1
             },
-            "label": "5V",
+            "label": "3V3",
             "category": "power"
           },
           {
             "physical": 22,
             "position": {
-              "row": 2,
+              "row": 22,
               "column": 1
             },
             "label": "GND",
@@ -81674,10 +81648,10 @@ export const generatedBoards: Board[] = [
           {
             "physical": 23,
             "position": {
-              "row": 3,
+              "row": 23,
               "column": 1
             },
-            "label": "3V3",
+            "label": "5V",
             "category": "power"
           }
         ]

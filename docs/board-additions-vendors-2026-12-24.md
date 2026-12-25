@@ -337,7 +337,12 @@ After this change 3,244 unit tests and 245 browser tests pass, and the seven
 pages, plus the Pico and RP2040-Zero, loaded cleanly in the same five sizes and
 both themes.
 
-Not changed: both Zero records number the power pads 5V, GND, 3V3 and call them
-the top edge. Waveshare's RP2350-Zero drawing has them on the left edge beside
-the USB port, with 3V3 next to GP29. The names are right; the numbers and the
-edge label need a check against the schematics.
+### Waveshare Zero power pads
+
+The RP2040-Zero and RP2350-Zero records numbered the power pads 21 = 5V,
+22 = GND, 23 = 3V3. Waveshare's schematics give P1 pin 21 as 3V3, 22 as GND, and
+23 as the 5 V supply on both boards, and its pinout drawings show the same
+order. The pad names were right, but anyone counting pads would have swapped the
+supplies. Both records now follow P1, name the edges correctly, and say that
+GP17 to GP25 are on back pads. The RP2040-Zero schematic link was dead and now
+points to the file Waveshare's wiki links.

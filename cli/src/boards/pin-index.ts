@@ -73406,7 +73406,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM0 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "UART0"
       },
       {
@@ -73437,7 +73437,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM0 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "UART0"
       },
       {
@@ -73457,7 +73457,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM1 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:3",
@@ -73476,7 +73476,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM1 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:4",
@@ -73501,7 +73501,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM2 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "I2C0"
       },
       {
@@ -73527,7 +73527,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM2 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "I2C0"
       },
       {
@@ -73552,7 +73552,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM3 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:7",
@@ -73576,7 +73576,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM3 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:8",
@@ -73601,7 +73601,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM4 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -73627,7 +73627,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM4 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -73655,7 +73655,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM5 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -73683,7 +73683,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM5 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -73711,7 +73711,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM6 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:13",
@@ -73738,7 +73738,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM6 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:14",
@@ -73757,7 +73757,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM7 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:15",
@@ -73776,10 +73776,10 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM7 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:0",
+        "key": "g0:16",
         "position": 17,
         "label": "GP26",
         "role": "adc",
@@ -73801,10 +73801,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH0",
           "ADC CH0"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:1",
+        "key": "g0:17",
         "position": 18,
         "label": "GP27",
         "role": "adc",
@@ -73826,10 +73826,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH1",
           "ADC CH1"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:2",
+        "key": "g0:18",
         "position": 19,
         "label": "GP28",
         "role": "adc",
@@ -73854,10 +73854,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH2",
           "ADC CH2"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:3",
+        "key": "g0:19",
         "position": 20,
         "label": "GP29",
         "role": "adc",
@@ -73882,34 +73882,34 @@ export const pinIndex: PinIndexBoard[] = [
           "CH3",
           "ADC CH3"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g2:0",
+        "key": "g0:20",
         "position": 21,
-        "label": "5V",
+        "label": "3V3",
         "role": "power",
         "gpio": false,
-        "group": "Top edge",
-        "net": "5V"
+        "group": "P1 edge pads",
+        "net": "3V3"
       },
       {
-        "key": "g2:1",
+        "key": "g0:21",
         "position": 22,
         "label": "GND",
         "role": "ground",
         "gpio": false,
-        "group": "Top edge",
+        "group": "P1 edge pads",
         "net": "GND"
       },
       {
-        "key": "g2:2",
+        "key": "g0:22",
         "position": 23,
-        "label": "3V3",
+        "label": "5V",
         "role": "power",
         "gpio": false,
-        "group": "Top edge",
-        "net": "3V3"
+        "group": "P1 edge pads",
+        "net": "5V"
       }
     ]
   },
@@ -108524,7 +108524,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM0 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "UART0"
       },
       {
@@ -108555,7 +108555,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM0 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "UART0"
       },
       {
@@ -108578,7 +108578,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM1 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:3",
@@ -108600,7 +108600,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM1 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:4",
@@ -108625,7 +108625,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM2 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "I2C0"
       },
       {
@@ -108651,7 +108651,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM2 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "I2C0"
       },
       {
@@ -108679,7 +108679,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM3 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:7",
@@ -108706,7 +108706,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM3 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:8",
@@ -108731,7 +108731,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM4 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -108757,7 +108757,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM4 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -108788,7 +108788,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM5 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -108819,7 +108819,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM5 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)",
+        "group": "P1 edge pads",
         "net": "SPI1"
       },
       {
@@ -108847,7 +108847,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM6 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:13",
@@ -108874,7 +108874,7 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM6 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:14",
@@ -108896,7 +108896,7 @@ export const pinIndex: PinIndexBoard[] = [
           "A",
           "PWM7 A"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
         "key": "g0:15",
@@ -108918,10 +108918,10 @@ export const pinIndex: PinIndexBoard[] = [
           "B",
           "PWM7 B"
         ],
-        "group": "Left/bottom edge (GP0–GP15)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:0",
+        "key": "g0:16",
         "position": 17,
         "label": "GP26",
         "role": "adc",
@@ -108946,10 +108946,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH0",
           "ADC CH0"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:1",
+        "key": "g0:17",
         "position": 18,
         "label": "GP27",
         "role": "adc",
@@ -108974,10 +108974,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH1",
           "ADC CH1"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:2",
+        "key": "g0:18",
         "position": 19,
         "label": "GP28",
         "role": "adc",
@@ -109002,10 +109002,10 @@ export const pinIndex: PinIndexBoard[] = [
           "CH2",
           "ADC CH2"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g1:3",
+        "key": "g0:19",
         "position": 20,
         "label": "GP29",
         "role": "adc",
@@ -109030,34 +109030,34 @@ export const pinIndex: PinIndexBoard[] = [
           "CH3",
           "ADC CH3"
         ],
-        "group": "Bottom-right edge (GP26–GP29)"
+        "group": "P1 edge pads"
       },
       {
-        "key": "g2:0",
+        "key": "g0:20",
         "position": 21,
-        "label": "5V",
+        "label": "3V3",
         "role": "power",
         "gpio": false,
-        "group": "Top edge",
-        "net": "5V"
+        "group": "P1 edge pads",
+        "net": "3V3"
       },
       {
-        "key": "g2:1",
+        "key": "g0:21",
         "position": 22,
         "label": "GND",
         "role": "ground",
         "gpio": false,
-        "group": "Top edge",
+        "group": "P1 edge pads",
         "net": "GND"
       },
       {
-        "key": "g2:2",
+        "key": "g0:22",
         "position": 23,
-        "label": "3V3",
+        "label": "5V",
         "role": "power",
         "gpio": false,
-        "group": "Top edge",
-        "net": "3V3"
+        "group": "P1 edge pads",
+        "net": "5V"
       }
     ]
   },
