@@ -131,6 +131,27 @@ describe("source-backed capability filters", () => {
     }
   });
 
+  it("matches Orange Pi's own wiringOP GPIO table on every Orange Pi 5 signal pin", () => {
+    // physToGpio_5 in orangepi-xunlong/wiringOP (a7921ca2f5c1). Adafruit Blinka's
+    // orangepi5.py lists the same lines.
+    const physToGpio: Record<number, number> = {
+      3: 47, 5: 46, 7: 54, 8: 131, 10: 132, 11: 138, 12: 29, 13: 139, 15: 28,
+      16: 59, 18: 58, 19: 49, 21: 48, 22: 92, 23: 50, 24: 52, 26: 35,
+    };
+    const pins = buildBoardGeometry(board("orange-pi-5"))!.anchors.map(({ pin }) => pin);
+    const recorded = Object.fromEntries(pins.flatMap(({ position, label }) => {
+      const line = /^GPIO(\d)_([A-D])(\d)$/.exec(label);
+      return line ? [[position, Number(line[1]) * 32 + "ABCD".indexOf(line[2]) * 8 + Number(line[3])]] : [];
+    }));
+    expect(recorded).toEqual(physToGpio);
+
+    // Functions the RK3588 pin controller offers on the corrected lines.
+    const aliases = (position: number) => pins.find((pin) => pin.position === position)!.aliases;
+    expect(aliases(16)).toEqual(["UART4 RX", "I2C1 SDA", "PWM1"]);
+    expect(aliases(24)).toEqual(["SPI4 CS1", "PWM11"]);
+    expect(aliases(26)).toEqual(["PWM1"]);
+  });
+
   it("retains the nine Orange Pi PWM aliases without planner metadata", () => {
     const item = board("orange-pi-5");
     expect(item.pinFunctions).toBeUndefined();

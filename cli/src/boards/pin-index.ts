@@ -10051,13 +10051,13 @@ export const pinIndex: PinIndexBoard[] = [
       {
         "key": "pR:7",
         "position": 16,
-        "label": "GPIO1_D4",
+        "label": "GPIO1_D3",
         "role": "uart",
         "gpio": true,
         "aliases": [
           "UART4 RX",
           "I2C1 SDA",
-          "PWM11"
+          "PWM1"
         ],
         "net": "UART4"
       },
@@ -10092,19 +10092,19 @@ export const pinIndex: PinIndexBoard[] = [
       {
         "key": "pR:11",
         "position": 24,
-        "label": "GPIO1_A3",
+        "label": "GPIO1_C4",
         "role": "spi",
         "gpio": true,
         "aliases": [
           "SPI4 CS1",
-          "PWM1"
+          "PWM11"
         ],
         "net": "SPI4"
       },
       {
         "key": "pR:12",
         "position": 26,
-        "label": "GPIO1_A2",
+        "label": "GPIO1_A3",
         "role": "pwm",
         "gpio": true,
         "aliases": [

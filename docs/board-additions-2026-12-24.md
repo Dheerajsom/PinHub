@@ -101,9 +101,25 @@ A separate parser read all 12 files again and gave the same order.
 - All 16 distinct links on Orange Pi records answered with HTTP 200 over HTTPS.
   The manuals were matched by file name and folder; their pages were not read.
 - `test/source-trust.test.ts` covers the hosts, manuals, and trust labels.
-- No pin map changed.
+- That change left every pin map alone; the next section corrects one.
 - Checks: lint, typecheck, 3,083 unit tests, audit, build, the CLI checks (217
   boards, 151 tests), and 245 of 245 browser tests against the production build.
+
+## Orange Pi 5 pin map correction (follow-up, same day)
+
+PinHub's older Orange Pi 5 map had wrong GPIO names on three pins. Orange Pi's
+`wiringOP` (`physToGpio_5`) and Adafruit Blinka 8.70.0 (`orangepi5.py`) agree on
+the corrected names. The Linux RK3588 pin-control file gives the functions; it
+also showed that the PWM channels on pins 16 and 24 were swapped.
+
+| Pin | Was | Now |
+| --- | --- | --- |
+| 16 | GPIO1_D4, PWM11 | GPIO1_D3, PWM1 |
+| 24 | GPIO1_A3, PWM1 | GPIO1_C4, PWM11 |
+| 26 | GPIO1_A2, PWM1 | GPIO1_A3, PWM1 |
+
+`test/pin-reference.test.tsx` now holds all 17 GPIO lines to the `wiringOP`
+table. The other 14 already matched. The change was not tested on a board.
 
 ## Considered and left out
 
@@ -148,16 +164,5 @@ A separate parser read all 12 files again and gave the same order.
 - The 26 boards have no auto-assign data in the pin planner and no prices.
 - Portraits show the arrangement of the main parts, not exact dimensions.
 - Alternate functions on Linux boards depend on the overlay in use.
-- **Orange Pi 5 pin map (not fixed).** PinHub's older map gives different GPIO
-  names from two sources that agree with each other: Orange Pi's `wiringOP`
-  (`physToGpio_5`) and Adafruit Blinka 8.70.0 (`orangepi5.py`).
-
-  | Pin | PinHub | Both sources |
-  | --- | --- | --- |
-  | 16 | GPIO1_D4 | GPIO1_D3 |
-  | 24 | GPIO1_A3 | GPIO1_C4 |
-  | 26 | GPIO1_A2 | GPIO1_A3 |
-
-  The Linux RK3588 pin-control file also puts UART4 RX on GPIO1_D3, SPI4 CS1 on
-  GPIO1_C4, and PWM1 on GPIO1_A3. Separately, `readall.c` labels pins 8 and 10
-  as RXD and TXD, the reverse of PinHub, Blinka, and the pin-control file.
+- On the Orange Pi 5, `readall.c` labels pins 8 and 10 as RXD and TXD, the
+  reverse of PinHub, Adafruit Blinka, and the Linux RK3588 pin-control file.

@@ -5670,12 +5670,12 @@ export const generatedBoards: Board[] = [
               "row": 8,
               "column": 2
             },
-            "label": "GPIO1_D4",
+            "label": "GPIO1_D3",
             "category": "communication",
             "functions": [
               "UART4 RX",
               "I2C1 SDA",
-              "PWM11"
+              "PWM1"
             ]
           },
           {
@@ -5716,11 +5716,11 @@ export const generatedBoards: Board[] = [
               "row": 12,
               "column": 2
             },
-            "label": "GPIO1_A3",
+            "label": "GPIO1_C4",
             "category": "communication",
             "functions": [
               "SPI4 CS1",
-              "PWM1"
+              "PWM11"
             ]
           },
           {
@@ -5729,7 +5729,7 @@ export const generatedBoards: Board[] = [
               "row": 13,
               "column": 2
             },
-            "label": "GPIO1_A2",
+            "label": "GPIO1_A3",
             "category": "gpio",
             "functions": [
               "PWM1"
