@@ -300,6 +300,17 @@ const picoPinout: Pinout = {
   },
 };
 
+// Same 40 pads as the Pico, on an RP2350 board. The notes are its own: the
+// RP2040 text and its 5 V statement do not apply to the newer chip.
+const pico2Pinout: Pinout = {
+  ...picoPinout,
+  notes: [
+    "The header carries RP2350 GPIO0 through GPIO22 and GPIO26 through GPIO28. GPIO23 through GPIO25 are used on the board.",
+    "ADC pins are GP26, GP27, and GP28; ADC_VREF is available on physical pin 35.",
+    "Treat GPIO as 3.3 V only.",
+  ],
+};
+
 const arduinoUnoHeaders: Pinout = {
   connector: "Arduino UNO R3/R4 shield headers",
   layout: "grouped",
@@ -2028,7 +2039,7 @@ const esp32H2DevKitMHeaders: Pinout = {
       { position: 18, label: "RX / GPIO23", role: "uart", aliases: ["U0RXD", "FSPICS1"] },
       { position: 19, label: "GPIO10", role: "gpio", aliases: ["ZCD0"] },
       { position: 20, label: "GPIO11", role: "gpio", aliases: ["ZCD1"] },
-      { position: 21, label: "GPIO25", role: "spi", aliases: ["FSPICS3"] },
+      { position: 21, label: "GPIO25", role: "spi", aliases: ["FSPICS3"], note: "Strapping pin, sampled at reset." },
       { position: 22, label: "GPIO12", role: "gpio" },
       { position: 23, label: "GPIO8", role: "special", aliases: ["RGB LED", "LOG"] },
       { position: 24, label: "GPIO22", role: "gpio" },
@@ -4673,6 +4684,18 @@ const waveshareRp2040ZeroPinout: Pinout = {
   ],
 };
 
+// Same edge pads as the RP2040-Zero, with notes from Waveshare's RP2350-Zero
+// pinout drawing.
+const waveshareRp2350ZeroPinout: Pinout = {
+  ...waveshareRp2040ZeroPinout,
+  notes: [
+    "Pad names match Waveshare's RP2350-Zero pinout drawing, and GPIO numbers match CircuitPython's pins.c.",
+    "Treat GPIO as 3.3 V only.",
+    "Onboard WS2812 RGB LED is on GP16 (not exposed as a pad).",
+    "GP17 through GP25 are on solder pads on the back, which this map does not show.",
+  ],
+};
+
 const adafruitQtPyRp2040Pinout: Pinout = {
   connector: "QT Py RP2040 14 castellated pads (Seeed XIAO footprint)",
   layout: "dual-row",
@@ -6065,6 +6088,7 @@ const additionalBoards: Board[] = [
     warnings: [
       "Check RP2350-specific electrical limits before porting old Pico fixtures.",
       "GPIO remains 3.3 V only.",
+      "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs.",
     ],
     sourceLinks: [
       {
@@ -6083,7 +6107,7 @@ const additionalBoards: Board[] = [
         type: "Pinout",
       },
     ],
-    ...rp2PinFunctions("raspberry-pi-pico-2", picoPinout),
+    ...rp2PinFunctions("raspberry-pi-pico-2", pico2Pinout),
   },
   {
     id: "arduino-mega-2560-rev3",
@@ -7604,6 +7628,7 @@ const additionalBoards: Board[] = [
     warnings: [
       "No Wi-Fi radio; ESP32-H2 targets BLE and 802.15.4 networks.",
       "GPIO9 is the BOOT strap and should not be externally forced at reset unless intentionally entering download mode.",
+      "GPIO25 is also a strapping pin. It can select the JTAG source at reset, but the chip ignores it unless the JTAG_SEL_ENABLE eFuse has been burned.",
       "GPIO8 is connected to the onboard RGB LED and may log or toggle during firmware startup.",
       "GPIO13/GPIO14 availability depends on the low-power crystal population and board revision.",
     ],
@@ -9647,9 +9672,10 @@ const expansionBoards: Board[] = [
       "Official Pico 2 W pinout PDF and C SDK/MicroPython documentation.",
     ],
     warnings: [
-      "GPIO is 3.3 V only and not 5 V tolerant.",
+      "GPIO is 3.3 V only.",
       "CYW43439 shares the SPI bus internally with RP2350; some GPIO are used by the wireless subsystem.",
       "WL_GPIO0, WL_GPIO1, WL_GPIO2 control the CYW43439 and are not exposed on the header.",
+      "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs.",
     ],
     sourceLinks: [
       {
@@ -9663,7 +9689,7 @@ const expansionBoards: Board[] = [
         type: "Pinout",
       },
     ],
-    ...rp2PinFunctions("raspberry-pi-pico-2-w", picoPinout),
+    ...rp2PinFunctions("raspberry-pi-pico-2-w", pico2Pinout),
   },
   {
     id: "adafruit-qt-py-rp2040",
@@ -13854,6 +13880,7 @@ const october2026Boards: Board[] = [
       "3.3 V GPIO.",
       "D4/D5 are I2C1. The arduino-pico Wire object defaults to I2C0 on back pads D13/D14 (GPIO17/16); use Wire1 for the edge pads.",
       "GPIO25 drives the user LED and GPIO22 the RGB LED; GPIO29 and GPIO19 are reserved for battery sensing.",
+      "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs.",
     ],
     sourceLinks: [
       {
@@ -14194,7 +14221,7 @@ const adafruitFeatherRp2350Pinout: Pinout = {
   layout: "dual-row",
   notes: [
     "Pad order and nets come from Adafruit's Feather RP2350 board file (JP1, JP3), with GPIO numbers from CircuitPython pins.c.",
-    "GPIO is 3.3 V only and is not 5 V tolerant.",
+    "Treat GPIO as 3.3 V only.",
     "Left header positions 1-16, right header positions 17-28.",
   ],
   pins: {
@@ -15199,9 +15226,9 @@ const november2026Boards: Board[] = [
     tags: ["Waveshare", "RP2350", "Pico"],
     interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB"],
     highlights: ["Same header pads as a Pico."],
-    warnings: ["GPIO is 3.3 V only."],
+    warnings: ["GPIO is 3.3 V only.", "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."],
     sourceLinks: [{"label": "Waveshare RP2350-Plus wiki", "url": "https://www.waveshare.com/wiki/RP2350-Plus", "type": "Pinout"}, {"label": "CircuitPython waveshare_rp2350_plus/pins.c", "url": "https://github.com/adafruit/circuitpython/blob/10.3.1/ports/raspberrypi/boards/waveshare_rp2350_plus/pins.c", "type": "Docs"}],
-    ...rp2PinFunctions("waveshare-rp2350-plus", picoPinout),
+    ...rp2PinFunctions("waveshare-rp2350-plus", pico2Pinout),
   },
   {
     id: "waveshare-rp2350-zero",
@@ -15217,9 +15244,9 @@ const november2026Boards: Board[] = [
     tags: ["Waveshare", "RP2350", "castellated"],
     interfaces: ["GPIO", "I2C", "SPI", "UART", "ADC", "PWM", "USB"],
     highlights: ["Same edge pads as the RP2040-Zero."],
-    warnings: ["GPIO is 3.3 V only.", "GP16 drives the onboard RGB LED; it is not on the mapped edges."],
+    warnings: ["GPIO is 3.3 V only.", "GP16 drives the onboard RGB LED; it is not on the mapped edges.", "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."],
     sourceLinks: [{"label": "Waveshare RP2350-Zero wiki", "url": "https://www.waveshare.com/wiki/RP2350-Zero", "type": "Pinout"}, {"label": "CircuitPython waveshare_rp2350_zero/pins.c", "url": "https://github.com/adafruit/circuitpython/blob/10.3.1/ports/raspberrypi/boards/waveshare_rp2350_zero/pins.c", "type": "Docs"}],
-    ...rp2PinFunctions("waveshare-rp2350-zero", waveshareRp2040ZeroPinout),
+    ...rp2PinFunctions("waveshare-rp2350-zero", waveshareRp2350ZeroPinout),
   },
   {
     id: "adafruit-feather-esp32-v2",

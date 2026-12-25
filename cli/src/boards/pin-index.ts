@@ -41445,6 +41445,7 @@ export const pinIndex: PinIndexBoard[] = [
         "aliases": [
           "FSPICS3"
         ],
+        "note": "Strapping pin, sampled at reset.",
         "flags": [
           "strapping"
         ],

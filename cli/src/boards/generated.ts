@@ -6150,12 +6150,16 @@ export const generatedBoards: Board[] = [
         "text": "GPIO remains 3.3 V only."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
         "text": "Logic level: 3.3 V GPIO. Power: Micro-USB, VSYS, VBUS."
       },
       {
         "severity": "info",
-        "text": "Pico exposes RP2040 GPIO0 through GPIO28, with GPIO23 through GPIO25 used internally."
+        "text": "The header carries RP2350 GPIO0 through GPIO22 and GPIO26 through GPIO28. GPIO23 through GPIO25 are used on the board."
       },
       {
         "severity": "info",
@@ -6163,7 +6167,7 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "info",
-        "text": "GPIO is 3.3 V logic and is not 5 V tolerant."
+        "text": "Treat GPIO as 3.3 V only."
       }
     ],
     "sources": [
@@ -23820,6 +23824,10 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "warning",
+        "text": "GPIO25 is also a strapping pin. It can select the JTAG source at reset, but the chip ignores it unless the JTAG_SEL_ENABLE eFuse has been burned."
+      },
+      {
+        "severity": "warning",
         "text": "GPIO8 is connected to the onboard RGB LED and may log or toggle during firmware startup."
       },
       {
@@ -24107,6 +24115,9 @@ export const generatedBoards: Board[] = [
             "category": "communication",
             "functions": [
               "FSPICS3"
+            ],
+            "notes": [
+              "Strapping pin, sampled at reset."
             ]
           },
           {
@@ -49942,7 +49953,7 @@ export const generatedBoards: Board[] = [
     "warnings": [
       {
         "severity": "warning",
-        "text": "GPIO is 3.3 V only and not 5 V tolerant."
+        "text": "GPIO is 3.3 V only."
       },
       {
         "severity": "warning",
@@ -49953,12 +49964,16 @@ export const generatedBoards: Board[] = [
         "text": "WL_GPIO0, WL_GPIO1, WL_GPIO2 control the CYW43439 and are not exposed on the header."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
         "text": "Logic level: 3.3 V GPIO. Power: Micro-USB, VSYS, VBUS."
       },
       {
         "severity": "info",
-        "text": "Pico exposes RP2040 GPIO0 through GPIO28, with GPIO23 through GPIO25 used internally."
+        "text": "The header carries RP2350 GPIO0 through GPIO22 and GPIO26 through GPIO28. GPIO23 through GPIO25 are used on the board."
       },
       {
         "severity": "info",
@@ -49966,7 +49981,7 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "info",
-        "text": "GPIO is 3.3 V logic and is not 5 V tolerant."
+        "text": "Treat GPIO as 3.3 V only."
       }
     ],
     "sources": [
@@ -71324,6 +71339,10 @@ export const generatedBoards: Board[] = [
         "text": "GPIO25 drives the user LED and GPIO22 the RGB LED; GPIO29 and GPIO19 are reserved for battery sensing."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
         "text": "Logic level: 3.3 V GPIO. Power: USB-C, battery pads, 5 V/3.3 V pins."
       },
@@ -80156,7 +80175,7 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "info",
-        "text": "GPIO is 3.3 V only and is not 5 V tolerant."
+        "text": "Treat GPIO as 3.3 V only."
       },
       {
         "severity": "info",
@@ -80876,12 +80895,16 @@ export const generatedBoards: Board[] = [
         "text": "GPIO is 3.3 V only."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
         "text": "Logic level: 3.3 V GPIO. Power: USB-C, VSYS, LiPo connector."
       },
       {
         "severity": "info",
-        "text": "Pico exposes RP2040 GPIO0 through GPIO28, with GPIO23 through GPIO25 used internally."
+        "text": "The header carries RP2350 GPIO0 through GPIO22 and GPIO26 through GPIO28. GPIO23 through GPIO25 are used on the board."
       },
       {
         "severity": "info",
@@ -80889,7 +80912,7 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "info",
-        "text": "GPIO is 3.3 V logic and is not 5 V tolerant."
+        "text": "Treat GPIO as 3.3 V only."
       }
     ],
     "sources": [
@@ -81346,16 +81369,20 @@ export const generatedBoards: Board[] = [
         "text": "GP16 drives the onboard RGB LED; it is not on the mapped edges."
       },
       {
+        "severity": "warning",
+        "text": "The A2 stepping of the RP2350 has a GPIO input erratum (E9). Check Raspberry Pi's datasheet before relying on internal pull-downs."
+      },
+      {
         "severity": "info",
         "text": "Logic level: 3.3 V GPIO. Power: USB-C, 5 V pad."
       },
       {
         "severity": "info",
-        "text": "RP2040 at 133 MHz; pin data from the Waveshare RP2040-Zero wiki."
+        "text": "Pad names match Waveshare's RP2350-Zero pinout drawing, and GPIO numbers match CircuitPython's pins.c."
       },
       {
         "severity": "info",
-        "text": "GPIO is 3.3 V only and not 5 V tolerant."
+        "text": "Treat GPIO as 3.3 V only."
       },
       {
         "severity": "info",
@@ -81363,11 +81390,7 @@ export const generatedBoards: Board[] = [
       },
       {
         "severity": "info",
-        "text": "GP23, GP24, GP25 are used internally and are only accessible via test points."
-      },
-      {
-        "severity": "info",
-        "text": "ADC_VREF is tied to 3.3 V and is not exposed as a separate pad."
+        "text": "GP17 through GP25 are on solder pads on the back, which this map does not show."
       }
     ],
     "sources": [

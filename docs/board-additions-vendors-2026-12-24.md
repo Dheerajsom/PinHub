@@ -315,10 +315,29 @@ pass. The nine changed pages loaded without overflow or console errors at
 1440 x 900, 360 x 800, 390 x 844, 412 x 915, and 844 x 390 in both themes. The
 full `mobile-mojo` gate was not rerun.
 
-Found on older boards and not changed here:
+### Older boards with the same gaps
 
-- `raspberry-pi-pico-2`, `raspberry-pi-pico-2-w`, `adafruit-feather-rp2350`,
-  `waveshare-rp2350-plus`, and `waveshare-rp2350-zero` also say "not 5 V
-  tolerant". All but the Feather also lack the E9 warning, as does
-  `seeed-xiao-rp2350`.
-- `esp32-h2-devkitm-1` does not mention GPIO25 as a strapping pin.
+Seven boards already in the catalog were corrected the same way:
+
+- **Pico 2, Pico 2 W, Feather RP2350, RP2350-Plus, and RP2350-Zero** no longer
+  say "not 5 V tolerant".
+- **Pico 2, Pico 2 W, RP2350-Plus, RP2350-Zero, and XIAO RP2350** now warn about
+  erratum E9.
+- **ESP32-H2-DevKitM-1** marks GPIO25 as a strapping pin.
+
+This also turned up wrong text. Pico 2, Pico 2 W, RP2350-Plus, and RP2350-Zero
+reused the notes of the RP2040 board whose pads they share, so their pages
+called the chip an RP2040. The RP2350-Zero page also said GP23 to GP25 are used
+internally; Waveshare's drawing puts GP17 to GP25 on back pads. These boards now
+have their own notes and still share the pin data. Pad names on the RP2350-Plus
+and RP2350-Zero were compared with Waveshare's drawings and match.
+
+`test/catalog-integrity.test.ts` checks all four rules across the whole catalog.
+After this change 3,244 unit tests and 245 browser tests pass, and the seven
+pages, plus the Pico and RP2040-Zero, loaded cleanly in the same five sizes and
+both themes.
+
+Not changed: both Zero records number the power pads 5V, GND, 3V3 and call them
+the top edge. Waveshare's RP2350-Zero drawing has them on the left edge beside
+the USB port, with 3V3 next to GP29. The names are right; the numbers and the
+edge label need a check against the schematics.
