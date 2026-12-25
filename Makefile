@@ -1,4 +1,4 @@
-DOCKER_USERNAME ?= Dheerajsom
+DOCKER_USERNAME ?= dheerajsom
 APPLICATION_NAME ?= pinhub
 
 build:
