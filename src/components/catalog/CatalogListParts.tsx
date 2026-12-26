@@ -218,7 +218,7 @@ export const BoardResult = memo(function BoardResult({
     <article
       id={`board-result-${board.id}`}
       className={clsx(
-        "ph-row group relative scroll-mt-[var(--catalog-clearance,20rem)] [contain-intrinsic-block-size:9rem] [content-visibility:auto]",
+        "ph-row group relative [contain-intrinsic-block-size:9rem] [content-visibility:auto]",
         selected && "ph-row-selected",
       )}
     >

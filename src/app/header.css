@@ -1,0 +1,223 @@
+/* The header on every page (docs/DESIGN.md, section 26). Pinned, and one width
+   everywhere, so the brand and the nav stay put from page to page.
+
+   Two rows by default: brand, search, and buttons, then the four sections.
+   One row once everything fits, and on a phone held sideways, where a second
+   row would cost a quarter of the screen. `--header-h` is the height that
+   sticky panels and in-page links leave clear, so it changes with the rows. */
+:root {
+  --header-rows: 103px;
+  --header-h: calc(var(--header-rows) + env(safe-area-inset-top, 0px));
+}
+@media (min-width: 1024px), (min-width: 740px) and (max-height: 500px) {
+  :root { --header-rows: 65px; }
+}
+html { scroll-padding-top: calc(var(--header-h) + 12px); }
+
+.ph-header {
+  --bar: #142039;
+  --bar-ink: #dce7fa;
+  --bar-ink-strong: #ffffff;
+  --bar-accent: #9cc4ff;
+  --bar-hover: #ffffff14;
+  --brand-trace: var(--bar);
+  position: sticky;
+  top: 0;
+  /* Over the sort menus and toasts (50), under a full-screen pin map (60). */
+  z-index: 55;
+  padding-top: env(safe-area-inset-top, 0px);
+  color: var(--bar-ink);
+  background: var(--bar);
+  border-bottom: 1px solid #ffffff1f;
+}
+:root[data-colorway] .ph-header {
+  --bar: var(--panel);
+  --bar-ink: var(--foreground);
+  --bar-ink-strong: var(--foreground);
+  --bar-accent: var(--signal);
+  --bar-hover: var(--well);
+  border-color: var(--panel-border);
+}
+
+.ph-bar {
+  position: relative;
+  display: grid;
+  grid-template: "home search tools" 54px "nav nav nav" 48px / auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) { .ph-bar { column-gap: 16px; padding-inline: 24px; } }
+
+.ph-home { grid-area: home; display: flex; align-items: center; min-width: 39px; min-height: 44px; border-radius: var(--radius-lg); }
+.ph-header .ph-brand { gap: 9px; font-size: 25px; color: var(--bar-ink-strong); }
+.ph-header .ph-brand svg { width: 34px; height: 34px; color: var(--bar-accent); }
+/* A narrow phone keeps the chip and gives the word's room to search. The name
+   is still read out: on the catalog this is the page's heading. */
+@media (max-width: 639px), (max-width: 1023px) and (max-height: 500px) {
+  .ph-header .ph-brand { position: relative; }
+  .ph-wordmark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ph-bar-wide { display: none; }
+}
+
+/* Sections */
+.ph-navigation { grid-area: nav; display: flex; align-self: stretch; }
+.ph-navigation > * { flex: 1 1 auto; }
+.ph-section-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--bar-ink);
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: color .15s;
+}
+.ph-section-icon { width: 17px; height: 17px; }
+.ph-nav-label { position: relative; }
+.ph-section-link:hover { color: var(--bar-ink-strong); }
+/* The current section: accent text over a line on the bar's lower edge. The
+   others show the same line, unlit, while pointed at. */
+.ph-section-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: transparent;
+  transition: background-color .15s;
+}
+.ph-section-link:hover::after { background: color-mix(in srgb, var(--bar-ink) 35%, transparent); }
+.ph-section-link.ph-current { color: var(--bar-accent); }
+.ph-section-link.ph-current::after { background: currentColor; }
+/* Prices keep their green everywhere, current or not. */
+.ph-header .ph-nav-prices { color: #8beaba; }
+.ph-header .ph-nav-prices:hover { color: #b6f5d4; }
+:root[data-theme="light"][data-colorway] .ph-header .ph-nav-prices { color: #166534; }
+:root[data-theme="light"][data-colorway] .ph-header .ph-nav-prices:hover { color: #14532d; }
+.ph-header :is(.ph-section-link, .ph-chrome-button, .ph-home):focus-visible { outline-color: var(--bar-accent); outline-offset: -2px; }
+@media (max-width: 639px), (max-height: 500px) { .ph-section-icon { display: none; } }
+
+/* Buttons */
+/* The icons, not their 44 px targets, line up with the page edge. */
+.ph-bar-tools { grid-area: tools; display: flex; align-items: center; margin-right: -12px; }
+.ph-chrome-button svg { width: 19px; height: 19px; }
+.ph-header .ph-chrome-button { color: var(--bar-ink); border-radius: var(--radius-lg); }
+.ph-header .ph-chrome-button:hover { color: var(--bar-ink-strong); background: var(--bar-hover); }
+.ph-header .ph-filter-toggle[aria-expanded="true"] { color: var(--bar-accent); background: var(--bar-hover); }
+.ph-filter-count {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  color: var(--bar);
+  background: var(--bar-accent);
+  font: 600 10.5px/1 var(--font-mono);
+}
+
+/* Search */
+.ph-bar-search { grid-area: search; min-width: 0; }
+.ph-search-shell {
+  position: relative;
+  display: block;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  background: var(--well);
+  transition: border-color .15s, box-shadow .15s;
+}
+.ph-search-shell:focus-within { border-color: var(--bar-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bar-accent) 28%, transparent); }
+.ph-search-shell .ph-search-input { width: 100%; height: 42px; padding: 0 8px 0 34px; border: 0; background: transparent; font-size: 14px; outline: none; }
+.ph-search-shell .ph-search-input:not(:placeholder-shown) { padding-right: 44px; }
+.ph-search-icon { position: absolute; left: 11px; top: 13px; width: 16px; height: 16px; color: var(--color-zinc-500); pointer-events: none; }
+:root[data-theme="light"] .ph-search-icon { color: var(--ph-ink-muted); }
+.ph-search-clear { position: absolute; right: -1px; top: -1px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--foreground); }
+.ph-search-clear svg { width: 16px; height: 16px; }
+.ph-search-key { position: absolute; right: 10px; top: 10px; pointer-events: none; }
+@media (max-width: 1023px), (pointer: coarse) { .ph-search-key { display: none; } }
+@media (pointer: coarse) { .ph-search-shell .ph-search-input { font-size: 16px; } }
+
+/* Suggestions hang off a trace: one line down the list, a pad at each board,
+   and the pad that Enter will open is filled. */
+.ph-jump {
+  position: absolute;
+  z-index: 1;
+  top: 54px;
+  left: 16px;
+  right: 16px;
+  max-height: calc(100dvh - var(--header-h) - 16px);
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-xl);
+  color: var(--foreground);
+  box-shadow: 0 18px 40px -16px #000000b0;
+}
+.ph-jump-status { padding: 11px 12px; font-size: 13px; }
+.ph-jump-list { position: relative; }
+.ph-jump-list:not(:empty)::before { content: ""; position: absolute; left: 17px; top: 24px; bottom: 24px; width: 2px; background: var(--panel-border); }
+.ph-jump-option {
+  position: relative;
+  display: block;
+  min-height: 48px;
+  padding: 6px 12px 6px 36px;
+  border-radius: var(--radius-lg);
+  line-height: 1.35;
+}
+.ph-jump-option::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--color-zinc-500);
+  border-radius: 50%;
+  background: var(--panel);
+}
+.ph-jump-option[aria-selected="true"] { background: var(--selection); }
+.ph-jump-option[aria-selected="true"]::before { border-color: var(--signal); background: var(--signal); }
+.ph-jump-option:hover .ph-jump-name { color: var(--signal); }
+.ph-jump-name, .ph-jump-chip { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph-jump-name { font-size: 14px; font-weight: 600; }
+.ph-jump-chip { font-size: 12px; color: var(--color-zinc-400); }
+:root[data-theme="light"] .ph-jump-chip { color: var(--ph-ink-muted); }
+.ph-jump-all { display: flex; align-items: center; gap: 12px; min-height: 44px; padding-inline: 11px 12px; border-radius: var(--radius-lg); font-size: 13px; color: var(--signal); }
+.ph-jump-all svg { flex: none; width: 15px; height: 15px; }
+.ph-jump-all span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph-jump-all:hover { background: var(--selection); }
+
+@media (min-width: 640px) {
+  .ph-bar-search { position: relative; }
+  .ph-jump { top: calc(100% + 8px); left: auto; right: 0; width: max(100%, 22rem); }
+  .ph-navigation > * { flex: none; }
+  .ph-section-link { width: auto; padding-inline: 12px; }
+  .ph-section-link::after { inset-inline: 12px; }
+}
+
+/* One row */
+@media (min-width: 1024px), (min-width: 740px) and (max-height: 500px) {
+  .ph-bar { grid-template: "home nav search tools" 64px / auto auto minmax(0, 1fr) auto; }
+  .ph-bar-search { justify-self: end; width: 100%; max-width: 34rem; }
+}
+@media (min-width: 1024px) { .ph-bar { column-gap: 20px; padding-inline: 32px; } }
+@media (min-width: 1024px) and (max-width: 1199px) { .ph-section-icon { display: none; } }
+@media (max-width: 1023px) and (max-height: 500px) { .ph-bar { column-gap: 12px; } .ph-section-link { padding-inline: 10px; } }
+
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 501px) {
+  /* Tablet nav lines up under the brand, not under its own padding. */
+  .ph-navigation { margin-left: -12px; }
+}

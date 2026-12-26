@@ -195,7 +195,7 @@ for (const viewport of viewports) {
       // so expectPageFits alone could not catch it; check each control's box.
       await page.goto("/compare");
       await expectPageFits(page);
-      const toolbar = page.locator("main .sticky").first();
+      const toolbar = page.getByRole("main");
       const controls = [
         toolbar.getByRole("button", { name: /^Favorites/ }),
         toolbar.getByRole("combobox", { name: "Sort boards" }),
@@ -211,7 +211,7 @@ for (const viewport of viewports) {
       }
       // The sort menu, including "Best match" (shown once a query exists),
       // opens fully on screen with every option a full touch target.
-      await toolbar.getByRole("searchbox", { name: "Search boards" }).or(toolbar.getByRole("textbox", { name: "Search boards" })).fill("esp32");
+      await toolbar.getByRole("textbox", { name: "Search boards" }).fill("esp32");
       const sort = toolbar.getByRole("combobox", { name: "Sort boards" });
       await expect(sort).toHaveText("Best match");
       await sort.tap();

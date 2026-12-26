@@ -136,49 +136,49 @@
     margin: 16px 20px 16px 4px;
   }
 }
-.ph-common h2 { margin-bottom: 10px; font-size: 20px; line-height: 1.25; }
-.ph-shortcuts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+/* The row above the full list: searches to try, then the list's own controls.
+   The controls keep their size; the suggestions give way, first by scrolling
+   and then, once the column is too narrow, by taking a line of their own. */
+.ph-list-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 12px;
+  padding-bottom: 12px;
 }
-.ph-shortcut {
-  overflow: hidden;
-  padding-bottom: 10px;
+.ph-list-controls { display: flex; flex: none; align-items: center; gap: 8px; }
+/* A matching pair of buttons. The star is amber because favorites are; the
+   whole button is only while it is filtering the list. */
+.ph-favorites, .ph-list-controls .ph-sort-trigger {
+  min-height: 44px;
+  padding-inline: 14px;
   border: 1px solid var(--panel-border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   background: var(--panel);
-  text-align: left;
-  transition: border-color .15s;
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 550;
 }
-.ph-shortcut:hover { border-color: var(--signal); }
-.ph-shortcut .ph-portrait {
-  width: 100%;
-  height: clamp(88px, 7vw, 110px);
-  border-bottom: 1px solid var(--panel-border);
-}
-.ph-shortcut .ph-portrait svg { padding: 5px; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ph-shortcut .ph-portrait svg { transition: transform .18s ease-out; }
-  :root:not([data-motion="reduce"]) .ph-shortcut:is(:hover, :focus-visible) .ph-portrait svg { transform: translateY(-2px); }
-}
-.ph-shortcut-name, .ph-shortcut-spec {
-  display: block;
-  padding-inline: 8px;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.ph-shortcut-name { margin-top: 9px; font-size: 13px; font-weight: 650; letter-spacing: -.02em; }
-.ph-shortcut-spec { margin-top: 2px; font-size: 11px; color: var(--color-zinc-500); }
-[data-theme="light"] .ph-shortcut-spec { color: var(--ph-ink-muted); }
+.ph-favorites { display: inline-flex; flex: none; align-items: center; gap: 8px; transition: background-color .15s, border-color .15s; }
+.ph-favorites:hover, .ph-list-controls .ph-sort-trigger:hover { border-color: var(--signal); }
+.ph-favorites .fav-star { width: 15px; height: 15px; fill: currentColor; color: #fbbf24; }
+[data-theme="light"] .ph-favorites .fav-star { color: #b45309; }
+.ph-favorites-count { font: 500 12px/1 var(--font-mono); color: var(--color-zinc-400); }
+[data-theme="light"] .ph-favorites-count { color: var(--ph-ink-muted); }
+.ph-favorites[aria-pressed="true"] { border-color: #fcd34d; background: #fcd34d; }
+:root .ph-favorites[aria-pressed="true"], :root .ph-favorites[aria-pressed="true"] :is(.fav-star, .ph-favorites-count) { color: #18181b; }
 .ph-queries {
   display: flex;
+  flex: 1 1 13rem;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
-  padding-block: 4px;
+  /* A cut-off suggestion fades, which is the cue that the row scrolls. */
+  padding-right: 24px;
+  mask-image: linear-gradient(to left, transparent, #000 24px);
 }
 .ph-queries button {
   display: grid;
@@ -197,26 +197,10 @@
   padding: 5px 9px;
 }
 .ph-queries button:hover { text-decoration: underline; }
-@media (min-width: 1280px) and (max-width: 1350px), (min-width: 640px) and (max-width: 690px) {
-  .ph-shortcut-name { font-size: 12px; }
-  .ph-shortcut-spec { font-size: 10.5px; }
-}
 @media (max-width: 639px) {
-  .ph-commandbar .ph-sort-trigger { padding-inline: 6px; gap: 3px; font-size: 12px; }
-  .ph-commandbar .ph-sort-trigger span { white-space: normal; line-height: 1.15; }
-  .ph-shortcuts {
-    display: flex;
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
-    margin-inline: -16px;
-    padding-inline: 16px;
-  }
-  .ph-shortcut { flex: 0 0 146px; scroll-snap-align: center; }
-  .ph-shortcut:focus-visible { outline-offset: -3px; }
-  .ph-shortcut .ph-portrait { height: 78px; }
-  .ph-queries { gap: 4px; }
-  .ph-queries button span { padding: 5px 6px; }
+  .ph-queries { flex-basis: 100%; }
+  .ph-list-controls { flex: 1; }
+  .ph-list-controls > :last-child { flex: 1; }
   .ph-row h2 { font-size: 16px; }
   .ph-row .ph-iface { padding-inline: 4px; }
   .ph-row-warning { margin-left: 0; }

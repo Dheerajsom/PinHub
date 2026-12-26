@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   useTransition,
+  type KeyboardEvent,
   type ReactNode,
 } from "react";
 import {
@@ -24,7 +25,6 @@ import {
   Search,
   SlidersHorizontal,
   Star,
-  X,
   Zap,
 } from "lucide-react";
 import { clsx } from "clsx";
@@ -34,7 +34,6 @@ import { createBoardSearchIndex, shownMatchReason } from "@/lib/board-search";
 import { createBoardDetailLoader } from "@/lib/board-detail-loader";
 import { useFavorites } from "@/lib/favorites";
 import { CircuitBackground } from "@/components/CircuitBackground";
-import { BoardPortrait } from "@/components/board-visual/BoardPortrait";
 import { VendorLogo } from "@/components/VendorLogo";
 import { ActiveFilters, type ActiveFilter, BoardResult, FilterPanel } from "@/components/catalog/CatalogListParts";
 import { FacetMenu } from "@/components/catalog/FacetMenu";
@@ -43,10 +42,11 @@ import { LibraryRail } from "@/components/ProjectShelf";
 import { useCatalogUrlState } from "@/components/catalog/useCatalogUrlState";
 import { useCatalogResults } from "@/components/catalog/useCatalogResults";
 import { FavoriteLimitToast, useFavoriteToggle } from "@/components/catalog/useFavoriteToggle";
-import { useSlashToFocus } from "@/components/catalog/useSlashToFocus";
+import { CatalogSearchContext } from "@/components/header/catalog-search";
+import { revealBelowHeader } from "@/components/catalog/reveal-below-header";
 import { PinLookupAnswer } from "@/components/catalog/PinLookupAnswer";
 import { isPinLikeQuery } from "@/lib/pin-match";
-import { SortMenu, sortOptionsFor } from "@/components/catalog/SortMenu";
+import { ListControls } from "@/components/catalog/ListControls";
 import {
   isDesktopCatalogLayout,
   useDesktopCatalogLayout,
@@ -56,7 +56,6 @@ import {
   boundCatalogQuery,
   defaultCatalogState,
   matchesCatalogFilters,
-  maxCatalogQueryLength,
   type CatalogFilterKey,
   type CatalogSort,
   type CatalogState,
@@ -86,17 +85,10 @@ function pageForIndex(index: number): number {
 }
 
 // First-run invitation: one-tap lookups that show off the search index
-// (buses, silicon, safety text) plus four widely used reference boards.
+// (buses, silicon, safety text).
 // Rendered only when the catalog is unfiltered so the workspace stays dense
 // once a task is underway.
 const quickQueries = ["ESP32", "I2C", "strap pins", "5V tolerant", "RP2040"];
-const commonBoardIds = [
-  "raspberry-pi-5",
-  "esp32-devkit-v1",
-  "arduino-uno-rev3",
-  "raspberry-pi-pico",
-];
-
 // How each list facet reads as a removable chip. Facets without a prefix are
 // values that already say what they are ("SBC", "3.3 V", "Breadboard").
 const chipPrefixes: Record<CatalogFilterKey, string> = {
@@ -225,22 +217,9 @@ export function PinHubApp({
   const isDesktop = useDesktopCatalogLayout();
   const searchRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLElement>(null);
-  const commandBarRef = useRef<HTMLDivElement>(null);
-  const workspaceRef = useRef<HTMLDivElement>(null);
   const [detailLoader] = useState(() =>
     createBoardDetailLoader([initialBoard]),
   );
-  useSlashToFocus(searchRef);
-  useEffect(() => {
-    const bar = commandBarRef.current;
-    if (!bar) return;
-    const measure = () => workspaceRef.current?.style.setProperty("--catalog-clearance", `${bar.getBoundingClientRect().height + 16}px`);
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(bar);
-    return () => observer.disconnect();
-  }, []);
 
   const catalogIds = useMemo(
     () => new Set(catalog.map((board) => board.id)),
@@ -292,15 +271,6 @@ export function PinHubApp({
       })),
     };
   }, [catalog, facetItems]);
-  const commonBoards = useMemo(
-    () =>
-      commonBoardIds.flatMap((id) => {
-        const board = catalog.find((item) => item.id === id);
-        return board ? [board] : [];
-      }),
-    [catalog],
-  );
-
   const results = useCatalogResults(boardSearchEntries, catalogState, favorites);
   const lookupEntries = useMemo(() => boardSearchEntries.filter((entry) => matchesCatalogFilters(entry.board, catalogState, favorites)), [boardSearchEntries, catalogState, favorites]);
   const filteredBoards = useMemo(
@@ -482,16 +452,11 @@ export function PinHubApp({
   function toggleMobileFilters() {
     setMobileFiltersOpen(!mobileFiltersOpen);
     if (mobileFiltersOpen) return;
-    // The panel opens above the results while the toggle is sticky, so from
+    // The panel opens above the results while its button is pinned, so from
     // partway down the list it would open off screen, active filters and all.
-    window.requestAnimationFrame(() => {
-      const panel = document.getElementById("mobile-filters");
-      const bar = commandBarRef.current;
-      if (!panel || !bar) return;
-      if (panel.getBoundingClientRect().top < bar.getBoundingClientRect().bottom) {
-        panel.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
-      }
-    });
+    window.requestAnimationFrame(() =>
+      revealBelowHeader(document.getElementById("mobile-filters")),
+    );
   }
 
   function changeQuery(nextQuery: string) {
@@ -512,6 +477,9 @@ export function PinHubApp({
       "replace",
     );
     resetResultView();
+    // The search is in reach from anywhere in the list, and the matches start
+    // at the top of it.
+    window.requestAnimationFrame(() => revealBelowHeader(resultsRef.current, "instant"));
   }
 
   // Stable identity so the memoized result rows don't re-render when only the
@@ -537,14 +505,13 @@ export function PinHubApp({
     }
   }, [setCatalogState, visibleLimit]);
 
-  // Opens a board without the row's toggle semantics: Enter in the search
-  // field and the common-board shortcuts always show the detail, even when
-  // that board's detail is already open.
+  // Opens a board without the row's toggle semantics: Enter in the search field
+  // always shows the detail, even when that board's detail is already open.
   const openBoard = useCallback((id: string) => {
     setSelectedId(id);
     if (!isDesktopCatalogLayout()) {
-      // The compact inspector mounts under its row, which a shortcut can
-      // select before that page of results has been rendered.
+      // The compact inspector mounts under its row, so that page of results
+      // has to be rendered first.
       revealResult(filteredBoards.findIndex(board => board.id === id));
       setMobileDetailOpen(true);
       setDetailReveal((count) => count + 1);
@@ -630,136 +597,42 @@ export function PinHubApp({
     />
   );
 
+  const headerSearch = {
+    count: catalog.length,
+    query,
+    onQuery: changeQuery,
+    inputRef: searchRef,
+    onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
+      if (event.key === "Enter" && filteredBoards.length) {
+        openBoard(selectedBoard.id);
+      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        // Arrow keys walk the selection through the current results without
+        // leaving the search field, so a lookup can stay entirely on the
+        // keyboard: type, arrow, read the pin map.
+        event.preventDefault();
+        stepSelection(selectedBoard.id, event.key === "ArrowDown" ? "next" : "previous");
+      }
+    },
+    filters: {
+      open: mobileFiltersOpen,
+      active: activeFilterCount,
+      onToggle: toggleMobileFilters,
+      panelId: "mobile-filters",
+      buttonRef: filtersToggleRef,
+      alwaysShownFrom: "xl" as const,
+    },
+  };
+
   return (
     <main className="ph-catalog relative isolate">
       <CircuitBackground />
-      {header}
+      <CatalogSearchContext value={headerSearch}>{header}</CatalogSearchContext>
 
-      <div ref={commandBarRef} data-sticky-header className="ph-commandbar sticky top-0 z-40">
-        <div className="mx-auto flex max-w-[1560px] flex-wrap items-center gap-2 px-4 py-2.5 sm:px-6 lg:px-8">
-          <label className="ph-search-shell relative block w-full min-w-44 flex-1 rounded-lg max-[768px]:basis-full sm:w-auto">
-            <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
-              aria-hidden="true"
-            />
-            <input
-              ref={searchRef}
-              value={query}
-              maxLength={maxCatalogQueryLength}
-              onChange={(event) => changeQuery(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Escape") {
-                  changeQuery("");
-                  event.currentTarget.blur();
-                } else if (event.key === "Enter" && filteredBoards.length) {
-                  openBoard(selectedBoard.id);
-                } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-                  // Arrow keys walk the selection through the current results
-                  // without leaving the search field, so a lookup can stay
-                  // entirely on the keyboard: type, arrow, read the pin map.
-                  event.preventDefault();
-                  stepSelection(
-                    selectedBoard.id,
-                    event.key === "ArrowDown" ? "next" : "previous",
-                  );
-                }
-              }}
-              placeholder={`Search ${catalog.length} boards…`}
-              aria-label="Search boards"
-              aria-controls="board-results"
-              className="ph-search-input min-h-11 w-full rounded-lg border-0 bg-transparent pl-10 pr-12 text-sm outline-none"
-            />
-            {query ? (
-              <button
-                type="button"
-                onClick={() => changeQuery("")}
-                aria-label="Clear search"
-                className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-zinc-500 transition hover:bg-white/[0.06] hover:text-white"
-              >
-                <X className="size-4" aria-hidden="true" />
-              </button>
-            ) : (
-              <kbd
-                className="ph-kbd pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 sm:block"
-                aria-hidden="true"
-              >
-                /
-              </kbd>
-            )}
-          </label>
-          <button
-            ref={filtersToggleRef}
-            type="button"
-            onClick={toggleMobileFilters}
-            aria-expanded={mobileFiltersOpen}
-            aria-controls="mobile-filters"
-            className={clsx(
-              "flex min-h-11 min-w-23 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-1.5 py-1.5 text-xs font-medium transition min-[390px]:min-w-26 min-[390px]:px-3 xl:hidden",
-              mobileFiltersOpen || activeFilterCount > 0
-                ? "border-cyan-300/70 bg-cyan-300/10 text-cyan-50"
-                : "border-white/10 text-zinc-300 hover:border-white/25 hover:text-white",
-            )}
-          >
-            <SlidersHorizontal className="size-3.5" aria-hidden="true" />
-            Filters
-            {activeFilterCount > 0 ? (
-              <span className="grid size-4 place-items-center rounded-full bg-cyan-300/20 font-mono text-[10px] text-cyan-100">
-                {activeFilterCount}
-              </span>
-            ) : null}
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              updateFilters((current) => ({ favoritesOnly: !current.favoritesOnly }))
-            }
-            aria-pressed={showFavoritesOnly}
-            className={clsx(
-              "fav-button inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent px-1.5 py-1.5 text-xs font-semibold leading-none min-[390px]:px-3",
-              showFavoritesOnly
-                ? "bg-amber-300 text-zinc-950"
-                : "bg-amber-400/10 text-amber-200 hover:bg-amber-400/20 hover:text-amber-50",
-            )}
-          >
-            <Star
-              className={clsx(
-                "fav-star size-3.5",
-                showFavoritesOnly
-                  ? "fill-zinc-950 text-zinc-950"
-                  : "fill-amber-300 text-amber-300",
-              )}
-              aria-hidden="true"
-            />
-            Favorites
-            {favorites.size > 0 ? (
-              <span
-                className={clsx(
-                  "grid h-4 min-w-4 place-items-center rounded-full px-1 font-mono text-[10px] font-semibold leading-none tabular-nums",
-                  showFavoritesOnly
-                    ? "bg-zinc-950/15 text-zinc-900"
-                    : "bg-amber-400/20 text-amber-100",
-                )}
-              >
-                {favorites.size}
-              </span>
-            ) : null}
-          </button>
-          <SortMenu
-            value={catalogState.sort}
-            options={sortOptionsFor(catalogSorts, Boolean(query))}
-            onChange={(sort) =>
-              setCatalogState((current) => ({ ...current, sort, page: 1 }))
-            }
-            className="max-[768px]:min-w-20 max-[768px]:flex-1 sm:shrink-0"
-          />
-        </div>
-      </div>
-
-      <div ref={workspaceRef} id="catalog-workspace" data-catalog-view className="mx-auto grid max-w-[1560px] grid-cols-1 gap-4 px-4 py-4 sm:px-6 lg:px-8 xl:grid-cols-[14.5rem_minmax(0,1fr)_clamp(22rem,30vw,30rem)] xl:gap-5 xl:py-5">
+      <div id="catalog-workspace" data-catalog-view className="mx-auto grid max-w-[1560px] grid-cols-1 gap-4 px-4 py-4 sm:px-6 lg:px-8 xl:grid-cols-[14.5rem_minmax(0,1fr)_clamp(22rem,30vw,30rem)] xl:gap-5 xl:py-5">
         <aside
           id="mobile-filters"
           className={clsx(
-            "ph-filter-rail min-w-0 scroll-mt-[var(--catalog-clearance,20rem)] xl:sticky xl:top-[5.25rem] xl:max-h-[calc(100vh-6.25rem)] xl:self-start xl:overflow-y-auto xl:pb-2",
+            "ph-filter-rail min-w-0 xl:sticky xl:top-[5.25rem] xl:max-h-[calc(100vh-6.25rem)] xl:self-start xl:overflow-y-auto xl:pb-2",
             // Collapsed until the full desktop workspace fits; the sidebar is
             // always visible from xl up.
             mobileFiltersOpen ? "block" : "hidden xl:block",
@@ -848,7 +721,7 @@ export function PinHubApp({
         <section
           ref={resultsRef}
           id="board-results"
-          className="min-w-0 scroll-mt-[var(--catalog-clearance,20rem)]"
+          className="min-w-0"
           aria-label="Board results"
         >
           <FavoriteLimitToast message={favoriteMessage} />
@@ -862,19 +735,27 @@ export function PinHubApp({
             {paging ? " · loading more" : ""}
           </span>
           {!hasActiveFilters ? latestUpdate : null}
-          {!hasActiveFilters ? (
-            <CommonBoards
-              boards={commonBoards}
-              onOpen={(id) => {
-                prefetchBoard(id);
-                openBoard(id);
-              }}
-              onQuery={(suggestion) => {
-                changeQuery(suggestion);
-                searchRef.current?.focus();
-              }}
+          <div className="ph-list-tools">
+            {!hasActiveFilters ? (
+              <TryQueries
+                onQuery={(suggestion) => {
+                  changeQuery(suggestion);
+                  searchRef.current?.focus();
+                }}
+              />
+            ) : null}
+            <ListControls
+              favoritesOnly={showFavoritesOnly}
+              favoriteCount={favorites.size}
+              onFavorites={() =>
+                updateFilters((current) => ({ favoritesOnly: !current.favoritesOnly }))
+              }
+              sort={catalogState.sort}
+              sorts={catalogSorts}
+              hasQuery={Boolean(query)}
+              onSort={(sort) => setCatalogState((current) => ({ ...current, sort, page: 1 }))}
             />
-          ) : null}
+          </div>
           <div className="ph-results grid grid-cols-1">
             {visibleBoards.map((board) => (
               <Fragment key={board.id}>
@@ -901,7 +782,7 @@ export function PinHubApp({
                     role="region"
                     aria-label={`${board.name} details`}
                     tabIndex={-1}
-                    className="min-w-0 scroll-mt-[var(--catalog-clearance,20rem)] outline-none xl:hidden"
+                    className="min-w-0 outline-none xl:hidden"
                   >
                     <BoardDetailPanel
                       expectedBoard={board}
@@ -1019,7 +900,7 @@ export function PinHubApp({
         </section>
 
         {filteredBoards.length > 0 && isDesktop ? (
-          <div className="min-w-0 scroll-mt-32">
+          <div className="min-w-0">
             <BoardDetailPanel
               expectedBoard={selectedBoard}
               detailState={detailState}
@@ -1038,63 +919,24 @@ export function PinHubApp({
   );
 }
 
-/**
- * The unfiltered first screen's invitation: four widely used reference boards
- * and a few searches that show what the index covers. Each board carries the
- * two facts people check first — who makes it and its logic level — so the
- * shortcut is useful on its own rather than decorative.
- */
-function CommonBoards({
-  boards,
-  onOpen,
-  onQuery,
-}: {
-  boards: BoardSummary[];
-  onOpen: (id: string) => void;
-  onQuery: (query: string) => void;
-}) {
+/** A few searches that show what the index covers. */
+function TryQueries({ onQuery }: { onQuery: (query: string) => void }) {
   return (
-    <section
-      aria-labelledby="common-boards-heading"
-      className="ph-common"
-    >
-      <h2 id="common-boards-heading">Common boards</h2>
-      <div className="ph-shortcuts">
-        {boards.map((board) => (
-          <button
-            key={board.id}
-            type="button"
-            onClick={() => onOpen(board.id)}
-            aria-label={`Inspect ${board.name}`}
-            title={`${board.name} · ${board.vendor} · ${board.logicLevel}`}
-            className="ph-shortcut"
-          >
-            <BoardPortrait id={board.id} />
-            <span className="ph-shortcut-name">
-              {board.id === "esp32-devkit-v1" ? "ESP32 DevKit V1" : board.name}
-            </span>
-            <span className="ph-shortcut-spec">
-              {board.vendor} · {board.logicLevel.replace(/ (operating voltage|GPIO)$/, "")}
-            </span>
-          </button>
-        ))}
-      </div>
-      <div className="ph-queries">
-        <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-zinc-500">
-          <Search className="size-3.5" aria-hidden="true" />
-          Try
-        </span>
-        {quickQueries.map((suggestion) => (
-          <button
-            key={suggestion}
-            type="button"
-            onClick={() => onQuery(suggestion)}
-            className="ph-quick-chip"
-          >
-            <span>{suggestion}</span>
-          </button>
-        ))}
-      </div>
-    </section>
+    <div className="ph-queries">
+      <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-zinc-500">
+        <Search className="size-3.5" aria-hidden="true" />
+        Try
+      </span>
+      {quickQueries.map((suggestion) => (
+        <button
+          key={suggestion}
+          type="button"
+          onClick={() => onQuery(suggestion)}
+          className="ph-quick-chip"
+        >
+          <span>{suggestion}</span>
+        </button>
+      ))}
+    </div>
   );
 }

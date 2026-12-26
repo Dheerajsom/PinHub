@@ -115,7 +115,7 @@ export function PricesApp({ listings: initialListings, now, initialSource = "fal
         </div>}
       </section>
 
-      <details ref={notesRef} id="price-notes" className="surface-panel mt-5 scroll-mt-24 rounded-xl px-4 sm:px-5">
+      <details ref={notesRef} id="price-notes" className="surface-panel mt-5 rounded-xl px-4 sm:px-5">
         <summary className="cursor-pointer py-4 text-sm font-medium text-zinc-200">How to read these prices</summary>
         <div className="grid gap-4 border-t border-white/10 py-4 text-sm leading-6 text-zinc-400 md:grid-cols-3">
           <p><strong className="font-medium text-zinc-200">Automatic checks.</strong> Retailer checks are scheduled hourly; this page retrieves updates every minute while visible. Schedules can be delayed. Failed checks keep the previous price and date. After three hours prices say “Older check”, and after 24 hours “Needs new check”. Stock checks expire after two hours.</p>
@@ -132,7 +132,7 @@ function PriceRow({ listing, now }: { listing: PriceListing; now: number }) {
   const freshness = priceFreshness(listing, now);
   const recentStock = hasRecentStockCheck(listing, now);
   return (
-    <li id={listing.id} className="price-grid grid scroll-mt-24 gap-x-4 gap-y-4 px-4 py-3 transition sm:px-5">
+    <li id={listing.id} className="price-grid grid gap-x-4 gap-y-4 px-4 py-3 transition sm:px-5">
       <div className="price-board min-w-0">
         <div className="flex items-center gap-2 text-xs text-zinc-400"><VendorLogo vendor={listing.vendor} size={16} />{listing.vendor} / {listing.category === "SBC" ? "SBC" : "MCU"}</div>
         <h2><Link href={`/boards/${listing.boardId}`} className="inline-flex min-h-11 items-center text-base font-semibold leading-6 text-white hover:text-cyan-200">{listing.name}</Link></h2>

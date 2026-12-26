@@ -22,7 +22,7 @@ export default function Home() {
     <PinHubApp
       catalog={catalog}
       initialBoard={initialBoard}
-      header={<SiteHeader current="/" width="wide" />}
+      header={<SiteHeader current="/" />}
       latestUpdate={<LatestUpdate />}
     />
   );

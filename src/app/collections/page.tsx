@@ -39,7 +39,7 @@ export default async function CollectionsPage({
   return (
     <main className="relative isolate min-h-screen pb-10">
       <CircuitBackground />
-      <SiteHeader width="narrow" />
+      <SiteHeader />
       <div className="relative mx-auto max-w-[860px] px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>

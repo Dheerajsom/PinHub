@@ -48,8 +48,10 @@ export type BoardSearchMatch = {
   matchedBy: BoardMatchField | null;
 };
 
-export type BoardSearchEntry = {
-  board: BoardSummary;
+export type BoardSearchEntry<B = BoardSummary> = BoardSearchText & { board: B };
+
+/** The searchable text of one board, whatever record it came from. */
+export type BoardSearchText = {
   /** Lowercased board name, for substring hits. */
   name: string;
   /** Name reduced to single-spaced words, for whole-query comparisons. */
@@ -138,17 +140,8 @@ export function createBoardSearchIndex(
   catalog: readonly BoardSummary[],
 ): BoardSearchEntry[] {
   return catalog.map((board) => {
-    const name = canonicalizeUnits(board.name.toLowerCase());
     const fields = {
-      vendor: [
-        board.vendor,
-        board.family,
-        ...namePrefixShorthand
-          .filter(([prefix]) => `${board.vendor.toLowerCase()} `.startsWith(prefix))
-          .map(([, shorthand]) => shorthand),
-      ]
-        .join(" ")
-        .toLowerCase(),
+      vendor: vendorText(board.vendor, board.family),
       spec: [
         board.processor,
         board.category,
@@ -169,20 +162,58 @@ export function createBoardSearchIndex(
       description: board.description.toLowerCase(),
     };
 
-    for (const field of Object.keys(fields) as (keyof typeof fields)[]) {
-      fields[field] = canonicalizeUnits(fields[field]);
-    }
-
-    return {
-      board,
-      name,
-      normalizedName: normalize(board.name),
-      nameWords: name.split(/[^a-z0-9+]+/).filter(Boolean),
-      compactNames: compactNameVariants(name),
-      fields,
-      text: [name, ...Object.values(fields)].join(" "),
-    };
+    return { board, ...searchText(board.name, fields) };
   });
+}
+
+function searchText(boardName: string, rawFields: BoardSearchText["fields"]): BoardSearchText {
+  const name = canonicalizeUnits(boardName.toLowerCase());
+  const fields = { ...rawFields };
+  for (const field of Object.keys(fields) as (keyof typeof fields)[]) {
+    fields[field] = canonicalizeUnits(fields[field]);
+  }
+  return {
+    name,
+    normalizedName: normalize(boardName),
+    nameWords: name.split(/[^a-z0-9+]+/).filter(Boolean),
+    compactNames: compactNameVariants(name),
+    fields,
+    text: [name, ...Object.values(fields)].join(" "),
+  };
+}
+
+/** The vendor field, with the shorthand people type for that vendor. */
+function vendorText(vendor: string, family = ""): string {
+  return [
+    vendor,
+    family,
+    ...namePrefixShorthand
+      .filter(([prefix]) => `${vendor.toLowerCase()} `.startsWith(prefix))
+      .map(([, shorthand]) => shorthand),
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+/**
+ * The header's index: boards by what they are called, who makes them, and the
+ * chip they carry. Interfaces and prose stay out on purpose. Enter opens the
+ * first suggestion, and "i2c" must not open whichever board sorts first; a
+ * query like that goes to the catalog, which searches everything.
+ */
+export function createBoardNameIndex<
+  B extends { name: string; vendor: string; processor: string },
+>(boards: readonly B[]): BoardSearchEntry<B>[] {
+  return boards.map((board) => ({
+    board,
+    ...searchText(board.name, {
+      vendor: vendorText(board.vendor),
+      spec: board.processor.toLowerCase(),
+      interface: "",
+      warning: "",
+      description: "",
+    }),
+  }));
 }
 
 // Matching cost is linear in tokens × boards, and the query is re-scored on
@@ -216,7 +247,7 @@ function hasWordPrefix(haystack: string, token: string): boolean {
 
 // The strongest field a single token hits, with the score it earns there.
 function scoreToken(
-  entry: BoardSearchEntry,
+  entry: BoardSearchText,
   token: string,
 ): BoardSearchMatch | null {
   if (entry.nameWords.includes(token)) {
@@ -257,7 +288,7 @@ function scoreToken(
 // the name itself, so this widens recall for model shorthand without letting a
 // stray digit match specs or prose. The weakest run sets the score.
 function scoreSplitToken(
-  entry: BoardSearchEntry,
+  entry: BoardSearchText,
   token: string,
 ): BoardSearchMatch | null {
   // Exactly one letter run and one number run ("nano33", "rpi5"). Longer
@@ -286,7 +317,7 @@ function scoreSplitToken(
  * empty query matches every board equally so ordering falls to the sort key.
  */
 export function matchBoardSearchEntry(
-  entry: BoardSearchEntry,
+  entry: BoardSearchText,
   tokens: readonly string[],
 ): BoardSearchMatch | null {
   if (!tokens.length) return { score: 1, matchedBy: null };
@@ -320,7 +351,7 @@ export function matchBoardSearchEntry(
 
 /** Score-only view of {@link matchBoardSearchEntry}; 0 means excluded. */
 export function scoreBoardSearchEntry(
-  entry: BoardSearchEntry,
+  entry: BoardSearchText,
   tokens: readonly string[],
 ): number {
   return matchBoardSearchEntry(entry, tokens)?.score ?? 0;

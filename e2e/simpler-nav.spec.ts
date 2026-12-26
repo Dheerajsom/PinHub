@@ -42,14 +42,14 @@ for (const viewport of viewports) {
   });
 }
 
-test("the catalog has one navbar, and only search stays pinned below it", async ({ page }) => {
+test("the catalog has one navbar, and it stays pinned with its search", async ({ page }) => {
   await page.goto("/");
   const header = page.locator("header.ph-header");
   await expect(page.getByRole("navigation", { name: "PinHub sections" })).toHaveCount(1);
   await expect(header.getByRole("navigation", { name: "PinHub sections" })).toBeVisible();
   await expect(header.getByRole("heading", { level: 1, name: "PinHub" })).toBeVisible();
   await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
-  await expect(header).not.toBeInViewport();
+  await expect(header).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole("textbox", { name: "Search boards" })).toBeInViewport();
 });
 
@@ -77,10 +77,12 @@ test("Tools stays readable on the navy header in light mode", async ({ page }) =
   const tools = page.getByRole("button", { name: /^Tools/ });
   await tools.click();
   await expect(tools).toHaveAttribute("aria-expanded", "true");
-  await expect(tools).toHaveCSS("color", "rgb(255, 255, 255)");
+  // The header accent, since /compare is one of the tools.
+  await expect(tools).toHaveCSS("color", "rgb(156, 196, 255)");
   await page.keyboard.press("Escape");
   await expect(tools).toBeFocused();
-  await expect(tools).toHaveCSS("color", "rgb(255, 255, 255)");
+  // The header accent, since /compare is one of the tools.
+  await expect(tools).toHaveCSS("color", "rgb(156, 196, 255)");
 });
 
 test("button text follows its size utility", async ({ page }) => {

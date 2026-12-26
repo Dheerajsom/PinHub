@@ -346,7 +346,7 @@ export function PlannerWorkspace({ board, onChangeBoard }: { board: Board; onCha
       <div className="mt-4 grid gap-4 @3xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] @3xl:items-start">
         <div
           ref={drawingRef}
-          className="surface-panel min-w-0 scroll-mt-24 rounded-xl p-4 @3xl:sticky @3xl:top-4"
+          className="surface-panel min-w-0 rounded-xl p-4 @3xl:sticky @3xl:top-[calc(var(--header-h)+1rem)]"
         >
           {geometry ? (
             <>

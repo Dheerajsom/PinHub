@@ -5,7 +5,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { SectionNav } from "@/components/SectionNav";
-import { formatShortReleaseDate, releases } from "@/lib/updates";
 import { siteToolGroups, siteTools } from "@/components/site-sections";
 
 afterEach(cleanup);
@@ -18,7 +17,8 @@ describe("SectionNav", () => {
     expect(links.map((link) => link.getAttribute("href"))).toEqual(["/", "/prices", "/updates"]);
     const updates = screen.getByRole("link", { name: /^Updates/ });
     expect(updates.getAttribute("aria-current")).toBe("page");
-    expect(updates.textContent).toContain(formatShortReleaseDate(releases[0].date));
+    // The date is on the catalog's update line, not up here.
+    expect(updates.textContent).not.toMatch(/\d/);
     expect(screen.getByRole("link", { name: "Pin Maps" }).getAttribute("aria-current")).toBeNull();
   });
 
@@ -51,7 +51,7 @@ describe("SectionNav", () => {
   it("keeps the update log out of client components", () => {
     // The nav and the catalog line read it on the server; a client component
     // importing either would send the whole log to every visitor.
-    for (const file of ["PinHubApp.tsx", "DiscoveryApp.tsx", "PricesApp.tsx", "ToolsMenu.tsx", "updates/CarrierTape.tsx", "updates/UpdateSignals.tsx"]) {
+    for (const file of ["PinHubApp.tsx", "DiscoveryApp.tsx", "PricesApp.tsx", "ToolsMenu.tsx", "header/HeaderSearch.tsx", "header/catalog-search.ts", "updates/CarrierTape.tsx", "updates/UpdateSignals.tsx"]) {
       const source = readFileSync(join(process.cwd(), "src", "components", file), "utf8");
       expect(source, file).not.toMatch(/from "@\/(components\/(SiteHeader|SectionNav|updates\/.+)|lib\/updates)"/);
     }

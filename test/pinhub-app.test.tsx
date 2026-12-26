@@ -13,6 +13,7 @@ import type { Board } from "@/lib/boards";
 import { summarizeBoard } from "@/lib/board-summary";
 import { maxCatalogQueryLength } from "@/lib/catalog-state";
 import { PinHubApp } from "@/components/PinHubApp";
+import { SiteHeader } from "@/components/SiteHeader";
 import { LatestUpdate } from "@/components/updates/LatestUpdate";
 import { flushUrl } from "@/lib/url-writer";
 
@@ -72,7 +73,7 @@ function setViewport(desktop: boolean) {
 
 function renderApp() {
   return render(
-    <PinHubApp catalog={catalog} initialBoard={pi5} latestUpdate={<LatestUpdate />} />,
+    <PinHubApp catalog={catalog} initialBoard={pi5} header={<SiteHeader current="/" />} latestUpdate={<LatestUpdate />} />,
   );
 }
 
@@ -340,15 +341,6 @@ describe("PinHubApp regressions (2026-09-24 cleanup)", () => {
     expect(screen.getByRole("region", { name: "Sensor HAT details" })).toBeTruthy();
   });
 
-  it("labels the first-screen shortcuts as common boards without a ranking", () => {
-    setViewport(true);
-    renderApp();
-    const section = screen.getByRole("region", { name: "Common boards" });
-    expect(within(section).getByRole("button", { name: "Inspect Raspberry Pi 5" })).toBeTruthy();
-    expect(within(section).queryByText("01")).toBeNull();
-    expect(screen.queryByText(/Trending/i)).toBeNull();
-  });
-
   it("keeps the first screen free of filler text and duplicate controls", () => {
     // Regression: the catalog announced its result count visibly, labelled
     // rows "Board diagram", counted its own "reference picks", carried a
@@ -364,6 +356,7 @@ describe("PinHubApp regressions (2026-09-24 cleanup)", () => {
     expect(screen.queryByText("Board diagram")).toBeNull();
     expect(screen.queryByText(/reference picks/)).toBeNull();
     expect(screen.queryByText("Curation notes")).toBeNull();
+    expect(screen.queryByText("Common boards")).toBeNull();
     expect(screen.queryByRole("link", { name: /^Compare Raspberry Pi/ })).toBeNull();
     // Active filters are marked by their pressed styling alone, not a dot.
     const active = screen.getAllByRole("button", { pressed: true, name: /^All/ })[0];
@@ -378,26 +371,47 @@ describe("PinHubApp regressions (2026-09-24 cleanup)", () => {
     );
   });
 
-  it("puts the latest update above the common boards and drops it while searching", async () => {
+  it("puts the latest update above the list and drops it while searching", async () => {
     setViewport(true);
     renderApp();
     const update = screen.getByRole("link", { name: /See what changed/ });
     expect(update.getAttribute("href")).toBe("/updates");
-    const common = screen.getByRole("heading", { name: "Common boards" });
-    expect(update.compareDocumentPosition(common) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const list = document.querySelector(".ph-results")!;
+    expect(update.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.change(screen.getByRole("textbox", { name: "Search boards" }), { target: { value: "sensor" } });
     await waitFor(() => expect(screen.queryByRole("link", { name: /See what changed/ })).toBeNull());
   });
 });
 
+describe("PinHubApp list controls", () => {
+  it("keeps Favorites and the sort above the list, with or without a search", async () => {
+    setViewport(true);
+    const { container } = renderApp();
+    const tools = container.querySelector<HTMLElement>(".ph-list-tools")!;
+    const list = container.querySelector(".ph-results")!;
+    const favorites = () => within(tools).getByRole("button", { name: /^Favorites/ });
+    const sort = () => within(tools).getByRole("combobox", { name: "Sort boards" });
+    expect(tools.nextElementSibling).toBe(list);
+    expect(favorites() && sort()).toBeTruthy();
+    expect(within(tools).getByRole("button", { name: "strap pins" })).toBeTruthy();
+
+    fireEvent.click(within(tools).getByRole("button", { name: "I2C" }));
+    expect((screen.getByLabelText("Search boards") as HTMLInputElement).value).toBe("I2C");
+    await waitFor(() => expect(within(tools).queryByRole("button", { name: "strap pins" })).toBeNull());
+    expect(favorites() && sort()).toBeTruthy();
+  });
+});
+
 describe("PinHubApp active filters", () => {
-  it("lists them inside the Platform panel and adds nothing to the command bar", async () => {
+  it("lists them inside the Platform panel and adds only a count to the header", async () => {
     setViewport(true);
     history.replaceState(null, "", "/?category=Microcontroller&pinout=yes");
     const { container } = renderApp();
     const group = await screen.findByRole("group", { name: "Active filters" });
     expect(group.closest("section")!.textContent).toMatch(/^Platform/);
-    expect(container.querySelector(".ph-commandbar")!.contains(group)).toBe(false);
+    const header = container.querySelector("[data-sticky-header]")!;
+    expect(header.contains(group)).toBe(false);
+    expect(within(header as HTMLElement).getByRole("button", { name: /^Filters\s*2$/ })).toBeTruthy();
     expect(group.textContent).toMatch(/^Active filters 2/);
     expect(within(group).getAllByRole("button").map((button) => button.textContent)).toEqual([
       "Reset",

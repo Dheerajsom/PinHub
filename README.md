@@ -27,10 +27,12 @@ links to official documentation, and most carry an interactive pin map.
 | `/updates` | **Updates.** New boards first, then records corrected (with the old and new name of each changed pin), and site changes, by date; filter with `?show=corrections`, `boards`, or `site` |
 | `/privacy` | What PinHub stores (only in your browser, key by key), what it doesn't collect, and the no-warranty terms for pinout data |
 
-Every page has the same header: Pin Maps, **Tools**, Prices, and **Updates**.
+Every page has the same pinned header: Pin Maps, **Tools**, Prices, **Updates**,
+and a board search (press `/`). On the catalog and the compare picker the search
+filters the list; on other pages it suggests boards and opens the one you pick.
 Tools lists Board finder and Compare boards, then Pin planner, Code check, and
 Connect two boards, each with a one-line summary. The catalog also shows the
-newest release in one line above the common boards, outlined by a moving PCB
+newest release in one line above the list, outlined by a moving PCB
 trace until you open it.
 
 Favorites and collections use local storage; if the browser refuses a write,

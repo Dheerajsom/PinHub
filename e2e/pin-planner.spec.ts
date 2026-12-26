@@ -142,7 +142,7 @@ test.describe("planner page", () => {
   test("search results tell two similar boards apart on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto("/planner");
-    await page.getByRole("combobox").fill("nucleo g431");
+    await page.getByRole("combobox", { name: "Search for your board" }).fill("nucleo g431");
     const options = page.getByRole("option");
     await expect(options).toHaveCount(2);
     for (const span of await options.locator("span span").all()) {

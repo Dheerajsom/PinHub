@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { SquareTerminal, Braces } from "lucide-react";
-import { cliGuideUrl } from "@/lib/site";
+import { SquareTerminal, Braces, CodeXml } from "lucide-react";
+import { cliGuideUrl, repoUrl } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -31,9 +31,20 @@ export function Footer() {
             Updates
           </Link>
         </span>
-        {/* Both chips lead where their label says: the terminal client's
-            install guide, and the JSON index that lists every board record. */}
+        {/* Phones have no room for GitHub in the header, so it is here on every
+            screen. The other two lead where their label says: the terminal
+            client's install guide, and the JSON index of every board record. */}
         <span className="flex flex-wrap items-center gap-1.5">
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="PinHub on GitHub (opens in a new tab)"
+            className="ph-quick-chip inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-zinc-400 hover:border-cyan-300/40 hover:text-cyan-100"
+          >
+            <CodeXml className="size-3" aria-hidden="true" />
+            GitHub
+          </a>
           <a
             href={cliGuideUrl}
             target="_blank"

@@ -27,9 +27,7 @@ encodes a real electrical or provenance fact.
 
 ```
 ┌ Header ──────────────────────────────────────────────────────┐
-│ Logo · Pin Maps Tools Prices Updates · theme gear GitHub     │
-├ Sticky command bar ──────────────────────────────────────────┤
-│ [ / Search ]  Filters · result count · Favorites             │
+│ Logo · Pin Maps Tools Prices Updates · Search · theme gear GH│
 ├──────────────┬───────────────────────┬───────────────────────┤
 │ Filter rail  │ Board catalog (list)  │ Board detail panel    │
 │ · Category   │ · dense result rows   │ · identity + specs    │
@@ -41,11 +39,10 @@ encodes a real electrical or provenance fact.
   Footer: disclaimer + catalog stats
 ```
 
-- **Header** — the one navbar every page wears (§26). It scrolls away; the
-  command bar below it stays.
-- **Command bar** — sticky. Search input (`/` shortcut; its placeholder carries the board count), mobile Filters
-  toggle with active-count badge, live result count, Favorites toggle.
-  Always one layer: active filters never add a row here.
+- **Header** — the one bar every page wears, pinned, with the board search
+  (§26). Below `xl` it also holds the Filters button and its count. Active
+  filters never change its height.
+- **List controls** — Favorites and sort, on the row above the full list.
 - **Filter rail** (left, 15rem) — every facet with per-option counts; see
   §7 for the menu and token controls. Curation note explains why
   some boards lack in-app maps.
@@ -64,22 +61,17 @@ encodes a real electrical or provenance fact.
   as a passive key under the drawing. `/pinout/[id]` permanently redirects
   here (see section 21).
 - **Favorites** — localStorage-backed, star on every row + global filter.
-- **Mobile** — same DOM, single column: command bar stays sticky, filters
+- **Mobile** — same DOM, single column: the header stays pinned, filters
   collapse behind the toggle, detail panel stacks below results with a
   "Back to results" escape hatch and reduced-motion-aware scroll on select.
-  Scroll clearance follows the measured sticky command bar, including wrapped
-  controls and active facets, so identity and return navigation stay visible.
+  `scroll-padding-top` follows the header's height (`--header-h`), so identity
+  and return navigation stay visible.
 
 ## 3. Homepage Layout
 
 The first screen **is** the catalog. No hero, no marketing copy.
 
-- **Top bar**: chip-outline P mark in the accent, a flat Space Grotesk
-  "PinHub" wordmark (`Brand.tsx`), one-line descriptor. Right: three mono-digit
-  metrics (Boards / Interfaces / Sources) that double as a trust signal —
-  the catalog advertises its own source coverage — and the GitHub button.
-- **Search**: full-width input in the sticky command bar. Placeholder names
-  the searchable fields ("Search boards, vendors, interfaces, warnings…").
+- **Search**: in the header (§26). Its placeholder carries the board count.
   Token-scored ranking: word-boundary name hits > name substring > vendor/
   family/processor > category/tags/interfaces > description/warnings, so
   "pi" ranks Raspberry Pi above boards that merely list SPI. `Enter` selects
@@ -368,13 +360,12 @@ Pinout data can destroy hardware; provenance is a first-class UI concern.
 
 - **Desktop (≥1024px)**: three-column workspace (15rem rail / fluid list /
   clamped detail), rail and detail independently sticky+scrollable under
-  the command bar. Max content width 1560px.
+  the header. Max content width 1560px.
 - **Tablet / narrow (<1024px)**: single column. Filters collapse behind the
-  command-bar toggle (badge shows active count, choosing a filter closes
+  header toggle (badge shows active count, choosing a filter closes
   the sheet; opening it from partway down the list scrolls to it); detail stacks below results; selecting a board smooth-scrolls
   to it; "Back to results" returns.
-- **Mobile**: command bar controls scroll horizontally in one row (no tall
-  stacks), safe-area insets respected, hit targets ≥44px. Pin maps stay
+- **Mobile**: two header rows (§26), safe-area insets respected, hit targets ≥44px. Pin maps stay
   usable because both presentations are **container-query** driven: pads
   shrink (`size-9`→`size-11` by container), grouped grids re-flow by
   auto-fill, and the dual-row map keeps labels adjacent to pads at any
@@ -492,9 +483,8 @@ and keyboard speed over decoration. Sections 2–4 are the layout spec,
   table like a datasheet's front page. The pin map then leads the page, with
   the "Before you wire" panel beside it (before it on phones, by DOM order).
   Price, revision notes, and sources follow in the side column.
-- **Home first screen**: "Common boards" lists four widely used reference
-  boards with vendor mark and logic level. It does not rank them or claim
-  popularity, because PinHub has no usage data.
+- **Home first screen**: the latest-update line, the list controls (§26), then
+  the full list. The owner removed the "Common boards" cards on 2026-12-25.
 - **Logic caption**: under a 3.3 V logic level the UI quotes an explicit
   "Not 5 V tolerant" from the record (logic level, warnings, or connector
   notes), says "Treat as not 5 V tolerant" when the record is silent, and
@@ -835,10 +825,9 @@ previews a colorway; there is no Save step.
 
 ## 24. Identification portraits (2026-12-23)
 
-- Use one inline `ProductDrawing` for Common boards, the inspector and the board
-  heading. Register each board in `src/lib/board-portraits.ts`. Keep the first
+- Use one inline `ProductDrawing` for the inspector and the board heading. Register each board in `src/lib/board-portraits.ts`. Keep the first
   render independent of image requests, pin maps and full catalog records.
-- Use the three-quarter view for shortcuts, the inspector and the board heading.
+- Use the three-quarter view for the inspector and the board heading.
   Keep long modules USB-left. Project the board and each part together, with
   vertical posts, shaded side walls and openings on near-facing sockets.
   Frame the projected bounds, including tall posts and overhanging connectors.
@@ -904,27 +893,48 @@ version.)
 - `src/lib/updates.ts` holds the log, which starts on 25 December 2026. `test/updates.test.tsx` fails when a board
   joins the catalog without being listed there.
 
-## 26. One navbar (2026-12-25)
+## 26. One header (2026-12-25)
 
-The catalog had two bars: an identity strip with counts, then the section nav
-squeezed in beside search. The updates link read as one more count and was missing
-below 1024 px. This replaces the nav and header parts of section 21.
+The catalog had a header, then a second bar for search, filters, favorites, and
+sort. Other pages had a header of a different width and no search. There is now
+one pinned bar, the same on every page. This replaces the nav and header parts of
+section 21. The styles are in `src/app/header.css`.
 
-- **Four entries, every page:** Pin Maps, Tools, Prices, Updates.
-  `SiteHeader` is the only header; `CatalogHeader` is gone. From 1024 px the
-  Updates entry carries the date of the newest release.
-- **Compare is a tool.** It is a task done with boards, like Board finder, so
-  Tools lists it. The menu has two groups in the order a project meets them:
+- **Nothing moves.** `SiteHeader` has one width (1560 px) whatever the page's
+  content width. `e2e/header.spec.ts` measures the brand, each nav entry, and
+  the settings button on twelve pages at seven sizes and fails if one shifts.
+- **Three layouts.** One 65 px row from 1024 px. Two rows (103 px) below that:
+  brand, search, and buttons, then the four sections. Phones drop the wordmark,
+  the theme button (it is in Settings), and GitHub (it is in the footer). A
+  phone held sideways goes back to one row, because two would take a quarter of
+  its height.
+- **The bar is pinned**, so `--header-h` and `scroll-padding-top` keep links,
+  focus, and sticky panels clear of it. Use the variable, not a fixed offset.
+- **Four entries:** Pin Maps, Tools, Prices, Updates. The current one is accent
+  text over a line on the bar's lower edge, with no fill. The rest are neutral,
+  except Prices, which is the green of prices everywhere. A brighter green LED marks an unread release. Its date is on
+  the update line, not in the nav.
+- **Compare is a tool.** Tools has two groups in the order a project meets them:
   *Choose a board* (Board finder, Compare boards) and *Wire and code it* (Pin
-  planner, Code check, Connect two boards). They sit side by side from 640 px,
-  which also keeps the menu on screen on a landscape phone.
-- **The command bar only searches.** It stays pinned; the nav scrolls away, as
-  it does on every other page.
-- **The latest-update line** sits above Common boards: date, boards added,
-  corrections. It leaves with Common boards while a search or filter is active.
+  planner, Code check, Connect two boards).
+- **Search is always in the bar**, and `/` focuses it. On the catalog and the
+  compare picker it filters the list on the page, through
+  `CatalogSearchContext`. Everywhere else it suggests boards and opens the board
+  page. Suggestions match a board's name, maker, and chip only: Enter opens the
+  first one, so "i2c" must not open whichever board sorts first. Such a query
+  continues in the catalog, which searches everything.
+- **Suggestions are pads on a trace.** One line runs down the list with a pad at
+  each board; the pad that Enter opens is filled.
+- **The names load on first use** from `/api/boards` (10 KB compressed), not
+  with the page.
+- **Favorites and sort sit on the row above the full list**, beside the Try
+  suggestions, and stay there during a search. When the column is narrow the
+  suggestions scroll, then take their own line; the controls keep their size.
+  The two controls are a matching pair (`ListControls`, shared with the compare
+  picker): a panel button with an amber star, solid amber while it filters.
+- **The latest-update line** opens the page: date, boards added, corrections.
+  It leaves while a search or filter is active.
   It is a quiet panel once opened, and outlined by a trace until then (§25).
-- **What left:** the tagline and the interface and source counts. The board
-  count moved into the search placeholder.
 - **The log stays on the server.** The nav and the line read
   `src/lib/updates.ts`, so client components take them as props. A test fails
   if one imports them.

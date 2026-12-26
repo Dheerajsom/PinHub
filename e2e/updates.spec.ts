@@ -36,20 +36,6 @@ test("on a phone, the catalog's first screen leads to Updates and nothing overfl
   }
 });
 
-test("the header keeps the nav clear of the wordmark and the buttons on a tablet", async ({ page }) => {
-  for (const width of [768, 820, 1024, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const header = page.locator("header.ph-header");
-    const brand = (await header.getByRole("heading", { level: 1 }).boundingBox())!;
-    const nav = (await header.getByRole("navigation").boundingBox())!;
-    const theme = (await header.getByRole("button").filter({ hasNotText: "Tools" }).first().boundingBox())!;
-    expect(nav.x - (brand.x + brand.width), `${width} px`).toBeGreaterThanOrEqual(16);
-    expect(theme.x - (nav.x + nav.width), `${width} px`).toBeGreaterThanOrEqual(8);
-    expect(Math.abs(nav.y - theme.y), `${width} px, one row`).toBeLessThan(4);
-  }
-});
-
 test.describe("the new-update signals", () => {
   // Fixed so the 30-day window does not expire under the test.
   test.beforeEach(async ({ page }) => {

@@ -37,7 +37,7 @@ export function ToolsMenu({ current }: { current: string }) {
   return (
     <div
       ref={rootRef}
-      className="relative text-xs"
+      className="relative"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           event.preventDefault();
@@ -60,14 +60,9 @@ export function ToolsMenu({ current }: { current: string }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className={clsx(
-          "ph-section-link inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium transition max-[440px]:px-2",
-          currentTool
-            ? "ph-current"
-            : "ph-nav-link text-zinc-500",
-        )}
+        className={currentTool ? "ph-section-link ph-current" : "ph-section-link"}
       >
-        <Wrench className="size-3.5 max-[559px]:hidden md:max-lg:hidden" aria-hidden="true" />
+        <Wrench className="ph-section-icon" aria-hidden="true" />
         Tools
         {currentTool ? <span className="sr-only">, current: {currentTool.label}</span> : null}
         <ChevronDown

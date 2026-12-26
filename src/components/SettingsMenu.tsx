@@ -56,7 +56,7 @@ export function SettingsMenu() {
         aria-label="Settings"
         title="Settings"
         onClick={() => setOpen(true)}
-        className="ph-chrome-button ph-settings-trigger grid size-11 shrink-0 place-items-center rounded-xl text-zinc-300 transition hover:text-white active:scale-[0.96]"
+        className="ph-chrome-button ph-settings-trigger grid size-11 shrink-0 place-items-center rounded-xl transition active:scale-[0.96]"
       >
         <Settings className="size-4" aria-hidden="true" />
       </button>

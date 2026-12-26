@@ -19,7 +19,7 @@ export default function PrivacyPage() {
   return (
     <main className="relative isolate min-h-screen pb-10">
       <CircuitBackground />
-      <SiteHeader width="narrow" />
+      <SiteHeader />
 
       <div className="relative mx-auto max-w-[860px] px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-cyan-200">

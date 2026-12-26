@@ -253,10 +253,11 @@ type SortMenuProps = {
   options: SortOption[];
   onChange: (value: CatalogSort) => void;
   className?: string;
+  align?: "auto" | "end";
 };
 
 /** The board sort for the catalog and discovery toolbars. */
-export function SortMenu({ value, options, onChange, className }: SortMenuProps) {
+export function SortMenu({ value, options, onChange, className, align }: SortMenuProps) {
   return (
     <ChoiceMenu
       value={value}
@@ -267,6 +268,7 @@ export function SortMenu({ value, options, onChange, className }: SortMenuProps)
       heading="Sort by"
       icon={ArrowDownUp}
       className={className}
+      align={align}
     />
   );
 }

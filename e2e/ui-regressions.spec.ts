@@ -67,18 +67,12 @@ test.describe("catalog workspace", () => {
     )).toBe(true);
   });
 
-  test("the four shortcut names fit and the preview follows selection", async ({ page }) => {
+  test("the preview follows the board selected from search", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
-    const shortcuts = page.getByRole("region", { name: "Common boards" });
-    await expect(shortcuts.getByRole("button", { name: /^Inspect / })).toHaveCount(4);
-    await page.evaluate(() => document.fonts.ready);
-    const names = shortcuts.locator(".ph-shortcut-name");
-    await expect(names).toHaveCount(4);
-    expect(await names.evaluateAll((labels) =>
-      labels.filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent),
-    )).toEqual([]);
-    await shortcuts.getByRole("button", { name: "Inspect Arduino UNO Rev3" }).click();
+    const search = page.getByRole("textbox", { name: "Search boards" });
+    await search.fill("Arduino UNO Rev3");
+    await search.press("Enter");
     const preview = page.locator(".ph-identity .ph-portrait svg [data-product-artwork]");
     await expect(preview).toHaveAttribute("data-product-artwork", "arduino-uno-rev3");
     await expect(preview).toBeVisible();
@@ -87,39 +81,34 @@ test.describe("catalog workspace", () => {
   test.describe("phone shortcuts", () => {
     test.use({ viewport: { width: 360, height: 800 }, hasTouch: true, isMobile: true });
 
-    test("reveals the portrait beyond the first page of results", async ({ page }) => {
-      await page.goto("/");
-      const row = page.locator("#board-result-arduino-uno-rev3");
-      await expect(row).toHaveCount(0);
-      await page.getByRole("button", { name: "Inspect Arduino UNO Rev3" }).tap();
-      const detail = page.getByRole("region", { name: "Arduino UNO Rev3 details" });
-      await expect(detail).toBeFocused();
-      const portrait = detail.locator(".ph-portrait");
-      await expect(portrait.locator('[data-product-artwork="arduino-uno-rev3"]')).toBeVisible();
-      await expect(portrait).toBeInViewport({ ratio: 1 });
-      const header = page.locator("[data-sticky-header]");
-      await expect.poll(async () => (await detail.boundingBox())!.y - (await header.boundingBox())!.height)
-        .toBeGreaterThanOrEqual(0);
-      await detail.getByRole("button", { name: "Back to results" }).tap();
-      await expect(detail).toHaveCount(0);
-      await expect(row.getByRole("button", { name: "Show Arduino UNO Rev3 details" })).toBeFocused();
-    });
-
-    // Raspberry Pi 5 opens near the top, UNO thousands of pixels down the list.
-    for (const name of ["Raspberry Pi 5", "Arduino UNO Rev3"]) {
-      test(`returns to the open ${name} panel when its shortcut is tapped again`, async ({ page }) => {
+    // Enter in the search opens the selected board's details. The first board is
+    // near the top; the 60th is on a page of results that is not rendered yet.
+    for (const steps of [0, 59]) {
+      test(`Enter opens the board ${steps} rows down, and returns to it when pressed again`, async ({ page }) => {
         await page.goto("/");
-        const shortcut = page.getByRole("button", { name: `Inspect ${name}`, exact: true });
-        const detail = page.getByRole("region", { name: `${name} details` });
+        const search = page.getByRole("textbox", { name: "Search boards" });
+        await expect(page.getByRole("button", { name: "Settings" })).toBeVisible();
+        for (let step = 0; step < steps; step += 1) await search.press("ArrowDown");
+        await search.press("Enter");
+        const detail = page.locator("#mobile-board-detail");
+        await expect(detail).toBeFocused();
         const portrait = detail.locator(".ph-portrait");
-        await shortcut.tap();
-        await expect(detail).toBeFocused();
+        await expect(portrait.locator("[data-product-artwork]")).toBeVisible();
         await expect(portrait).toBeInViewport({ ratio: 1 });
-        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        const header = page.locator("[data-sticky-header]");
+        await expect.poll(async () => (await detail.boundingBox())!.y - (await header.boundingBox())!.height)
+          .toBeGreaterThanOrEqual(0);
+
+        await page.evaluate(() => window.scrollTo({ top: 4000, behavior: "instant" }));
         await expect(portrait).not.toBeInViewport({ ratio: 1 });
-        await shortcut.tap();
+        await search.press("Enter");
         await expect(detail).toBeFocused();
         await expect(portrait).toBeInViewport({ ratio: 1 });
+
+        const name = (await detail.getAttribute("aria-label"))!.replace(/ details$/, "");
+        await detail.getByRole("button", { name: "Back to results" }).tap();
+        await expect(detail).toHaveCount(0);
+        await expect(page.getByRole("button", { name: `Show ${name} details`, exact: true })).toBeFocused();
       });
     }
   });

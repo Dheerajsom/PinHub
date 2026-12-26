@@ -241,7 +241,7 @@ body {
 
 
 h1, .brand-title, .ph-brand, .ph-row h2, .ph-identity h2,
-.ph-common h2, .discovery-card a, #pins-heading {
+.discovery-card a, #pins-heading {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -256,9 +256,6 @@ h1, .brand-title, .ph-brand, .ph-row h2, .ph-identity h2,
   color: var(--foreground);
 }
 .ph-brand svg { color: var(--signal); }
-.ph-site-header { z-index: 45; }
-.ph-site-header .ph-brand { font-size: 25px; }
-.ph-site-header .ph-brand svg { width: 32px; }
 footer { background: var(--panel); }
 
 
@@ -663,46 +660,6 @@ button {
 }
 
 /* ---------------------------------------------------------------------------
-   Favorites filter button — the one warm control in an otherwise cool catalog.
-   Amber carries the meaning on its own, so the button states itself once: a
-   steady ring at rest that firms up on hover. No resting animation, no sheen,
-   no spin — an always-on effect stops reading as emphasis and starts reading
-   as noise, and it competes with the row the user is actually scanning.
-   --------------------------------------------------------------------------- */
-.fav-button {
-  position: relative;
-  box-shadow:
-    inset 0 0 0 1px rgba(251, 191, 36, 0.45),
-    0 1px 2px rgba(0, 0, 0, 0.4);
-  transition:
-    background-color 0.18s ease,
-    color 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.fav-button:hover {
-  box-shadow:
-    inset 0 0 0 1px rgba(252, 211, 77, 0.9),
-    0 1px 2px rgba(0, 0, 0, 0.4);
-}
-
-/* The dark-theme resting ring sits on charcoal with a black drop shadow; on
-   drafting paper that same shadow reads as a smudged halo around a washed-out
-   chip. Light mode keeps the ring but inks it darker and drops the shadow to
-   a neutral hairline. */
-:root[data-theme="light"] .fav-button {
-  box-shadow:
-    inset 0 0 0 1px rgba(146, 94, 6, 0.45),
-    0 1px 2px rgba(23, 32, 42, 0.16);
-}
-
-:root[data-theme="light"] .fav-button:hover {
-  box-shadow:
-    inset 0 0 0 1px rgba(146, 94, 6, 0.85),
-    0 1px 2px rgba(23, 32, 42, 0.16);
-}
-
-/* ---------------------------------------------------------------------------
    Board diagram
    The pinout is drawn as the board: soldermask in the vendor's colour, copper
    routed to the connector, recognizable connector shells, and a colored pad per
@@ -915,84 +872,10 @@ button {
   100% { transform: scale(1) rotate(0deg); }
 }
 
-/* Theme-aware chrome. These use var(--panel)/var(--well) directly so both
-   themes work by construction — no hex-override allowlist to drift out of
-   date (opacity variants like bg-[#0c0e13]/95 and gradient stops never
-   matched the allowlist, which is what left dark slabs in light mode). */
-.ph-header {
-  --brand-trace: #142039;
-  background: #142039;
-  color: #b9c7de;
-  border-bottom: 1px solid #ffffff1f;
-}
-.ph-header .ph-brand, .ph-header dd { color: white; }
-.ph-header .ph-brand svg { color: #87b8ff; }
-:root[data-colorway] .ph-header {
-  --brand-trace: var(--panel);
-  background: var(--panel);
-  border-color: var(--panel-border);
-  color: var(--foreground);
-}
-:root[data-colorway] .ph-header :is(.ph-brand, dd, .ph-chrome-button) { color: var(--foreground); }
-:root[data-colorway] .ph-header .ph-brand svg { color: var(--signal); }
-:root[data-colorway] .ph-header .ph-chrome-button:hover { background: var(--well); }
-:root:not([data-colorway]) .ph-site-header .ph-section-link { color: #dce7fa; }
-:root:not([data-colorway]) .ph-site-header .ph-price-nav { color: #8beaba; }
-:root:not([data-colorway]) .ph-site-header .ph-section-link:hover {
-  color: white;
-  background: #ffffff14;
-}
-:root:not([data-colorway]) .ph-site-header .ph-current {
-  color: white;
-  background: #87b8ff26;
-}
-:root:not([data-colorway]) .ph-header :is(.ph-section-link, .ph-chrome-button, a:has(.ph-brand)):focus-visible {
-  outline-color: #a4ccff;
-}
-.ph-commandbar {
-  background: var(--panel);
-  border-bottom: 1px solid var(--panel-border);
-}
-.ph-navigation .ph-section-link {
-  border-radius: var(--radius-lg);
-  font-size: 13px;
-  font-weight: 550;
-  gap: 8px;
-}
-.ph-section-link svg:first-child { width: 17px; height: 17px; }
-.ph-section-link.ph-current {
-  color: var(--signal);
-  background: var(--selection);
-}
-.ph-navigation .ph-nav-link { color: var(--foreground); }
-.ph-nav-date { font-weight: 400; }
-@media (max-width: 440px) {
-  .ph-navigation .ph-section-link { gap: 4px; font-size: 12px; }
-}
-.ph-search-shell {
-  background: var(--well);
-  border: 1px solid var(--panel-border);
-  transition: border-color .15s, box-shadow .15s;
-}
-.ph-search-shell:focus-within {
-  border-color: var(--signal);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 18%, transparent);
-}
+/* Board and pin search fields. The header's own styles are in header.css. */
 .ph-search-input { color: var(--foreground); text-overflow: ellipsis; }
 .ph-search-input::placeholder { color: var(--color-zinc-500); }
 :root[data-theme="light"] .ph-search-input::placeholder { color: var(--ph-ink-muted); }
-
-.ph-chrome-button svg { width: 19px; height: 19px; }
-.ph-chrome-button:hover { background: var(--well); }
-:root .ph-header .ph-chrome-button {
-  color: #e1ebfc;
-  border-radius: var(--radius-lg);
-}
-:root .ph-header .ph-chrome-button:hover { background: #ffffff1a; }
-.ph-header .ph-github { margin-left: 5px; background: #ffffff0c; border: 1px solid #ffffff30; }
-@media (max-width: 639px) {
-  .ph-header .ph-github { margin-left: 0; background: transparent; border: 0; }
-}
 
 /* Verify + warning surfaces. Solid theme-aware fills replace the old
    dark-gradient slabs, whose gradient stops never matched the light-mode
@@ -1132,27 +1015,15 @@ button {
   color: #166534;
 }
 
-.ph-price-nav:hover {
-  color: #bbf7d0;
-  background-color: rgba(74, 222, 128, 0.08);
-}
-
-:root[data-theme="light"] .ph-price-nav:hover {
-  color: #14532d;
-  background-color: rgba(22, 163, 74, 0.1);
-}
-
-/* Section nav and the Tools menu. Hover fills live here, not as
+/* The Tools menu. Hover fills live here, not as
    `hover:bg-white/…` utilities, which the light theme's `bg-white/` substring
    rule would paint at rest. */
-.ph-nav-link:hover,
 .ph-tools-item:hover,
 .ph-tools-item:focus-visible {
   color: #ffffff;
   background-color: rgba(255, 255, 255, 0.06);
 }
 
-:root[data-theme="light"] .ph-nav-link:hover,
 :root[data-theme="light"] .ph-tools-item:hover,
 :root[data-theme="light"] .ph-tools-item:focus-visible {
   color: var(--ph-ink-strong);
@@ -2079,7 +1950,7 @@ button {
   .pin-print-reference tbody th { overflow-wrap: normal; }
   .pin-print-reference thead { display: table-header-group; break-inside: avoid; break-after: avoid; }
   .pin-print-reference tbody tr:first-child { break-before: avoid; }
-  [data-sticky-header], .ph-commandbar {
+  [data-sticky-header] {
     display: none !important;
   }
   .pin-reference-table, .pin-reference-table * {
@@ -3220,7 +3091,7 @@ button {
 .ph-trace-signal { display: none; stroke: var(--pcb-signal); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.05 0.95; }
 
 /* The nav LED, on until the newest release has been opened. */
-.ph-update-led { position: absolute; top: 8px; right: 3px; width: 7px; height: 7px; border-radius: 999px; background: #4ade80; }
+.ph-update-led { position: absolute; top: 0; right: -9px; width: 7px; height: 7px; border-radius: 999px; background: #4ade80; }
 :root[data-theme="light"][data-colorway] .ph-update-led { background: var(--pcb-trace); }
 
 @media (prefers-reduced-motion: no-preference) {

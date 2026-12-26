@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { clsx } from "clsx";
 import { Search } from "lucide-react";
@@ -8,7 +8,6 @@ import type { BoardSummary } from "@/lib/board-summary";
 import { createBoardSearchIndex } from "@/lib/board-search";
 import { VendorLogo } from "@/components/VendorLogo";
 import { PortraitArt } from "@/components/board-visual/BoardPortrait";
-import { useSlashToFocus } from "@/components/catalog/useSlashToFocus";
 import { useBoardCombobox } from "@/components/catalog/useBoardCombobox";
 
 const maxResults = 12;
@@ -45,8 +44,6 @@ export function PlannerBoardPicker({
   onPick: (id: string) => void;
   notice?: string;
 }) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  useSlashToFocus(inputRef);
   const index = useMemo(() => createBoardSearchIndex(catalog), [catalog]);
   const auto = useMemo(() => new Set(autoAssignIds), [autoAssignIds]);
   const quickPicks = useMemo(
@@ -92,7 +89,6 @@ export function PlannerBoardPicker({
       <div className="relative mt-5 max-w-2xl">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
         <input
-          ref={inputRef}
           {...inputProps}
           aria-label="Search for your board"
           placeholder="Search by board, vendor, or chip…"

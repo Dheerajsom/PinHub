@@ -23,29 +23,34 @@ for (const viewport of [
   test.describe(`touch targets at ${viewport.width}x${viewport.height}`, () => {
     test.use({ viewport, isMobile: true, hasTouch: true, userAgent: devices["Pixel 5"].userAgent });
 
-    test("the filter count keeps the phone toolbar on the same rows", async ({ page }) => {
+    test("the filter count changes nothing else in the phone header", async ({ page }) => {
       await page.goto("/?pinout=yes");
-      const bar = page.locator(".ph-commandbar");
+      const bar = page.locator("[data-sticky-header]");
       const filters = bar.getByRole("button", { name: /^Filters/ });
       await expect(filters).toHaveText(/Filters\s*1/);
       const height = (await bar.boundingBox())!.height;
-      const sort = bar.getByRole("combobox");
-      expect((await sort.boundingBox())!.y).toBe((await filters.boundingBox())!.y);
+      const box = await filters.boundingBox();
       await filters.tap();
       await page.getByRole("button", { name: "Remove In-app pin map filter" }).tap();
       await expect(filters).toHaveText("Filters");
       expect((await bar.boundingBox())!.height).toBe(height);
-      expect((await sort.boundingBox())!.y).toBe((await filters.boundingBox())!.y);
+      expect(await filters.boundingBox()).toEqual(box);
     });
 
     test("catalog header controls and Remove chips are at least 44 px tall", async ({ page }) => {
       await page.goto("/?pinout=yes");
-      await page.getByRole("button", { name: /^Filters\s*1$/ }).tap();
+      const filters = page.getByRole("button", { name: /^Filters\s*1$/ });
+      await expect(filters).toBeVisible();
+      await expectTouchSize(filters, "Filters");
+      await filters.tap();
       const chip = page.getByRole("button", { name: /^Remove .* filter$/ }).first();
       await expect(chip).toBeVisible();
       await expectTouchSize(chip, "Remove filter chip");
-      await expectTouchSize(page.getByRole("button", { name: /^Use (light|dark) theme$/ }).first(), "theme toggle");
-      await expectTouchSize(page.getByRole("link", { name: /View PinHub source on GitHub/ }).first(), "GitHub link");
+      await expectTouchSize(page.getByRole("button", { name: "Settings" }), "Settings");
+      // Phones choose the theme in Settings and find GitHub in the footer.
+      await expect(page.getByRole("button", { name: /^Use (light|dark) theme$/ })).toBeHidden();
+      await expect(page.getByRole("link", { name: /View PinHub source on GitHub/ })).toBeHidden();
+      await expectTouchSize(page.getByRole("link", { name: /^PinHub on GitHub/ }), "GitHub link");
     });
 
     test("comparison links and actions are at least 44 px tall", async ({ page }) => {
@@ -111,10 +116,10 @@ test("the Filters toggle brings the panel into view from partway down the list",
   await context.close();
 });
 
-test("an active filter adds no row to the command bar", async ({ page }) => {
+test("an active filter adds no row to the header", async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 1000 });
   await page.goto("/?platform=Linux+SBC");
-  const bar = page.locator(".ph-commandbar");
+  const bar = page.locator("[data-sticky-header]");
   const group = page.getByRole("group", { name: "Active filters" });
   await expect(group).toBeInViewport();
   const filtered = (await bar.boundingBox())!.height;

@@ -5,7 +5,7 @@ import type { BoardSummary } from "@/lib/board-summary";
 import { matchBoardSearchEntry, tokenizeQuery, type BoardSearchEntry } from "@/lib/board-search";
 
 /** Ranks the boards that match a query, best first, then by name. */
-export function rankBoards(index: readonly BoardSearchEntry[], tokens: readonly string[], limit: number): BoardSummary[] {
+export function rankBoards<B extends { name: string } = BoardSummary>(index: readonly BoardSearchEntry<B>[], tokens: readonly string[], limit: number): B[] {
   if (!tokens.length) return [];
   return index
     .flatMap((entry) => {
@@ -18,31 +18,34 @@ export function rankBoards(index: readonly BoardSearchEntry[], tokens: readonly 
 }
 
 /**
- * The board-search combobox shared by Check, Link, and the planner: one query,
+ * The board-search combobox shared by Check, Link, the planner, and the header: one query,
  * ranked results, a keyboard-active option that skips boards that cannot be
  * picked, Enter to pick, Escape to clear. Markup stays with each page; this
- * owns the behaviour and the ARIA wiring so the three cannot drift apart.
+ * owns the behaviour and the ARIA wiring so they cannot drift apart.
  */
-export function useBoardCombobox({
+export function useBoardCombobox<B extends { id: string; name: string } = BoardSummary>({
   index,
   limit,
   maxQueryLength = 256,
   selectable = () => true,
+  tokenize = tokenizeQuery,
   onPick,
 }: {
-  index: readonly BoardSearchEntry[];
+  index: readonly BoardSearchEntry<B>[];
   limit: number;
   maxQueryLength?: number;
-  selectable?: (board: BoardSummary) => boolean;
+  selectable?: (board: B) => boolean;
+  /** Splits a query into terms; must be a stable function. */
+  tokenize?: (query: string) => string[];
   onPick: (id: string) => void;
 }) {
   const listId = useId();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const tokens = useMemo(() => tokenizeQuery(query), [query]);
+  const tokens = useMemo(() => tokenize(query), [query, tokenize]);
   const results = useMemo(() => rankBoards(index, tokens, limit), [index, tokens, limit]);
   const current = results.length ? results[Math.min(active, results.length - 1)] : undefined;
-  const optionId = (board: BoardSummary) => `${listId}-${board.id}`;
+  const optionId = (board: B) => `${listId}-${board.id}`;
 
   function move(delta: number) {
     if (!results.length) return;
@@ -54,7 +57,7 @@ export function useBoardCombobox({
     setActive(next);
   }
 
-  function pick(board: BoardSummary | undefined) {
+  function pick(board: B | undefined) {
     if (board && selectable(board)) onPick(board.id);
   }
 
@@ -89,7 +92,7 @@ export function useBoardCombobox({
     },
   };
 
-  const optionProps = (board: BoardSummary) => ({
+  const optionProps = (board: B) => ({
     id: optionId(board),
     role: "option" as const,
     "aria-selected": board === current,

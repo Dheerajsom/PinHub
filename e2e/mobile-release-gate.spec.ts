@@ -98,7 +98,7 @@ for (const viewport of [{ width: 360, height: 800 }, { width: 390, height: 844 }
         await page.goto("/");
         await touchSize(page.getByRole("button", { name: "Favorites", exact: true }));
         await touchSize(page.getByRole("button", { name: "Add Raspberry Pi Pico to favorites", exact: true }));
-        await touchSize(page.getByRole("link", { name: /View PinHub source on GitHub/ }));
+        await touchSize(page.getByRole("link", { name: /^PinHub on GitHub/ }));
         await page.getByRole("textbox", { name: "Search boards", exact: true }).fill("raspberry pi pico");
         await touchSize(page.getByRole("button", { name: "Clear search", exact: true }));
         await page.getByRole("button", { name: "Clear search", exact: true }).tap();
