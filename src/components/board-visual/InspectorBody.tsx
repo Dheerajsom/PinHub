@@ -146,7 +146,7 @@ export function InspectorBody({
               onChange={(event) => setExplorerQuery(event.target.value)}
               placeholder="Find a pin, position, group, or connector…"
               aria-label="Search pins, groups, or connector"
-              className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-11 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+              className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-11 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-[var(--focus)] focus:ring-1 focus:ring-[var(--focus)]"
             />
             {explorerQuery ? (
               <button
@@ -195,7 +195,7 @@ export function InspectorBody({
                   className={clsx(
                     "min-h-11 min-w-11 shrink-0 rounded-md border px-2.5 text-[11px] font-medium transition",
                     active
-                      ? "border-cyan-300/65 bg-cyan-300/12 text-cyan-50"
+                      ? "border-transparent bg-cyan-300/12 text-cyan-50"
                       : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white",
                   )}
                 >
@@ -300,7 +300,7 @@ export function InspectorBody({
             <button
               type="button"
               onClick={clearExplorerFilters}
-              className="mt-3 min-h-11 rounded-md border border-cyan-300/40 bg-cyan-300/10 px-3 text-xs font-medium text-cyan-50 transition hover:bg-cyan-300/20"
+              className="mt-3 min-h-11 rounded-md border border-transparent bg-cyan-300/10 px-3 text-xs font-medium text-cyan-50 transition hover:bg-cyan-300/20"
             >
               Clear pin filters
             </button>

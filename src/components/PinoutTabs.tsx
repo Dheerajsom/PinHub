@@ -60,7 +60,7 @@ export function PinoutTabs({ board }: { board: Board }) {
       <PrintPinReference board={board} />
       <div className="pin-screen-reference">
       <div className="mb-2.5 flex items-center justify-between gap-3">
-        <div className="text-sm font-semibold text-white">
+        <div className="ph-map-title text-sm font-semibold text-white">
           Pin map
         </div>
         <div
@@ -143,7 +143,7 @@ function TabButton({
       className={clsx(
         "inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition",
         active
-          ? "bg-cyan-300/15 text-cyan-50 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.4)]"
+          ? "bg-cyan-300/15 text-cyan-50"
           : "text-zinc-400 hover:bg-white/[0.06] hover:text-white",
       )}
     >

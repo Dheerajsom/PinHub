@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { MarkUpdatesSeen, traceOutline, UpdateLed } from "@/components/updates/UpdateSignals";
+import { MarkUpdatesSeen, traceOutline, UpdateTrace } from "@/components/updates/UpdateSignals";
 import { clearAllPinhubData } from "@/lib/local-data";
 import { isNewUpdate, parseUpdatesSeen, updatesSeenStorageKey } from "@/lib/updates-seen";
 
@@ -17,6 +17,8 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
+
+const trace = () => document.querySelector(".ph-update-trace");
 
 describe("the last update opened", () => {
   it("drops a stored value that is malformed or in the future", () => {
@@ -33,20 +35,20 @@ describe("the last update opened", () => {
     expect(isNewUpdate("2026-11-20", null, now)).toBe(false);
   });
 
-  it("lights the LED until the page is opened, and again after Settings clears the data", () => {
-    render(<UpdateLed latest="2026-12-25" />);
-    expect(screen.getByText(", new")).toBeTruthy();
+  it("draws the trace until the page is opened, and again after Settings clears the data", () => {
+    render(<UpdateTrace latest="2026-12-25" />);
+    expect(trace()).toBeTruthy();
     render(<MarkUpdatesSeen latest="2026-12-25" />);
-    expect(screen.queryByText(", new")).toBeNull();
+    expect(trace()).toBeNull();
     expect(localStorage.getItem(updatesSeenStorageKey)).toBe("2026-12-25");
     act(() => void clearAllPinhubData());
-    expect(screen.getByText(", new")).toBeTruthy();
+    expect(trace()).toBeTruthy();
   });
 
   it("still counts as opened for the visit when the browser refuses the write", () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("full"); });
-    render(<><UpdateLed latest="2026-12-25" /><MarkUpdatesSeen latest="2026-12-25" /></>);
-    expect(screen.queryByText(", new")).toBeNull();
+    render(<><UpdateTrace latest="2026-12-25" /><MarkUpdatesSeen latest="2026-12-25" /></>);
+    expect(trace()).toBeNull();
   });
 });
 

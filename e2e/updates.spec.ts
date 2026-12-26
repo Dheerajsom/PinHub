@@ -29,6 +29,8 @@ test("on a phone, the catalog's first screen leads to Updates and nothing overfl
   await expect(latest).toBeInViewport({ ratio: 1 });
   await latest.click();
   await expect(page).toHaveURL(/\/updates$/);
+  // The address changes before the catalog leaves the page.
+  await expect(page.getByRole("heading", { name: "Updates", level: 1 })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   for (const link of await page.getByRole("main").getByRole("link").all()) {
     const box = (await link.boundingBox())!;
@@ -37,12 +39,14 @@ test("on a phone, the catalog's first screen leads to Updates and nothing overfl
 });
 
 test.describe("the new-update signals", () => {
+  // The update line is on the catalog below 1024 px.
+  test.use({ viewport: { width: 768, height: 900 } });
   // Fixed so the 30-day window does not expire under the test.
   test.beforeEach(async ({ page }) => {
     await page.clock.setFixedTime(new Date(`${releases[0].date}T12:00:00Z`));
   });
 
-  test("a trace and a nav LED mark a new release until Updates is opened", async ({ page }) => {
+  test("a trace marks a new release until Updates is opened", async ({ page }) => {
     await page.goto("/");
     const line = page.getByRole("link", { name: /See what changed/ });
     const copper = line.locator(".ph-trace-copper");
@@ -50,8 +54,6 @@ test.describe("the new-update signals", () => {
     await expect(line.locator(".ph-trace-signal")).toHaveCSS("animation-name", "ph-trace-signal");
     // The owner asked for the trace alone, without vias on it.
     await expect(line.locator("circle")).toHaveCount(0);
-    const nav = page.getByRole("navigation", { name: "PinHub sections" });
-    await expect(nav.getByRole("link", { name: /^Updates\s*, new/ })).toBeVisible();
     // The outline follows the box it is drawn around.
     const box = (await line.boundingBox())!;
     const outline = (await copper.boundingBox())!;
@@ -61,10 +63,9 @@ test.describe("the new-update signals", () => {
     await line.click();
     await expect(page).toHaveURL(/\/updates$/);
     await expect.poll(() => page.evaluate(() => localStorage.getItem("pinhub.updates.seen"))).toBe(releases[0].date);
-    await expect(nav.getByRole("link", { name: /^Updates\s*, new/ })).toHaveCount(0);
     await page.goto("/");
     await expect(line).toBeVisible();
-    await expect(page.locator(".ph-update-trace, .ph-update-led")).toHaveCount(0);
+    await expect(page.locator(".ph-update-trace")).toHaveCount(0);
   });
 
   test("reduced motion, from the system or Settings, keeps the finished drawing still", async ({ page }) => {
@@ -72,7 +73,6 @@ test.describe("the new-update signals", () => {
       await page.goto("/");
       await expect(page.locator(".ph-trace-copper")).toHaveCSS("stroke-dashoffset", "0px");
       await expect(page.locator(".ph-trace-signal")).toHaveCSS("display", "none");
-      await expect(page.locator(".ph-update-led")).toHaveCSS("animation-name", "none");
       await page.goto("/updates");
       await expect(page.locator(".ph-tape li").first()).toBeVisible();
       await expect(page.getByRole("button", { name: "Stop the tape" })).toHaveCount(0);

@@ -5,6 +5,7 @@ import {
   BadgeCheck,
   BookOpen,
   Cable,
+  Flag,
   LoaderCircle,
   ShieldAlert,
   Zap,
@@ -29,6 +30,9 @@ export type DetailState =
 
 type BoardDetailProps = {
   board: Board;
+  /** Linux SBC, Microcontroller, and so on, as the catalog groups boards. */
+  platform: string;
+  beside: boolean;
   onBackToResults: () => void;
 };
 
@@ -37,6 +41,8 @@ type BoardDetailPanelProps = {
   detailState: DetailState;
   onRetry: () => void;
   onBackToResults: () => void;
+  /** Beside the list, rather than opened under its row. */
+  beside?: boolean;
 };
 
 export function BoardDetailPanel({
@@ -44,6 +50,7 @@ export function BoardDetailPanel({
   detailState,
   onRetry,
   onBackToResults,
+  beside = false,
 }: BoardDetailPanelProps) {
   const board =
     detailState.status === "ready" &&
@@ -63,7 +70,7 @@ export function BoardDetailPanel({
             : `Loading ${expectedBoard.name} details.`}
       </span>
       {board ? (
-        <BoardDetail board={board} onBackToResults={onBackToResults} />
+        <BoardDetail board={board} platform={expectedBoard.discovery.computeClass} beside={beside} onBackToResults={onBackToResults} />
       ) : (
         <aside
           className="min-w-0 space-y-4"
@@ -72,14 +79,14 @@ export function BoardDetailPanel({
           <button
             type="button"
             onClick={onBackToResults}
-            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181f] px-3 text-sm font-medium text-zinc-300 transition hover:border-cyan-300/50 hover:text-white lg:hidden"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181f] px-3 text-sm font-medium text-zinc-300 transition hover:border-white/25 hover:text-white lg:hidden"
           >
             <ArrowUp className="size-4" aria-hidden="true" />
             Back to results
           </button>
           <section className="surface-panel rounded-xl p-5">
             <div className="flex items-center gap-3">
-              <div className="grid size-10 shrink-0 place-items-center rounded-lg border border-cyan-300/30 bg-cyan-300/10 text-cyan-100">
+              <div className="grid size-10 shrink-0 place-items-center rounded-lg border border-transparent bg-cyan-300/10 text-cyan-100">
                 {failed ? (
                   <ShieldAlert className="size-5" aria-hidden="true" />
                 ) : (
@@ -104,7 +111,7 @@ export function BoardDetailPanel({
               <button
                 type="button"
                 onClick={onRetry}
-                className="mt-4 min-h-11 rounded-lg border border-cyan-300/50 bg-cyan-300/10 px-3 text-sm font-medium text-cyan-50 transition hover:bg-cyan-300/20"
+                className="mt-4 min-h-11 rounded-lg border border-transparent bg-cyan-300/10 px-3 text-sm font-medium text-cyan-50 transition hover:bg-cyan-300/20"
               >
                 Try again
               </button>
@@ -115,9 +122,10 @@ export function BoardDetailPanel({
     </>
   );
 }
-function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
+function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailProps) {
   const verifySource = verificationSourceFor(board);
   const verifySourceOfficial = isOfficialVerificationSource(board, verifySource);
+  const reportUrl = pinReportUrl(pinReportContextFor(board));
   const revisionNotes = revisionNotesFor(board);
   return (
     <aside className="ph-inspector min-w-0 space-y-3">
@@ -126,7 +134,7 @@ function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
       <button
         type="button"
         onClick={onBackToResults}
-        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181f] px-3 text-sm font-medium text-zinc-300 shadow-[0_1px_2px_rgba(0,0,0,0.4)] transition hover:border-cyan-300/50 hover:bg-[#1c2029] hover:text-white active:scale-[0.99] lg:hidden"
+        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181f] px-3 text-sm font-medium text-zinc-300 shadow-[0_1px_2px_rgba(0,0,0,0.4)] transition hover:border-white/25 hover:bg-[#1c2029] hover:text-white active:scale-[0.99] lg:hidden"
       >
         <ArrowUp className="size-4" aria-hidden="true" />
         Back to results
@@ -143,7 +151,7 @@ function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
           <span className="min-w-0 break-words">{board.name}</span>
         </h2>
         {/* Below lg the open row right above already says this. */}
-        <p className="ph-board-about hidden text-sm leading-6 text-zinc-400 lg:block">{board.description}</p>
+        {beside ? <p className="ph-board-line">{platform} · {board.processor} · {board.logicLevel}</p> : null}
         <SpecTable board={board} className="mt-2 border-y border-white/10" />
         <div className="ph-board-actions mt-4">
           <BoardActions board={board} showBoardPage />
@@ -151,16 +159,34 @@ function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
       </section>
 
       <div className="ph-board-facts">
-      <BoardPriceLink boardId={board.id} />
-
       {/* All recorded hazards stay visible before the map, including board
           revisions whose critical warning appears late in the list. */}
       <WiringCautions
         warnings={board.warnings}
-        verifySource={verifySource}
+        verifySource={beside ? undefined : verifySource}
         verifySourceOfficial={verifySourceOfficial}
-        reportUrl={pinReportUrl(pinReportContextFor(board))}
+        reportUrl={beside ? null : reportUrl}
       />
+      <BoardPriceLink boardId={board.id} />
+      {beside ? (
+        <div className="ph-board-check">
+          {verifySource ? (
+            <a href={verifySource.url} target="_blank" rel="noopener noreferrer" title={verifySource.label}>
+              <BookOpen aria-hidden="true" />
+              {verifySourceOfficial ? "Official documentation" : "Third-party reference"}
+              <ArrowUpRight aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : null}
+          {reportUrl ? (
+            <a href={reportUrl} target="_blank" rel="noopener noreferrer">
+              <Flag aria-hidden="true" />
+              Report a data error
+              <span className="sr-only"> on GitHub (opens in a new tab)</span>
+            </a>
+          ) : null}
+        </div>
+      ) : null}
       </div>
 
       <section className="ph-board-map surface-panel rounded-xl p-4">
@@ -219,7 +245,7 @@ function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ph-source-row surface-well group flex min-w-0 items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm text-zinc-300 hover:border-cyan-300/50 hover:text-white"
+                className="ph-source-row surface-well group flex min-w-0 items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm text-zinc-300 hover:border-white/25 hover:text-white"
               >
                 <span className="flex min-w-0 items-baseline gap-2">
                   <span className="shrink-0 rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 transition group-hover:text-zinc-300">

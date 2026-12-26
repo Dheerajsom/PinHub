@@ -42,11 +42,11 @@ import { LibraryRail } from "@/components/ProjectShelf";
 import { useCatalogUrlState } from "@/components/catalog/useCatalogUrlState";
 import { useCatalogResults } from "@/components/catalog/useCatalogResults";
 import { FavoriteLimitToast, useFavoriteToggle } from "@/components/catalog/useFavoriteToggle";
+import { trySearches } from "@/components/header/try-searches";
 import { CatalogSearchContext } from "@/components/header/catalog-search";
 import { revealBelowHeader } from "@/components/catalog/reveal-below-header";
 import { PinLookupAnswer } from "@/components/catalog/PinLookupAnswer";
 import { isPinLikeQuery } from "@/lib/pin-match";
-import { SelectionTrace } from "@/components/catalog/SelectionTrace";
 import { ListControls } from "@/components/catalog/ListControls";
 import {
   isDesktopCatalogLayout,
@@ -85,11 +85,6 @@ function pageForIndex(index: number): number {
     : Math.ceil((index + 1 - initialResultLimit) / resultPageSize) + 1;
 }
 
-// First-run invitation: one-tap lookups that show off the search index
-// (buses, silicon, safety text).
-// Rendered only when the catalog is unfiltered so the workspace stays dense
-// once a task is underway.
-const quickQueries = ["ESP32", "I2C", "strap pins", "5V tolerant", "RP2040"];
 // How each list facet reads as a removable chip. Facets without a prefix are
 // values that already say what they are ("SBC", "3.3 V", "Breadboard").
 const chipPrefixes: Record<CatalogFilterKey, string> = {
@@ -627,7 +622,6 @@ export function PinHubApp({
   const chipsInPanel = !isDesktop && filtersOpen;
 
   const headerSearch = {
-    count: catalog.length,
     query,
     onQuery: changeQuery,
     inputRef: searchRef,
@@ -665,6 +659,7 @@ export function PinHubApp({
           {hasActiveFilters ? ` · ${catalog.length} total` : ""}
           {paging ? " · loading more" : ""}
         </span>
+        {/* Below lg only: a wide header has Updates and the searches to try. */}
         {!hasActiveFilters ? (
           <div className="ph-intro">
             {latestUpdate}
@@ -886,7 +881,7 @@ export function PinHubApp({
               disabled={paging}
               aria-disabled={paging}
               aria-controls="board-results"
-              className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#14161d] px-4 text-sm font-medium text-zinc-300 transition hover:border-cyan-300/40 hover:bg-[#191c24] hover:text-white disabled:cursor-progress disabled:border-white/10 disabled:bg-[#14161d] disabled:text-zinc-500"
+              className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#14161d] px-4 text-sm font-medium text-zinc-300 transition hover:border-white/25 hover:bg-[#191c24] hover:text-white disabled:cursor-progress disabled:border-white/10 disabled:bg-[#14161d] disabled:text-zinc-500"
             >
               {paging ? (
                 <>
@@ -945,12 +940,12 @@ export function PinHubApp({
                   Try a broader search term or clear one of the filters.
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
-                  {quickQueries.slice(0, 4).map((suggestion) => (
+                  {trySearches.slice(1).map((suggestion) => (
                     <button
                       key={suggestion}
                       type="button"
                       onClick={() => changeQuery(suggestion)}
-                      className="ph-quick-chip min-h-11 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-zinc-400 hover:border-cyan-300/40 hover:text-cyan-100"
+                      className="ph-quick-chip min-h-11 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-zinc-400 hover:border-white/25 hover:text-cyan-100"
                     >
                       {suggestion}
                     </button>
@@ -959,7 +954,7 @@ export function PinHubApp({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-4 min-h-11 rounded-lg border border-cyan-300/50 bg-cyan-300/10 px-4 py-2 text-sm font-medium text-cyan-50 transition hover:bg-cyan-300/20"
+                  className="mt-4 min-h-11 rounded-lg border border-transparent bg-cyan-300/10 px-4 py-2 text-sm font-medium text-cyan-50 transition hover:bg-cyan-300/20"
                 >
                   Reset filters
                 </button>
@@ -975,9 +970,9 @@ export function PinHubApp({
 
         {filteredBoards.length > 0 && isDesktop ? (
           <>
-            <SelectionTrace boardId={selectedBoard.id} benchRef={benchRef} />
             <div className="ph-bench-board">
               <BoardDetailPanel
+                beside
                 expectedBoard={selectedBoard}
                 detailState={detailState}
                 onRetry={retryBoardDetail}
@@ -1005,7 +1000,7 @@ function TryQueries({ onQuery }: { onQuery: (query: string) => void }) {
         <Search className="size-3.5" aria-hidden="true" />
         Try
       </span>
-      {quickQueries.map((suggestion) => (
+      {trySearches.map((suggestion) => (
         <button
           key={suggestion}
           type="button"

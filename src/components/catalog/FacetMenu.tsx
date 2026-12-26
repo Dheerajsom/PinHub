@@ -235,7 +235,7 @@ export function FacetMenu({
         className={clsx(
           "ph-facet-trigger flex min-h-11 w-full items-center gap-2 rounded-lg border px-2.5 text-left transition",
           open || filtering
-            ? "border-cyan-300/60 text-cyan-50"
+            ? "border-white/25 text-cyan-50"
             : "border-white/10 text-zinc-200 hover:border-white/25",
         )}
       >

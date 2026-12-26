@@ -7,6 +7,9 @@
    sticky panels and in-page links leave clear, so it changes with the rows. */
 :root {
   --header-rows: 103px;
+  /* The header and the catalog take a wide screen's width; other pages keep
+     their narrower column. */
+  --page-wide: 1880px;
   --header-h: calc(var(--header-rows) + env(safe-area-inset-top, 0px));
 }
 @media (min-width: 1024px), (min-width: 740px) and (max-height: 500px) {
@@ -45,13 +48,13 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   grid-template: "home search tools" 54px "nav nav nav" 48px / auto minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 8px;
-  max-width: 1560px;
+  max-width: var(--page-wide);
   margin-inline: auto;
   padding-inline: 16px;
 }
 @media (min-width: 640px) { .ph-bar { column-gap: 16px; padding-inline: 24px; } }
 
-.ph-home { grid-area: home; display: flex; align-items: center; min-width: 39px; min-height: 44px; border-radius: var(--radius-lg); }
+.ph-home { grid-area: home; display: flex; align-items: center; min-width: 44px; min-height: 44px; border-radius: var(--radius-lg); }
 .ph-header .ph-brand { gap: 9px; font-size: 25px; color: var(--bar-ink-strong); }
 .ph-header .ph-brand svg { width: 34px; height: 34px; color: var(--bar-accent); }
 /* A narrow phone keeps the chip and gives the word's room to search. The name
@@ -104,7 +107,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .ph-header .ph-nav-prices:hover { color: #b6f5d4; }
 :root[data-theme="light"][data-colorway] .ph-header .ph-nav-prices { color: #166534; }
 :root[data-theme="light"][data-colorway] .ph-header .ph-nav-prices:hover { color: #14532d; }
-.ph-header :is(.ph-section-link, .ph-chrome-button, .ph-home):focus-visible { outline-color: var(--bar-accent); outline-offset: -2px; }
+.ph-header :is(.ph-section-link, .ph-chrome-button, .ph-home):focus-visible { outline-color: var(--bar-ink-strong); outline-offset: -2px; }
 @media (max-width: 639px), (max-height: 500px) { .ph-section-icon { display: none; } }
 
 /* Buttons */
@@ -139,8 +142,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   background: var(--well);
   transition: border-color .15s, box-shadow .15s;
 }
-.ph-search-shell:focus-within { border-color: var(--bar-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bar-accent) 28%, transparent); }
-.ph-search-shell .ph-search-input { width: 100%; height: 42px; padding: 0 8px 0 34px; border: 0; background: transparent; font-size: 14px; outline: none; }
+.ph-search-shell:focus-within { border-color: var(--bar-ink-strong); box-shadow: 0 0 0 1px var(--bar-ink-strong); }
+.ph-search-shell .ph-search-input { width: 100%; height: 42px; padding: 0 8px 0 34px; border: 0; background: transparent; font-size: 14px; outline: none; text-overflow: ellipsis; }
 .ph-search-shell .ph-search-input:not(:placeholder-shown) { padding-right: 44px; }
 .ph-search-icon { position: absolute; left: 11px; top: 13px; width: 16px; height: 16px; color: var(--color-zinc-500); pointer-events: none; }
 :root[data-theme="light"] .ph-search-icon { color: var(--ph-ink-muted); }
@@ -149,6 +152,16 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .ph-search-key { position: absolute; right: 10px; top: 10px; pointer-events: none; }
 @media (max-width: 1023px), (pointer: coarse) { .ph-search-key { display: none; } }
 @media (pointer: coarse) { .ph-search-shell .ph-search-input { font-size: 16px; } }
+
+/* Searches to try, under the empty field. A phone's catalog has them in a row. */
+.ph-try { display: none; }
+@media (min-width: 1024px) {
+  .ph-try { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 12px; font-size: 13px; }
+  .ph-try > span { margin-right: 6px; color: var(--color-zinc-400); }
+  :root[data-theme="light"] .ph-try > span { color: var(--ph-ink-muted); }
+  .ph-try > :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; border-radius: var(--radius-lg); color: var(--signal); font: 500 13px var(--font-mono); }
+  .ph-try > :is(a, button):hover { background: var(--selection); }
+}
 
 /* Suggestions hang off a trace: one line down the list, a pad at each board,
    and the pad that Enter will open is filled. */
@@ -208,14 +221,28 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   .ph-section-link::after { inset-inline: 12px; }
 }
 
-/* One row */
+/* One row: three sections, the search with all the room left, then Updates. The
+   nav's own box steps aside so the search can sit between its links. */
 @media (min-width: 1024px), (min-width: 740px) and (max-height: 500px) {
-  .ph-bar { grid-template: "home nav search tools" 64px / auto auto minmax(0, 1fr) auto; }
-  .ph-bar-search { justify-self: end; width: 100%; max-width: 34rem; }
+  .ph-bar { grid-template: "home maps tool prices search updates tools" 64px / auto auto auto auto minmax(0, 1fr) auto auto; column-gap: 0; }
+  .ph-navigation { display: contents; }
+  .ph-navigation > * { grid-row: 1; align-self: stretch; }
+  .ph-navigation > :last-child { grid-area: updates; }
+  .ph-home { margin-right: 8px; }
+  .ph-bar-search { margin-inline: 12px; }
 }
-@media (min-width: 1024px) { .ph-bar { column-gap: 20px; padding-inline: 32px; } }
+@media (min-width: 1024px) {
+  .ph-bar { padding-inline: 32px; }
+  .ph-bar-tools { margin-left: 8px; padding-left: 8px; border-left: 1px solid color-mix(in srgb, var(--bar-ink) 22%, transparent); }
+}
 @media (min-width: 1024px) and (max-width: 1199px) { .ph-section-icon { display: none; } }
-@media (max-width: 1023px) and (max-height: 500px) { .ph-bar { column-gap: 12px; } .ph-section-link { padding-inline: 10px; } }
+@media (max-width: 1023px) and (max-height: 500px) { .ph-section-link { padding-inline: 10px; } }
+
+/* A phone on its side: the catalog alone has a Filters button here, so Updates
+   stays with the nav, where the button cannot push it along. */
+@media (min-width: 740px) and (max-width: 1023px) and (max-height: 500px) {
+  .ph-bar { grid-template: "home maps tool prices updates search tools" 64px / auto auto auto auto auto minmax(0, 1fr) auto; }
+}
 
 @media (min-width: 640px) and (max-width: 1023px) and (min-height: 501px) {
   /* Tablet nav lines up under the brand, not under its own padding. */

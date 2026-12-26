@@ -102,6 +102,7 @@ for (const viewport of viewports) {
       await page.goto("/");
       await page.getByRole("textbox", { name: "Search boards", exact: true }).fill("raspberry pi pico");
       await page.getByRole("button", { name: "Show Raspberry Pi Pico details", exact: true }).tap();
+      await page.getByRole("tab", { name: "Dynamic", exact: true }).tap();
       await page.getByRole("button", { name: "Inspect", exact: true }).tap();
       const inspector = page.getByRole("dialog", { name: "Raspberry Pi Pico pinout inspector" });
       await expect(inspector).toBeVisible();

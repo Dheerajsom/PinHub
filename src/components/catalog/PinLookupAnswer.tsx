@@ -47,7 +47,7 @@ function LookupContent({ query, search, deferred = false }: { query: string; sea
       {failed ? <button type="button" className="min-h-11 text-sm text-cyan-200" onClick={() => { setFailed(false); setRetry((value) => value + 1); }}>Retry pin lookup</button> : null}
       {answer?.boards.length ? <>
         <p className="mt-2 text-xs text-zinc-400">{answer.totalBoards} matching {answer.totalBoards === 1 ? "board" : "boards"}. Defaults and labelled pins first; expand a board for alternate routes.</p>
-        <div tabIndex={0} role="region" aria-label="Recorded pin matches" className="mt-2 max-h-[min(28rem,55svh)] overflow-y-auto overscroll-contain rounded-md focus-visible:outline-2 focus-visible:outline-cyan-300">
+        <div tabIndex={0} role="region" aria-label="Recorded pin matches" className="mt-2 max-h-[min(28rem,55svh)] overflow-y-auto overscroll-contain rounded-md focus-visible:outline-2 focus-visible:outline-[var(--focus)]">
           {answer.boards.map((board) => <BoardMatches key={board.id} board={board} term={term} />)}
           {answer.boards.length < answer.totalBoards ? <button type="button" className="min-h-11 w-full px-3 text-left text-sm text-cyan-200" onClick={() => setBoardLimit((value) => value + maxLookupBoards)}>Show {Math.min(maxLookupBoards, answer.totalBoards - answer.boards.length)} more boards ({answer.boards.length} of {answer.totalBoards} shown)</button> : null}
         </div>
@@ -71,7 +71,7 @@ function BoardMatches({ board, term }: { board: PinLookupResult["boards"][number
       {pins.map((pin) => {
         const kind = pinMatchKind(pin, term);
         const signal = matchedPinSignals(pin, term);
-        return <Link key={pin.key} href={pinLookupHref(board.id, pin.key)} className="block min-h-11 min-w-0 rounded-md px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-cyan-300 hover:bg-white/5">
+        return <Link key={pin.key} href={pinLookupHref(board.id, pin.key)} className="block min-h-11 min-w-0 rounded-md px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-[var(--focus)] hover:bg-white/5">
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="font-mono text-zinc-400">Pin {pin.position}</span>
             <span className="font-mono font-semibold text-white">{pin.label}</span>

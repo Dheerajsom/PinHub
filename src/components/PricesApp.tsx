@@ -7,6 +7,7 @@ import { clsx } from "clsx";
 import { formatPrice, hasRecentStockCheck, priceFreshness } from "@/lib/board-prices";
 import { defaultPriceFilters, filterPrices, type PriceListing } from "@/lib/price-filters";
 import { VendorLogo } from "@/components/VendorLogo";
+import { useEarlyTyping } from "@/components/catalog/useEarlyTyping";
 import { usePriceUrlState } from "@/components/usePriceUrlState";
 import { useLivePrices } from "@/components/useLivePrices";
 import { PriceCheckTime } from "@/components/PriceCheckTime";
@@ -28,6 +29,8 @@ export function PricesApp({ listings: initialListings, now, initialSource = "fal
   const [filters, update] = usePriceUrlState();
   const [clock, setClock] = useState(now);
   const notesRef = useRef<HTMLDetailsElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEarlyTyping(searchRef, (query) => update({ query }, true));
 
   // The notes link, and a shared #price-notes URL, should land on the notes
   // themselves, not on a closed disclosure.
@@ -64,7 +67,7 @@ export function PricesApp({ listings: initialListings, now, initialSource = "fal
           <label className="price-filter-search relative block min-w-0">
             <span className="sr-only">Search board prices</span>
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-400" aria-hidden="true" />
-            <input type="search" aria-label="Search board prices" value={filters.query} maxLength={100}
+            <input ref={searchRef} type="search" aria-label="Search board prices" value={filters.query} maxLength={100}
               onChange={(event) => update({ query: event.target.value }, true)}
               aria-describedby={filters.board ? "price-search-scope" : undefined}
               placeholder={filters.board ? `Search within ${selectedBoard?.name ?? filters.board}…` : "Search board, variant, or retailer…"}
@@ -82,7 +85,7 @@ export function PricesApp({ listings: initialListings, now, initialSource = "fal
           </label>
           <div className="price-filter-category flex flex-wrap gap-1" role="group" aria-label="Board category">
             {categories.map(({ value, label }) => <button key={value} type="button" aria-pressed={filters.category === value} onClick={() => update({ category: value })}
-              className={clsx("min-h-11 rounded-lg border px-2 text-xs font-medium transition sm:px-3", filters.category === value ? "border-cyan-300/40 bg-cyan-300/10 text-cyan-100" : "border-transparent text-zinc-400 hover:bg-white/[0.05] hover:text-white")}>{label}</button>)}
+              className={clsx("min-h-11 rounded-lg border px-2 text-xs font-medium transition sm:px-3", filters.category === value ? "border-transparent bg-cyan-300/10 text-cyan-100" : "border-transparent text-zinc-400 hover:bg-white/[0.05] hover:text-white")}>{label}</button>)}
           </div>
           <label className="price-filter-stock flex min-h-11 cursor-pointer items-center justify-end gap-2 text-xs text-zinc-300">
             <input type="checkbox" checked={filters.inStock} onChange={(event) => update({ inStock: event.target.checked })} className="size-4 shrink-0 accent-cyan-300" /> In stock at recent check
@@ -90,7 +93,7 @@ export function PricesApp({ listings: initialListings, now, initialSource = "fal
       </section>
 
       {filters.board ? <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-        <button type="button" onClick={() => update({ board: "" })} aria-label={`Remove board filter: ${selectedBoard?.name ?? filters.board}`} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-3 text-cyan-100">
+        <button type="button" onClick={() => update({ board: "" })} aria-label={`Remove board filter: ${selectedBoard?.name ?? filters.board}`} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-transparent bg-cyan-300/10 px-3 text-cyan-100">
           <span className="min-w-0 break-words">Board: {selectedBoard?.name ?? filters.board}</span><X className="size-3.5 shrink-0" aria-hidden="true" />
         </button>
         <span id="price-search-scope" className="text-zinc-400">Search is limited to this board. Remove the filter to search all boards.</span>
@@ -111,7 +114,7 @@ export function PricesApp({ listings: initialListings, now, initialSource = "fal
         </ul> : <div className="px-4 py-12 text-center">
           <h2 className="text-lg font-semibold text-white">No matching listings</h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-zinc-400">Try another board name or clear the filters. Pricing currently covers a selection of the PinHub catalog.</p>
-          <button type="button" onClick={() => update(defaultPriceFilters)} className="mt-5 min-h-11 rounded-lg border border-cyan-300/40 bg-cyan-300/10 px-4 text-sm text-cyan-100">Show all boards</button>
+          <button type="button" onClick={() => update(defaultPriceFilters)} className="mt-5 min-h-11 rounded-lg border border-transparent bg-cyan-300/10 px-4 text-sm text-cyan-100">Show all boards</button>
         </div>}
       </section>
 

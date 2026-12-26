@@ -119,7 +119,7 @@ function BoardWorkbenchView({
         <section
           ref={selectedRef}
           aria-label="Selected pin"
-          className="pin-screen-reference surface-panel mb-4 scroll-mt-4 rounded-lg border border-cyan-300/30 p-3"
+          className="pin-screen-reference surface-panel mb-4 scroll-mt-4 rounded-lg p-3"
         >
           <p className="text-xs font-medium text-cyan-200">Selected pin</p>
           <h3 className="mt-1 break-words font-mono text-sm font-semibold text-white">
@@ -132,7 +132,7 @@ function BoardWorkbenchView({
           <PinCautions pin={selectedAnchor.pin} flagNotes={board.pinFunctions?.flagNotes} />
           <button
             type="button"
-            className="mt-2 min-h-11 rounded-md border border-white/15 px-3 text-sm text-cyan-200 hover:border-cyan-300/60"
+            className="mt-2 min-h-11 rounded-md border border-white/15 px-3 text-sm text-cyan-200 hover:border-white/25"
             onClick={() => {
               // A board with a level connector diagram draws the pad twice: on
               // the picture and on the diagram. The diagram is the one to read.
@@ -159,7 +159,7 @@ function BoardWorkbenchView({
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Find a pin by name, number, or function…"
             aria-label="Search pins"
-            className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-12 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+            className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-12 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-[var(--focus)] focus:ring-1 focus:ring-[var(--focus)]"
           />
           {query ? (
             <button
@@ -183,7 +183,7 @@ function BoardWorkbenchView({
                     setSelectedKey(anchor.key);
                     setActiveKey(anchor.key);
                   }}
-                  className="min-h-11 min-w-11 rounded-md border border-white/15 bg-white/[0.04] px-2 py-1 font-mono text-xs text-zinc-200 transition hover:border-cyan-300/60 hover:text-white"
+                  className="min-h-11 min-w-11 rounded-md border border-white/15 bg-white/[0.04] px-2 py-1 font-mono text-xs text-zinc-200 transition hover:border-white/25 hover:text-white"
                 >
                   {anchor.pin.position} · {anchor.pin.label}
                   {anchor.group ? ` · ${anchor.group}` : ""}

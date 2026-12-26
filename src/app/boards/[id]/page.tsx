@@ -238,7 +238,7 @@ export default async function BoardPage({
                         {sources.map((source) => {
                           const official = classifySource(board.vendor, source.url) === "official";
                           return (
-                            <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="surface-well group flex min-h-11 items-start justify-between gap-2 rounded-lg p-3 text-sm text-zinc-300 transition hover:border-cyan-300/40 hover:text-white">
+                            <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="surface-well group flex min-h-11 items-start justify-between gap-2 rounded-lg p-3 text-sm text-zinc-300 transition hover:border-white/25 hover:text-white">
                               <span className="min-w-0 break-words">
                                 {source.label}
                                 <span className="sr-only">{official ? " (official source)" : " (third-party source)"}, opens in a new tab</span>
@@ -261,7 +261,7 @@ export default async function BoardPage({
             <h2 id="similar-heading" className="mb-3 text-lg font-semibold text-white">Similar boards</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {related.map(({ board: item, reasons }) => (
-                <Link key={item.id} href={`/boards/${item.id}`} className="surface-panel group min-w-0 rounded-xl p-4 transition hover:border-cyan-300/35">
+                <Link key={item.id} href={`/boards/${item.id}`} className="surface-panel group min-w-0 rounded-xl p-4 transition hover:border-white/25">
                   <span className="flex items-center gap-2 font-semibold text-white">
                     <VendorLogo vendor={item.vendor} />
                     <span className="min-w-0 truncate">{item.name}</span>

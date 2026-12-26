@@ -9,16 +9,6 @@ export function MarkUpdatesSeen({ latest }: { latest: string }) {
   return null;
 }
 
-/** The board's status LED on the Updates nav entry, lit until the newest release has been opened. */
-export function UpdateLed({ latest }: { latest: string }) {
-  if (!useNewUpdate(latest)) return null;
-  return (
-    <span className="ph-update-led">
-      <span className="sr-only">, new</span>
-    </span>
-  );
-}
-
 const inset = 1.5;
 const chamfer = 9;
 const startX = 30;

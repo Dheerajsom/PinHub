@@ -31,9 +31,9 @@ Every page has the same pinned header: Pin Maps, **Tools**, Prices, **Updates**,
 and a board search (press `/`). On the catalog and the compare picker the search
 filters the list; on other pages it suggests boards and opens the one you pick.
 Tools lists Board finder and Compare boards, then Pin planner, Code check, and
-Connect two boards, each with a one-line summary. The catalog also shows the
-newest release in one line above the list, outlined by a moving PCB
-trace until you open it.
+Connect two boards, each with a one-line summary. On phones and
+tablets the catalog also shows the newest release in one line above the list,
+outlined by a moving PCB trace until you open it.
 
 Favorites and collections use local storage; if the browser refuses a write,
 PinHub identifies changes kept for this visit only. Nothing requires an account.

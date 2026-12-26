@@ -363,12 +363,17 @@ describe("PinHubApp regressions (2026-09-24 cleanup)", () => {
     expect(active.querySelector(".rounded-full.bg-cyan-300")).toBeNull();
   });
 
-  it("counts the catalog in the search box", () => {
+  it("says what the search box understands, and offers searches to try", () => {
     setViewport(true);
     renderApp();
     expect(screen.getByRole("textbox", { name: "Search boards" }).getAttribute("placeholder")).toBe(
-      `Search ${catalog.length} boards…`,
+      "Search boards, pins or interfaces…",
     );
+    fireEvent.focus(screen.getByRole("textbox", { name: "Search boards" }));
+    const tries = screen.getByRole("group", { name: "Searches to try" });
+    fireEvent.click(within(tries).getByRole("button", { name: "I2C" }));
+    expect(screen.getByRole("textbox", { name: "Search boards" })).toHaveProperty("value", "I2C");
+    expect(screen.queryByRole("group", { name: "Searches to try" })).toBeNull();
   });
 
   it("puts the latest update above the list and drops it while searching", async () => {

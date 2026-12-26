@@ -186,7 +186,6 @@ export function DiscoveryApp({
       <CircuitBackground />
       <CatalogSearchContext
         value={{
-          count: catalog.length,
           query: state.query,
           onQuery: setQuery,
           inputRef: searchRef,
@@ -234,13 +233,13 @@ export function DiscoveryApp({
           <Facet title="Interfaces" icon={<SlidersHorizontal className="size-4" />} filterKey="interface" values={options.interface} selected={state.interface} onToggle={toggleFilter} collapsed />
           <section className="surface-panel grid gap-2 rounded-lg p-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-white"><Wifi className="size-4" /> Wireless capability</div>
-            <select aria-label="Wireless capability" value={state.wirelessCapability} onChange={(event) => setState((current) => ({ ...current, wirelessCapability: event.target.value as "any" | "has" | "none", page: 1 }))} className="min-h-11 rounded-md border border-white/10 bg-[#0a0c11] px-2.5 text-base sm:text-sm text-zinc-200 outline-none focus:border-cyan-300/60">
+            <select aria-label="Wireless capability" value={state.wirelessCapability} onChange={(event) => setState((current) => ({ ...current, wirelessCapability: event.target.value as "any" | "has" | "none", page: 1 }))} className="min-h-11 rounded-md border border-white/10 bg-[#0a0c11] px-2.5 text-base sm:text-sm text-zinc-200 outline-none focus:border-[var(--focus)]">
               <option value="any">Any</option><option value="has">Has wireless</option><option value="none">No wireless</option>
             </select>
           </section>
           <section className="surface-panel grid gap-2 rounded-lg p-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-white"><BookCheck className="size-4" /> Documentation</div>
-            <select aria-label="Documentation" value={state.officialDocumentation} onChange={(event) => setState((current) => ({ ...current, officialDocumentation: event.target.value as "any" | "has" | "none", page: 1 }))} className="min-h-11 rounded-md border border-white/10 bg-[#0a0c11] px-2.5 text-base sm:text-sm text-zinc-200 outline-none focus:border-cyan-300/60">
+            <select aria-label="Documentation" value={state.officialDocumentation} onChange={(event) => setState((current) => ({ ...current, officialDocumentation: event.target.value as "any" | "has" | "none", page: 1 }))} className="min-h-11 rounded-md border border-white/10 bg-[#0a0c11] px-2.5 text-base sm:text-sm text-zinc-200 outline-none focus:border-[var(--focus)]">
               <option value="any">Any</option><option value="has">Official docs available</option><option value="none">No official source</option>
             </select>
           </section>
@@ -283,7 +282,7 @@ export function DiscoveryApp({
               }
               disabled={paging}
               aria-disabled={paging}
-              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#14161d] text-sm text-zinc-300 transition hover:border-cyan-300/40 hover:text-white disabled:cursor-progress disabled:text-zinc-500"
+              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#14161d] text-sm text-zinc-300 transition hover:border-white/25 hover:text-white disabled:cursor-progress disabled:text-zinc-500"
             >
               {paging ? (
                 <>
@@ -312,7 +311,7 @@ export function DiscoveryApp({
                 <Database className="mx-auto size-8 text-zinc-500" />
                 <h2 className="mt-4 text-lg font-semibold text-white">No boards match this stack</h2>
                 <p className="mt-2 text-sm text-zinc-400">Remove one constraint or clear the complete filter set.</p>
-                <button type="button" onClick={() => setState(discoveryDefaultState)} className="mt-4 min-h-11 rounded-lg border border-cyan-300/50 bg-cyan-300/10 px-4 py-2 text-sm text-cyan-50">Reset filters</button>
+                <button type="button" onClick={() => setState(discoveryDefaultState)} className="mt-4 min-h-11 rounded-lg border border-transparent bg-cyan-300/10 px-4 py-2 text-sm text-cyan-50">Reset filters</button>
               </div>
             )
           ) : null}
@@ -364,7 +363,7 @@ function Facet({
 }) {
   const content = <div className="mt-2 grid gap-1">{description ? <p className="mb-1 text-xs leading-5 text-zinc-400">{description}</p> : null}{values.map((value) => {
     const active = selected.includes(value);
-    return <button key={value} type="button" onClick={() => onToggle(filterKey, value)} aria-pressed={active} className={clsx("flex min-h-11 items-center gap-2 rounded-md border px-2.5 text-left text-sm transition", active ? "border-cyan-300/60 bg-cyan-300/10 text-cyan-50" : "border-transparent text-zinc-400 hover:bg-white/[0.05] hover:text-white")}>{active ? <Check className="size-3.5 text-cyan-200" /> : <span className="size-3.5 rounded border border-white/15" />}{value}</button>;
+    return <button key={value} type="button" onClick={() => onToggle(filterKey, value)} aria-pressed={active} className={clsx("flex min-h-11 items-center gap-2 rounded-md border px-2.5 text-left text-sm transition", active ? "border-transparent bg-cyan-300/10 text-cyan-50" : "border-transparent text-zinc-400 hover:bg-white/[0.05] hover:text-white")}>{active ? <Check className="size-3.5 text-cyan-200" /> : <span className="size-3.5 rounded border border-white/15" />}{value}</button>;
   })}</div>;
   return <section className="surface-panel rounded-lg p-3">{collapsed ? <details><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-white">{icon}{title}<span className="ml-auto text-xs text-zinc-500">{selected.length || values.length}</span></summary>{content}</details> : <><div className="flex items-center gap-2 text-sm font-semibold text-white">{icon}{title}</div>{content}</>}</section>;
 }
@@ -389,18 +388,18 @@ function BoardCard({
   index: number;
 }) {
   return (
-    <article className="discovery-card surface-panel group relative flex flex-col overflow-hidden rounded-xl p-4 transition hover:border-cyan-300/35 hover:bg-[#171b22]" style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}>
+    <article className="discovery-card surface-panel group relative flex flex-col overflow-hidden rounded-xl p-4 transition hover:border-white/25 hover:bg-[#171b22]" style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}>
       <div className="flex items-start gap-3">
         <VendorLogo vendor={board.vendor} size={30} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={`/boards/${board.id}`} className="text-base font-semibold text-white outline-none before:absolute before:inset-0 before:z-0 focus-visible:before:ring-2 focus-visible:before:ring-cyan-300">{board.name}</Link>
+            <Link href={`/boards/${board.id}`} className="text-base font-semibold text-white outline-none before:absolute before:inset-0 before:z-0 focus-visible:before:ring-2 focus-visible:before:ring-[var(--focus)]">{board.name}</Link>
             {board.hasPinout ? <span className="rounded border border-emerald-400/35 bg-emerald-400/10 px-1.5 py-0.5 text-[10px] text-emerald-100">Pin map</span> : null}
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-zinc-500">
             <span>{board.vendor} · {board.discovery.computeClass}</span>
             {matchedBy ? (
-              <span className="rounded border border-cyan-300/25 bg-cyan-300/[0.07] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.1em] text-cyan-200/90">
+              <span className="rounded border border-transparent bg-cyan-300/[0.07] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.1em] text-cyan-200/90">
                 <span className="sr-only">Matched by {matchFieldLabels[matchedBy]}</span>
                 <span aria-hidden="true">{matchFieldLabels[matchedBy]} match</span>
               </span>
@@ -418,7 +417,7 @@ function BoardCard({
       </dl>
       <div className="relative z-10 mt-auto flex items-center justify-between gap-3 border-t border-white/8 pt-3">
         <span className={clsx("inline-flex items-center gap-1.5 text-xs", board.warningCount ? "text-orange-200" : "text-zinc-500")}><ShieldAlert className="size-3.5" />{board.warningCount} wiring {board.warningCount === 1 ? "caution" : "cautions"}</span>
-        <button type="button" onClick={() => onCompare(board.id)} disabled={compareFull && !comparing} aria-pressed={comparing} className={clsx("inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition", comparing ? "border-cyan-300/60 bg-cyan-300/12 text-cyan-50" : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-cyan-300/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-35")}><GitCompareArrows className="size-3.5" />{comparing ? "Selected" : "Compare"}</button>
+        <button type="button" onClick={() => onCompare(board.id)} disabled={compareFull && !comparing} aria-pressed={comparing} className={clsx("inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition", comparing ? "border-transparent bg-cyan-300/12 text-cyan-50" : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-35")}><GitCompareArrows className="size-3.5" />{comparing ? "Selected" : "Compare"}</button>
       </div>
     </article>
   );

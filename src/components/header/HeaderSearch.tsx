@@ -16,8 +16,10 @@ import { loadBoardNames, type BoardName } from "@/lib/board-index-client";
 import { tokenizeQuery, type BoardSearchEntry } from "@/lib/board-search";
 import { maxCatalogQueryLength } from "@/lib/catalog-state";
 import { pinBoardQuery } from "@/lib/pin-match";
+import { trySearches } from "@/components/header/try-searches";
 import { CatalogSearchContext, type CatalogSearch } from "@/components/header/catalog-search";
 import { useBoardCombobox } from "@/components/catalog/useBoardCombobox";
+import { useEarlyTyping } from "@/components/catalog/useEarlyTyping";
 import { useSlashToFocus } from "@/components/catalog/useSlashToFocus";
 
 /**
@@ -25,9 +27,9 @@ import { useSlashToFocus } from "@/components/catalog/useSlashToFocus";
  * lists boards it filters the list; anywhere else it suggests boards and opens
  * the one you pick.
  */
-export function HeaderSearch({ boardCount }: { boardCount: number }) {
+export function HeaderSearch() {
   const catalog = useContext(CatalogSearchContext);
-  return catalog ? <CatalogField catalog={catalog} /> : <BoardJump boardCount={boardCount} />;
+  return catalog ? <CatalogField catalog={catalog} /> : <BoardJump />;
 }
 
 /** Shows and hides the page's filters, where they are not always on screen. */
@@ -54,13 +56,21 @@ export function HeaderFilters() {
 }
 
 function CatalogField({ catalog }: { catalog: CatalogSearch }) {
-  const { inputRef, query, count, onQuery, onKeyDown } = catalog;
+  const { inputRef, query, onQuery, onKeyDown } = catalog;
+  // The empty field offers searches to try, until a key says where to go.
+  const [trying, setTrying] = useState(false);
   useSlashToFocus(inputRef);
+  useEarlyTyping(inputRef, onQuery);
   return (
-    <div className="ph-bar-search" role="search">
+    <div
+      className="ph-bar-search"
+      role="search"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setTrying(false);
+      }}
+    >
       <SearchField
         inputRef={inputRef}
-        count={count}
         query={query}
         onClear={() => onQuery("")}
         input={{
@@ -68,8 +78,11 @@ function CatalogField({ catalog }: { catalog: CatalogSearch }) {
           "aria-controls": "board-results",
           maxLength: maxCatalogQueryLength,
           value: query,
+          onFocus: () => setTrying(true),
+          onClick: () => setTrying(true),
           onChange: (event) => onQuery(event.target.value),
           onKeyDown: (event) => {
+            if (event.key !== "Tab") setTrying(false);
             if (event.key === "Escape") {
               onQuery("");
               event.currentTarget.blur();
@@ -79,6 +92,33 @@ function CatalogField({ catalog }: { catalog: CatalogSearch }) {
           },
         }}
       />
+      {trying && !query ? (
+        <TrySearches>
+          {trySearches.map((search) => (
+            <button
+              key={search}
+              type="button"
+              onClick={() => {
+                onQuery(search);
+                inputRef.current?.focus();
+                setTrying(false);
+              }}
+            >
+              {search}
+            </button>
+          ))}
+        </TrySearches>
+      ) : null}
+    </div>
+  );
+}
+
+/** Wide screens only: a phone's catalog keeps these in a row of their own. */
+function TrySearches({ children }: { children: ReactNode }) {
+  return (
+    <div role="group" aria-label="Searches to try" className="ph-jump ph-try surface-panel">
+      <span aria-hidden="true">Try</span>
+      {children}
     </div>
   );
 }
@@ -92,7 +132,7 @@ const boardTokens = (query: string) => tokenizeQuery(pinBoardQuery(query));
  * used, so a page never carries the catalog for its header. Without them the
  * form still opens the catalog at that search.
  */
-function BoardJump({ boardCount }: { boardCount: number }) {
+function BoardJump() {
   const [names, setNames] = useState<readonly BoardSearchEntry<BoardName>[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -119,6 +159,11 @@ function BoardJump({ boardCount }: { boardCount: number }) {
     loadBoardNames().then(setNames, () => setFailed(true));
   }
 
+  useEarlyTyping(inputRef, (text) => {
+    setQuery(text);
+    wake();
+  });
+
   function leave() {
     setOpen(false);
     setQuery("");
@@ -126,13 +171,13 @@ function BoardJump({ boardCount }: { boardCount: number }) {
   }
 
   useEffect(() => {
-    if (!shown) return;
+    if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
       if (!formRef.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [shown]);
+  }, [open]);
 
   const status = names
     ? results.length
@@ -162,7 +207,6 @@ function BoardJump({ boardCount }: { boardCount: number }) {
     >
       <SearchField
         inputRef={inputRef}
-        count={boardCount}
         query={query}
         onClear={() => {
           setQuery("");
@@ -193,6 +237,15 @@ function BoardJump({ boardCount }: { boardCount: number }) {
           },
         }}
       />
+      {open && !trimmed ? (
+        <TrySearches>
+          {trySearches.map((search) => (
+            <Link key={search} href={`/?${new URLSearchParams({ q: search })}`} prefetch={false} onClick={leave}>
+              {search}
+            </Link>
+          ))}
+        </TrySearches>
+      ) : null}
       {shown ? (
         <div className="ph-jump surface-panel">
           <p className={clsx("ph-jump-status", results.length > 0 && "sr-only")} role="status">{status}</p>
@@ -230,13 +283,11 @@ function BoardJump({ boardCount }: { boardCount: number }) {
 
 function SearchField({
   inputRef,
-  count,
   query,
   onClear,
   input,
 }: {
   inputRef: RefObject<HTMLInputElement | null>;
-  count: number;
   query: string;
   onClear: () => void;
   input: InputHTMLAttributes<HTMLInputElement>;
@@ -246,7 +297,7 @@ function SearchField({
       <Search className="ph-search-icon" aria-hidden="true" />
       <input
         ref={inputRef}
-        placeholder={`Search ${count} boards…`}
+        placeholder="Search boards, pins or interfaces…"
         autoComplete="off"
         autoCapitalize="none"
         spellCheck={false}

@@ -63,8 +63,7 @@ user-facing feature, update the route table in `README.md` in the same commit.
    - **Be creative, and use motion.** The owner wants PinHub to feel lively and
      well thought out. Try something new rather than the safe layout, and take
      ideas from the hardware: traces that route themselves, vias, plated holes,
-     carrier tape, status LEDs (`docs/DESIGN.md`, section 25, has the first
-     set). Animation should show something: what is new, what changed, where to
+     carrier tape (`docs/DESIGN.md`, section 25, has the first set). Animation should show something: what is new, what changed, where to
      look. Never make a reader wait for it to read a pin or a caution.
    - **Not everything needs a box.** Prefer plain headings and lists, with
      plated-hole bullets (`.ph-holes`) for ordinary changes and notes, and keep
@@ -81,8 +80,13 @@ user-facing feature, update the route table in `README.md` in the same commit.
      hardware caution, emerald = official/present, green = prices (the
      `.ph-price-*` classes), amber = favorites and older-check notes, PCB green
      (`--pcb-trace`) = updates.
-     Pin-role hues come from `board-visual/roles.ts`, and cyan `#22d3ee`
-     belongs to the pin probe alone.
+     Pin-role hues come from `board-visual/roles.ts`, and the pin probe is
+     white.
+   - **No accent outlines.** The owner does not want blue edges anywhere. Never
+     draw a border, ring, or outline in the accent. Selection is a fill, hover
+     edges are `var(--edge-hover)`, and keyboard focus is a neutral ring
+     (`var(--focus)`). The accent is for text, fills, and the line under the
+     current tab. `e2e/bench.spec.ts` checks the catalog.
    - The accent follows the colorway: blue in the default Workbench skin,
      something else in the other four. Use the `cyan-*` utilities, which
      `globals.css` remaps per colorway, or `var(--signal)`; never a literal
@@ -94,8 +98,8 @@ user-facing feature, update the route table in `README.md` in the same commit.
      marketing sections, no rankings or "trending" claims the data cannot
      back, and nothing drawn in a board diagram that the catalog cannot back.
    - Layout inside the detail panel is container-relative (auto-fill grids,
-     `min-w-0`), never viewport breakpoints, because that panel is ~22–30rem
-     wide even on large screens.
+     `min-w-0`), never viewport breakpoints, because that panel's width does
+     not follow the screen's.
    - Every new color class needs a light-theme counterpart. The light theme
      overrides utilities by class name in `src/app/globals.css`, so
      `text-amber-200/90` needs its own rule beside `text-amber-200`.

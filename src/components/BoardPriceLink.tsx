@@ -19,7 +19,7 @@ export function BoardPriceLink({ boardId }: { boardId: string }) {
     <Link href={`/prices?board=${encodeURIComponent(boardId)}#${price.id}`}
       className="ph-price-card group block min-w-0 rounded-xl px-4 pb-3 pt-3">
       <span className="flex items-center justify-between gap-3">
-        <span className="ph-price-eyebrow flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em]">
+        <span className="ph-price-eyebrow flex items-center gap-1.5 text-[13px] font-medium">
           <Tags className="size-3.5" aria-hidden="true" /> Board price
         </span>
         <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-zinc-300">

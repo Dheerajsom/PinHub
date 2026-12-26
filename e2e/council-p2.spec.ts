@@ -29,6 +29,7 @@ test.describe("light theme", () => {
 
 test("the inspector makes the header and footer inert while open", async ({ page }) => {
   await page.goto("/");
+  await page.getByRole("tab", { name: "Dynamic", exact: true }).click();
   await page.getByRole("button", { name: "Inspect", exact: true }).first().click();
   const dialog = page.getByRole("dialog", { name: /pinout inspector$/ });
   await expect(dialog).toBeVisible();

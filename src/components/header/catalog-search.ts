@@ -8,8 +8,6 @@ import { createContext, type KeyboardEvent, type RefObject } from "react";
  * as you type, and everywhere else it suggests boards to open.
  */
 export type CatalogSearch = {
-  /** Boards the page can list, for the placeholder. */
-  count: number;
   query: string;
   onQuery: (query: string) => void;
   inputRef: RefObject<HTMLInputElement | null>;

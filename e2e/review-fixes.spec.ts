@@ -33,6 +33,7 @@ for (const { path, label } of [
     await emulateSafariHistoryLimit(page);
     await page.goto(path);
     const search = page.getByLabel(label, { exact: true });
+    await expect(search).toBeVisible();
     const text = "raspberry pi pico wireless ".repeat(3).trim();
     await search.pressSequentially(text, { delay: 15 });
     for (let index = 0; index < text.length - 4; index += 1) await search.press("Backspace", { delay: 5 });
@@ -40,6 +41,32 @@ for (const { path, label } of [
     await expect(page).toHaveURL(/[?&]q=rasp(&|$)/);
     expect(errors).toEqual([]);
     expect(await page.evaluate(() => (window as unknown as { historyCalls: number }).historyCalls)).toBeLessThan(60);
+  });
+}
+
+for (const { path, label } of [
+  { path: "/", label: "Search boards" },
+  { path: "/prices", label: "Search board prices" },
+  { path: "/privacy", label: "Find a board" },
+]) {
+  test(`text typed on ${path} before the page's code loads is kept`, async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((done) => { release = done; });
+    await page.route("**/_next/static/**/*.js", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(path, { waitUntil: "commit" });
+    const search = page.getByLabel(label, { exact: true });
+    // A streamed page is hidden a moment before it shows; nobody types there.
+    await expect(search).toBeVisible();
+    await search.pressSequentially("pico");
+    release();
+    // The clear button is React's: it shows only once the page knows the text.
+    if (path !== "/privacy") await expect(page.getByRole("button", { name: /^Clear (price )?search$/ })).toBeVisible();
+    else await expect(page.getByRole("listbox", { name: "Boards" })).toBeVisible();
+    await search.pressSequentially(" 2");
+    await expect(search).toHaveValue("pico 2");
   });
 }
 

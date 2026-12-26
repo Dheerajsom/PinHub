@@ -484,7 +484,7 @@ function PlanNotes({ board, muxNote, matrix }: { board: Board; muxNote: string; 
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 min-w-11 max-w-full items-center underline-offset-2 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-cyan-300"
+                className="flex min-h-11 min-w-11 max-w-full items-center underline-offset-2 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-[var(--focus)]"
               >
                 <span className="min-w-0 break-words">{source.label}</span>
                 <span className="sr-only"> (opens in a new tab)</span>

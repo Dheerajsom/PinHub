@@ -43,20 +43,30 @@ function followed() {
 
 describe("HeaderSearch away from the catalog", () => {
   it("fetches the board names on first use, once, and not before", async () => {
-    const view = render(<HeaderSearch boardCount={253} />);
-    expect(field().placeholder).toBe("Search 253 boards…");
+    const view = render(<HeaderSearch />);
+    expect(field().placeholder).toBe("Search boards, pins or interfaces…");
     expect(fetcher).not.toHaveBeenCalled();
     type("pico");
     await screen.findAllByRole("option");
     view.unmount();
-    render(<HeaderSearch boardCount={253} />);
+    render(<HeaderSearch />);
     type("nano");
     await screen.findAllByRole("option");
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
+  it("offers searches to try until something is typed", () => {
+    render(<HeaderSearch />);
+    expect(screen.queryByRole("group", { name: "Searches to try" })).toBeNull();
+    fireEvent.focus(field());
+    const tries = screen.getByRole("group", { name: "Searches to try" });
+    expect(within(tries).getByRole("link", { name: "rpi5 uart" }).getAttribute("href")).toBe("/?q=rpi5+uart");
+    type("pico");
+    expect(screen.queryByRole("group", { name: "Searches to try" })).toBeNull();
+  });
+
   it("links each suggestion to its board page and opens the highlighted one on Enter", async () => {
-    render(<HeaderSearch boardCount={253} />);
+    render(<HeaderSearch />);
     type("raspberry pi 5");
     const [first] = await screen.findAllByRole("option");
     expect(first.getAttribute("href")).toBe("/boards/raspberry-pi-5");
@@ -72,7 +82,7 @@ describe("HeaderSearch away from the catalog", () => {
   });
 
   it("walks the suggestions with the arrow keys", async () => {
-    render(<HeaderSearch boardCount={253} />);
+    render(<HeaderSearch />);
     type("nano");
     const options = await screen.findAllByRole("option");
     fireEvent.keyDown(field(), { key: "ArrowDown" });
@@ -83,14 +93,14 @@ describe("HeaderSearch away from the catalog", () => {
   });
 
   it("suggests the board of a pin query", async () => {
-    render(<HeaderSearch boardCount={253} />);
+    render(<HeaderSearch />);
     type("rpi5 spi");
     const [first] = await screen.findAllByRole("option");
     expect(first.getAttribute("href")).toBe("/boards/raspberry-pi-5");
   });
 
   it("sends a query that names no board to the catalog instead of a random match", async () => {
-    render(<HeaderSearch boardCount={253} />);
+    render(<HeaderSearch />);
     type("strap pins");
     await screen.findByText("No board is named “strap pins”.");
     expect(screen.queryAllByRole("option")).toEqual([]);
@@ -101,7 +111,7 @@ describe("HeaderSearch away from the catalog", () => {
 
   it("still reaches the catalog when the names cannot load, and tries again next time", async () => {
     fetcher.mockImplementationOnce(async () => new Response("", { status: 503 }));
-    render(<HeaderSearch boardCount={253} />);
+    render(<HeaderSearch />);
     type("pico");
     await screen.findByText("Board suggestions could not load.");
     expect(screen.getByRole("link", { name: /Search the full catalog/ }).getAttribute("href")).toBe("/?q=pico");
@@ -110,7 +120,7 @@ describe("HeaderSearch away from the catalog", () => {
   });
 
   it("closes on Escape and on a click outside, and keeps the query after the click", async () => {
-    render(<div><HeaderSearch boardCount={253} /><p>Page</p></div>);
+    render(<div><HeaderSearch /><p>Page</p></div>);
     type("pico");
     await screen.findAllByRole("option");
     fireEvent.pointerDown(screen.getByText("Page"));
@@ -125,7 +135,7 @@ describe("HeaderSearch away from the catalog", () => {
   });
 
   it("opens from the / key, bounds the query, and falls back to a plain form", () => {
-    render(<HeaderSearch boardCount={253} />);
+    render(<HeaderSearch />);
     fireEvent.keyDown(document.body, { key: "/" });
     expect(document.activeElement).toBe(field());
     type("x".repeat(maxCatalogQueryLength + 50));
@@ -136,7 +146,7 @@ describe("HeaderSearch away from the catalog", () => {
   });
 
   it("says who makes each board and what chip it carries", async () => {
-    render(<HeaderSearch boardCount={253} />);
+    render(<HeaderSearch />);
     type("arduino uno rev3");
     const [first] = await screen.findAllByRole("option");
     expect(within(first).getByText("Arduino UNO Rev3")).toBeTruthy();

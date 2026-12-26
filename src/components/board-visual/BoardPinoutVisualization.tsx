@@ -86,7 +86,7 @@ export function BoardPinoutVisualization({ board }: { board: Board }) {
             ref={expandButtonRef}
             type="button"
             onClick={() => setExpanded(true)}
-            className="touch-target inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#15181f] px-2.5 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-cyan-300/60 hover:text-white"
+            className="touch-target inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#15181f] px-2.5 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-white/25 hover:text-white"
           >
             <Expand className="size-3.5" aria-hidden="true" />
             Inspect
@@ -302,7 +302,7 @@ export function ExpandedInspector({
             type="button"
             onClick={onClose}
             aria-label="Close inspector"
-            className="touch-target grid size-9 shrink-0 place-items-center rounded-md border border-white/15 text-zinc-300 transition hover:border-cyan-300/60 hover:text-white"
+            className="touch-target grid size-9 shrink-0 place-items-center rounded-md border border-white/15 text-zinc-300 transition hover:border-white/25 hover:text-white"
           >
             <X className="size-4" aria-hidden="true" />
           </button>

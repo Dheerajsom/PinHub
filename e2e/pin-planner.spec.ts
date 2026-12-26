@@ -76,7 +76,7 @@ test.describe("planner page", () => {
     const rings = section.locator(".bv-planned-ring, .bv-claimed-ring");
     await expect(rings).toHaveCount(6);
     for (const stroke of await rings.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("stroke")))) {
-      expect(stroke?.toLowerCase()).not.toBe("#22d3ee");
+      expect(stroke?.toLowerCase()).not.toBe("#ffffff");
     }
 
     // The shared link reproduces the whole plan.

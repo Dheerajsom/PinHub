@@ -93,7 +93,7 @@ export function ToolsMenu({ current }: { current: string }) {
                         href={href}
                         aria-current={href === current ? "page" : undefined}
                         onClick={() => setOpen(false)}
-                        className="ph-tools-item flex min-h-11 items-start gap-3 rounded-lg px-3 py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70"
+                        className="ph-tools-item flex min-h-11 items-start gap-3 rounded-lg px-3 py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
                       >
                         <Icon className="mt-0.5 size-4 shrink-0 text-cyan-200" aria-hidden="true" />
                         <span className="min-w-0">

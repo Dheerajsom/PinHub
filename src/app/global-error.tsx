@@ -19,8 +19,8 @@ const globalErrorStyles = `
   --ge-action-text: #ecfeff;
   --ge-action-bg: rgba(103, 232, 249, 0.1);
   --ge-action-bg-hover: rgba(103, 232, 249, 0.18);
-  --ge-action-border: rgba(103, 232, 249, 0.3);
-  --ge-focus: #67e8f9;
+  --ge-action-border: transparent;
+  --ge-focus: #f4f4f5;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
@@ -34,8 +34,8 @@ const globalErrorStyles = `
     --ge-action-text: #075b6b;
     --ge-action-bg: rgba(8, 145, 178, 0.14);
     --ge-action-bg-hover: rgba(8, 145, 178, 0.2);
-    --ge-action-border: rgba(8, 145, 178, 0.35);
-    --ge-focus: #0e7490;
+    --ge-action-border: transparent;
+    --ge-focus: #17202a;
   }
 }
 :root[data-theme="light"] {
@@ -49,8 +49,8 @@ const globalErrorStyles = `
   --ge-action-text: #075b6b;
   --ge-action-bg: rgba(8, 145, 178, 0.14);
   --ge-action-bg-hover: rgba(8, 145, 178, 0.2);
-  --ge-action-border: rgba(8, 145, 178, 0.35);
-  --ge-focus: #0e7490;
+  --ge-action-border: transparent;
+  --ge-focus: #17202a;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body {

@@ -4,7 +4,6 @@ import { HeaderFilters, HeaderSearch } from "@/components/header/HeaderSearch";
 import { SectionNav } from "@/components/SectionNav";
 import { SettingsMenu } from "@/components/SettingsMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { boards } from "@/lib/boards";
 import { repoUrl } from "@/lib/site";
 
 type SiteHeaderProps = {
@@ -16,7 +15,7 @@ type SiteHeaderProps = {
  * The one header, on every page: the brand (which is the way home), the
  * section nav, board search, the theme toggle, settings, and GitHub. It stays
  * pinned, and it is as wide on a narrow page as on a wide one, so nothing in it
- * moves between pages. The layouts are in `header.css`: one row on a desktop,
+ * moves between pages. The layouts are in `header.css`: one row on a desktop, with Updates after the search,
  * two on a tablet or phone, where phones leave the theme to Settings and
  * GitHub to the footer. On the catalog the brand is the page's heading instead
  * of a link to itself.
@@ -33,7 +32,7 @@ export function SiteHeader({ current = "" }: SiteHeaderProps) {
           </Link>
         )}
         <SectionNav current={current} />
-        <HeaderSearch boardCount={boards.length} />
+        <HeaderSearch />
         <div className="ph-bar-tools">
           <HeaderFilters />
           <span className="ph-bar-wide"><ThemeToggle /></span>

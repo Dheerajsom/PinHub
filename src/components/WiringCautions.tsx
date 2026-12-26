@@ -49,7 +49,7 @@ export function WiringCautions({
         </h2>
         {warnings.length ? (
           <span className="ph-cautions-count ml-auto rounded px-1.5 py-0.5 font-mono text-[11px] tabular-nums">
-            {warnings.length} {warnings.length === 1 ? "caution" : "cautions"}
+            {warnings.length}<span className="ph-cautions-word"> {warnings.length === 1 ? "caution" : "cautions"}</span>
           </span>
         ) : null}
       </div>

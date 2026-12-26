@@ -74,7 +74,7 @@ export function ActiveFilters({ filters, onReset }: ActiveFiltersProps) {
           aria-label={`Remove ${label} filter`}
           className="group flex min-h-11 min-w-11 max-w-full items-center rounded-lg"
         >
-          <span className="flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-md border border-cyan-300/50 bg-cyan-300/10 py-1 pl-2 pr-1.5 text-left text-xs font-medium text-cyan-50">
+          <span className="flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-md border border-transparent bg-cyan-300/10 py-1 pl-2 pr-1.5 text-left text-xs font-medium text-cyan-50">
             <span className="min-w-0 break-words">{label}</span>
             <X className="size-3 shrink-0 text-cyan-100 opacity-70 transition group-hover:opacity-100" aria-hidden="true" />
           </span>
@@ -133,7 +133,7 @@ export function FilterPanel({
                 className={clsx(
                   "ph-token flex min-h-11 min-w-11 items-center justify-center rounded-md border px-2 transition",
                   isActive
-                    ? "border-cyan-300/60 bg-cyan-300/10 text-cyan-50"
+                    ? "border-transparent bg-cyan-300/10 text-cyan-50"
                     : "border-white/10 text-zinc-400 hover:border-white/25 hover:text-white",
                 )}
               >
@@ -154,7 +154,7 @@ export function FilterPanel({
                 className={clsx(
                   "ph-option flex min-h-11 items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[13px] transition",
                   isActive
-                    ? "border-cyan-300/60 bg-cyan-300/10 font-medium text-cyan-50 shadow-[inset_0_1px_0_rgba(103,232,249,0.12)]"
+                    ? "border-transparent bg-cyan-300/10 font-medium text-cyan-50"
                     : "ph-filter-option border-transparent text-zinc-400 hover:text-white",
                 )}
                 aria-pressed={isActive}
@@ -217,6 +217,14 @@ export const BoardResult = memo(function BoardResult({
   onPrefetch,
   onToggleFavorite,
 }: BoardResultProps) {
+  // Beside the name in the stacked layout; after the specs in the narrow list,
+  // where the name needs its line.
+  const cautions = board.warningCount ? (
+    <span className="ph-row-warning inline-flex items-center gap-1 text-[11px] text-orange-200">
+      <TriangleAlert className="size-3" aria-hidden="true" />
+      <span>{board.warningCount}<span className="sr-only"> wiring</span><span className="ph-row-warning-word"> {board.warningCount === 1 ? "caution" : "cautions"}</span></span>
+    </span>
+  ) : null;
   return (
     <article
       id={`board-result-${board.id}`}
@@ -262,7 +270,7 @@ export const BoardResult = memo(function BoardResult({
               "aria-expanded": detailOpen,
               "aria-controls": detailOpen ? "mobile-board-detail" : undefined,
             })}
-        className="absolute inset-0 z-0 outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0e13]"
+        className="absolute inset-0 z-0 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0e13]"
       />
       <div className="ph-row-body pointer-events-none relative z-10 px-4 py-3.5">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 pr-12">
@@ -273,18 +281,19 @@ export const BoardResult = memo(function BoardResult({
                 {board.name.charAt(0)}
               </span>
             </span>
-            <div className="min-w-0">
+            <div className="ph-row-text min-w-0">
               <div className="ph-row-head flex min-w-0 flex-wrap items-center gap-1.5">
                 <h2 className="break-words text-[17px] font-semibold tracking-tight text-white">{board.name}</h2>
                 {!board.hasPinout ? <span className="text-[10px] text-zinc-400">No in-app map</span> : null}
-                {board.warningCount ? <span className="ph-row-warning inline-flex items-center gap-1 text-[11px] text-orange-200"><TriangleAlert className="size-3" aria-hidden="true" /><span>{board.warningCount}<span className="sr-only"> wiring</span><span className="ph-row-warning-word"> {board.warningCount === 1 ? "caution" : "cautions"}</span></span></span> : null}
+                {detailOpen === null ? null : cautions}
               </div>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <div className="ph-row-specs mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="ph-row-meta text-xs text-zinc-500">
                   <span className="ph-row-vendor">{board.vendor} · </span>{board.category} · {board.logicLevel}
                 </span>
+                {detailOpen === null ? cautions : null}
                 {matchedBy ? (
-                  <span className="shrink-0 rounded border border-cyan-300/25 bg-cyan-300/[0.07] px-1.5 py-px font-mono text-[10px] uppercase tracking-[0.1em] text-cyan-200/90">
+                  <span className="shrink-0 rounded border border-transparent bg-cyan-300/[0.07] px-1.5 py-px font-mono text-[10px] uppercase tracking-[0.1em] text-cyan-200/90">
                     <span className="sr-only">
                       Matched by {matchFieldLabels[matchedBy]}
                     </span>

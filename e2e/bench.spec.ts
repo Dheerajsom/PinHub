@@ -6,35 +6,63 @@ test.use({ viewport: { width: 1360, height: 860 } });
 
 const row = (page: Page, name: string) => page.getByRole("button", { name: `Select ${name}`, exact: true });
 
-/** How far each end of the trace is from the thing it should touch, in px. */
-const traceGaps = (page: Page, id: string) =>
-  page.evaluate((boardId) => {
-    const svg = document.querySelector(".ph-bench-trace svg")!;
-    const top = svg.getBoundingClientRect().top;
-    const center = (element: Element) => {
-      const box = element.getBoundingClientRect();
-      return box.top + box.height / 2 - top;
-    };
-    const [from, to] = [...svg.querySelectorAll("circle")].map((pad) => Number(pad.getAttribute("cy")));
-    return Math.max(
-      Math.abs(from - center(document.getElementById(`board-result-${boardId}`)!)),
-      Math.abs(to - center(document.querySelector(".ph-bench-board .ph-board-name")!)),
-    );
-  }, id);
-
-test("choosing a board shows its pin map on the first screen, joined to its row", async ({ page }) => {
+test("choosing a board shows its pin map on the first screen", async ({ page }) => {
   await page.goto("/");
   await row(page, "Arduino UNO R4 WiFi").click();
   const board = page.locator(".ph-bench-board");
   await expect(board.getByRole("heading", { name: "Arduino UNO R4 WiFi" })).toBeVisible();
   const map = (await board.locator(".ph-board-map").boundingBox())!;
-  expect(map.y).toBeLessThan(860 / 2);
+  expect(map.y).toBeLessThan(860 / 3);
   expect(map.width).toBeGreaterThan(500);
-  await expect.poll(() => traceGaps(page, "arduino-uno-r4-wifi")).toBeLessThan(2);
+});
 
-  // It keeps hold of the row while the list scrolls.
-  await page.locator(".ph-bench-list").evaluate((list) => list.scrollTo({ top: 120, behavior: "instant" }));
-  await expect.poll(() => traceGaps(page, "arduino-uno-r4-wifi")).toBeLessThan(2);
+test("the static map is centred, each pin joined to its signal", async ({ page }) => {
+  await page.goto("/");
+  const map = page.locator(".ph-map-header");
+  await expect(map).toBeVisible();
+  const gaps = await map.evaluate((field) => {
+    const box = field.getBoundingClientRect();
+    return [...field.querySelectorAll(".ph-pin-row")].map((line) => {
+      const [left, right] = [...line.querySelectorAll(".ph-pin-pad")].map((pad) => pad.getBoundingClientRect());
+      const signals = [...line.querySelectorAll(".ph-pin-label")].map((label) => label.getBoundingClientRect());
+      return {
+        offCentre: Math.abs((left.left + right.right) / 2 - (box.left + box.right) / 2),
+        crossed: signals[0].right > left.left || signals[1].left < right.right,
+        slanted: Math.abs(signals[0].top + 24 - (left.top + left.height / 2)),
+      };
+    });
+  });
+  expect(gaps).toHaveLength(20);
+  for (const gap of gaps) {
+    expect(gap.offCentre).toBeLessThan(1);
+    expect(gap.crossed).toBe(false);
+    expect(gap.slanted).toBeLessThan(2);
+  }
+});
+
+test("selection is a fill and focus is neutral, with no accent outline", async ({ page }) => {
+  await page.goto("/");
+  const selected = page.locator(".ph-row-selected");
+  await expect(selected).toHaveCSS("border-left-width", "0px");
+  await expect(selected).toHaveCSS("box-shadow", "none");
+  const search = page.getByRole("textbox", { name: "Search boards" });
+  await search.focus();
+  await page.waitForTimeout(250);
+  await row(page, "Raspberry Pi 4 Model B").focus();
+  await page.keyboard.press("Tab");
+  // Every edge drawn on the page is grey or carries a meaning, never the accent.
+  const accent = await page.evaluate(() => {
+    const [r, g, b] = getComputedStyle(document.documentElement).getPropertyValue("--ph-accent-rgb").trim().split(" ");
+    return [...document.querySelectorAll("body *")].filter((node) => {
+      const style = getComputedStyle(node);
+      const edges = [
+        ...(["Top", "Right", "Bottom", "Left"] as const).map((side) => (style[`border${side}Width`] === "0px" ? "" : style[`border${side}Color`])),
+        style.outlineStyle === "none" ? "" : style.outlineColor,
+      ];
+      return edges.some((edge) => edge.includes(`${r}, ${g}, ${b}`));
+    }).map((node) => node.className);
+  });
+  expect(accent).toEqual([]);
 });
 
 test("a board chosen from deep in the last one starts at its name", async ({ page }) => {

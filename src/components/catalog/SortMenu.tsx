@@ -193,7 +193,7 @@ export function ChoiceMenu<T extends string>({
         className={clsx(
           "ph-sort-trigger flex min-h-11 w-full items-center gap-1.5 rounded-lg border px-2.5 font-medium transition sm:gap-2 sm:px-3",
           open
-            ? "border-cyan-300/70 bg-cyan-300/10 text-cyan-50"
+            ? "border-transparent bg-cyan-300/10 text-cyan-50"
             : "border-white/10 text-zinc-300 hover:border-white/25 hover:text-white",
         )}
       >

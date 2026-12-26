@@ -10,6 +10,7 @@ test("a pad scrolled under a resting pointer leaves the readout alone", async ({
   const name = "Raspberry Pi Zero 2 W";
   await page.goto(`/?${new URLSearchParams({ q: name })}`);
   await page.getByRole("button", { name: `Select ${name}`, exact: true }).click();
+  await page.getByRole("tab", { name: "Dynamic", exact: true }).click();
   const interactive = page.getByRole("region", { name: `${name} dynamic pinout`, exact: true });
   const connector = interactive.getByRole("group", { name: "Select a physical pin from the connector" });
   await connector.getByRole("button", { name: /^Pin 40,/ }).click();
@@ -60,6 +61,7 @@ test.describe("touch", () => {
     const name = "Raspberry Pi Zero 2 W";
     await page.goto(`/?${new URLSearchParams({ q: name })}`);
     await page.getByRole("button", { name: `Show ${name} details`, exact: true }).click();
+    await page.getByRole("tab", { name: "Dynamic", exact: true }).tap();
     const interactive = page.getByRole("region", { name: `${name} dynamic pinout`, exact: true });
     const connector = interactive.getByRole("group", { name: "Select a physical pin from the connector" });
     const diagram = interactive.getByRole("group", { name: "Connector diagram, zoomable" });

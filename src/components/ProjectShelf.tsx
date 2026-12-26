@@ -155,7 +155,7 @@ export function LibraryRail({ catalog }: { catalog: BoardSummary[] }) {
         {recent.length ? (
           <div className="flex flex-wrap gap-1.5">
             {recent.map((board) => (
-              <Link key={board.id} href={`/boards/${board.id}`} className="ph-quick-chip surface-well inline-flex min-h-11 min-w-11 items-center rounded-lg px-2 py-1 text-xs font-medium text-zinc-300 hover:border-cyan-300/40 hover:text-white">
+              <Link key={board.id} href={`/boards/${board.id}`} className="ph-quick-chip surface-well inline-flex min-h-11 min-w-11 items-center rounded-lg px-2 py-1 text-xs font-medium text-zinc-300 hover:border-white/25 hover:text-white">
                 {board.name}
               </Link>
             ))}
@@ -167,7 +167,7 @@ export function LibraryRail({ catalog }: { catalog: BoardSummary[] }) {
         )}
       </section>
 
-      <section ref={collectionsRef} tabIndex={-1} className="surface-panel rounded-xl p-3 focus-visible:outline-2 focus-visible:outline-cyan-300" aria-labelledby="collections-heading">
+      <section ref={collectionsRef} tabIndex={-1} className="surface-panel rounded-xl p-3 focus-visible:outline-2 focus-visible:outline-[var(--focus)]" aria-labelledby="collections-heading">
         <div className="mb-2 flex items-center gap-2 px-1">
           <span className="grid size-7 shrink-0 place-items-center rounded-md border border-white/10 bg-[#0a0c11]">
             <Folder className="size-3.5 text-amber-200" aria-hidden="true" />
@@ -234,7 +234,7 @@ export function LibraryRail({ catalog }: { catalog: BoardSummary[] }) {
                       readOnly
                       value={shareUrl(collection)}
                       onFocus={(event) => event.currentTarget.select()}
-                      className="h-11 w-full min-w-0 rounded-md border border-white/10 bg-[#0a0c11] px-2 font-mono text-xs text-zinc-200 outline-none focus:border-cyan-300/60"
+                      className="h-11 w-full min-w-0 rounded-md border border-white/10 bg-[#0a0c11] px-2 font-mono text-xs text-zinc-200 outline-none focus:border-[var(--focus)]"
                     />
                   </label>
                 ) : null}
@@ -276,7 +276,7 @@ export function LibraryRail({ catalog }: { catalog: BoardSummary[] }) {
                 type="button"
                 onClick={undoDelete}
                 disabled={library.collections.length >= collectionLimit}
-                className="min-h-11 shrink-0 rounded-lg bg-cyan-300/15 px-3 font-semibold text-cyan-100 transition hover:bg-cyan-300/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                className="min-h-11 shrink-0 rounded-lg bg-cyan-300/15 px-3 font-semibold text-cyan-100 transition hover:bg-cyan-300/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
               >
                 {library.collections.length >= collectionLimit ? "Library full" : "Undo"}
               </button>

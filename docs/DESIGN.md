@@ -27,13 +27,12 @@ encodes a real electrical or provenance fact.
 
 ```
 ┌ Header ──────────────────────────────────────────────────────┐
-│ Logo · Pin Maps Tools Prices Updates · Search · theme gear GH│
-├ Latest update · Try suggestions ─────────────────────────────┤
+│ Logo · Pin Maps Tools Prices · Search · Updates · theme gear GH│
 ├ Platforms ──────────────────── Filters · Favorites · sort ───┤
 │ (Filters)  │ Boards      │ Selected board                    │
-│ docked     │ · name      ●─● name · actions                  │
-│ only while │ · platform  │ pin map         │ specs · price   │
-│ open       │ · voltage   │ (tabs)          │ before you wire │
+│ docked     │ · name      │ name · actions                    │
+│ only while │ · platform  │ pin map         │ portrait, specs │
+│ open       │ · voltage   │ (tabs)          │ cautions, price │
 └────────────┴─────────────┴───────────────────────────────────┘
   Footer: disclaimer + catalog stats
 ```
@@ -63,14 +62,13 @@ encodes a real electrical or provenance fact.
 
 The first screen **is** the catalog. No hero, no marketing copy.
 
-- **Search**: in the header (§26). Its placeholder carries the board count.
+- **Search**: in the header (§26). Its placeholder says what it understands.
   Token-scored ranking: word-boundary name hits > name substring > vendor/
   family/processor > category/tags/interfaces > description/warnings, so
   "pi" ranks Raspberry Pi above boards that merely list SPI. `Enter` selects
   the top result; `↑/↓` walk the selection without leaving the field;
   `Esc` clears.
-- **Result rows**: compact cards, left accent border for selection
-  state. Row anatomy: vendor logo · board name · compact wiring-caution count ·
+- **Result rows**: compact cards; the selected one is filled (§27). Row anatomy: vendor logo · board name · compact wiring-caution count ·
   "No in-app map" only when a map is absent · mono `vendor · category · logic level` ·
   two-line description · up to 7 interface chips + overflow count · star.
   Warnings are therefore visible **at scan time**, before selection.
@@ -91,7 +89,7 @@ The first screen **is** the catalog. No hero, no marketing copy.
 The table gives the dark foundations of Workbench, the default colorway; the
 other colorways (section 23) replace the surfaces and the accent. "Cyan" in
 this document means the accent, which the `cyan-*` utilities carry in every
-colorway, except where it names the pin probe's fixed `#22d3ee`. Light mode
+colorway. Light mode
 uses opaque white and cool-gray surfaces, dark text, and the same semantic
 color families. Every interface tone, including neutral fallback labels such as CSI/PCIe, must have
 readable text against its actual surface in both themes.
@@ -102,7 +100,7 @@ readable text against its actual surface in both themes.
 | `--panel` | `#192232` | raised opaque card (`.surface-panel`) |
 | `--well` | `#121a29` | recessed nested surface (`.surface-well`) |
 | header/bar | `#142039` / `--panel` | chrome strips |
-| accent (`--signal`) | `cyan-300`, remapped to `#8ab2ff` (light: `#254fce`) | interaction: focus, selection, links |
+| accent (`--signal`) | `cyan-300`, remapped to `#8ab2ff` (light: `#254fce`) | interaction: selection fills, links, the line under the current tab; never an outline (§27) |
 | trust | emerald-400 | data present / official provenance |
 | caution | orange-300 | warnings, verify affordances |
 | favorite | amber-300 | the one deliberately loud control |
@@ -133,8 +131,8 @@ every rendering of a pin agrees.
   `1.5`, column gap `5`.
 - **Radius**: `rounded` (chips) → `rounded-md` (inputs, wells) →
   `rounded-lg` (panels). Nothing pill-shaped except pin pads (circles).
-- **Buttons**: quiet borders (`border-white/10`) that gain the cyan accent
-  on hover/active; the Favorites control is the single high-emphasis button.
+- **Buttons**: quiet borders (`border-white/10`) that firm up on hover
+  (`--edge-hover`) and fill when pressed; the Favorites control is the single high-emphasis button.
 - **Chips**: 11px, bordered, tinted at ~10–15% alpha; every color maps to a
   meaning listed above.
 - **Icons**: lucide, 12–16px, functional only (search, filter, star, shield,
@@ -148,9 +146,11 @@ every rendering of a pin agrees.
 
 Two presentations of one dataset, behind a persisted segmented control:
 
-- **Static** — the dense scannable map. Dual-row connectors render as a
-  physical two-column header with numbered role-colored pads and flanking
-  labels/aliases; grouped connectors render as labeled auto-fill grids.
+- **Static** — the dense scannable map, and the view boards open in unless
+  the reader chooses otherwise. Dual-row connectors render as a dark header
+  strip in the middle of the map: numbered role-colored pads, pin 1 square, and
+  a line in the role color from each pad to its label, with aliases outside it.
+  Grouped connectors render as labeled auto-fill grids.
   Legend shows only roles present. Connector notes (strap pins, tolerances)
   sit under the map. A **Copy table** action exports the connector as a
   Markdown table including aliases and notes.
@@ -367,19 +367,19 @@ Pinout data can destroy hardware; provenance is a first-class UI concern.
 
 - `/` focuses search from anywhere (unless typing in a field); `Esc`
   clears+blurs; `Enter` selects top result; `↑/↓` walk results.
-- Row hover: border lightens, background lifts one step. Selection: cyan
-  left accent + tinted background + soft glow — unmissable, not loud.
+- Row hover: border lightens, background lifts one step. Selection: a
+  tinted fill, with no edge or glow.
 - Favorite: star toggles instantly (optimistic localStorage write), syncs
   across tabs via the storage event; the filter button breathes amber and
   the star does a spin-pop on hover (removed under reduced motion).
 - Pin pads: hover ring + leader-line draw (transform/opacity only);
-  focus-visible gets a glow ring; selection persists in the inspector.
+  focus-visible gets a white glow ring; selection persists in the inspector.
 - Copy table: button flips to a green "Copied" check for 2s; clipboard
   failure degrades silently to idle.
 - Filter chips animate nothing — they appear/disappear instantly; speed is
   the microinteraction.
 - Source links open in new tabs (`noopener noreferrer`), arrow icon
-  signals external navigation, hover tints toward the accent.
+  signals external navigation, hover brightens it.
 - Planned: toast on favorite add ("Saved — filter with ★"), copyable pin
   inspector rows, resizable detail column.
 
@@ -387,8 +387,8 @@ Pinout data can destroy hardware; provenance is a first-class UI concern.
 
 - Full keyboard operability: search shortcuts, arrow-key result walking,
   tabbable pin pads, real `<button>`/`<a>` semantics everywhere.
-- Visible focus: global 2px cyan `:focus-visible` outline; SVG pads get a
-  drop-shadow ring.
+- Visible focus: global 2px neutral `:focus-visible` outline (`--focus`); SVG
+  pads get a white drop-shadow ring.
 - Screen readers: `aria-pressed` on toggles/rows, `aria-live` result count
   and copy confirmation, `role=tablist/tab/tabpanel` on pin-map tabs,
   `pinAccessibleLabel()` speaks position, label, role, aliases, and note
@@ -501,10 +501,10 @@ and keyboard speed over decoration. Sections 2–4 are the layout spec,
   pin map out of view.
 - Planned pads get a dashed ring in the function's role hue, drawn with the
   role's lighter `ink` step, and the rest of the board recedes. The probe
-  keeps its solid cyan ring, so "planned" and "probed" never look alike.
-  Since 2026-11-25 no role colour shares the probe's `#22d3ee`: I2C moved to
-  blue (`edge` `#8aa8fb`, OKLCH hue 268°), and `test/role-colors.test.ts`
-  keeps every role step away from the probe.
+  has a solid white ring around a lit pad, so "planned" and "probed" never look
+  alike. It was cyan until 2026-12-25; every hue on the map names a role, so
+  white is the one ink left. A pad claimed by hand has a white ring but no
+  light. `test/role-colors.test.ts` keeps every role step away from the probe.
 - Results are a Geist Mono table. "default" (the source's default pin) and
   "routed" (placed through a GPIO matrix) are neutral zinc chips. Every
   caution is an orange row quoting the source.
@@ -648,8 +648,7 @@ tightens below 440 px and again below 380 px (measured to fit from 360 px).
   orange): fix = a filled orange square with `✕`, check = an orange ring with
   `!`, clear = emerald with `✓`, not matched to the board's record = a grey
   `?` (and a grey wavy underline in the editor). Cyan is interaction and selection: the
-  caret, focus ring, hover borders, links, line chips, and the selected pin's
-  marks, card, strip pad and sheet probe.
+  caret, links, line chips, and the selected pin's marks, card and strip pad.
 - **The summary is a header.** A one-line verdict (`2 pins to fix`), the
   tally, and the code's pins as pads on a rail in report order. The verdict
   reads as all clear only when every reference was matched to a clear pin and
@@ -868,18 +867,19 @@ version.)
   straight to them, since boards now come first.
 - **New until opened.** While the newest release is unopened in this browser and
   under 30 days old, a trace routes itself around the catalog's update line and
-  carries a signal round it, and the Updates nav entry lights an LED. The box
-  has no vias: the owner asked for the trace alone.
-  Opening `/updates` turns both off (`src/lib/updates-seen.ts`).
+  carries a signal round it. The box has no vias: the owner asked for the trace
+  alone. Opening `/updates` turns it off (`src/lib/updates-seen.ts`). The line
+  shows below 1024 px; wider screens have only the plain Updates link. An LED
+  beside that link was tried, and the owner turned it down.
 - **PCB green** (`--pcb-trace`) means "update" and is the same in every
   colorway. It is not the prices green or the official emerald.
 - **Reduced motion**, from the system or Settings, shows the finished drawing:
-  the full trace, whole holes, a tape that scrolls by hand, a steady LED.
+  the full trace, whole holes, a tape that scrolls by hand.
   Browsers without scroll-driven animation show the same.
 - **Filters** are plain links (`?show=boards`, `corrections`, or `site`), so a
   filtered list can be shared.
 - **Entry points:** the navbar and footer on every page, and one line on the
-  catalog (§26).
+  catalog below 1024 px (§26).
 - `src/lib/updates.ts` holds the log, which starts on 25 December 2026. `test/updates.test.tsx` fails when a board
   joins the catalog without being listed there.
 
@@ -890,20 +890,22 @@ sort. Other pages had a header of a different width and no search. There is now
 one pinned bar, the same on every page. This replaces the nav and header parts of
 section 21. The styles are in `src/app/header.css`.
 
-- **Nothing moves.** `SiteHeader` has one width (1560 px) whatever the page's
-  content width. `e2e/header.spec.ts` measures the brand, each nav entry, and
+- **Nothing moves.** `SiteHeader` has one width (`--page-wide`, 1880 px, the
+  same as the bench) whatever the page's content width. `e2e/header.spec.ts` measures the brand, each nav entry, and
   the settings button on twelve pages at seven sizes and fails if one shifts.
-- **Three layouts.** One 65 px row from 1024 px. Two rows (103 px) below that:
+- **Three layouts.** One 65 px row from 1024 px: brand, Pin Maps, Tools, Prices,
+  a search that takes all the room left, Updates, then the buttons. Two rows (103 px) below that:
   brand, search, and buttons, then the four sections. Phones drop the wordmark,
   the theme button (it is in Settings), and GitHub (it is in the footer). A
   phone held sideways goes back to one row, because two would take a quarter of
-  its height.
+  its height. There Updates comes before the search, so the catalog's Filters
+  button cannot push it along.
 - **The bar is pinned**, so `--header-h` and `scroll-padding-top` keep links,
   focus, and sticky panels clear of it. Use the variable, not a fixed offset.
 - **Four entries:** Pin Maps, Tools, Prices, Updates. The current one is accent
   text over a line on the bar's lower edge, with no fill. The rest are neutral,
-  except Prices, which is the green of prices everywhere. A brighter green LED marks an unread release. Its date is on
-  the update line, not in the nav.
+  except Prices, which is the green of prices everywhere. Nothing marks an
+  unread release here.
 - **Compare is a tool.** Tools has two groups in the order a project meets them:
   *Choose a board* (Board finder, Compare boards) and *Wire and code it* (Pin
   planner, Code check, Connect two boards).
@@ -915,10 +917,13 @@ section 21. The styles are in `src/app/header.css`.
   continues in the catalog, which searches everything.
 - **Suggestions are pads on a trace.** One line runs down the list with a pad at
   each board; the pad that Enter opens is filled.
+- **Searches to try** open under the empty field on the catalog and on every
+  other page from 1024 px, and close when typing starts. Below that they are a
+  row on the catalog. Both read `src/components/header/try-searches.ts`.
 - **The names load on first use** from `/api/boards` (10 KB compressed), not
   with the page.
-- **Favorites and sort sit on the row above the full list**, beside the Try
-  suggestions, and stay there during a search. When the column is narrow the
+- **Below 1024 px, Favorites and sort sit on the row above the full list**, beside
+  the Try suggestions, and stay there during a search. When the column is narrow the
   suggestions scroll, then take their own line; the controls keep their size.
   The two controls are a matching pair (`ListControls`, shared with the compare
   picker): a panel button with an amber star, solid amber while it filters.
@@ -939,14 +944,19 @@ replaces the three-column parts of sections 2, 3, and 9. The styles are in
 
 - **One frame**, read left to right: narrow, pick, read. The bar on top holds the
   platforms, Filters, Favorites, and sort, and stays pinned under the header.
-- **The board gets the room.** The list is `clamp(20rem, 26vw, 24rem)`; the board
-  takes the rest. Its pin map starts on the first screen, with specs, price, and
-  *Before you wire* beside it, as on the board page. When the board is under
-  43rem wide those come above the map instead, so cautions are never below it.
-- **A trace joins them.** `SelectionTrace` runs from the selected row to the
-  board's name, with 45° corners, and follows the row as the list scrolls. It is
-  accent, because it means selection. It lays itself in 0.3 s; with reduced
-  motion it is simply there.
+- **Almost the full screen.** The frame starts 14 px under the header and is as
+  wide as it, up to 1880 px, so logo, search, list, and board share two edges.
+- **The board gets the room.** The list is `clamp(20rem, 25.5vw, 27.5rem)`; the
+  board takes the rest: its name over one line of key facts, the actions, a rule,
+  then the pin map with the portrait, specs, *Before you wire*, price, and source
+  link beside it. When the board is under 43rem wide those come above the map
+  instead, so cautions are never below it.
+- **No accent outlines.** The owner asked for no blue edges anywhere. The selected
+  row is a fill, hovered edges are `--edge-hover`, and keyboard focus is
+  `--focus`, a ring in the text color. The accent still colors text and fills and
+  the line under the current tab. Pin-role colors are data, so an I2C pad is
+  still ringed in blue. (A first version joined the row to its board with an
+  accent trace.)
 - **One visible scrollbar.** The page scrolls the board. The list scrolls in
   place, and a fade at its foot says there is more. A newly selected board
   starts at its name.
@@ -959,7 +969,6 @@ replaces the three-column parts of sections 2, 3, and 9. The styles are in
   a folded panel never hides one. On a phone they lead the panel while it is
   open.
 - **A pin search answers on the board side**, above the board it is about.
-- **The latest-update line and the Try suggestions** share a row above the frame
-  and leave during a search.
-- **Below 1024 px** nothing moved: the same parts stack, rows keep their
+- **Below 1024 px** nothing moved: the same parts stack, with the latest-update line and
+  the Try suggestions above them until a search starts; rows keep their
   description and interfaces, and a row opens its board underneath.

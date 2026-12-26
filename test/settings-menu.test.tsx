@@ -53,7 +53,7 @@ describe("settings menu", () => {
     setThemeChoice("system");
     setColorway("workbench");
     setMotionChoice("system");
-    setPinoutTab("dynamic");
+    setPinoutTab("static");
     localStorage.clear();
   });
 
@@ -107,10 +107,10 @@ describe("settings menu", () => {
   it("sets the pin map view boards open in", () => {
     render(<SettingsMenu />);
     const panel = openSettings();
-    expect(within(panel).getByRole("radio", { name: "Dynamic" })).toHaveProperty("checked", true);
-    fireEvent.click(within(panel).getByRole("radio", { name: "Static" }));
-    expect(localStorage.getItem("pinhub.pinoutTab")).toBe("static");
-    expect(getPinoutTab()).toBe("static");
+    expect(within(panel).getByRole("radio", { name: "Static" })).toHaveProperty("checked", true);
+    fireEvent.click(within(panel).getByRole("radio", { name: "Dynamic" }));
+    expect(localStorage.getItem("pinhub.pinoutTab")).toBe("dynamic");
+    expect(getPinoutTab()).toBe("dynamic");
   });
 
   it("asks before clearing favorites, and Cancel keeps them", () => {
@@ -136,7 +136,7 @@ describe("settings menu", () => {
     localStorage.setItem("pinhub.favorites", JSON.stringify(["esp32-devkitc"]));
     localStorage.setItem("pinhub.theme", "light");
     localStorage.setItem("pinhub.motion", "reduce");
-    localStorage.setItem("pinhub.pinoutTab", "static");
+    localStorage.setItem("pinhub.pinoutTab", "dynamic");
     localStorage.setItem("pinhub.colorway", "blueprint");
     localStorage.setItem("unrelated.key", "kept");
     sessionStorage.setItem("pinhub.check.draft", "{}");
@@ -145,7 +145,7 @@ describe("settings menu", () => {
     resetStores();
     expect(within(panel).getByText("1 board")).toBeTruthy();
     expect(within(panel).getByRole("radio", { name: "Light" })).toHaveProperty("checked", true);
-    expect(within(panel).getByRole("radio", { name: "Static" })).toHaveProperty("checked", true);
+    expect(within(panel).getByRole("radio", { name: "Dynamic" })).toHaveProperty("checked", true);
 
     fireEvent.click(within(panel).getByRole("button", { name: "Clear everything PinHub saved" }));
     fireEvent.click(within(panel).getByRole("button", { name: "Clear favorites, collections, and settings" }));
@@ -158,7 +158,7 @@ describe("settings menu", () => {
     expect(getFavoritesSnapshot().size).toBe(0);
     expect(within(panel).getByRole("radio", { name: "System" })).toHaveProperty("checked", true);
     expect(within(panel).getByRole("radio", { name: "Match system" })).toHaveProperty("checked", true);
-    expect(within(panel).getByRole("radio", { name: "Dynamic" })).toHaveProperty("checked", true);
+    expect(within(panel).getByRole("radio", { name: "Static" })).toHaveProperty("checked", true);
     expect(within(panel).getByRole("radio", { name: /^Workbench/ })).toHaveProperty("checked", true);
     expect(document.documentElement.dataset.motion).toBeUndefined();
     expect(document.documentElement.dataset.colorway).toBeUndefined();
@@ -276,8 +276,8 @@ describe("preference parsing", () => {
     expect(parseThemeChoice("light")).toBe("light");
     expect(parseMotionChoice("full")).toBe("system");
     expect(parseMotionChoice("reduce")).toBe("reduce");
-    expect(parsePinoutTab("<script>")).toBe("dynamic");
-    expect(parsePinoutTab("static")).toBe("static");
+    expect(parsePinoutTab("<script>")).toBe("static");
+    expect(parsePinoutTab("dynamic")).toBe("dynamic");
     expect(parseColorway("neon")).toBe("workbench");
     expect(parseColorway("__proto__")).toBe("workbench");
     expect(parseColorway("blueprint")).toBe("blueprint");

@@ -92,7 +92,7 @@ export function PlannerBoardPicker({
           {...inputProps}
           aria-label="Search for your board"
           placeholder="Search by board, vendor, or chip…"
-          className="ph-search-input h-12 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+          className="ph-search-input h-12 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-[var(--focus)] focus:ring-1 focus:ring-[var(--focus)]"
         />
       </div>
 
@@ -148,7 +148,7 @@ export function PlannerBoardPicker({
                 key={board.id}
                 type="button"
                 onClick={() => onPick(board.id)}
-                className="surface-well flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-zinc-200 transition hover:border-cyan-300/40 hover:text-white"
+                className="surface-well flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-zinc-200 transition hover:border-white/25 hover:text-white"
               >
                 <VendorLogo vendor={board.vendor} />
                 <span className="min-w-0 truncate text-sm font-medium">{board.name}</span>

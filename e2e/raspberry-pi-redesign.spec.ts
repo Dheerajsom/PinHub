@@ -55,10 +55,12 @@ async function expectStaticPinMap(page: Page, id: string) {
   const pads = reference.locator('span[aria-label^="Pin "]');
   await expect(pads).toHaveCount(ordered.length);
   await expect(pads).toHaveText(ordered.map((pin) => String(pin.position)));
-  expect(await pads.evaluateAll((elements) => elements.every((element) => element.classList.contains("rounded-full")))).toBe(true);
+  // Pin 1 alone is square, as on a board's silkscreen; the rest are round.
+  const square = await pads.evaluateAll((elements) => elements.flatMap((element) => (getComputedStyle(element).borderRadius === "6px" ? [element.textContent] : [])));
+  expect(square).toEqual(["1"]);
   await expect(reference.locator(".pi-workbench, .pi-canvas, .bv-stage-wrap, svg[role='img']")).toHaveCount(0);
   await expect(reference.getByLabel("Pin role legend")).toBeVisible();
-  const signals = reference.locator("span.font-mono");
+  const signals = reference.locator(".ph-pin-label");
   await expect(signals).toHaveText(ordered.map((pin) => pin.label));
   expect(await signals.evaluateAll((elements) => elements.every((element) => element.scrollWidth <= element.clientWidth))).toBe(true);
   // Preserve physical pairs: Pico is 1/40, 2/39; GPIO is 1/2, 3/4.
@@ -205,6 +207,7 @@ for (const viewport of [...viewports, { width: 1280, height: 800 }]) {
     await page.setViewportSize(viewport);
     await page.goto("/?q=raspberry+pi+5");
     if (viewport.width < 1024) await page.getByRole("button", { name: "Show Raspberry Pi 5 details", exact: true }).click();
+    await page.getByRole("tab", { name: "Dynamic", exact: true }).click();
     const map = page.getByRole("region", { name: "Raspberry Pi 5 dynamic pinout", exact: true });
     await expect(map).toBeVisible();
     const connector = map.getByRole("group", { name: "Select a physical pin from the connector" });

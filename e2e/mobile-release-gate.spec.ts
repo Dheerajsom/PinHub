@@ -106,6 +106,9 @@ for (const viewport of [{ width: 360, height: 800 }, { width: 390, height: 844 }
         await noOverflow(page);
         // The Raspberry Pi connector workbench is the catalog panel's pin map;
         // the board page carries the full workbench, checked above.
+        const dynamicTab = page.getByRole("tab", { name: "Dynamic", exact: true });
+        await touchSize(dynamicTab);
+        await dynamicTab.tap();
         const connector = page.getByRole("group", { name: "Select a physical pin from the connector" });
         const firstPin = connector.getByRole("button", { name: /^Pin 1,/ });
         await touchSize(firstPin);
