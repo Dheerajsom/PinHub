@@ -27,7 +27,7 @@ encodes a real electrical or provenance fact.
 
 ```
 ┌ Header ──────────────────────────────────────────────────────┐
-│ Logo · Pin Maps Tools Prices What's new · theme gear GitHub  │
+│ Logo · Pin Maps Tools Prices Updates · theme gear GitHub     │
 ├ Sticky command bar ──────────────────────────────────────────┤
 │ [ / Search ]  Filters · result count · Favorites             │
 ├──────────────┬───────────────────────┬───────────────────────┤
@@ -859,37 +859,60 @@ previews a colorway; there is no Save step.
   registers its own positions to the sourced pinout. Check both themes, the
   catalog and the board page when adding a footprint.
 
-## 25. What's new (2026-12-25)
+## 25. Updates (2026-12-25)
 
 `/updates` answers two questions: is a board I want here now, and did a page I
-wired from change? The second can damage hardware, so corrections come first in
-each release.
+wired from change? New boards come first in every release. Corrections and site
+changes follow as plain lists. (First built the same day as "What's new", with
+corrections first and a panel around everything; the owner asked for this
+version.)
 
-- **Redlines.** A corrected pin is drawn the way an engineer marks up a
-  schematic: pad number, old name struck through, new name in its role colour.
-  This is the page's one loud element. The colour comes from the catalog record,
-  and a test holds each new name to the pin map, so the page and the map cannot
-  disagree.
-- **"Check your wiring"** and the caution panel are only for wrong pin data.
-  Changed notes and warnings share one quiet panel below.
-- **Added boards** are grouped by vendor, in alphabetical order. Nothing is
-  picked out as a highlight.
-- **Filters** are plain links (`?show=corrections`, `boards`, or `site`), so the
-  page needs no script of its own and a filtered list can be shared.
+- **One trace.** Releases hang off a green PCB trace: a via at each date and a
+  45° branch to each section. Scrolling draws it, with its tip three quarters of
+  the way down the screen.
+- **Board table.** New boards are a table of brand and board name, one row per
+  brand, and nothing more: the owner turned down both a pin-hole list and a
+  table with specs. On a phone the brand sits above its names, and the table
+  covers the trace, which runs under it as it would under a part.
+- **Holes for bullets.** `.ph-holes` lists use plated holes, for ordinary
+  changes only: corrections and site changes.
+- **Carrier tape.** The newest boards ride the tape a pick-and-place machine
+  feeds from: sprocket holes on one edge, one board to a pocket, advancing one
+  pocket at a time. It carries the first board from each maker, by name, so
+  nothing is picked as a highlight, and the full list is directly below. All 57
+  drawings would have added about 12,500 elements. It waits while hovered,
+  focused, just swiped, or off screen, and it has a stop button.
+- **Corrections** have no panel. Wrong pin data leads the list with an orange
+  square pad, "Check your wiring", and the redline: pad number, old name struck
+  through, new name in its role colour. The colour comes from the catalog
+  record, and a test holds each new name to the pin map. The intro links
+  straight to them, since boards now come first.
+- **New until opened.** While the newest release is unopened in this browser and
+  under 30 days old, a trace routes itself around the catalog's update line and
+  carries a signal round it, and the Updates nav entry lights an LED. The box
+  has no vias: the owner asked for the trace alone.
+  Opening `/updates` turns both off (`src/lib/updates-seen.ts`).
+- **PCB green** (`--pcb-trace`) means "update" and is the same in every
+  colorway. It is not the prices green or the official emerald.
+- **Reduced motion**, from the system or Settings, shows the finished drawing:
+  the full trace, whole holes, a tape that scrolls by hand, a steady LED.
+  Browsers without scroll-driven animation show the same.
+- **Filters** are plain links (`?show=boards`, `corrections`, or `site`), so a
+  filtered list can be shared.
 - **Entry points:** the navbar and footer on every page, and one line on the
   catalog (§26).
-- `src/lib/updates.ts` holds the log. `test/updates.test.tsx` fails when a board
+- `src/lib/updates.ts` holds the log, which starts on 25 December 2026. `test/updates.test.tsx` fails when a board
   joins the catalog without being listed there.
 
 ## 26. One navbar (2026-12-25)
 
 The catalog had two bars: an identity strip with counts, then the section nav
-squeezed in beside search. What's new read as one more count and was missing
+squeezed in beside search. The updates link read as one more count and was missing
 below 1024 px. This replaces the nav and header parts of section 21.
 
-- **Four entries, every page:** Pin Maps, Tools, Prices, What's new.
+- **Four entries, every page:** Pin Maps, Tools, Prices, Updates.
   `SiteHeader` is the only header; `CatalogHeader` is gone. From 1024 px the
-  What's new entry carries the date of the newest release.
+  Updates entry carries the date of the newest release.
 - **Compare is a tool.** It is a task done with boards, like Board finder, so
   Tools lists it. The menu has two groups in the order a project meets them:
   *Choose a board* (Board finder, Compare boards) and *Wire and code it* (Pin
@@ -899,7 +922,7 @@ below 1024 px. This replaces the nav and header parts of section 21.
   it does on every other page.
 - **The latest-update line** sits above Common boards: date, boards added,
   corrections. It leaves with Common boards while a search or filter is active.
-  It is a quiet panel, not a banner: no dismiss control, no caution colour.
+  It is a quiet panel once opened, and outlined by a trace until then (§25).
 - **What left:** the tagline and the interface and source counts. The board
   count moved into the search placeholder.
 - **The log stays on the server.** The nav and the line read

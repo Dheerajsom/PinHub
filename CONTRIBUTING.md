@@ -157,7 +157,7 @@ Usually one line reusing the preset of a similar board is enough:
 
 The build also checks that every pin in the map can be placed on the drawing.
 
-### What's new
+### Updates page
 
 Add the board's id to `addedBoardIds` in the newest release in
 [`src/lib/updates.ts`](src/lib/updates.ts), or start a release dated the day it

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CircuitBoard, History, Tags, type LucideIcon } from "lucide-react";
 import { clsx } from "clsx";
 import { ToolsMenu } from "@/components/ToolsMenu";
+import { UpdateLed } from "@/components/updates/UpdateSignals";
 import { formatShortReleaseDate, releases } from "@/lib/updates";
 
 /**
@@ -16,7 +17,8 @@ export function SectionNav({ current, className }: { current: string; className?
       <SectionLink href="/" label="Pin Maps" icon={CircuitBoard} current={current} />
       <ToolsMenu current={current} />
       <SectionLink href="/prices" label="Prices" icon={Tags} current={current} ink="ph-price-ink ph-price-nav" />
-      <SectionLink href="/updates" label="What's new" icon={History} current={current}>
+      <SectionLink href="/updates" label="Updates" icon={History} current={current}>
+        <UpdateLed latest={releases[0].date} />
         {/* How fresh the list is, where the row has room for it. */}
         <span className="ph-nav-date max-lg:hidden">
           <span className="sr-only">, latest </span>
@@ -41,7 +43,7 @@ function SectionLink({ href, label, icon: Icon, current, ink = "ph-nav-link text
       // The icons give way to the labels below 560 px, and again from 768 to
       // 1023 px, where the nav shares a row with the brand and the buttons.
       // 44 px tall at every width: a landscape phone is wider than `sm`.
-      className={clsx("ph-section-link inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium transition max-[440px]:px-2",
+      className={clsx("ph-section-link relative inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium transition max-[440px]:px-2",
         active ? "ph-current" : ink)}>
       <Icon className="size-3.5 max-[559px]:hidden md:max-lg:hidden" aria-hidden="true" />{label}
       {children}

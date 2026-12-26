@@ -11,12 +11,12 @@ import { siteToolGroups, siteTools } from "@/components/site-sections";
 afterEach(cleanup);
 
 describe("SectionNav", () => {
-  it("shows What's new beside the other sections and marks the current one", () => {
+  it("shows Updates beside the other sections and marks the current one", () => {
     render(<SectionNav current="/updates" />);
     const nav = screen.getByRole("navigation", { name: "PinHub sections" });
     const links = within(nav).getAllByRole("link");
     expect(links.map((link) => link.getAttribute("href"))).toEqual(["/", "/prices", "/updates"]);
-    const updates = screen.getByRole("link", { name: /^What's new/ });
+    const updates = screen.getByRole("link", { name: /^Updates/ });
     expect(updates.getAttribute("aria-current")).toBe("page");
     expect(updates.textContent).toContain(formatShortReleaseDate(releases[0].date));
     expect(screen.getByRole("link", { name: "Pin Maps" }).getAttribute("aria-current")).toBeNull();
@@ -51,7 +51,7 @@ describe("SectionNav", () => {
   it("keeps the update log out of client components", () => {
     // The nav and the catalog line read it on the server; a client component
     // importing either would send the whole log to every visitor.
-    for (const file of ["PinHubApp.tsx", "DiscoveryApp.tsx", "PricesApp.tsx", "ToolsMenu.tsx"]) {
+    for (const file of ["PinHubApp.tsx", "DiscoveryApp.tsx", "PricesApp.tsx", "ToolsMenu.tsx", "updates/CarrierTape.tsx", "updates/UpdateSignals.tsx"]) {
       const source = readFileSync(join(process.cwd(), "src", "components", file), "utf8");
       expect(source, file).not.toMatch(/from "@\/(components\/(SiteHeader|SectionNav|updates\/.+)|lib\/updates)"/);
     }

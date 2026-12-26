@@ -25,6 +25,12 @@ export const storedItems = [
   },
   { key: "pinhub.pinoutTab", storage: "localStorage", label: "Pinout view", detail: "Which pinout tab you last used, or chose in settings." },
   {
+    key: "pinhub.updates.seen",
+    storage: "localStorage",
+    label: "Last update opened",
+    detail: "The date of the newest entry you have opened on the Updates page, so PinHub can mark a later one as new.",
+  },
+  {
     key: "pinhub.check.draft",
     storage: "sessionStorage",
     label: "Code check draft",

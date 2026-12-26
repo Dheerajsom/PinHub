@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, History } from "lucide-react";
+import { UpdateTrace } from "@/components/updates/UpdateSignals";
 import { formatShortReleaseDate, releases, summarizeRelease } from "@/lib/updates";
 
 /**
@@ -11,6 +12,7 @@ export function LatestUpdate() {
   const latest = releases[0];
   return (
     <Link href="/updates" className="ph-latest-update surface-panel">
+      <UpdateTrace latest={latest.date} />
       <History className="size-4 shrink-0 text-cyan-200" aria-hidden="true" />
       <span className="min-w-0 flex-1">
         <time dateTime={latest.date}>{formatShortReleaseDate(latest.date)}</time>{" "}

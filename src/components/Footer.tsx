@@ -28,7 +28,7 @@ export function Footer() {
             href="/updates"
             className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-2 transition hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-cyan-300"
           >
-            What&apos;s new
+            Updates
           </Link>
         </span>
         {/* Both chips lead where their label says: the terminal client's

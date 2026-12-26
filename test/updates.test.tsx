@@ -130,11 +130,45 @@ describe("the update list", () => {
     expect(screen.getAllByText("Check your wiring")).toHaveLength(release.corrections!.length);
   });
 
-  it("groups added boards by vendor and keeps the full name for screen readers", () => {
+  it("tables new boards by brand and keeps the full name for screen readers", () => {
     render(<ReleaseList releases={releasesFor("boards").slice(0, 1)} boards={byId} />);
-    const link = screen.getByRole("link", { name: "Waveshare RP2350-One" });
+    const table = screen.getByRole("table", { name: /^New boards by brand/ });
+    const list = within(table);
+    const link = list.getByRole("link", { name: "Waveshare RP2350-One" });
     expect(link.textContent).toBe("RP2350-One");
     expect(link.getAttribute("href")).toBe("/boards/waveshare-rp2350-one");
-    expect(screen.getAllByRole("link")).toHaveLength(releases[0].addedBoardIds!.length);
+    expect(list.getAllByRole("link")).toHaveLength(releases[0].addedBoardIds!.length);
+    // A row holds the brand and its board names, and nothing else: the owner asked for no specs here.
+    const row = link.closest("tr")!;
+    expect(row.querySelector("th")!.textContent).toBe("Waveshare");
+    expect(row.querySelectorAll("td")).toHaveLength(1);
+    expect(row.querySelector("td")!.textContent).toBe(
+      [...row.querySelectorAll("a")].map((item) => item.textContent).join(""),
+    );
+    const brands = [...table.querySelectorAll("tbody th")].map((cell) => cell.textContent!);
+    expect(brands).toEqual([...brands].sort((a, b) => a.localeCompare(b, "en")));
+    // Plated holes are bullets for ordinary changes, not for boards.
+    expect(table.querySelector(".ph-hole, .ph-holes")).toBeNull();
+  });
+
+  it("leads each release with its boards and runs one tape, a board from each maker", () => {
+    const { container } = render(<ReleaseList releases={releases} boards={byId} />);
+    for (const release of container.querySelectorAll(".ph-release")) {
+      const names = [...release.querySelectorAll("section")].map((section) => section.getAttribute("aria-label")!);
+      const order = ["New boards", "Corrections", "Site changes"].filter((kind) => names.some((name) => name.startsWith(kind)));
+      expect(names.map((name) => name.split(",")[0])).toEqual(order);
+    }
+    const makers = [...container.querySelectorAll(".ph-tape-maker")].map((node) => node.textContent);
+    const newest = releases.find((release) => release.addedBoardIds)!;
+    expect(makers.length).toBe(new Set(newest.addedBoardIds!.map((id) => byId.get(id)!.vendor)).size);
+    expect(new Set(makers).size).toBe(makers.length);
+    expect(container.querySelectorAll(".ph-tape")).toHaveLength(1);
+  });
+
+  it("puts wrong pin data ahead of notes", () => {
+    const { container } = render(<ReleaseList releases={releasesFor("corrections")} boards={byId} />);
+    const flags = [...container.querySelectorAll(".ph-holes > li")].map((item) => item.hasAttribute("data-caution"));
+    expect(flags).toEqual([...flags].sort((a, b) => Number(b) - Number(a)));
+    expect(flags).toContain(true);
   });
 });

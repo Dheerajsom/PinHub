@@ -60,9 +60,27 @@ user-facing feature, update the route table in `README.md` in the same commit.
    within PinHub's established language, recorded in `docs/DESIGN.md`:
    - Opaque, lightly raised surfaces (`.surface-panel`, `.surface-well`); no
      translucent glass or `backdrop-blur` on widgets. Keep `CircuitBackground`.
+   - **Be creative, and use motion.** The owner wants PinHub to feel lively and
+     well thought out. Try something new rather than the safe layout, and take
+     ideas from the hardware: traces that route themselves, vias, plated holes,
+     carrier tape, status LEDs (`docs/DESIGN.md`, section 25, has the first
+     set). Animation should show something: what is new, what changed, where to
+     look. Never make a reader wait for it to read a pin or a caution.
+   - **Not everything needs a box.** Prefer plain headings and lists, with
+     plated-hole bullets (`.ph-holes`) for ordinary changes and notes, and keep
+     panels for tools and objects. Boards are not bullets: list them in a table,
+     separated by brand, with the name only. Put what people came for first; the
+     rest is extra.
+   - Every animation has a still version that says the same thing. Gate it on
+     `prefers-reduced-motion: no-preference` *and*
+     `:root:not([data-motion="reduce"])` (the Settings switch does not stop
+     scroll-driven animation by itself), give anything that moves content on its
+     own a stop button, and animate cheap things: transform,
+     opacity, an SVG stroke, a background size.
    - Color encodes meaning only: the accent = interaction/selection, orange =
      hardware caution, emerald = official/present, green = prices (the
-     `.ph-price-*` classes), amber = favorites and older-check notes.
+     `.ph-price-*` classes), amber = favorites and older-check notes, PCB green
+     (`--pcb-trace`) = updates.
      Pin-role hues come from `board-visual/roles.ts`, and cyan `#22d3ee`
      belongs to the pin probe alone.
    - The accent follows the colorway: blue in the default Workbench skin,
@@ -82,8 +100,7 @@ user-facing feature, update the route table in `README.md` in the same commit.
      overrides utilities by class name in `src/app/globals.css`, so
      `text-amber-200/90` needs its own rule beside `text-amber-200`.
      `test/global-css.test.ts` fails on the ones that are missing.
-   - Touch targets are at least 44 px (`min-h-11`), focus stays visible, and
-     motion respects `prefers-reduced-motion`.
+   - Touch targets are at least 44 px (`min-h-11`), and focus stays visible.
 6. **Verify on desktop.** Run `npm run lint`, `npm run typecheck`,
    `npm test`, `npm run audit:ci`, `npm run build` (the build is also the
    board-visual and source-link validation gate), and then the browser suite

@@ -40,7 +40,7 @@ export type Release = {
 };
 
 /** Boards in the catalog before the oldest release listed here. */
-export const boardsBeforeFirstRelease = 147;
+export const boardsBeforeFirstRelease = 196;
 
 export const releases: readonly Release[] = [
   {
@@ -176,136 +176,6 @@ export const releases: readonly Release[] = [
         detail: "Build the image from a clone of the repository and open your own copy on your computer.",
         href: "https://github.com/Dheerajsom/PinHub/blob/main/docs/docker.md",
         linkLabel: "Docker guide",
-      },
-    ],
-  },
-  {
-    date: "2026-12-22",
-    site: [
-      {
-        title: "Long searches no longer crash Safari",
-        detail:
-          "Typing quickly in a search box could take the page down. Shared links also stopped showing the wrong boards for a moment before their filters applied.",
-      },
-    ],
-  },
-  {
-    date: "2026-12-19",
-    site: [
-      {
-        title: "Small pin pads are easier to tap",
-        detail:
-          "On a touch screen, a tap now picks the nearest pad and zooms the drawing in, so the pads around it are big enough to tap too.",
-      },
-    ],
-  },
-  {
-    date: "2026-11-27",
-    site: [
-      {
-        title: "Settings, with five color themes",
-        detail:
-          "The gear in the header sets the colors, motion, and default pin map view, and lists the data PinHub keeps in your browser.",
-      },
-    ],
-  },
-  {
-    date: "2026-11-23",
-    site: [
-      {
-        title: "Board finder",
-        detail: "Say which buses and pins your project needs, and see every board where they all fit at once.",
-        href: "/find",
-        linkLabel: "Open Board finder",
-      },
-    ],
-  },
-  {
-    date: "2026-11-11",
-    site: [
-      {
-        title: "Code check",
-        detail: "Paste a sketch or script and check every pin it uses against the board.",
-        href: "/check",
-        linkLabel: "Open Code check",
-      },
-    ],
-  },
-  {
-    date: "2026-11-03",
-    addedBoardIds: [
-      "adafruit-feather-esp32-s2",
-      "adafruit-feather-esp32-v2",
-      "adafruit-feather-m0-express",
-      "adafruit-feather-rp2350",
-      "adafruit-kb2040",
-      "adafruit-qt-py-esp32-s2",
-      "arduino-mkr-1000-wifi",
-      "arduino-nano-33-ble",
-      "arduino-nano-33-ble-sense-rev2",
-      "libre-computer-alta",
-      "libre-computer-solitude",
-      "libre-computer-tritium-h5",
-      "orange-pi-3b",
-      "orange-pi-5-plus",
-      "orange-pi-zero-2w",
-      "raspberry-pi-1-model-a-plus",
-      "raspberry-pi-3-model-b",
-      "seeed-xiao-esp32s3-sense",
-      "seeed-xiao-nrf52840-sense",
-      "sparkfun-pro-micro",
-      "sparkfun-redboard-qwiic",
-      "stm32-nucleo-c031c6",
-      "stm32-nucleo-f072rb",
-      "stm32-nucleo-f091rc",
-      "stm32-nucleo-f303k8",
-      "stm32-nucleo-f303re",
-      "stm32-nucleo-f334r8",
-      "stm32-nucleo-f411re",
-      "stm32-nucleo-g0b1re",
-      "stm32-nucleo-g431kb",
-      "stm32-nucleo-g431rb",
-      "stm32-nucleo-g474re",
-      "stm32-nucleo-h503rb",
-      "stm32-nucleo-l053r8",
-      "stm32-nucleo-l073rz",
-      "stm32-nucleo-l152re",
-      "stm32-nucleo-l432kc",
-      "waveshare-rp2350-plus",
-      "waveshare-rp2350-zero",
-    ],
-    site: [
-      {
-        title: "The pin planner assigns pins on 126 boards",
-        detail: "It could do this for 16 boards before.",
-        href: "/planner",
-        linkLabel: "Open Pin planner",
-      },
-    ],
-  },
-  {
-    date: "2026-10-24",
-    addedBoardIds: [
-      "arduino-nano-matter",
-      "arduino-nano-r4",
-      "arduino-uno-q",
-      "raspberry-pi-500-plus",
-      "seeed-xiao-esp32c5",
-      "seeed-xiao-mg24",
-      "seeed-xiao-nrf54l15",
-      "seeed-xiao-nrf54lm20a",
-      "seeed-xiao-ra4m1",
-      "seeed-xiao-rp2350",
-    ],
-  },
-  {
-    date: "2026-10-15",
-    site: [
-      {
-        title: "Connect two boards",
-        detail: "Pick two boards and see how to wire them together over UART or I2C.",
-        href: "/link",
-        linkLabel: "Open Connect two boards",
       },
     ],
   },

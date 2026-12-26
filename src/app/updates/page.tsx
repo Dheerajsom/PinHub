@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { boards } from "@/lib/boards";
-import { countUpdates, parseUpdateView, releasesFor, type UpdateView } from "@/lib/updates";
+import { countUpdates, formatReleaseDate, parseUpdateView, releases, releasesFor, type UpdateView } from "@/lib/updates";
 import { pageMetadata, repoUrl } from "@/lib/site";
 import { CircuitBackground } from "@/components/CircuitBackground";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ReleaseList } from "@/components/updates/ReleaseList";
+import { MarkUpdatesSeen } from "@/components/updates/UpdateSignals";
 
 export const metadata: Metadata = pageMetadata({
-  title: "What's new",
+  title: "Updates",
   description:
-    "Boards added to PinHub, pin data that was corrected and which pins changed, and new tools, by date.",
+    "New boards on PinHub, pin data that was corrected and which pins changed, and site changes, by date.",
   path: "/updates",
 });
 
@@ -24,27 +25,27 @@ export default async function UpdatesPage({
   const view = parseUpdateView((await searchParams).show);
   const counts = countUpdates();
   const views: Array<{ view: UpdateView; label: string; count?: number }> = [
-    { view: "all", label: "Everything" },
+    { view: "all", label: "All" },
+    { view: "boards", label: "New boards", count: counts.boards },
     { view: "corrections", label: "Corrections", count: counts.corrections },
-    { view: "boards", label: "Boards added", count: counts.boards },
-    { view: "site", label: "Site changes", count: counts.site },
+    { view: "site", label: "Site", count: counts.site },
   ];
 
   return (
     <main className="relative isolate min-h-screen pb-10">
       <CircuitBackground />
       <SiteHeader current="/updates" />
+      <MarkUpdatesSeen latest={releases[0].date} />
       <div className="relative mx-auto max-w-[1280px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
         <header className="max-w-3xl">
           <h1 className="text-[1.75rem] font-semibold leading-tight tracking-tight text-white sm:text-3xl">
-            What&apos;s new
+            Updates
           </h1>
-          <p className="mt-2 text-[15px] leading-7 text-zinc-400">
-            Boards added, pin data corrected, and new tools. If you wired a board from PinHub, look at
-            the corrections first.
-          </p>
+          <Link href="/updates?show=corrections" scroll={false} className="ph-update-link text-sm">
+            Wired a board from PinHub? Check the corrections
+          </Link>
         </header>
-        <nav aria-label="Filter updates" className="mt-4 flex flex-wrap gap-2">
+        <nav aria-label="Filter updates" className="ph-update-filters">
           {views.map((item) => (
             <Link
               key={item.view}
@@ -60,7 +61,7 @@ export default async function UpdatesPage({
         </nav>
         <ReleaseList releases={releasesFor(view)} boards={boardsById} />
         <p className="mt-8 text-sm leading-6 text-zinc-400">
-          This list starts in October 2026. Smaller changes are in{" "}
+          This list starts on {formatReleaseDate(releases[releases.length - 1].date)}. Smaller changes are in{" "}
           <a
             href={`${repoUrl}/commits/main`}
             target="_blank"

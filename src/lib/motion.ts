@@ -92,3 +92,20 @@ export function setMotionChoice(choice: MotionChoice) {
 export function useMotionChoice(): MotionChoice {
   return useSyncExternalStore(subscribeToMotion, getMotionChoice, () => "system");
 }
+
+const reducedQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(listener: () => void): () => void {
+  const unsubscribe = subscribeToMotion(listener);
+  const query = typeof window.matchMedia === "function" ? window.matchMedia(reducedQuery) : null;
+  query?.addEventListener?.("change", listener);
+  return () => {
+    unsubscribe();
+    query?.removeEventListener?.("change", listener);
+  };
+}
+
+/** `prefersReducedMotion`, kept current. True on the server, so motion only ever starts in the browser. */
+export function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(subscribeToReducedMotion, prefersReducedMotion, () => true);
+}

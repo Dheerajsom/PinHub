@@ -24,7 +24,7 @@ for (const viewport of viewports) {
     for (const path of ["/", "/compare", "/prices", "/check", "/find", "/updates"]) {
       await page.goto(path);
       const nav = page.getByRole("navigation", { name: "PinHub sections" });
-      for (const name of [/^Pin Maps$/, /^Prices$/, /^What's new/]) {
+      for (const name of [/^Pin Maps$/, /^Prices$/, /^Updates/]) {
         await onScreen(page, nav.getByRole("link", { name }), viewport.width);
       }
       const tools = nav.getByRole("button", { name: /^Tools/ });

@@ -1209,25 +1209,6 @@ button {
   background-color: var(--ph-accent-ink-strong);
 }
 
-/* The catalog's one-line summary of the newest release. */
-.ph-latest-update {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-  padding: 8px 12px;
-  border-radius: var(--radius-lg);
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--foreground);
-  transition: border-color .15s;
-}
-.ph-latest-update:hover { border-color: var(--signal); }
-.ph-latest-update time { margin-right: 6px; font-weight: 600; }
-.ph-latest-more { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; font-weight: 550; color: var(--signal); }
-@media (prefers-reduced-motion: reduce) { .ph-latest-update { transition: none; } }
-
 .ph-tools-panel {
   box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85);
 }
@@ -3101,63 +3082,175 @@ button {
 }
 
 /* ---------------------------------------------------------------------------
-   What's new (/updates). Surfaces and text come from the theme variables, so
-   both themes and every colorway follow without separate rules.
+   Updates (/updates, the catalog's update line, and the nav LED). Releases hang
+   off one PCB trace; list bullets are plated holes. Surfaces and text come from
+   the theme variables, so both themes and every colorway follow. `--pcb-trace`
+   is the same in every colorway and means "update" and nothing else.
+   Every animation sits in the one motion block at the end of this section.
    --------------------------------------------------------------------------- */
+:root { --pcb-trace: #35c274; --pcb-signal: #c9ffdf; }
+:root[data-theme="light"] { --pcb-trace: #15803d; --pcb-signal: #86efac; }
+
+.ph-update-filters { display: flex; flex-wrap: wrap; gap: 0 clamp(12px, 4vw, 20px); margin-top: 8px; }
 .ph-update-filter {
-  display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 14px;
-  border: 1px solid var(--panel-border); border-radius: 8px; background: var(--panel);
-  font-size: 13px; font-weight: 500; color: var(--foreground);
-  transition: border-color 150ms;
+  display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 500; color: var(--color-zinc-400);
 }
-.ph-update-filter span { font-family: var(--font-mono), monospace; font-size: 12px; opacity: 0.75; }
-.ph-update-filter:hover { border-color: var(--signal); }
-.ph-update-filter[aria-current] { border-color: var(--signal); background: var(--selection); }
-.ph-update-filter[aria-current] span { opacity: 1; }
+:root[data-theme="light"] .ph-update-filter { color: var(--ph-ink-muted); }
+.ph-update-filter span { font-family: var(--font-mono), monospace; font-size: 12px; }
+:root .ph-update-filter:hover { color: var(--foreground); }
+:root .ph-update-filter[aria-current] { color: var(--foreground); box-shadow: inset 0 -2px var(--signal); }
+.ph-update-link {
+  display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; gap: 4px;
+  font-weight: 500; color: var(--signal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+.ph-update-link:hover { text-decoration-thickness: 2px; }
 
-.ph-releases { margin-top: 24px; }
-.ph-release { display: grid; gap: 16px; padding: 28px 0; border-top: 1px solid var(--panel-border); }
-.ph-release-date { min-width: 0; }
-.ph-release-date h2 { font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--foreground); }
-.ph-release-date ul { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--foreground); opacity: 0.78; }
-@media (min-width: 1024px) {
-  .ph-release { grid-template-columns: 13rem minmax(0, 1fr); gap: 32px; }
-  /* The date stays beside a long list of boards. */
-  .ph-release-date { position: sticky; top: 24px; align-self: start; }
-  .ph-release-date ul { display: grid; }
+/* The trace: a via at each date, a rail down to the next one, and a 45° branch
+   to each section. All three share x = 11.5px, the middle of the rail. */
+.ph-releases { margin-top: 20px; }
+.ph-release { position: relative; padding: 0 0 48px 40px; }
+.ph-release::before {
+  content: ""; position: absolute; left: 10px; top: 26px; bottom: -4px; width: 3px;
+  background: var(--pcb-trace); transform-origin: top;
+}
+.ph-release:last-child::before { bottom: 48px; }
+.ph-release::after {
+  content: ""; position: absolute; left: 0; top: 4px; width: 23px; height: 23px;
+  border: 6px solid var(--pcb-trace); border-radius: 999px; background: var(--background);
+}
+.ph-release > h2 { font-size: 22px; font-weight: 600; line-height: 31px; letter-spacing: -0.01em; color: var(--foreground); }
+.ph-release > section { margin-top: 24px; }
+.ph-release > section + section { margin-top: 36px; }
+.ph-branch { position: relative; margin-bottom: 10px; font-size: 17px; font-weight: 600; line-height: 24px; color: var(--foreground); }
+.ph-branch svg { position: absolute; left: -40px; top: -4px; fill: none; stroke: var(--pcb-trace); stroke-width: 3; }
+.ph-branch circle { fill: var(--background); }
+
+/* The new boards: a row per brand, its names in columns beside it. On a phone
+   the brand sits above its names, and the table takes the full width, so the
+   trace runs under it as it would under a part. */
+.ph-board-table { position: relative; z-index: 1; overflow: clip; font-size: 14px; line-height: 1.35; }
+.ph-board-table table { width: 100%; border-collapse: collapse; text-align: left; color: var(--foreground); }
+.ph-board-table thead th { padding: 10px 16px; font-size: 13px; font-weight: 500; color: var(--color-zinc-300); }
+:root[data-theme="light"] .ph-board-table thead th { color: var(--ph-ink-muted); }
+.ph-board-table tbody tr { border-top: 1px solid var(--panel-border); }
+.ph-board-table tbody th { width: 13.5rem; padding: 6px 16px; vertical-align: top; background: var(--well); font-weight: 600; }
+.ph-board-table tbody th > span { display: flex; min-height: 44px; align-items: center; gap: 10px; }
+.ph-board-table td { padding: 6px 16px; }
+.ph-board-table ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr)); gap: 0 20px; }
+.ph-board-table a { display: flex; min-height: 44px; align-items: center; }
+.ph-board-name {
+  overflow-wrap: anywhere; text-wrap: balance;
+  background: linear-gradient(var(--pcb-trace), var(--pcb-trace)) no-repeat left 100% / 0 2px;
+}
+.ph-board-table a:is(:hover, :focus-visible) .ph-board-name { background-size: 100% 2px; }
+@media (max-width: 767px) {
+  .ph-board-table { margin-left: -40px; }
+  .ph-board-table :is(table, tbody, tbody tr, tbody th, td) { display: block; width: auto; }
+  .ph-board-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ph-board-table :is(tbody th, td) { padding-inline: 12px; }
+  .ph-board-table tbody th { padding-block: 0; }
+  .ph-board-table ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+}
+@media (min-width: 768px) {
+  .ph-release { padding-left: 48px; }
+  .ph-branch svg { left: -48px; }
 }
 
-.ph-update-board {
-  display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: 6px 12px;
-  border: 1px solid var(--panel-border); border-radius: 6px; background: var(--well);
-  font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--foreground);
-  overflow-wrap: anywhere; transition: border-color 150ms;
+.ph-holes { display: grid; gap: 20px; max-width: 46rem; }
+.ph-holes > li { position: relative; padding-left: 26px; font-size: 14px; line-height: 1.6; color: var(--color-zinc-300); }
+:root[data-theme="light"] .ph-holes > li { color: var(--ph-ink-muted); }
+/* A plated through-hole for a bullet; square for a caution, like pin 1. */
+.ph-holes > li::before {
+  content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px;
+  border: 4px solid var(--pcb-trace); border-radius: 999px; background: var(--background);
 }
-.ph-update-board:hover { border-color: var(--signal); }
-
-.ph-update-vendors > div { display: grid; gap: 8px; padding: 14px 16px; }
-.ph-update-vendors > div + div { border-top: 1px solid var(--panel-border); }
-.ph-update-vendors dt { display: flex; min-height: 24px; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--foreground); }
-@media (min-width: 640px) {
-  .ph-update-vendors > div { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 16px; }
-  .ph-update-vendors dt { min-height: 44px; }
-}
-
-.ph-update-notes > article { padding: 14px 16px; }
-.ph-update-notes > article + article { border-top: 1px solid var(--panel-border); }
-@media (min-width: 640px) { .ph-update-notes > article { padding: 16px 20px; } }
+.ph-holes > li[data-caution]::before { border-color: #fb923c; border-radius: 2px; }
+:root[data-theme="light"] .ph-holes > li[data-caution]::before { border-color: #c2410c; }
+.ph-holes h4 { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--foreground); }
+.ph-update-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 
 /* A corrected pin, redlined: pad number, old name struck out, new name. */
-.ph-correction-body { display: grid; gap: 16px; }
-@media (min-width: 768px) { .ph-correction-body { grid-template-columns: minmax(0, 34rem) auto; gap: 40px; } }
-.ph-redline { align-self: start; justify-self: start; border-collapse: collapse; font-family: var(--font-mono), monospace; font-size: 14px; color: var(--foreground); }
-.ph-redline thead th { padding: 0 20px 6px 0; text-align: left; font-family: var(--font-sans), sans-serif; font-size: 12px; font-weight: 500; opacity: 0.78; }
-.ph-redline tbody :is(th, td) { padding: 6px 20px 6px 0; text-align: left; vertical-align: middle; font-weight: 500; }
-.ph-redline :is(th, td):last-child { padding-right: 0; }
+.ph-redline { margin-top: 8px; border-collapse: collapse; font-family: var(--font-mono), monospace; font-size: 14px; color: var(--foreground); }
+.ph-redline thead th { padding: 0 20px 4px 0; text-align: left; font-family: var(--font-sans), sans-serif; font-size: 12px; font-weight: 500; opacity: 0.78; }
+.ph-redline tbody :is(th, td) { padding: 4px 20px 4px 0; text-align: left; vertical-align: middle; font-weight: 500; }
 .ph-redline-pad {
-  display: inline-grid; place-items: center; width: 32px; height: 32px;
+  display: inline-grid; place-items: center; width: 30px; height: 30px;
   border: 2px solid; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--well);
 }
 .ph-redline del { opacity: 0.8; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #f87171; }
-.ph-redline ins { display: inline-block; padding: 3px 9px; border: 1px solid; border-radius: 5px; font-weight: 600; text-decoration: none; }
-@media (prefers-reduced-motion: reduce) { .ph-update-filter, .ph-update-board { transition: none; } }
+.ph-redline ins { display: inline-block; padding: 2px 8px; border: 1px solid; border-radius: 5px; font-weight: 600; text-decoration: none; }
+
+/* Carrier tape: sprocket holes along the top edge, one board to a pocket. Six
+   holes span a pocket, so the row stays in step as the tape advances. */
+.ph-tape-feed { margin-bottom: 12px; }
+.ph-tape { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-block: 1px solid var(--panel-border); background: var(--panel); }
+.ph-tape::-webkit-scrollbar { display: none; }
+.ph-tape > ol {
+  display: flex; width: max-content; padding-top: 28px;
+  background: radial-gradient(circle at 15px 14px, var(--background) 6px, var(--panel-border) 6.5px 7px, transparent 7.5px) 0 0 / 30px 28px repeat-x;
+}
+.ph-tape li { flex: none; width: 180px; padding: 0 5px 12px; }
+.ph-tape a { display: block; border-radius: 4px; outline-offset: -2px; }
+.ph-tape .ph-portrait { width: 100%; height: 112px; border: 1px solid var(--panel-border); border-radius: 4px; box-shadow: inset 0 3px 7px rgb(0 0 0 / 0.28); }
+.ph-tape a:hover .ph-portrait { border-color: var(--pcb-trace); }
+.ph-tape-name, .ph-tape-maker { display: block; overflow: hidden; padding-inline: 3px; text-overflow: ellipsis; white-space: nowrap; }
+.ph-tape-name { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--foreground); }
+.ph-tape-maker, .ph-tape-note { font-size: 12px; color: var(--color-zinc-400); }
+:root[data-theme="light"] :is(.ph-tape-maker, .ph-tape-note) { color: var(--ph-ink-muted); }
+.ph-tape-note { display: flex; min-height: 44px; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
+.ph-tape-note button { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--signal); }
+.ph-tape-note svg { width: 14px; height: 14px; }
+
+/* The catalog's one-line summary of the newest release. While that release is
+   unopened the box is drawn by the trace: 45° corners instead of round ones. */
+.ph-latest-update {
+  position: relative; isolation: isolate;
+  display: flex; min-height: 44px; align-items: center; gap: 10px;
+  margin-bottom: 16px; padding: 8px 12px; border-radius: var(--radius-lg);
+  font-size: 13px; line-height: 1.4; color: var(--foreground);
+}
+.ph-latest-update:hover { border-color: var(--signal); }
+.ph-latest-update time { margin-right: 6px; font-weight: 600; }
+.ph-latest-more { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; font-weight: 550; color: var(--signal); }
+:root .ph-latest-update:has(.ph-update-trace) { border-color: transparent; background: transparent; box-shadow: none; }
+.ph-update-trace { position: absolute; inset: -1px; z-index: -1; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; fill: none; stroke-width: 2; stroke-linejoin: round; }
+.ph-trace-board { fill: var(--panel); stroke: var(--panel-border); }
+.ph-trace-copper { stroke: var(--pcb-trace); stroke-dasharray: 1; }
+.ph-trace-signal { display: none; stroke: var(--pcb-signal); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.05 0.95; }
+
+/* The nav LED, on until the newest release has been opened. */
+.ph-update-led { position: absolute; top: 8px; right: 3px; width: 7px; height: 7px; border-radius: 999px; background: #4ade80; }
+:root[data-theme="light"][data-colorway] .ph-update-led { background: var(--pcb-trace); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) {
+    /* Routes itself once, then a signal laps it. */
+    & .ph-trace-copper { animation: ph-trace-route 1.6s cubic-bezier(.6, 0, .2, 1) backwards; }
+    & .ph-trace-signal { display: inline; animation: ph-trace-signal 5s linear 1.6s infinite backwards; }
+    /* A heartbeat, like a dev board's status LED. */
+    & .ph-update-led { animation: ph-led 2.4s linear infinite; }
+    & .ph-board-name { transition: background-size .22s ease-out; }
+    & .ph-tools-panel { animation: ph-tools-in .16s ease-out; }
+
+    /* The page's trace is drawn by scrolling: its tip stays three quarters of
+       the way down the screen, and holes and redlines finish as it passes. */
+    @supports (animation-timeline: view()) {
+      & .ph-release:not(:last-child)::before { animation: ph-rail linear both; animation-timeline: view(block 0px 25%); animation-range: entry-crossing 0% entry-crossing 100%; }
+      & .ph-branch path { stroke-dasharray: 1; animation: ph-trace-route linear both; animation-timeline: view(block 0px 12%); animation-range: entry 0% cover 14%; }
+      & .ph-holes > li::before { animation: ph-plate linear both; animation-timeline: view(); animation-range: entry 0% cover 14%; }
+      & .ph-redline del {
+        text-decoration-color: transparent;
+        background: linear-gradient(#f87171, #f87171) no-repeat left 55% / 100% 2px;
+        animation: ph-strike linear both; animation-timeline: view(); animation-range: cover 12% cover 32%;
+      }
+    }
+  }
+}
+@keyframes ph-trace-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ph-trace-signal { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+@keyframes ph-led { 0%, 8%, 20%, 28%, 100% { opacity: 1; } 14%, 40%, 80% { opacity: .35; } }
+@keyframes ph-tools-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes ph-rail { from { transform: scaleY(0); } }
+@keyframes ph-plate { from { transform: scale(.2); } }
+@keyframes ph-strike { from { background-size: 0 2px; } }
