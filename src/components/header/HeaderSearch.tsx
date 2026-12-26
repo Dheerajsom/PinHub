@@ -34,7 +34,7 @@ export function HeaderSearch({ boardCount }: { boardCount: number }) {
 export function HeaderFilters() {
   const filters = useContext(CatalogSearchContext)?.filters;
   if (!filters) return null;
-  const { buttonRef, open, active, onToggle, panelId, alwaysShownFrom } = filters;
+  const { buttonRef, open, active, onToggle, panelId } = filters;
   return (
     <button
       ref={buttonRef}
@@ -43,10 +43,8 @@ export function HeaderFilters() {
       aria-expanded={open}
       aria-controls={panelId}
       title="Filters"
-      className={clsx(
-        "ph-chrome-button ph-filter-toggle relative grid size-11 shrink-0 place-items-center rounded-xl transition active:scale-[0.96]",
-        alwaysShownFrom === "lg" ? "lg:hidden" : "xl:hidden",
-      )}
+      // From lg both pages that filter keep their filters on the page itself.
+      className="ph-chrome-button ph-filter-toggle relative grid size-11 shrink-0 place-items-center rounded-xl transition active:scale-[0.96] lg:hidden"
     >
       <SlidersHorizontal aria-hidden="true" />
       <span className="sr-only">Filters</span>

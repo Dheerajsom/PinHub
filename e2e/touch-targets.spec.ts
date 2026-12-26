@@ -34,7 +34,8 @@ for (const viewport of [
       await page.getByRole("button", { name: "Remove In-app pin map filter" }).tap();
       await expect(filters).toHaveText("Filters");
       expect((await bar.boundingBox())!.height).toBe(height);
-      expect(await filters.boundingBox()).toEqual(box);
+      // The button springs back from the tap first.
+      await expect.poll(() => filters.boundingBox()).toEqual(box);
     });
 
     test("catalog header controls and Remove chips are at least 44 px tall", async ({ page }) => {
@@ -112,7 +113,7 @@ test("the Filters toggle brings the panel into view from partway down the list",
   await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
   await page.getByRole("button", { name: /^Filters/ }).tap();
-  await expect(page.getByRole("group", { name: "Active filters" })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("#mobile-filters").getByRole("group", { name: "Active filters" })).toBeInViewport({ ratio: 1 });
   await context.close();
 });
 

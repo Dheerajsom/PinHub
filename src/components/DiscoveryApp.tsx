@@ -202,7 +202,6 @@ export function DiscoveryApp({
             },
             panelId: "compare-filters",
             buttonRef: filtersToggleRef,
-            alwaysShownFrom: "lg",
           },
         }}
       >

@@ -46,7 +46,7 @@
   border-color: transparent;
   box-shadow: none;
 }
-@media (pointer: fine) and (min-width: 1280px) {
+@media (pointer: fine) and (min-width: 1024px) {
   .ph-filter-rail .ph-option, .ph-filter-rail .ph-token { min-height: 36px; }
 }
 .ph-results:empty { display: none; }
@@ -136,21 +136,12 @@
     margin: 16px 20px 16px 4px;
   }
 }
-/* The row above the full list: searches to try, then the list's own controls.
-   The controls keep their size; the suggestions give way, first by scrolling
-   and then, once the column is too narrow, by taking a line of their own. */
-.ph-list-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px 12px;
-  padding-bottom: 12px;
-}
+/* The row above the compare picker's list. */
+.ph-list-tools { display: flex; justify-content: flex-end; padding-bottom: 12px; }
 .ph-list-controls { display: flex; flex: none; align-items: center; gap: 8px; }
-/* A matching pair of buttons. The star is amber because favorites are; the
+/* Matching buttons. The star is amber because favorites are; the
    whole button is only while it is filtering the list. */
-.ph-favorites, .ph-list-controls .ph-sort-trigger {
+.ph-favorites, .ph-bench-filters, .ph-list-controls .ph-sort-trigger {
   min-height: 44px;
   padding-inline: 14px;
   border: 1px solid var(--panel-border);
@@ -160,8 +151,8 @@
   font-size: 13px;
   font-weight: 550;
 }
-.ph-favorites { display: inline-flex; flex: none; align-items: center; gap: 8px; transition: background-color .15s, border-color .15s; }
-.ph-favorites:hover, .ph-list-controls .ph-sort-trigger:hover { border-color: var(--signal); }
+.ph-favorites, .ph-bench-filters { display: inline-flex; flex: none; align-items: center; gap: 8px; transition: background-color .15s, border-color .15s; }
+.ph-favorites:hover, .ph-bench-filters:hover, .ph-list-controls .ph-sort-trigger:hover { border-color: var(--signal); }
 .ph-favorites .fav-star { width: 15px; height: 15px; fill: currentColor; color: #fbbf24; }
 [data-theme="light"] .ph-favorites .fav-star { color: #b45309; }
 .ph-favorites-count { font: 500 12px/1 var(--font-mono); color: var(--color-zinc-400); }
@@ -170,7 +161,7 @@
 :root .ph-favorites[aria-pressed="true"], :root .ph-favorites[aria-pressed="true"] :is(.fav-star, .ph-favorites-count) { color: #18181b; }
 .ph-queries {
   display: flex;
-  flex: 1 1 13rem;
+  flex: 0 1 auto;
   align-items: center;
   gap: 6px;
   min-width: 0;
@@ -198,13 +189,194 @@
 }
 .ph-queries button:hover { text-decoration: underline; }
 @media (max-width: 639px) {
-  .ph-queries { flex-basis: 100%; }
   .ph-list-controls { flex: 1; }
   .ph-list-controls > :last-child { flex: 1; }
   .ph-row h2 { font-size: 16px; }
   .ph-row .ph-iface { padding-inline: 4px; }
   .ph-row-warning { margin-left: 0; }
 }
+/* The bench (docs/DESIGN.md, section 27): the controls, the list, and the
+   selected board in one frame. The page scrolls the board, the list scrolls in
+   place, and a trace joins the selected row to its board. */
+.ph-workspace { max-width: 1560px; margin-inline: auto; padding: 16px; }
+.ph-intro { display: grid; gap: 4px; margin-bottom: 4px; }
+.ph-intro .ph-latest-update { margin-bottom: 0; min-width: 0; }
+.ph-bench { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ph-bench-bar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.ph-bench-answer:empty { display: none; }
+.ph-bench-answer > section { margin-bottom: 0; }
+.ph-bench-note { padding-bottom: 10px; font-size: 12px; line-height: 1.5; color: var(--color-zinc-400); }
+[data-theme="light"] .ph-bench-note { color: var(--ph-ink-muted); }
+.ph-active-filters { padding-bottom: 6px; }
+.ph-filter-rail > .ph-active-filters { padding: 4px 12px 8px; border-bottom: 1px solid var(--panel-border); }
+.ph-board-facts, .ph-board-notes { display: grid; gap: 12px; }
+@media (min-width: 640px) {
+  .ph-workspace { padding: 20px 24px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* The controls take the free end of the suggestions' row. */
+  .ph-intro .ph-queries { margin-right: 300px; }
+  .ph-intro + .ph-bench > .ph-bench-bar { width: fit-content; margin: -48px 0 0 auto; }
+}
+@media (min-width: 1024px) {
+  :root { --bench-bar: 57px; --bench-top: calc(var(--header-h) + var(--bench-bar)); }
+  html:has(.ph-bench) { scroll-padding-top: calc(var(--bench-top) + 12px); }
+  .ph-workspace { padding-inline: 32px; }
+  .ph-intro { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; margin-bottom: 16px; }
+  .ph-bench {
+    grid-template: "bar bar bar bar" auto "filters list trace answer" auto "filters list trace board" minmax(0, 1fr)
+      / auto clamp(20rem, 26vw, 24rem) 32px minmax(0, 1fr);
+    gap: 0;
+    /* Lands under the header, whatever the padding above leaves for the bar. */
+    scroll-margin-top: calc(-1 * var(--bench-bar));
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-xl);
+    background: var(--panel);
+  }
+  .ph-bench-empty { grid-template: "bar bar" auto "filters list" auto / auto minmax(0, 1fr); }
+
+  .ph-bench-bar {
+    grid-area: bar;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 30;
+    height: var(--bench-bar);
+    padding-inline: 8px;
+    border-bottom: 1px solid var(--panel-border);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: var(--panel);
+  }
+  .ph-bench .ph-bench-bar :is(.ph-favorites, .ph-bench-filters, .ph-sort-trigger) { border-color: transparent; background: transparent; }
+  .ph-bench .ph-bench-bar :is(.ph-favorites:not([aria-pressed="true"]), .ph-bench-filters, .ph-sort-trigger):hover { background: var(--well); }
+  .ph-bench .ph-bench-bar .ph-favorites[aria-pressed="true"] { background: #fcd34d; }
+  .ph-bench-bar .ph-list-controls { gap: 0; }
+
+  .ph-bench-list, .ph-filter-rail, .ph-bench-trace {
+    position: sticky;
+    top: var(--bench-top);
+    align-self: start;
+    height: calc(100dvh - var(--bench-top));
+  }
+  .ph-bench-list {
+    grid-area: list;
+    padding: 8px 0 24px 8px;
+    overflow-y: auto;
+    /* The fade says there is more; a bar here would be a second one on screen. */
+    scrollbar-width: none;
+    mask-image: linear-gradient(to top, transparent, #000 40px);
+  }
+  .ph-filter-rail {
+    grid-area: filters;
+    width: 15.5rem;
+    overflow-y: auto;
+    border: 0;
+    border-right: 1px solid var(--panel-border);
+    border-radius: 0;
+  }
+  .ph-bench-empty .ph-bench-list { height: auto; padding-right: 8px; mask-image: none; }
+  .ph-bench-answer { grid-area: answer; padding: 16px 20px 0 0; }
+  .ph-bench-board { grid-area: board; min-width: 0; padding: 20px 20px 28px 0; container: board / inline-size; }
+
+  /* Rows are for finding a board; the board itself is alongside. */
+  .ph-bench-list .ph-results { border: 0; background: transparent; }
+  .ph-bench-list .ph-row { border: 0; border-radius: var(--radius-lg) 0 0 var(--radius-lg); contain-intrinsic-block-size: 3.75rem; }
+  .ph-bench-list .ph-row-body { padding: 9px 8px 9px 10px; }
+  .ph-bench-list :is(.ph-row-about, .ph-row-chips) { display: none; }
+  /* The logo and the triangle say these; they are still read out. */
+  .ph-bench-list :is(.ph-row-vendor, .ph-row-warning-word) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ph-bench-list .ph-row-head { flex-wrap: nowrap; }
+  .ph-bench-list .ph-row-warning { flex: none; }
+  .ph-bench-list .ph-row h2 { font-size: 15px; }
+  :root:not([data-theme="light"]) .ph-bench-list .ph-row-selected .ph-row-meta { color: var(--color-zinc-300); }
+  .ph-bench-list .ph-row > button:last-child { top: 8px; right: 4px; }
+  .ph-bench-list > button { width: calc(100% - 8px); }
+  .ph-bench-note { padding: 4px 12px 8px 10px; }
+  .ph-active-filters { padding: 0 8px 8px 10px; }
+  .ph-bench-library { margin: 20px 8px 0 0; }
+}
+
+/* Platforms, as the bench's own tabs. */
+/* The page is rendered as the desktop first, so a phone hides these until it
+   takes over and drops them. */
+@media (max-width: 1023px) { .ph-platforms, .ph-bench-bar > .ph-bench-filters { display: none; } }
+@media (min-width: 1024px) {
+  .ph-platforms { display: flex; flex: 1 1 0; align-self: stretch; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .ph-platforms button {
+    position: relative;
+    flex: none;
+    padding-inline: 11px;
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--color-zinc-400);
+    transition: color .15s;
+  }
+  [data-theme="light"] .ph-platforms button { color: var(--ph-ink-muted); }
+  .ph-platforms button span { margin-left: 3px; font: 500 11px/1 var(--font-mono); }
+  .ph-platforms button::after { content: ""; position: absolute; inset: auto 11px 0; height: 2px; border-radius: 2px 2px 0 0; }
+  :root .ph-platforms button:hover { color: var(--foreground); }
+  :root .ph-platforms button[aria-pressed="true"] { color: var(--signal); }
+  .ph-platforms button[aria-pressed="true"]::after { background: currentColor; }
+  .ph-platforms button:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; border-radius: var(--radius-lg); }
+}
+.ph-bench-filters svg { width: 15px; height: 15px; }
+.ph-bench-filters[aria-expanded="true"] { color: var(--signal); }
+.ph-bench-count { display: grid; place-items: center; min-width: 18px; height: 18px; padding-inline: 4px; border-radius: 999px; color: var(--panel); background: var(--signal); font: 600 11px/1 var(--font-mono); }
+
+/* The trace from the row to its board. */
+.ph-bench-trace { display: none; }
+@media (min-width: 1024px) {
+  .ph-bench-trace { grid-area: trace; display: block; overflow: hidden; border-left: 1px solid var(--panel-border); }
+  .ph-bench-trace svg { display: block; width: 100%; height: 100%; }
+  .ph-bench-trace svg[data-idle] { visibility: hidden; }
+  .ph-bench-trace path { fill: none; stroke: var(--signal); stroke-width: 2; }
+  .ph-bench-trace circle { fill: var(--signal); }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="reduce"]) .ph-bench-trace path { stroke-dasharray: 1; animation: ph-lay-trace .32s ease-out; }
+    :root:not([data-motion="reduce"]) .ph-bench-trace circle:last-child { animation: ph-land-pad .2s .22s ease-out backwards; }
+  }
+}
+@keyframes ph-lay-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ph-land-pad { from { opacity: 0; } }
+
+/* The board, across the wide side of the bench. No boxes inside the frame,
+   except the price and the cautions, whose colour means something. */
+@media (min-width: 1024px) {
+  .ph-bench-board .ph-inspector > * { margin-block: 0; }
+  .ph-bench-board .surface-panel { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .ph-bench-board .ph-inspector > * + * { margin-top: 24px; }
+  .ph-bench-board .ph-identity { display: flex; flex-direction: column; container-type: normal; }
+  .ph-bench-board .ph-board-name { min-height: 44px; font-size: 27px; }
+  .ph-bench-board .ph-board-about { max-width: 68ch; margin-top: 4px; }
+  /* The name leads here, where the trace arrives. */
+  .ph-bench-board .ph-identity > :is(.ph-board-name, .ph-board-about) { order: -1; }
+  .ph-bench-board .ph-identity > .ph-portrait { flex: none; height: 190px; margin: 14px 0 0; }
+  .ph-bench-board .ph-board-notes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 28px 32px; }
+}
+@container board (min-width: 33rem) and (max-width: 42.99rem) {
+  .ph-bench-board .ph-identity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .ph-bench-board .ph-identity > * { grid-column: 1 / -1; }
+  .ph-bench-board .ph-identity:has(> .ph-portrait) > .ph-spec-table { grid-area: 3 / 1; margin-top: 14px; border-top: 0; }
+  .ph-bench-board .ph-identity > .ph-portrait { grid-area: 3 / 2; height: auto; min-height: 190px; }
+  .ph-bench-board .ph-board-facts { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  .ph-bench-board .ph-board-facts > :only-child { grid-column: 1 / -1; }
+}
+/* With room for two columns the pin map leads, and what to check before wiring
+   stands beside it, as on the board page. The wrappers step aside so their
+   parts can take their own places. */
+@container board (min-width: 43rem) {
+  .ph-bench-board .ph-inspector { display: grid; grid-template: repeat(6, auto) 1fr auto / minmax(0, 1fr) minmax(16.5rem, 34%); column-gap: 28px; }
+  .ph-bench-board :is(.ph-identity, .ph-board-facts) { display: contents; }
+  .ph-bench-board .ph-board-name { grid-area: 1 / 1; }
+  .ph-bench-board .ph-board-actions { grid-area: 1 / 2; margin: 0; }
+  .ph-bench-board .ph-board-about { grid-area: 2 / 1 / 3 / -1; }
+  .ph-bench-board .ph-inspector > .ph-board-map { grid-area: 3 / 1 / 8 / 2; margin-top: 20px; }
+  .ph-bench-board .ph-identity > .ph-portrait { grid-area: 3 / 2; height: 180px; margin: 20px 0 0; }
+  .ph-bench-board .ph-spec-table { grid-area: 4 / 2; margin-top: 8px; border-top: 0; }
+  .ph-bench-board .ph-price-card { grid-area: 5 / 2; margin-top: 16px; }
+  .ph-bench-board .ph-cautions { grid-area: 6 / 2; margin-top: 12px; }
+  .ph-bench-board .ph-inspector > .ph-board-notes { grid-area: 8 / 1 / 9 / -1; margin-top: 32px; }
+}
+
 @media print {
   .ph-portrait, .ph-board-heading > .ph-portrait { display: none; }
 }

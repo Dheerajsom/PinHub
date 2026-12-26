@@ -60,7 +60,7 @@ export function PinoutTabs({ board }: { board: Board }) {
       <PrintPinReference board={board} />
       <div className="pin-screen-reference">
       <div className="mb-2.5 flex items-center justify-between gap-3">
-        <div className="text-xs uppercase tracking-[0.18em] text-zinc-500">
+        <div className="text-sm font-semibold text-white">
           Pin map
         </div>
         <div

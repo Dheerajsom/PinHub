@@ -21,21 +21,27 @@ type ActiveFiltersProps = {
 };
 
 /**
- * Every filter in effect, as the footer of the Platform panel. A removed chip
- * takes its focus with it, so focus moves to a neighbouring chip first, or to
- * the panel's own first option once none are left.
+ * Every filter in effect, above the list it narrows, or at the top of the open
+ * filter panel on a phone. A removed chip takes its focus with it, so focus
+ * moves to a neighbouring chip first, or to the nearest control once none are
+ * left.
  */
 export function ActiveFilters({ filters, onReset }: ActiveFiltersProps) {
   if (filters.length === 0) return null;
 
-  const focusPanel = (control: HTMLElement) =>
-    control.closest("section")?.querySelector("button")?.focus({ preventScroll: true });
+  const focusControls = (control: HTMLElement) => {
+    const chips = control.closest("[role=group]");
+    const home = control.closest("#mobile-filters") ?? control.closest("#catalog-workspace");
+    [...(home?.querySelectorAll("button") ?? [])]
+      .find((button) => !chips?.contains(button))
+      ?.focus({ preventScroll: true });
+  };
 
   return (
     <div
       role="group"
       aria-label="Active filters"
-      className="mt-2 flex flex-wrap items-center gap-x-1.5 border-t border-white/10"
+      className="ph-active-filters flex flex-wrap items-center gap-x-1.5"
     >
       <div className="flex w-full items-center justify-between pl-1">
         <span className="text-xs font-semibold text-zinc-300">
@@ -44,7 +50,7 @@ export function ActiveFilters({ filters, onReset }: ActiveFiltersProps) {
         <button
           type="button"
           onClick={(event) => {
-            focusPanel(event.currentTarget);
+            focusControls(event.currentTarget);
             onReset();
           }}
           className="min-h-11 min-w-11 rounded-lg px-1 text-xs text-zinc-400 underline-offset-4 transition hover:text-white hover:underline"
@@ -62,7 +68,7 @@ export function ActiveFilters({ filters, onReset }: ActiveFiltersProps) {
             const chips = event.currentTarget.parentElement?.querySelectorAll<HTMLElement>("[data-active-filter]");
             const neighbour = chips?.[index + 1] ?? chips?.[index - 1];
             if (neighbour) neighbour.focus({ preventScroll: true });
-            else focusPanel(event.currentTarget);
+            else focusControls(event.currentTarget);
             onClear();
           }}
           aria-label={`Remove ${label} filter`}
@@ -89,7 +95,6 @@ type FilterPanelProps = {
    * (interface names, logic levels) into a wrapping grid of mono tokens.
    */
   layout?: "list" | "tokens";
-  footer?: ReactNode;
   onChange: (value: string) => void;
 };
 
@@ -100,7 +105,6 @@ export function FilterPanel({
   active,
   counts,
   layout = "list",
-  footer,
   onChange,
 }: FilterPanelProps) {
   return (
@@ -173,7 +177,6 @@ export function FilterPanel({
           })}
         </div>
       )}
-      {footer}
     </section>
   );
 }
@@ -261,7 +264,7 @@ export const BoardResult = memo(function BoardResult({
             })}
         className="absolute inset-0 z-0 outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0e13]"
       />
-      <div className="pointer-events-none relative z-10 px-4 py-3.5">
+      <div className="ph-row-body pointer-events-none relative z-10 px-4 py-3.5">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 pr-12">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[#0a0c11] text-sm font-bold text-zinc-300">
@@ -271,14 +274,14 @@ export const BoardResult = memo(function BoardResult({
               </span>
             </span>
             <div className="min-w-0">
-              <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+              <div className="ph-row-head flex min-w-0 flex-wrap items-center gap-1.5">
                 <h2 className="break-words text-[17px] font-semibold tracking-tight text-white">{board.name}</h2>
                 {!board.hasPinout ? <span className="text-[10px] text-zinc-400">No in-app map</span> : null}
-                {board.warningCount ? <span className="ph-row-warning inline-flex items-center gap-1 text-[11px] text-orange-200"><TriangleAlert className="size-3" aria-hidden="true" />{board.warningCount}<span className="sr-only"> wiring</span> {board.warningCount === 1 ? "caution" : "cautions"}</span> : null}
+                {board.warningCount ? <span className="ph-row-warning inline-flex items-center gap-1 text-[11px] text-orange-200"><TriangleAlert className="size-3" aria-hidden="true" /><span>{board.warningCount}<span className="sr-only"> wiring</span><span className="ph-row-warning-word"> {board.warningCount === 1 ? "caution" : "cautions"}</span></span></span> : null}
               </div>
               <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="text-xs text-zinc-500">
-                  {board.vendor} · {board.category} · {board.logicLevel}
+                <span className="ph-row-meta text-xs text-zinc-500">
+                  <span className="ph-row-vendor">{board.vendor} · </span>{board.category} · {board.logicLevel}
                 </span>
                 {matchedBy ? (
                   <span className="shrink-0 rounded border border-cyan-300/25 bg-cyan-300/[0.07] px-1.5 py-px font-mono text-[10px] uppercase tracking-[0.1em] text-cyan-200/90">
@@ -297,14 +300,14 @@ export const BoardResult = memo(function BoardResult({
 
         <p
           className={clsx(
-            "mt-2 line-clamp-2 text-[13px] leading-5 transition",
+            "ph-row-about mt-2 line-clamp-2 text-[13px] leading-5 transition",
             selected ? "text-zinc-200" : "text-zinc-400",
           )}
         >
           {board.description}
         </p>
 
-        <div className="mt-2.5 flex flex-wrap items-center gap-1">
+        <div className="ph-row-chips mt-2.5 flex flex-wrap items-center gap-1">
           {board.interfaces.slice(0, 7).map((item) => (
             <InterfaceChip key={item} name={item} />
           ))}

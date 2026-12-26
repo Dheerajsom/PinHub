@@ -60,7 +60,7 @@ const catalog = [pi5, hat, ...extras].map(summarizeBoard);
 
 function setViewport(desktop: boolean) {
   window.matchMedia = ((query: string) => ({
-    matches: query.includes("min-width: 1280px") ? desktop : false,
+    matches: query.includes("min-width: 1024px") ? desktop : false,
     media: query,
     onchange: null,
     addEventListener: () => {},
@@ -387,28 +387,29 @@ describe("PinHubApp list controls", () => {
   it("keeps Favorites and the sort above the list, with or without a search", async () => {
     setViewport(true);
     const { container } = renderApp();
-    const tools = container.querySelector<HTMLElement>(".ph-list-tools")!;
+    const tools = container.querySelector<HTMLElement>(".ph-bench-bar")!;
     const list = container.querySelector(".ph-results")!;
     const favorites = () => within(tools).getByRole("button", { name: /^Favorites/ });
     const sort = () => within(tools).getByRole("combobox", { name: "Sort boards" });
-    expect(tools.nextElementSibling).toBe(list);
+    expect(tools.parentElement!.contains(list)).toBe(true);
+    expect(tools.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(favorites() && sort()).toBeTruthy();
-    expect(within(tools).getByRole("button", { name: "strap pins" })).toBeTruthy();
 
-    fireEvent.click(within(tools).getByRole("button", { name: "I2C" }));
+    // The filter panel has an I2C token too, folded away.
+    fireEvent.click(within(container.querySelector<HTMLElement>(".ph-queries")!).getByRole("button", { name: "I2C" }));
     expect((screen.getByLabelText("Search boards") as HTMLInputElement).value).toBe("I2C");
-    await waitFor(() => expect(within(tools).queryByRole("button", { name: "strap pins" })).toBeNull());
+    await waitFor(() => expect(container.querySelector(".ph-queries")).toBeNull());
     expect(favorites() && sort()).toBeTruthy();
   });
 });
 
 describe("PinHubApp active filters", () => {
-  it("lists them inside the Platform panel and adds only a count to the header", async () => {
+  it("lists them above the boards and adds only a count to the header", async () => {
     setViewport(true);
     history.replaceState(null, "", "/?category=Microcontroller&pinout=yes");
     const { container } = renderApp();
     const group = await screen.findByRole("group", { name: "Active filters" });
-    expect(group.closest("section")!.textContent).toMatch(/^Platform/);
+    expect(group.closest("section")!.id).toBe("board-results");
     const header = container.querySelector("[data-sticky-header]")!;
     expect(header.contains(group)).toBe(false);
     expect(within(header as HTMLElement).getByRole("button", { name: /^Filters\s*2$/ })).toBeTruthy();
@@ -420,7 +421,7 @@ describe("PinHubApp active filters", () => {
     ]);
   });
 
-  it("keeps focus in the panel as filters are removed", async () => {
+  it("keeps focus on the bench as filters are removed", async () => {
     setViewport(true);
     history.replaceState(null, "", "/?category=Microcontroller&pinout=yes");
     renderApp();
@@ -429,9 +430,10 @@ describe("PinHubApp active filters", () => {
     expect(screen.getByRole("group", { name: "Active filters" }).textContent).toMatch(/^Active filters 1/);
     const category = screen.getByRole("button", { name: "Remove Microcontroller filter" });
     expect(document.activeElement).toBe(category);
-    const platform = category.closest("section")!;
     fireEvent.click(category);
     expect(screen.queryByRole("group", { name: "Active filters" })).toBeNull();
-    expect(document.activeElement).toBe(within(platform).getAllByRole("button")[0]);
+    expect(document.activeElement).toBe(
+      within(screen.getByRole("group", { name: "Platform" })).getAllByRole("button")[0],
+    );
   });
 });

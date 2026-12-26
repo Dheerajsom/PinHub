@@ -143,6 +143,8 @@ for (const viewport of [{ width: 360, height: 800 }, { width: 390, height: 844 }
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.goto("/");
         await touchSize(page.getByRole("button", { name: /^Use (light|dark) theme$/ }));
+        await page.locator("#catalog-workspace").getByRole("button", { name: /^Filters/ }).click();
+        await expect(page.locator(".ph-token").first()).toBeVisible();
         for (const token of await page.locator(".ph-token").all()) await touchSize(token);
         await touchSize(page.locator(".ph-filter-option").first());
         await noOverflow(page);

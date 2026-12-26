@@ -22,8 +22,6 @@ export type CatalogSearch = {
     /** Id of the panel the button shows and hides. */
     panelId: string;
     buttonRef: RefObject<HTMLButtonElement | null>;
-    /** The width from which the page shows its filters without the button. */
-    alwaysShownFrom: "lg" | "xl";
   };
 };
 

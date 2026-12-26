@@ -66,13 +66,13 @@ export function BoardDetailPanel({
         <BoardDetail board={board} onBackToResults={onBackToResults} />
       ) : (
         <aside
-          className="min-w-0 space-y-4 xl:sticky xl:top-[5.25rem] xl:self-start"
+          className="min-w-0 space-y-4"
           aria-busy={!failed}
         >
           <button
             type="button"
             onClick={onBackToResults}
-            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181f] px-3 text-sm font-medium text-zinc-300 transition hover:border-cyan-300/50 hover:text-white xl:hidden"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181f] px-3 text-sm font-medium text-zinc-300 transition hover:border-cyan-300/50 hover:text-white lg:hidden"
           >
             <ArrowUp className="size-4" aria-hidden="true" />
             Back to results
@@ -120,13 +120,13 @@ function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
   const verifySourceOfficial = isOfficialVerificationSource(board, verifySource);
   const revisionNotes = revisionNotesFor(board);
   return (
-    <aside className="ph-inspector min-w-0 space-y-3 xl:sticky xl:top-[5.25rem] xl:max-h-[calc(100vh-6.25rem)] xl:self-start xl:overflow-y-auto xl:pb-2">
+    <aside className="ph-inspector min-w-0 space-y-3">
       {/* Stacked-layout escape hatch: the detail panel sits below the result
           list below the desktop workspace, so offer a quick way back up. */}
       <button
         type="button"
         onClick={onBackToResults}
-        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181f] px-3 text-sm font-medium text-zinc-300 shadow-[0_1px_2px_rgba(0,0,0,0.4)] transition hover:border-cyan-300/50 hover:bg-[#1c2029] hover:text-white active:scale-[0.99] xl:hidden"
+        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181f] px-3 text-sm font-medium text-zinc-300 shadow-[0_1px_2px_rgba(0,0,0,0.4)] transition hover:border-cyan-300/50 hover:bg-[#1c2029] hover:text-white active:scale-[0.99] lg:hidden"
       >
         <ArrowUp className="size-4" aria-hidden="true" />
         Back to results
@@ -136,18 +136,21 @@ function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
           selection, and the catalog row already names the category. */}
       <section className="ph-identity surface-panel rounded-xl p-4">
         <BoardPortrait id={board.id} />
-        <h2 className="flex items-center gap-3 text-[22px] font-semibold leading-tight tracking-tight text-white">
+        <h2 className="ph-board-name flex items-center gap-3 text-[22px] font-semibold leading-tight tracking-tight text-white">
           <span className="grid size-7 shrink-0 place-items-center">
             <VendorLogo vendor={board.vendor} size={22} />
           </span>
           <span className="min-w-0 break-words">{board.name}</span>
         </h2>
+        {/* Below lg the open row right above already says this. */}
+        <p className="ph-board-about hidden text-sm leading-6 text-zinc-400 lg:block">{board.description}</p>
         <SpecTable board={board} className="mt-2 border-y border-white/10" />
-        <div className="mt-4">
+        <div className="ph-board-actions mt-4">
           <BoardActions board={board} showBoardPage />
         </div>
       </section>
 
+      <div className="ph-board-facts">
       <BoardPriceLink boardId={board.id} />
 
       {/* All recorded hazards stay visible before the map, including board
@@ -158,11 +161,13 @@ function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
         verifySourceOfficial={verifySourceOfficial}
         reportUrl={pinReportUrl(pinReportContextFor(board))}
       />
+      </div>
 
-      <section className="surface-panel rounded-xl p-4">
+      <section className="ph-board-map surface-panel rounded-xl p-4">
         <PinoutTabs board={board} />
       </section>
 
+      <div className="ph-board-notes">
       <section className="surface-panel rounded-xl p-4">
         <div className="mb-3 flex items-center gap-2">
           <span className="grid size-7 place-items-center rounded-md border border-white/10 bg-[#0a0c11]">
@@ -252,6 +257,7 @@ function BoardDetail({ board, onBackToResults }: BoardDetailProps) {
           Check your silkscreen revision against these sources before wiring.
         </p>
       </section>
+      </div>
     </aside>
   );
 }

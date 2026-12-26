@@ -129,8 +129,8 @@ test.describe("catalog workspace", () => {
     }
   });
 
-  test("keeps the catalog in its compact layout at 1024px", async ({ page }) => {
-    await page.setViewportSize({ width: 1024, height: 900 });
+  test("keeps the catalog in one column below 1024px", async ({ page }) => {
+    await page.setViewportSize({ width: 1023, height: 900 });
     await page.goto("/");
 
     await expect(page.locator("#catalog-workspace")).toBeVisible();
@@ -139,18 +139,6 @@ test.describe("catalog workspace", () => {
       getComputedStyle(element).gridTemplateColumns.split(" "),
     );
     expect(columns).toHaveLength(1);
-  });
-
-  test("uses the full three-column workspace at 1280px", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/");
-
-    await expect(page.locator("#catalog-workspace")).toBeVisible();
-    await expect(page.getByRole("button", { name: /filters/i })).toBeHidden();
-    const columns = await page.locator("#catalog-workspace").evaluate((element) =>
-      getComputedStyle(element).gridTemplateColumns.split(" "),
-    );
-    expect(columns).toHaveLength(3);
   });
 });
 

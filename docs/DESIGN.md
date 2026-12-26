@@ -28,30 +28,22 @@ encodes a real electrical or provenance fact.
 ```
 ┌ Header ──────────────────────────────────────────────────────┐
 │ Logo · Pin Maps Tools Prices Updates · Search · theme gear GH│
-├──────────────┬───────────────────────┬───────────────────────┤
-│ Filter rail  │ Board catalog (list)  │ Board detail panel    │
-│ · Category   │ · dense result rows   │ · identity + specs    │
-│ · Interface  │ · relevance-ranked    │ · Before you wire     │
-│ · (Voltage)  │                       │ · Pin map (tabs)      │
-│ · (Sources)  │                       │ · Highlights          │
-│ · Curation   │                       │ · Source references   │
-└──────────────┴───────────────────────┴───────────────────────┘
+├ Latest update · Try suggestions ─────────────────────────────┤
+├ Platforms ──────────────────── Filters · Favorites · sort ───┤
+│ (Filters)  │ Boards      │ Selected board                    │
+│ docked     │ · name      ●─● name · actions                  │
+│ only while │ · platform  │ pin map         │ specs · price   │
+│ open       │ · voltage   │ (tabs)          │ before you wire │
+└────────────┴─────────────┴───────────────────────────────────┘
   Footer: disclaimer + catalog stats
 ```
 
 - **Header** — the one bar every page wears, pinned, with the board search
-  (§26). Below `xl` it also holds the Filters button and its count. Active
+  (§26). Below `lg` it also holds the Filters button and its count. Active
   filters never change its height.
-- **List controls** — Favorites and sort, on the row above the full list.
-- **Filter rail** (left, 15rem) — every facet with per-option counts; see
-  §7 for the menu and token controls. Curation note explains why
-  some boards lack in-app maps.
-- **Catalog** (center, fluid) — single-column list of compact result rows,
-  relevance-ranked when a query is present.
-- **Detail panel** (right, `clamp(22rem, 30vw, 30rem)`, sticky, scrolls
-  independently) — identity, specs, "Before you wire" cautions with the
-  verify link, pin map tabs, highlights, sources. Container-query driven: it adapts to its own width, never the
-  viewport.
+- **The bench** (§27): the controls, the list, and the selected board in one
+  frame from `lg` up. Filters open beside the list with per-option counts; see
+  §7 for the menu and token controls.
 - **Board page** (`/boards/[id]`) — one page per board: identity and specs,
   "Before you wire" cautions (always before the map), price and revision
   notes, then the full-width pin workbench for deep inspection, then why it
@@ -358,9 +350,7 @@ Pinout data can destroy hardware; provenance is a first-class UI concern.
 
 ## 9. Responsive Design
 
-- **Desktop (≥1024px)**: three-column workspace (15rem rail / fluid list /
-  clamped detail), rail and detail independently sticky+scrollable under
-  the header. Max content width 1560px.
+- **Desktop (≥1024px)**: the bench (§27). Max content width 1560px.
 - **Tablet / narrow (<1024px)**: single column. Filters collapse behind the
   header toggle (badge shows active count, choosing a filter closes
   the sheet; opening it from partway down the list scrolls to it); detail stacks below results; selecting a board smooth-scrolls
@@ -938,3 +928,38 @@ section 21. The styles are in `src/app/header.css`.
 - **The log stays on the server.** The nav and the line read
   `src/lib/updates.ts`, so client components take them as props. A test fails
   if one imports them.
+
+## 27. The bench (2026-12-25)
+
+The owner said the catalog felt disconnected and lost. It was three floating
+columns with a scrollbar each, the search was far from its results, and the pin
+map sat below the fold of a 30rem panel. From 1024 px it is now one bench. This
+replaces the three-column parts of sections 2, 3, and 9. The styles are in
+`src/app/catalog.css`.
+
+- **One frame**, read left to right: narrow, pick, read. The bar on top holds the
+  platforms, Filters, Favorites, and sort, and stays pinned under the header.
+- **The board gets the room.** The list is `clamp(20rem, 26vw, 24rem)`; the board
+  takes the rest. Its pin map starts on the first screen, with specs, price, and
+  *Before you wire* beside it, as on the board page. When the board is under
+  43rem wide those come above the map instead, so cautions are never below it.
+- **A trace joins them.** `SelectionTrace` runs from the selected row to the
+  board's name, with 45° corners, and follows the row as the list scrolls. It is
+  accent, because it means selection. It lays itself in 0.3 s; with reduced
+  motion it is simply there.
+- **One visible scrollbar.** The page scrolls the board. The list scrolls in
+  place, and a fade at its foot says there is more. A newly selected board
+  starts at its name.
+- **Rows are for finding.** Name, cautions, type, and voltage. The logo stands
+  for the vendor. The description and interfaces are on the board.
+- **No boxes inside the frame**, except the price and the cautions, whose color
+  means something.
+- **Filters are folded away** until asked for, then dock beside the list and stay
+  open while used. Active filters are listed above the boards at every width, so
+  a folded panel never hides one. On a phone they lead the panel while it is
+  open.
+- **A pin search answers on the board side**, above the board it is about.
+- **The latest-update line and the Try suggestions** share a row above the frame
+  and leave during a search.
+- **Below 1024 px** nothing moved: the same parts stack, rows keep their
+  description and interfaces, and a row opens its board underneath.

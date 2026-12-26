@@ -46,6 +46,7 @@ import { CatalogSearchContext } from "@/components/header/catalog-search";
 import { revealBelowHeader } from "@/components/catalog/reveal-below-header";
 import { PinLookupAnswer } from "@/components/catalog/PinLookupAnswer";
 import { isPinLikeQuery } from "@/lib/pin-match";
+import { SelectionTrace } from "@/components/catalog/SelectionTrace";
 import { ListControls } from "@/components/catalog/ListControls";
 import {
   isDesktopCatalogLayout,
@@ -193,9 +194,9 @@ export function PinHubApp({
     status: "ready",
     board: initialBoard,
   });
-  // Below the full three-column workspace the filter sidebar is collapsed
-  // into a toggle so the catalog stays wide enough to scan comfortably.
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  // Filters stay folded away until asked for: the list and the board share the
+  // width. On the desktop they dock beside the list and stay open while used.
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersToggleRef = useRef<HTMLButtonElement>(null);
   // The category disclosure is the reader's to open and close. It opens itself
   // when a category becomes active (say, from a shared URL) but never closes
@@ -216,6 +217,7 @@ export function PinHubApp({
   const { onToggleFavorite, favoriteMessage } = useFavoriteToggle();
   const isDesktop = useDesktopCatalogLayout();
   const searchRef = useRef<HTMLInputElement>(null);
+  const benchRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLElement>(null);
   const [detailLoader] = useState(() =>
     createBoardDetailLoader([initialBoard]),
@@ -376,6 +378,7 @@ export function PinHubApp({
   function resetResultView() {
     setSelectedId("");
     setMobileDetailOpen(false);
+    document.getElementById("board-results")?.scrollTo?.({ top: 0 });
   }
 
   function applyFilters(update: (current: CatalogState) => Partial<CatalogState>) {
@@ -388,11 +391,11 @@ export function PinHubApp({
     { closeFilters = false } = {},
   ) {
     applyFilters(update);
-    if (closeFilters && mobileFiltersOpen) {
-      setMobileFiltersOpen(false);
-      // The panel (and the control just used) disappears below xl; hand focus
-      // back to the toggle that opened it instead of dropping it on <body>.
-      if (!isDesktop) filtersToggleRef.current?.focus({ preventScroll: true });
+    if (closeFilters && filtersOpen && !isDesktop) {
+      setFiltersOpen(false);
+      // The panel takes the control just used with it; hand focus back to the
+      // toggle that opened it instead of dropping it on <body>.
+      filtersToggleRef.current?.focus({ preventScroll: true });
     }
   }
 
@@ -449,9 +452,9 @@ export function PinHubApp({
     });
   }
 
-  function toggleMobileFilters() {
-    setMobileFiltersOpen(!mobileFiltersOpen);
-    if (mobileFiltersOpen) return;
+  function toggleFilters() {
+    setFiltersOpen(!filtersOpen);
+    if (filtersOpen || isDesktop) return;
     // The panel opens above the results while its button is pinned, so from
     // partway down the list it would open off screen, active filters and all.
     window.requestAnimationFrame(() =>
@@ -479,14 +482,35 @@ export function PinHubApp({
     resetResultView();
     // The search is in reach from anywhere in the list, and the matches start
     // at the top of it.
-    window.requestAnimationFrame(() => revealBelowHeader(resultsRef.current, "instant"));
+    window.requestAnimationFrame(() =>
+      revealBelowHeader(isDesktop ? benchRef.current : resultsRef.current, "instant"),
+    );
   }
+
+  // On the desktop the page scrolls the board, not the list. A newly selected
+  // board starts at its name, and its row stays in view in the list.
+  const shownIdRef = useRef(selectedBoard.id);
+  useEffect(() => {
+    if (!isDesktop || shownIdRef.current === selectedBoard.id) return;
+    shownIdRef.current = selectedBoard.id;
+    revealBelowHeader(benchRef.current, "instant");
+    const list = resultsRef.current;
+    const row = document.getElementById(`board-result-${selectedBoard.id}`);
+    if (!list || !row) return;
+    const view = list.getBoundingClientRect();
+    const box = row.getBoundingClientRect();
+    // At the top of the page the list runs on below the window, and its last
+    // rows are under the fade.
+    const bottom = Math.min(view.bottom, window.innerHeight) - 44;
+    if (box.top < view.top) list.scrollTop -= view.top - box.top + 8;
+    else if (box.bottom > bottom) list.scrollTop += box.bottom - bottom;
+  }, [isDesktop, selectedBoard.id]);
 
   // Stable identity so the memoized result rows don't re-render when only the
   // query or an unrelated row's state changes — which is why the layout and the
   // current selection are read at click time instead of being closed over. The
   // layout check must use the same query the layout does: a separate
-  // `(max-width: 1279px)` query disagrees at fractional widths, where neither
+  // `(max-width: 1023px)` query disagrees at fractional widths, where neither
   // matches and the detail would then render in neither column.
   const selectBoard = useCallback((id: string) => {
     const reselected = selectedIdRef.current === id;
@@ -597,6 +621,11 @@ export function PinHubApp({
     />
   );
 
+  // On a phone the open panel pushes the list a long way down, so the filters in
+  // effect go to the top of the panel instead.
+  const chips = <ActiveFilters filters={activeFilters} onReset={resetFilters} />;
+  const chipsInPanel = !isDesktop && filtersOpen;
+
   const headerSearch = {
     count: catalog.length,
     query,
@@ -614,12 +643,11 @@ export function PinHubApp({
       }
     },
     filters: {
-      open: mobileFiltersOpen,
+      open: filtersOpen,
       active: activeFilterCount,
-      onToggle: toggleMobileFilters,
+      onToggle: toggleFilters,
       panelId: "mobile-filters",
       buttonRef: filtersToggleRef,
-      alwaysShownFrom: "xl" as const,
     },
   };
 
@@ -628,17 +656,84 @@ export function PinHubApp({
       <CircuitBackground />
       <CatalogSearchContext value={headerSearch}>{header}</CatalogSearchContext>
 
-      <div id="catalog-workspace" data-catalog-view className="mx-auto grid max-w-[1560px] grid-cols-1 gap-4 px-4 py-4 sm:px-6 lg:px-8 xl:grid-cols-[14.5rem_minmax(0,1fr)_clamp(22rem,30vw,30rem)] xl:gap-5 xl:py-5">
+      <div data-catalog-view className="ph-workspace">
+        <FavoriteLimitToast message={favoriteMessage} />
+        {/* Announced, not shown: the list itself shows what matched. */}
+        <span className="sr-only" role="status" aria-live="polite">
+          Showing {visibleBoards.length} of {filteredBoards.length}{" "}
+          {hasActiveFilters ? "matches" : "boards"}
+          {hasActiveFilters ? ` · ${catalog.length} total` : ""}
+          {paging ? " · loading more" : ""}
+        </span>
+        {!hasActiveFilters ? (
+          <div className="ph-intro">
+            {latestUpdate}
+            <TryQueries
+              onQuery={(suggestion) => {
+                changeQuery(suggestion);
+                searchRef.current?.focus();
+              }}
+            />
+          </div>
+        ) : null}
+
+      {/* One bench: the controls, the list they act on, and the selected board
+          share a frame. Below lg the same parts stack. */}
+      <div
+        id="catalog-workspace"
+        ref={benchRef}
+        className={clsx("ph-bench", filteredBoards.length === 0 && "ph-bench-empty")}
+      >
+        <div className="ph-bench-bar">
+          {isDesktop ? (
+            <>
+              <div role="group" aria-label="Platform" className="ph-platforms">
+                {facetItems.platform.map((platform) => (
+                  <button
+                    key={platform}
+                    type="button"
+                    aria-pressed={platform === (catalogState.platform[0] ?? all)}
+                    onClick={() => selectFacet("platform", platform)}
+                  >
+                    {platform} <span>{facetCounts.platform.get(platform)}</span>
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={toggleFilters}
+                aria-expanded={filtersOpen}
+                aria-controls="mobile-filters"
+                className="ph-bench-filters"
+              >
+                <SlidersHorizontal aria-hidden="true" />
+                Filters
+                {activeFilterCount > 0 ? <span className="ph-bench-count">{activeFilterCount}</span> : null}
+              </button>
+            </>
+          ) : null}
+          <ListControls
+            favoritesOnly={showFavoritesOnly}
+            favoriteCount={favorites.size}
+            onFavorites={() =>
+              updateFilters((current) => ({ favoritesOnly: !current.favoritesOnly }))
+            }
+            sort={catalogState.sort}
+            sorts={catalogSorts}
+            hasQuery={Boolean(query)}
+            onSort={(sort) => setCatalogState((current) => ({ ...current, sort, page: 1 }))}
+          />
+        </div>
+
         <aside
           id="mobile-filters"
-          className={clsx(
-            "ph-filter-rail min-w-0 xl:sticky xl:top-[5.25rem] xl:max-h-[calc(100vh-6.25rem)] xl:self-start xl:overflow-y-auto xl:pb-2",
-            // Collapsed until the full desktop workspace fits; the sidebar is
-            // always visible from xl up.
-            mobileFiltersOpen ? "block" : "hidden xl:block",
-          )}
+          aria-label="Filters"
+          className={clsx("ph-filter-rail min-w-0", !filtersOpen && "hidden")}
         >
-          <FilterPanel title="Platform" icon={facetIcon(Cpu)} items={facetItems.platform} active={catalogState.platform[0] ?? all} counts={facetCounts.platform} onChange={(value) => selectFacet("platform", value)} footer={<ActiveFilters filters={activeFilters} onReset={resetFilters} />} />
+          {chipsInPanel ? chips : null}
+          {!isDesktop ? (
+            <FilterPanel title="Platform" icon={facetIcon(Cpu)} items={facetItems.platform} active={catalogState.platform[0] ?? all} counts={facetCounts.platform} onChange={(value) => selectFacet("platform", value)} />
+          ) : null}
           <details className="surface-panel rounded-xl p-3" open={categoryOpen} onToggle={(event) => setCategoryOpen(event.currentTarget.open)}>
             <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-1 text-sm font-semibold text-white">
               {facetIcon(Layers3)}
@@ -715,47 +810,21 @@ export function PinHubApp({
             />
           </label>
           <FacetMenu title="Connector" icon={facetIcon(Plug)} items={facetItems.connector} active={catalogState.connector[0] ?? all} counts={facetCounts.connector} allLabel="All connectors" noun="connectors" onChange={(value) => selectFacet("connector", value)} />
-          <LibraryRail catalog={catalog} />
+          {!isDesktop ? <LibraryRail catalog={catalog} /> : null}
         </aside>
+
+        <div className="ph-bench-answer">
+          <PinLookupAnswer query={query} search={lookupEntries} />
+        </div>
 
         <section
           ref={resultsRef}
           id="board-results"
-          className="min-w-0"
+          className="ph-bench-list min-w-0"
           aria-label="Board results"
         >
-          <FavoriteLimitToast message={favoriteMessage} />
-          <PinLookupAnswer query={query} search={lookupEntries} />
-          {isPinLikeQuery(query) ? <p className="mb-3 text-xs leading-5 text-zinc-400">Board results below use the board part of your query and active filters. Recorded signal matches appear above.</p> : null}
-          {/* Announced, not shown: the list itself shows what matched. */}
-          <span className="sr-only" role="status" aria-live="polite">
-            Showing {visibleBoards.length} of {filteredBoards.length}{" "}
-            {hasActiveFilters ? "matches" : "boards"}
-            {hasActiveFilters ? ` · ${catalog.length} total` : ""}
-            {paging ? " · loading more" : ""}
-          </span>
-          {!hasActiveFilters ? latestUpdate : null}
-          <div className="ph-list-tools">
-            {!hasActiveFilters ? (
-              <TryQueries
-                onQuery={(suggestion) => {
-                  changeQuery(suggestion);
-                  searchRef.current?.focus();
-                }}
-              />
-            ) : null}
-            <ListControls
-              favoritesOnly={showFavoritesOnly}
-              favoriteCount={favorites.size}
-              onFavorites={() =>
-                updateFilters((current) => ({ favoritesOnly: !current.favoritesOnly }))
-              }
-              sort={catalogState.sort}
-              sorts={catalogSorts}
-              hasQuery={Boolean(query)}
-              onSort={(sort) => setCatalogState((current) => ({ ...current, sort, page: 1 }))}
-            />
-          </div>
+          {chipsInPanel ? null : chips}
+          {isPinLikeQuery(query) ? <p className="ph-bench-note">These boards match the board part of your search.</p> : null}
           <div className="ph-results grid grid-cols-1">
             {visibleBoards.map((board) => (
               <Fragment key={board.id}>
@@ -782,7 +851,7 @@ export function PinHubApp({
                     role="region"
                     aria-label={`${board.name} details`}
                     tabIndex={-1}
-                    className="min-w-0 outline-none xl:hidden"
+                    className="min-w-0 outline-none lg:hidden"
                   >
                     <BoardDetailPanel
                       expectedBoard={board}
@@ -897,23 +966,32 @@ export function PinHubApp({
               </div>
             )
           ) : null}
+          {isDesktop ? (
+            <div className="ph-bench-library">
+              <LibraryRail catalog={catalog} />
+            </div>
+          ) : null}
         </section>
 
         {filteredBoards.length > 0 && isDesktop ? (
-          <div className="min-w-0">
-            <BoardDetailPanel
-              expectedBoard={selectedBoard}
-              detailState={detailState}
-              onRetry={retryBoardDetail}
-              onBackToResults={() =>
-                resultsRef.current?.scrollIntoView({
-                  behavior: scrollBehavior(),
-                  block: "start",
-                })
-              }
-            />
-          </div>
+          <>
+            <SelectionTrace boardId={selectedBoard.id} benchRef={benchRef} />
+            <div className="ph-bench-board">
+              <BoardDetailPanel
+                expectedBoard={selectedBoard}
+                detailState={detailState}
+                onRetry={retryBoardDetail}
+                onBackToResults={() =>
+                  resultsRef.current?.scrollIntoView({
+                    behavior: scrollBehavior(),
+                    block: "start",
+                  })
+                }
+              />
+            </div>
+          </>
         ) : null}
+      </div>
       </div>
     </main>
   );
