@@ -43,6 +43,7 @@ export default async function ComparePage({
         catalog={catalog}
         initialCompareIds={selected.map((board) => board.id)}
         unknownBoards={unknown}
+        header={<SiteHeader current="/compare" width="wide" />}
       />
     );
   }

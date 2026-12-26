@@ -5,18 +5,20 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { SectionNav } from "@/components/SectionNav";
-import { siteTools } from "@/components/site-sections";
+import { formatShortReleaseDate, releases } from "@/lib/updates";
+import { siteToolGroups, siteTools } from "@/components/site-sections";
 
 afterEach(cleanup);
 
 describe("SectionNav", () => {
-  it("shows the three browsing sections and marks the current one", () => {
-    render(<SectionNav current="/compare" />);
+  it("shows What's new beside the other sections and marks the current one", () => {
+    render(<SectionNav current="/updates" />);
     const nav = screen.getByRole("navigation", { name: "PinHub sections" });
     const links = within(nav).getAllByRole("link");
-    expect(links.map((link) => link.textContent)).toEqual(["Pin Maps", "Compare", "Prices"]);
-    expect(links.map((link) => link.getAttribute("href"))).toEqual(["/", "/compare", "/prices"]);
-    expect(screen.getByRole("link", { name: "Compare" }).getAttribute("aria-current")).toBe("page");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(["/", "/prices", "/updates"]);
+    const updates = screen.getByRole("link", { name: /^What's new/ });
+    expect(updates.getAttribute("aria-current")).toBe("page");
+    expect(updates.textContent).toContain(formatShortReleaseDate(releases[0].date));
     expect(screen.getByRole("link", { name: "Pin Maps" }).getAttribute("aria-current")).toBeNull();
   });
 
@@ -30,6 +32,28 @@ describe("SectionNav", () => {
       const link = screen.getByRole("link", { name: new RegExp(tool.label) });
       expect(link.getAttribute("href")).toBe(tool.href);
       expect(link.textContent).toContain(tool.summary);
+    }
+  });
+
+  it("groups the tools, with Compare among the ways to choose a board", () => {
+    render(<SectionNav current="/compare" />);
+    fireEvent.click(screen.getByRole("button", { name: /^Tools.*current: Compare boards/ }));
+    for (const group of siteToolGroups) {
+      const list = screen.getByRole("list", { name: group.label });
+      expect(within(list).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(
+        group.tools.map((tool) => tool.href),
+      );
+    }
+    const choose = screen.getByRole("list", { name: "Choose a board" });
+    expect(within(choose).getByRole("link", { name: /^Compare boards/ }).getAttribute("aria-current")).toBe("page");
+  });
+
+  it("keeps the update log out of client components", () => {
+    // The nav and the catalog line read it on the server; a client component
+    // importing either would send the whole log to every visitor.
+    for (const file of ["PinHubApp.tsx", "DiscoveryApp.tsx", "PricesApp.tsx", "ToolsMenu.tsx"]) {
+      const source = readFileSync(join(process.cwd(), "src", "components", file), "utf8");
+      expect(source, file).not.toMatch(/from "@\/(components\/(SiteHeader|SectionNav|updates\/.+)|lib\/updates)"/);
     }
   });
 

@@ -39,13 +39,11 @@ import { VendorLogo } from "@/components/VendorLogo";
 import { ActiveFilters, type ActiveFilter, BoardResult, FilterPanel } from "@/components/catalog/CatalogListParts";
 import { FacetMenu } from "@/components/catalog/FacetMenu";
 import { BoardDetailPanel, type DetailState } from "@/components/BoardDetailPanel";
-import { SectionNav } from "@/components/SectionNav";
 import { LibraryRail } from "@/components/ProjectShelf";
 import { useCatalogUrlState } from "@/components/catalog/useCatalogUrlState";
 import { useCatalogResults } from "@/components/catalog/useCatalogResults";
 import { FavoriteLimitToast, useFavoriteToggle } from "@/components/catalog/useFavoriteToggle";
 import { useSlashToFocus } from "@/components/catalog/useSlashToFocus";
-import { CatalogHeader } from "@/components/catalog/CatalogHeader";
 import { PinLookupAnswer } from "@/components/catalog/PinLookupAnswer";
 import { isPinLikeQuery } from "@/lib/pin-match";
 import { SortMenu, sortOptionsFor } from "@/components/catalog/SortMenu";
@@ -176,14 +174,17 @@ function uniqueValues(values: Iterable<string>, sorted = false): string[] {
 type PinHubAppProps = {
   catalog: BoardSummary[];
   initialBoard: Board;
-  sourceCount: number;
+  /** `SiteHeader` and `LatestUpdate`, rendered by the page on the server. */
+  header?: ReactNode;
+  latestUpdate?: ReactNode;
 };
 
 
 export function PinHubApp({
   catalog,
   initialBoard,
-  sourceCount,
+  header,
+  latestUpdate,
 }: PinHubAppProps) {
   const [catalogState, setCatalogState] = useCatalogUrlState("/");
   const query = catalogState.query;
@@ -632,15 +633,10 @@ export function PinHubApp({
   return (
     <main className="ph-catalog relative isolate">
       <CircuitBackground />
-      <CatalogHeader
-        boardCount={catalog.length}
-        interfaceCount={facetItems.interface.length - 1}
-        sourceCount={sourceCount}
-      />
+      {header}
 
       <div ref={commandBarRef} data-sticky-header className="ph-commandbar sticky top-0 z-40">
         <div className="mx-auto flex max-w-[1560px] flex-wrap items-center gap-2 px-4 py-2.5 sm:px-6 lg:px-8">
-          <SectionNav current="/" className="max-[1200px]:basis-full max-[1200px]:justify-between" />
           <label className="ph-search-shell relative block w-full min-w-44 flex-1 rounded-lg max-[768px]:basis-full sm:w-auto">
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
@@ -668,7 +664,7 @@ export function PinHubApp({
                   );
                 }
               }}
-              placeholder="Search boards, vendors, specs…"
+              placeholder={`Search ${catalog.length} boards…`}
               aria-label="Search boards"
               aria-controls="board-results"
               className="ph-search-input min-h-11 w-full rounded-lg border-0 bg-transparent pl-10 pr-12 text-sm outline-none"
@@ -865,6 +861,7 @@ export function PinHubApp({
             {hasActiveFilters ? ` · ${catalog.length} total` : ""}
             {paging ? " · loading more" : ""}
           </span>
+          {!hasActiveFilters ? latestUpdate : null}
           {!hasActiveFilters ? (
             <CommonBoards
               boards={commonBoards}

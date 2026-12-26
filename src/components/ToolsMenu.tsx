@@ -3,13 +3,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { clsx } from "clsx";
-import { ChevronDown, History, Wrench } from "lucide-react";
-import { siteTools } from "@/components/site-sections";
+import { ChevronDown, Wrench } from "lucide-react";
+import { siteToolGroups, siteTools } from "@/components/site-sections";
 import { usePopoverPlacement } from "@/components/usePopoverPlacement";
 
 /**
- * The Tools entry in the section nav: one button that opens a short list of
- * PinHub's workflows, each with a plain sentence about what it does. A newcomer
+ * The Tools entry in the section nav: one button that opens PinHub's
+ * workflows in two groups, each with a plain sentence about what it does. A newcomer
  * reads "Check code: paste a sketch…" instead of guessing what "Check" means.
  *
  * A disclosure (button + list of links), not an ARIA menu: every item is an
@@ -22,9 +22,8 @@ export function ToolsMenu({ current }: { current: string }) {
   const panelId = `${useId()}-tools`;
   const currentTool = siteTools.find((tool) => tool.href === current);
 
-  // Lines up with the button's right edge when it can; the nav is not always
-  // the row's last item (the catalog puts search after it).
-  const placement = usePopoverPlacement(rootRef, open, 320);
+  // Opens rightward from the button; on a phone it is clamped to the screen.
+  const placement = usePopoverPlacement(rootRef, open, 600);
 
   useEffect(() => {
     if (!open) return;
@@ -68,7 +67,7 @@ export function ToolsMenu({ current }: { current: string }) {
             : "ph-nav-link text-zinc-500",
         )}
       >
-        <Wrench className="size-3.5 max-[559px]:hidden" aria-hidden="true" />
+        <Wrench className="size-3.5 max-[559px]:hidden md:max-lg:hidden" aria-hidden="true" />
         Tools
         {currentTool ? <span className="sr-only">, current: {currentTool.label}</span> : null}
         <ChevronDown
@@ -83,38 +82,36 @@ export function ToolsMenu({ current }: { current: string }) {
           style={
             placement
               ? { left: placement.left, width: placement.width, maxHeight: placement.maxHeight, overflowY: "auto", overscrollBehavior: "contain" }
-              : { right: 0, width: "min(20rem, calc(100vw - 2rem))" }
+              : { left: 0, width: 0, overflow: "hidden", visibility: "hidden" }
           }
         >
-          <ul className="grid gap-0.5">
-            {siteTools.map(({ href, label, summary, icon: Icon }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  aria-current={href === current ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                  className="ph-tools-item flex min-h-11 items-start gap-3 rounded-lg px-3 py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70"
-                >
-                  <Icon className="mt-0.5 size-4 shrink-0 text-cyan-200" aria-hidden="true" />
-                  <span className="min-w-0">
-                    <span className="block text-sm font-medium text-white">{label}</span>
-                    <span className="mt-0.5 block text-xs leading-5 text-zinc-400">{summary}</span>
-                  </span>
-                </Link>
-              </li>
+          <div className="grid gap-x-2 gap-y-3 sm:grid-cols-2">
+            {siteToolGroups.map((group, index) => (
+              <div key={group.label} className="min-w-0">
+                <p id={`${panelId}-${index}`} className="px-3 pb-1 pt-2 text-xs text-zinc-400">
+                  {group.label}
+                </p>
+                <ul aria-labelledby={`${panelId}-${index}`} className="grid gap-0.5">
+                  {group.tools.map(({ href, label, summary, icon: Icon }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        aria-current={href === current ? "page" : undefined}
+                        onClick={() => setOpen(false)}
+                        className="ph-tools-item flex min-h-11 items-start gap-3 rounded-lg px-3 py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70"
+                      >
+                        <Icon className="mt-0.5 size-4 shrink-0 text-cyan-200" aria-hidden="true" />
+                        <span className="min-w-0">
+                          <span className="block text-sm font-medium text-white">{label}</span>
+                          <span className="mt-0.5 block text-xs leading-5 text-zinc-400">{summary}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
-          {/* Not a tool, so it sits apart; it is here because this menu is on
-              every page at every width. */}
-          <Link
-            href="/updates"
-            aria-current={current === "/updates" ? "page" : undefined}
-            onClick={() => setOpen(false)}
-            className="ph-tools-item ph-tools-updates mt-1.5 flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70"
-          >
-            <History className="size-4 shrink-0 text-cyan-200" aria-hidden="true" />
-            What&apos;s new
-          </Link>
+          </div>
         </div>
       ) : null}
     </div>

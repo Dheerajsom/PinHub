@@ -195,10 +195,15 @@ test("light-theme price navigation uses readable green ink", async ({ page }) =>
   await page.locator("html").evaluate((element) => {
     element.setAttribute("data-theme", "light");
   });
-  await expect(
-    page.getByRole("navigation", { name: "PinHub sections" })
-      .getByRole("link", { name: "Prices", exact: true }),
-  ).toHaveCSS("color", "rgb(22, 101, 52)");
+  const prices = page.getByRole("navigation", { name: "PinHub sections" })
+    .getByRole("link", { name: "Prices", exact: true });
+  // The default colorway keeps its navy header in the light theme; the others
+  // have a light one.
+  await expect(prices).toHaveCSS("color", "rgb(139, 234, 186)");
+  await page.locator("html").evaluate((element) => {
+    element.setAttribute("data-colorway", "blueprint");
+  });
+  await expect(prices).toHaveCSS("color", "rgb(22, 101, 52)");
 });
 
 test("pinout SVG definitions have unique IDs", async ({ page }) => {

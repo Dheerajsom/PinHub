@@ -1,4 +1,6 @@
 import { PinHubApp } from "@/components/PinHubApp";
+import { SiteHeader } from "@/components/SiteHeader";
+import { LatestUpdate } from "@/components/updates/LatestUpdate";
 import { boards } from "@/lib/boards";
 import { assertBoardVisualsValid } from "@/lib/board-visual-validation";
 import { assertBoardSourcesValid } from "@/lib/source-trust";
@@ -11,10 +13,6 @@ assertBoardSourcesValid(boards);
 assertBoardVisualsValid();
 
 const catalog = boards.map(summarizeBoard);
-const sourceCount = boards.reduce(
-  (total, board) => total + board.sourceLinks.length,
-  0,
-);
 
 export default function Home() {
   const initialBoard = boards[0];
@@ -24,7 +22,8 @@ export default function Home() {
     <PinHubApp
       catalog={catalog}
       initialBoard={initialBoard}
-      sourceCount={sourceCount}
+      header={<SiteHeader current="/" width="wide" />}
+      latestUpdate={<LatestUpdate />}
     />
   );
 }

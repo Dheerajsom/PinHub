@@ -21,16 +21,16 @@ for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    for (const path of ["/", "/compare", "/prices", "/check", "/find"]) {
+    for (const path of ["/", "/compare", "/prices", "/check", "/find", "/updates"]) {
       await page.goto(path);
       const nav = page.getByRole("navigation", { name: "PinHub sections" });
-      for (const name of ["Pin Maps", "Compare", "Prices"]) {
-        await onScreen(page, nav.getByRole("link", { name, exact: true }), viewport.width);
+      for (const name of [/^Pin Maps$/, /^Prices$/, /^What's new/]) {
+        await onScreen(page, nav.getByRole("link", { name }), viewport.width);
       }
       const tools = nav.getByRole("button", { name: /^Tools/ });
       await onScreen(page, tools, viewport.width);
       await tools.click();
-      for (const name of ["Board finder", "Pin planner", "Code check", "Connect two boards"]) {
+      for (const name of ["Board finder", "Compare boards", "Pin planner", "Code check", "Connect two boards"]) {
         await onScreen(page, nav.getByRole("link", { name: new RegExp(`^${name}`) }), viewport.width);
       }
       await page.keyboard.press("Escape");
@@ -42,8 +42,19 @@ for (const viewport of viewports) {
   });
 }
 
+test("the catalog has one navbar, and only search stays pinned below it", async ({ page }) => {
+  await page.goto("/");
+  const header = page.locator("header.ph-header");
+  await expect(page.getByRole("navigation", { name: "PinHub sections" })).toHaveCount(1);
+  await expect(header.getByRole("navigation", { name: "PinHub sections" })).toBeVisible();
+  await expect(header.getByRole("heading", { level: 1, name: "PinHub" })).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
+  await expect(header).not.toBeInViewport();
+  await expect(page.getByRole("textbox", { name: "Search boards" })).toBeInViewport();
+});
+
 test("every page wears the same compact header outside the catalog", async ({ page }) => {
-  for (const path of ["/compare", "/prices", "/planner", "/check", "/link", "/find", "/boards/raspberry-pi-pico"]) {
+  for (const path of ["/compare", "/prices", "/updates", "/planner", "/check", "/link", "/find", "/boards/raspberry-pi-pico"]) {
     await page.goto(path);
     await expect(page.getByRole("link", { name: "PinHub catalog home" }), path).toBeVisible();
     await expect(page.getByRole("navigation", { name: "PinHub sections" }), path).toHaveCount(1);
@@ -52,8 +63,8 @@ test("every page wears the same compact header outside the catalog", async ({ pa
 
 test("light-theme nav links have no fill at rest", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("pinhub.theme", "light"));
-  // On /compare neither Pin Maps nor Tools is the current section.
-  await page.goto("/compare");
+  // On /prices neither Pin Maps nor Tools is the current section.
+  await page.goto("/prices");
   const nav = page.getByRole("navigation", { name: "PinHub sections" });
   for (const control of [nav.getByRole("link", { name: "Pin Maps", exact: true }), nav.getByRole("button", { name: /^Tools/ })]) {
     await expect(control).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -96,12 +107,43 @@ test("the board page reads cautions, then the pin map, and the old pinout path r
   await expect(map.getByRole("table")).toBeVisible();
 });
 
+// On an emulated phone an overflowing element widens `innerWidth`, so the panel
+// has to be measured against the document's own width, and with `isMobile` on.
+for (const viewport of [
+  { width: 360, height: 800 },
+  { width: 390, height: 844 },
+  { width: 412, height: 915 },
+  { width: 667, height: 375 },
+  { width: 844, height: 390 },
+]) {
+  test.describe(`Tools on a ${viewport.width}×${viewport.height} phone`, () => {
+    test.use({ viewport, isMobile: true, hasTouch: true });
+
+    test("the panel stays inside the screen each time it opens", async ({ page }) => {
+      for (const path of ["/", "/privacy"]) {
+        await page.goto(path);
+        const tools = page.getByRole("button", { name: /^Tools/ });
+        for (const open of ["first", "second"]) {
+          await tools.tap();
+          const edges = await page.locator(".ph-tools-panel").evaluate((panel) => {
+            const box = panel.getBoundingClientRect();
+            return { left: box.left, right: document.documentElement.clientWidth - box.right };
+          });
+          expect(edges.left, `${path}, ${open} open, left`).toBeGreaterThanOrEqual(15.5);
+          expect(edges.right, `${path}, ${open} open, right`).toBeGreaterThanOrEqual(15.5);
+          await tools.tap();
+          await expect(page.locator(".ph-tools-panel")).toHaveCount(0);
+        }
+      }
+    });
+  });
+}
+
 test.describe("touch landscape (844 × 390)", () => {
   test.use({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
 
-  test("the Tools list on the sticky catalog bar stays on screen and scrolls to its last tool", async ({ page }) => {
+  test("the Tools list stays on screen and scrolls to its last tool", async ({ page }) => {
     await page.goto("/");
-    await page.evaluate(() => window.scrollTo(0, 400));
     const nav = page.getByRole("navigation", { name: "PinHub sections" });
     await nav.getByRole("button", { name: /^Tools/ }).click();
     const panel = page.locator(".ph-tools-panel");

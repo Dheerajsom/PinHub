@@ -27,7 +27,7 @@ encodes a real electrical or provenance fact.
 
 ```
 ┌ Header ──────────────────────────────────────────────────────┐
-│ Logo · tagline           Boards/Interfaces/Sources · GitHub  │
+│ Logo · Pin Maps Tools Prices What's new · theme gear GitHub  │
 ├ Sticky command bar ──────────────────────────────────────────┤
 │ [ / Search ]  Filters · result count · Favorites             │
 ├──────────────┬───────────────────────┬───────────────────────┤
@@ -41,9 +41,9 @@ encodes a real electrical or provenance fact.
   Footer: disclaimer + catalog stats
 ```
 
-- **Header** — identity strip only: logo, one-line purpose statement, live
-  catalog metrics (boards, interfaces, source links), GitHub. Never grows.
-- **Command bar** — sticky. Search input (`/` shortcut), mobile Filters
+- **Header** — the one navbar every page wears (§26). It scrolls away; the
+  command bar below it stays.
+- **Command bar** — sticky. Search input (`/` shortcut; its placeholder carries the board count), mobile Filters
   toggle with active-count badge, live result count, Favorites toggle.
   Always one layer: active filters never add a row here.
 - **Filter rail** (left, 15rem) — every facet with per-option counts; see
@@ -876,7 +876,32 @@ each release.
   picked out as a highlight.
 - **Filters** are plain links (`?show=corrections`, `boards`, or `site`), so the
   page needs no script of its own and a filtered list can be shared.
-- **Entry points:** the catalog header from 1024 px, the end of the Tools menu,
-  and the footer on every page.
+- **Entry points:** the navbar and footer on every page, and one line on the
+  catalog (§26).
 - `src/lib/updates.ts` holds the log. `test/updates.test.tsx` fails when a board
   joins the catalog without being listed there.
+
+## 26. One navbar (2026-12-25)
+
+The catalog had two bars: an identity strip with counts, then the section nav
+squeezed in beside search. What's new read as one more count and was missing
+below 1024 px. This replaces the nav and header parts of section 21.
+
+- **Four entries, every page:** Pin Maps, Tools, Prices, What's new.
+  `SiteHeader` is the only header; `CatalogHeader` is gone. From 1024 px the
+  What's new entry carries the date of the newest release.
+- **Compare is a tool.** It is a task done with boards, like Board finder, so
+  Tools lists it. The menu has two groups in the order a project meets them:
+  *Choose a board* (Board finder, Compare boards) and *Wire and code it* (Pin
+  planner, Code check, Connect two boards). They sit side by side from 640 px,
+  which also keeps the menu on screen on a landscape phone.
+- **The command bar only searches.** It stays pinned; the nav scrolls away, as
+  it does on every other page.
+- **The latest-update line** sits above Common boards: date, boards added,
+  corrections. It leaves with Common boards while a search or filter is active.
+  It is a quiet panel, not a banner: no dismiss control, no caution colour.
+- **What left:** the tagline and the interface and source counts. The board
+  count moved into the search placeholder.
+- **The log stays on the server.** The nav and the line read
+  `src/lib/updates.ts`, so client components take them as props. A test fails
+  if one imports them.

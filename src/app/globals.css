@@ -965,6 +965,7 @@ button {
   background: var(--selection);
 }
 .ph-navigation .ph-nav-link { color: var(--foreground); }
+.ph-nav-date { font-weight: 400; }
 @media (max-width: 440px) {
   .ph-navigation .ph-section-link { gap: 4px; font-size: 12px; }
 }
@@ -1207,6 +1208,25 @@ button {
 :root[data-theme="light"] .ph-find-open:hover {
   background-color: var(--ph-accent-ink-strong);
 }
+
+/* The catalog's one-line summary of the newest release. */
+.ph-latest-update {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--foreground);
+  transition: border-color .15s;
+}
+.ph-latest-update:hover { border-color: var(--signal); }
+.ph-latest-update time { margin-right: 6px; font-weight: 600; }
+.ph-latest-more { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; font-weight: 550; color: var(--signal); }
+@media (prefers-reduced-motion: reduce) { .ph-latest-update { transition: none; } }
 
 .ph-tools-panel {
   box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85);

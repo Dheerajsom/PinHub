@@ -27,9 +27,10 @@ links to official documentation, and most carry an interactive pin map.
 | `/updates` | **What's new.** Boards added, records corrected (with the old and new name of each changed pin), and site changes, by date; filter with `?show=corrections`, `boards`, or `site` |
 | `/privacy` | What PinHub stores (only in your browser, key by key), what it doesn't collect, and the no-warranty terms for pinout data |
 
-The header links to Pin Maps, Compare, and Prices; the **Tools** menu lists
-Board finder, Pin planner, Code check, and Connect two boards, each with a
-one-line summary, then **What's new**.
+Every page has the same header: Pin Maps, **Tools**, Prices, and **What's new**.
+Tools lists Board finder and Compare boards, then Pin planner, Code check, and
+Connect two boards, each with a one-line summary. The catalog also shows the
+newest release in one line above the common boards.
 
 Favorites and collections use local storage; if the browser refuses a write,
 PinHub identifies changes kept for this visit only. Nothing requires an account.

@@ -8,9 +8,11 @@ import {
   boardsBeforeFirstRelease,
   countUpdates,
   formatReleaseDate,
+  formatShortReleaseDate,
   parseUpdateView,
   releases,
   releasesFor,
+  summarizeRelease,
   type Release,
 } from "@/lib/updates";
 
@@ -99,6 +101,20 @@ describe("the update filter", () => {
 describe("the update list", () => {
   it("dates a release the same in every time zone", () => {
     expect(formatReleaseDate("2026-12-25")).toBe("December 25, 2026");
+    expect(formatShortReleaseDate("2026-12-01")).toBe("Dec 1");
+  });
+
+  it("sums up a release in one line that is never empty", () => {
+    const date = "2026-12-25";
+    const fix = { title: "Fix", detail: "", boardIds: ["a"] };
+    const page = { title: "Board finder", detail: "" };
+    expect(summarizeRelease({ date, addedBoardIds: ["a", "b"], corrections: [fix], site: [page] })).toBe(
+      "2 boards added, 1 correction",
+    );
+    expect(summarizeRelease({ date, addedBoardIds: ["a"] })).toBe("1 board added");
+    expect(summarizeRelease({ date, site: [page] })).toBe("Board finder");
+    expect(summarizeRelease({ date, site: [page, page] })).toBe("2 site changes");
+    for (const release of releases) expect(summarizeRelease(release), release.date).not.toMatch(/^$|^0 /);
   });
 
   it("redlines a corrected pin and links each board to its pin map", () => {

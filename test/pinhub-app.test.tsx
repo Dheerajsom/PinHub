@@ -13,6 +13,7 @@ import type { Board } from "@/lib/boards";
 import { summarizeBoard } from "@/lib/board-summary";
 import { maxCatalogQueryLength } from "@/lib/catalog-state";
 import { PinHubApp } from "@/components/PinHubApp";
+import { LatestUpdate } from "@/components/updates/LatestUpdate";
 import { flushUrl } from "@/lib/url-writer";
 
 // The detail panel is exercised by its own tests; here it is stubbed so these
@@ -71,7 +72,7 @@ function setViewport(desktop: boolean) {
 
 function renderApp() {
   return render(
-    <PinHubApp catalog={catalog} initialBoard={pi5} sourceCount={2} />,
+    <PinHubApp catalog={catalog} initialBoard={pi5} latestUpdate={<LatestUpdate />} />,
   );
 }
 
@@ -274,7 +275,7 @@ describe("PinHubApp regressions (2026-09-24 cleanup)", () => {
     const connector = withQwiic.find((item) => item.id === "qwiic-board")!.discovery.connectorEcosystems[0];
     expect(connector).toBeTruthy();
     history.replaceState(null, "", `/?connector=${encodeURIComponent(connector)}`);
-    render(<PinHubApp catalog={withQwiic} initialBoard={pi5} sourceCount={2} />);
+    render(<PinHubApp catalog={withQwiic} initialBoard={pi5} />);
 
     const chip = await screen.findByRole("button", { name: `Remove Connector: ${connector} filter` });
     fireEvent.click(chip);
@@ -369,19 +370,23 @@ describe("PinHubApp regressions (2026-09-24 cleanup)", () => {
     expect(active.querySelector(".rounded-full.bg-cyan-300")).toBeNull();
   });
 
-  it("reads out the catalog's board, interface, and source counts in the header", () => {
+  it("counts the catalog in the search box", () => {
     setViewport(true);
-    const { container } = renderApp();
-    const readout = container.querySelector("header dl")!;
-    const pairs = [...readout.querySelectorAll("div")].map((cell) => [
-      cell.querySelector("dt")?.textContent,
-      cell.querySelector("dd")?.textContent,
-    ]);
-    expect(pairs).toEqual([
-      ["Boards", String(catalog.length)],
-      ["Interfaces", expect.stringMatching(/^\d+$/)],
-      ["Sources", "2"],
-    ]);
+    renderApp();
+    expect(screen.getByRole("textbox", { name: "Search boards" }).getAttribute("placeholder")).toBe(
+      `Search ${catalog.length} boards…`,
+    );
+  });
+
+  it("puts the latest update above the common boards and drops it while searching", async () => {
+    setViewport(true);
+    renderApp();
+    const update = screen.getByRole("link", { name: /See what changed/ });
+    expect(update.getAttribute("href")).toBe("/updates");
+    const common = screen.getByRole("heading", { name: "Common boards" });
+    expect(update.compareDocumentPosition(common) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.change(screen.getByRole("textbox", { name: "Search boards" }), { target: { value: "sensor" } });
+    await waitFor(() => expect(screen.queryByRole("link", { name: /See what changed/ })).toBeNull());
   });
 });
 

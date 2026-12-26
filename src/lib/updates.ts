@@ -352,3 +352,31 @@ const dayFormatter = new Intl.DateTimeFormat("en-US", {
 export function formatReleaseDate(date: string): string {
   return dayFormatter.format(new Date(`${date}T00:00:00Z`));
 }
+
+const shortDayFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+/** "Dec 25", for the header and the catalog's one-line summary. */
+export function formatShortReleaseDate(date: string): string {
+  return shortDayFormatter.format(new Date(`${date}T00:00:00Z`));
+}
+
+function counted(count: number, one: string, many: string): string {
+  return `${count} ${count === 1 ? one : many}`;
+}
+
+/**
+ * "57 boards added, 6 corrections". Site changes are named only when a release
+ * has nothing else, since boards and corrections are what people come back for.
+ */
+export function summarizeRelease({ addedBoardIds = [], corrections = [], site = [] }: Release): string {
+  const parts = [
+    addedBoardIds.length ? counted(addedBoardIds.length, "board added", "boards added") : "",
+    corrections.length ? counted(corrections.length, "correction", "corrections") : "",
+  ].filter(Boolean);
+  if (parts.length) return parts.join(", ");
+  return site.length === 1 ? site[0].title : counted(site.length, "site change", "site changes");
+}

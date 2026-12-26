@@ -14,7 +14,7 @@ export type PopoverPlacement = {
 
 /**
  * Where a header popover sits, in px from its trigger's left edge. It prefers
- * to line up with the trigger's right edge but is clamped to stay 16 px inside
+ * to line up with the trigger's left edge but is clamped to stay 16 px inside
  * the viewport on any screen, and its height is capped to the space below the
  * trigger (a landscape phone is ~390 px tall), so the panel scrolls inside
  * itself rather than run off screen. Null until the first layout.
@@ -32,9 +32,11 @@ export function usePopoverPlacement(
       const rect = anchorRef.current?.getBoundingClientRect();
       if (!rect) return;
       const gutter = 16;
-      const width = Math.min(maxWidth, window.innerWidth - gutter * 2);
-      const preferred = rect.right - width;
-      const left = Math.min(Math.max(preferred, gutter), window.innerWidth - gutter - width);
+      // Not `innerWidth`: on a phone it grows with anything that overflows the
+      // page, and it counts a desktop scrollbar as usable width.
+      const viewportWidth = document.documentElement.clientWidth;
+      const width = Math.min(maxWidth, viewportWidth - gutter * 2);
+      const left = Math.min(Math.max(rect.left, gutter), viewportWidth - gutter - width);
       const maxHeight = Math.max(minHeight, window.innerHeight - rect.bottom - 8 - gutter);
       setPlacement({ left: left - rect.left, width, maxHeight, viewportLeft: left, top: rect.bottom + 8 });
     };

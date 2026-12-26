@@ -27,6 +27,7 @@ import {
   useRef,
   useState,
   useTransition,
+  type ReactNode,
 } from "react";
 import type { BoardSummary } from "@/lib/board-summary";
 import {
@@ -38,7 +39,6 @@ import {
 import { useFavorites } from "@/lib/favorites";
 import { CircuitBackground } from "@/components/CircuitBackground";
 import { VendorLogo } from "@/components/VendorLogo";
-import { SiteHeader } from "@/components/SiteHeader";
 import { UnknownBoardsNotice } from "@/components/UnknownBoardsNotice";
 import {
   activeCatalogFilterCount,
@@ -70,11 +70,14 @@ export function DiscoveryApp({
   catalog,
   initialCompareIds = [],
   unknownBoards,
+  header,
 }: {
   catalog: BoardSummary[];
   initialCompareIds?: string[];
   /** Boards the link asked for that the catalog does not have. */
   unknownBoards?: UnknownBoards;
+  /** `SiteHeader`, rendered by the page on the server. */
+  header?: ReactNode;
 }) {
   const ids = useMemo(() => new Set(catalog.map((board) => board.id)), [catalog]);
   const [compareIds, setCompareIds] = useState<string[]>(() =>
@@ -179,7 +182,7 @@ export function DiscoveryApp({
   return (
     <main className="relative isolate min-h-screen pb-28">
       <CircuitBackground />
-      <SiteHeader current="/compare" width="wide" />
+      {header}
       <div className="relative mx-auto max-w-[1560px] px-4 pb-3 pt-5 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-semibold tracking-tight text-white">Compare boards</h1>
         <p className="mt-1 max-w-2xl text-sm leading-6 text-zinc-400">
