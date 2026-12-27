@@ -36,11 +36,10 @@ jobs:
       # No dependency audit here: Web CI enforces it on every push and pull
       # request to main, and a newly published advisory should not stop
       # hourly price publishing.
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      # No `next build`: publish-prices runs from source with tsx, and Web CI
-      # already builds every change before it reaches main.
+      # Only the price tests: Web CI already lints, typechecks, tests, and
+      # builds every change on its pull request and again on main, and
+      # publish-prices runs from source with tsx.
+      - run: npm run test:prices
       - name: Publish verified prices
         id: refresh
         env:

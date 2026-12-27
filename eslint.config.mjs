@@ -9,6 +9,8 @@ export default defineConfig([
     ".next/**",
     ".vercel/**",
     ".claude/worktrees/**",
+    // The CLI has its own ESLint setup (npm --prefix cli run lint, and CLI CI).
+    "cli/**",
     "out/**",
     "build/**",
     "test-results/**",
