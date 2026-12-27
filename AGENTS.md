@@ -16,12 +16,13 @@
 ## Development Commands
 
 - `npm run dev` starts the local development server.
-- `npm run lint` checks lint rules.
+- `npm run lint` checks lint rules, except in `cli/`, which has its own lint (below). Results are cached in `node_modules/.cache/eslint/`.
 - `npm run typecheck` checks application, scripts, unit tests, and browser tests.
-- `npm test` runs the Vitest unit and component regression suite.
+- `npm test` runs the Vitest unit and component regression suite. `npm run test:prices` runs only the price tests, as the hourly price job does.
 - `npm run test:e2e` runs Playwright browser regressions (Chrome, local port 3100).
 - `npm run build` verifies the production Next.js build.
 - `npm run audit:ci` checks dependency advisories. Web CI fails on it, so run it before pushing, even when no dependency changed: new advisories appear on their own.
+- **Run one heavy job at a time:** the production build, the browser suite, the unit suite, or a mobile-mojo run, counting those started by subagents. Together they compete for CPU and memory, and tests time out. Lint and typecheck may run beside the unit suite.
 - The published terminal tool lives in `cli/`. For CLI changes run `npm --prefix cli run check:boards`, `npm --prefix cli run lint`, `npm --prefix cli test`, and `npm --prefix cli run build`. Regenerate its catalog with `npm --prefix cli run generate:boards` when changing shared board data; do not edit generated board records manually.
 
 ## Content Rules

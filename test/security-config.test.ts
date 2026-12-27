@@ -54,6 +54,25 @@ describe("deployment security headers", () => {
     expect(repositoryFile(".github/workflows/web-ci.yml")).toContain("npm run audit:ci");
   });
 
+  it("runs only the price tests before publishing, and leaves the full checks to Web CI", () => {
+    const prices = repositoryFile(".github/workflows/update-prices.yml");
+    expect(prices).toContain("- run: npm run test:prices");
+    expect(prices.indexOf("npm run test:prices")).toBeLessThan(
+      prices.indexOf("npm run publish-prices"),
+    );
+
+    const web = repositoryFile(".github/workflows/web-ci.yml");
+    for (const command of ["npm run lint", "npm run typecheck", "npm test", "npm run build"]) {
+      expect(web).toContain(`- run: ${command}`);
+      expect(prices).not.toContain(`- run: ${command}`);
+    }
+  });
+
+  it("lints the CLI in its own CI, since the root config skips it", () => {
+    expect(repositoryFile("eslint.config.mjs")).toContain('"cli/**"');
+    expect(repositoryFile(".github/workflows/cli-ci.yml")).toContain("- run: npm run lint");
+  });
+
   it("checks the CLI's generated catalog whenever shared board code changes", () => {
     const web = repositoryFile(".github/workflows/web-ci.yml");
     expect(web).toContain("npm --prefix cli ci");
