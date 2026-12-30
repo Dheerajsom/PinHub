@@ -1,9 +1,9 @@
 "use client";
 
 import { useId } from "react";
-import { clsx } from "clsx";
 import { CircuitBoard, Rows3 } from "lucide-react";
 import type { Board } from "@/lib/boards";
+import { CopyPinTable } from "@/components/CopyPinTable";
 import { PinoutDiagram } from "@/components/PinoutDiagram";
 import { BoardPinoutVisualization } from "@/components/board-visual/BoardPinoutVisualization";
 import { RaspberryPiPinout } from "@/components/board-visual/RaspberryPiPinout";
@@ -13,6 +13,8 @@ import { pinoutTabOrder as tabOrder, setPinoutTab, usePinoutTab, type PinoutTab 
 
 // Wraps the two pinout presentations behind a small segmented control. "Static"
 // is the dense, scannable list map; "Dynamic" is the interactive board diagram.
+// Its one title row serves both views: the connector, what to do with the pin
+// table, and the switch. The panel around it shows the Static map's `SharedPinNotes`.
 export function PinoutTabs({ board }: { board: Board }) {
   const isRaspberryPi = Boolean(raspberryPiModel(board.id));
   const instanceId = useId();
@@ -59,15 +61,14 @@ export function PinoutTabs({ board }: { board: Board }) {
     <section>
       <PrintPinReference board={board} />
       <div className="pin-screen-reference">
-      <div className="mb-2.5 flex items-center justify-between gap-3">
-        <div className="ph-map-title text-sm font-semibold text-white">
-          Pin map
-        </div>
+      <div className="ph-map-head">
+        <h3>{board.pinout.connector}</h3>
+        {tab === "static" ? <CopyPinTable pinout={board.pinout} board={board} /> : null}
         <div
           role="tablist"
           aria-label="Pin map view"
           onKeyDown={handleTabListKeyDown}
-          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#0a0c11] p-1"
+          className="ph-view-switch"
         >
           <TabButton
             id="static"
@@ -96,7 +97,7 @@ export function PinoutTabs({ board }: { board: Board }) {
         aria-labelledby={`${instanceId}-pinout-tab-static`}
         hidden={tab !== "static"}
       >
-        {tab === "static" ? <PinoutDiagram pinout={board.pinout} board={board} /> : null}
+        {tab === "static" ? <PinoutDiagram pinout={board.pinout} board={board} embedded /> : null}
       </div>
       <div
         role="tabpanel"
@@ -140,12 +141,6 @@ function TabButton({
       aria-controls={panelId}
       tabIndex={active ? 0 : -1}
       onClick={onClick}
-      className={clsx(
-        "inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition",
-        active
-          ? "bg-cyan-300/15 text-cyan-50"
-          : "text-zinc-400 hover:bg-white/[0.06] hover:text-white",
-      )}
     >
       {icon}
       {label}

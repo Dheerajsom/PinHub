@@ -28,8 +28,9 @@ links to official documentation, and most carry an interactive pin map.
 | `/privacy` | What PinHub stores (only in your browser, key by key), what it doesn't collect, and the no-warranty terms for pinout data |
 
 Every page has the same pinned header: Pin Maps, **Tools**, Prices, **Updates**,
-and a board search (press `/`). On the catalog and the compare picker the search
-filters the list; on other pages it suggests boards and opens the one you pick.
+and a board search (press `/`). On the catalog, the compare picker, and Prices the
+search filters the list; on other pages it suggests boards and opens the one you
+pick.
 Tools lists Board finder and Compare boards, then Pin planner, Code check, and
 Connect two boards, each with a one-line summary. On phones and
 tablets the catalog also shows the newest release in one line above the list,
@@ -68,7 +69,7 @@ Next.js App Router, TypeScript, Tailwind CSS v4. Board data is static in
 npm install
 npm run dev
 npm run lint && npm run typecheck && npm test && npm run build
-npm run test:e2e   # Playwright, port 3100
+npm run test:e2e   # Playwright, port 3100; PLAYWRIGHT_CHROME_PATH=/path/to/chrome if Chrome is not in its usual place
 ```
 
 The build also validates board visuals and source links. Prices are optional

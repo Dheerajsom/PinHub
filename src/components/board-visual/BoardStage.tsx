@@ -404,12 +404,16 @@ function Pad({
       {/* Generous invisible hit area for touch and mouse. */}
       <circle cx={anchor.cx} cy={anchor.cy} r={hitR} fill="transparent" />
 
+      {/* Rings come and go with focus and hover. One that took the press would be
+          gone by the release, and the browser would then drop the click. */}
+
       {onNet && !active ? (
         <circle
           cx={anchor.cx}
           cy={anchor.cy}
           r={padR + 4}
           fill="none"
+          pointerEvents="none"
           stroke={PROBE_COLOR}
           strokeOpacity={0.45}
           strokeWidth={1.5}
@@ -422,6 +426,7 @@ function Pad({
           cy={anchor.cy}
           r={padR + 4.5}
           fill="none"
+          pointerEvents="none"
           stroke="#f4f4f5"
           strokeWidth={2.5}
         />
@@ -433,6 +438,7 @@ function Pad({
           cy={anchor.cy}
           r={padR + 4.5}
           fill="none"
+          pointerEvents="none"
           stroke={roleColors[plannedRole].ink}
           strokeWidth={2.5}
           strokeDasharray="3.5 2.5"
@@ -448,6 +454,7 @@ function Pad({
           stroke={PROBE_COLOR}
           strokeWidth={3}
           className="bv-pad-ring"
+          pointerEvents="none"
         />
       ) : null}
 

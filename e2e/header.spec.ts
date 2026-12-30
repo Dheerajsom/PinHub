@@ -76,7 +76,7 @@ test("search suggests boards on any page and opens the board page", async ({ pag
 });
 
 test("a search that names no board continues in the catalog", async ({ page }) => {
-  await page.goto("/prices");
+  await page.goto("/updates");
   await search(page).fill("strap pins");
   await expect(page.getByText("No board is named “strap pins”.")).toBeVisible();
   await page.keyboard.press("Enter");

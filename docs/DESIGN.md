@@ -43,10 +43,10 @@ encodes a real electrical or provenance fact.
 - **The bench** (§27): the controls, the list, and the selected board in one
   frame from `lg` up. Filters open beside the list with per-option counts; see
   §7 for the menu and token controls.
-- **Board page** (`/boards/[id]`) — one page per board: identity and specs,
-  "Before you wire" cautions (always before the map), price and revision
-  notes, then the full-width pin workbench for deep inspection, then why it
-  matters, sources, and similar boards. The workbench has one filter row,
+- **Board page** (`/boards/[id]`) — one page per board: identity and specs
+  beside the "Before you wire" cautions (always before the map), then the
+  full-width pin workbench for deep inspection, then why it matters, sources,
+  price, and similar boards (§28, §29). The workbench has one filter row,
   **Show pins** (recorded functions, alternates included), which narrows the
   table and dims the drawing's other pads together; the role colours appear
   as a passive key under the drawing. `/pinout/[id]` permanently redirects
@@ -288,8 +288,8 @@ else is a note on the specific pin).
   matches dominate.
 - **Filters**: the rail carries Category, Manufacturer, Processor family,
   Interface, Logic level, Power input, Form factor, Wireless, Documentation,
-  and Has-pin-map. Every option shows how many catalog boards it holds
-  (counted with the filter predicate itself). Active filters render as
+  and Has-pin-map. Every option shows how many boards choosing it would list,
+  given the search and the other filters (`src/lib/catalog-facets.ts`, §29). Active filters render as
   removable chips below a count and Reset button at the foot of the Platform panel
   (`ActiveFilters`): small pills inside 44 px buttons, below the options so
   choosing a platform never moves the options under the pointer.
@@ -472,7 +472,7 @@ and keyboard speed over decoration. Sections 2–4 are the layout spec,
   protocol-tinted interface chips, actions) beside a ruled key/value spec
   table like a datasheet's front page. The pin map then leads the page, with
   the "Before you wire" panel beside it (before it on phones, by DOM order).
-  Price, revision notes, and sources follow in the side column.
+  Price and sources follow it (§28).
 - **Home first screen**: the latest-update line, the list controls (§26), then
   the full list. The owner removed the "Common boards" cards on 2026-12-25.
 - **Logic caption**: under a 3.3 V logic level the UI quotes an explicit
@@ -911,7 +911,8 @@ section 21. The styles are in `src/app/header.css`.
   planner, Code check, Connect two boards).
 - **Search is always in the bar**, and `/` focuses it. On the catalog and the
   compare picker it filters the list on the page, through
-  `CatalogSearchContext`. Everywhere else it suggests boards and opens the board
+  `CatalogSearchContext`. On Prices it filters the prices the same way (§29).
+  Everywhere else it suggests boards and opens the board
   page. Suggestions match a board's name, maker, and chip only: Enter opens the
   first one, so "i2c" must not open whichever board sorts first. Such a query
   continues in the catalog, which searches everything.
@@ -949,8 +950,7 @@ replaces the three-column parts of sections 2, 3, and 9. The styles are in
 - **The board gets the room.** The list is `clamp(20rem, 25.5vw, 27.5rem)`; the
   board takes the rest: its name over one line of key facts, the actions, a rule,
   then the pin map with the portrait, specs, *Before you wire*, price, and source
-  link beside it. When the board is under 43rem wide those come above the map
-  instead, so cautions are never below it.
+  link beside it. The rest of the record follows them there (§28).
 - **No accent outlines.** The owner asked for no blue edges anywhere. The selected
   row is a fill, hovered edges are `--edge-hover`, and keyboard focus is
   `--focus`, a ring in the text color. The accent still colors text and fills and
@@ -972,3 +972,96 @@ replaces the three-column parts of sections 2, 3, and 9. The styles are in
 - **Below 1024 px** nothing moved: the same parts stack, with the latest-update line and
   the Try suggestions above them until a search starts; rows keep their
   description and interfaces, and a row opens its board underneath.
+
+## 28. The pin map first, and no hole beside it (2026-12-29)
+
+A 40-pin map is taller than the facts beside it, which left an empty column, while
+the interfaces, highlights, and sources sat under the map. The map also started
+near the bottom of the board page, and of the catalog in a narrow window.
+
+- **Beside the map while there is room, then under it.** From 43rem of board width
+  the price, links, interfaces, notes, and sources run on down the side column,
+  then spread into columns under the map. Pinouts run from a few pins to
+  hundreds, so nothing is assigned a place: the map and the facts are floats and
+  the other blocks are inline, and the browser fits them. It follows the Static
+  and Dynamic views by itself. A small script looks ahead for two cases (§29).
+- **It does not always end level.** A block that starts beside the map may run past
+  its foot, and a very long map outlasts everything there is to put beside it.
+- **Notes about the pins stay under the pins.** They explain the drawing.
+- **Only what must be read first comes before the map:** the name, the specs, and
+  every caution. In a narrow bench the specs pair up into two rows and the actions
+  share the name's row. The drawing and the price come after the map there.
+- **The board page** puts the title, drawing, and cautions in one row from 1024 px,
+  with the specs along its foot. The price moves below the map. On a phone the
+  drawing does too; it is decorative, so reading and focus order are unchanged.
+- **Source names wrap** under their type in a narrow column, not cut short.
+- `e2e/board-layout.spec.ts` checks all of this.
+
+## 29. Long maps, live counts, one search (2026-12-29)
+
+- **One panel per connector.** A map with several connectors was one long box, and
+  a 100-pin board left an empty column beside most of it. Each connector is now a
+  panel (`.ph-pin-group`) that wraps around the facts: it is narrow beside them
+  and takes the full width once they end. Pins read down columns, so a pin with a
+  long note leaves no gap next to it.
+- **Pick a connector.** Maps with three or more connectors and at least 40 pins
+  have buttons for them, with pin counts (`ConnectorPicker`). All are shown until
+  one is picked, and changing board starts again. On a phone the buttons are one
+  scrolling row.
+- **Looking ahead.** `useLevelColumns` moves a connector or the source list below
+  when it would start in the last 240 px beside a column and mostly run on past
+  it, by at least 260 px. It measures the plain layout each time, so it cannot flip back and forth.
+- **Beside or across.** When the first connector would outlast the facts by more
+  than 260 px, the hook also measures the map kept to the left column with the
+  price, sources, and the rest beside it (`data-beside`), and uses whichever
+  leaves the shorter blank strip. The Arduino Mega's 54-pin header is why.
+- **A shared note is written once.** ESP32 maps printed the same Espressif quote at
+  up to ten pins. A note over 40 characters that two or more pins share, word for
+  word, goes in a lettered key ("Notes on several pins"). It stands under *Before you
+  wire* (`SharedPinNotes`): beside the pins where there are two columns, above them
+  where there is one. Dynamic has no letters, so it has no key. Each pin still names
+  its caution: "Strapping pin, note A", and pressing that writes the note out under
+  the pin. A pin whose own note already names the caution carries the letter there
+  ("Boot strap, note D") instead of saying it twice. A test checks that no board loses one. The copy button, the exports, the print sheet, the board page's table,
+  and the selected pin keep the full text (`sharedPinNotes`, `pinCautionLines`).
+- **The map's notes fill the strip.** "About this map" sits under the pins. When the
+  map outlasts the column beside it by more than 260 px and the notes fit there,
+  they stand at the end of that column instead (`data-aside`), which shortens one
+  side and fills the other. They come after the map in reading order either way.
+- **Sources never sit alone in a narrow column.** When the source list lands in a
+  row of its own under both columns, it takes the full width, sources side by side.
+- **Columns need not end level.** At 1440 px wide, 238 of the 253 boards leave no
+  blank run over 400 px in either column. The other 15 reach up to about 700 px
+  (SparkFun Pro Micro - RP2350), mostly small boards with a long list of facts.
+- **The drawing stays in view** beside a longer pin table on the board page, so a
+  pin in row 90 still shows where it is. The filters, and the picture above a
+  separate diagram, scroll away first. The readout under it changes height, so it
+  is left out of the measurement: the drawing must not move while pins are probed.
+- **Many cautions run in two columns** wherever their panel is 33rem wide. On the
+  board page five or more get half the row from 1280 px. None is folded or cut.
+- **Each caution is stated once.** The "Revision notes" list repeated cautions and
+  pin notes word for word on 73 boards. The board page keeps a revision note only
+  when it comes from the drawing's record and is stated nowhere else.
+- **Counts are live.** A tab or filter shows how many boards choosing it would list
+  with the search and other filters in effect. Tabs with none stay, dimmed by ink
+  and weight (`--ph-empty`), not opacity, so they still read at 4.5:1.
+- **Prices has one search**, the header's. When nothing matches, it offers the same
+  words as a pin map search, because prices cover only part of the catalog.
+
+## 30. One row above the pins (2026-12-29)
+
+The map opened with a title that said what anyone could see ("Pin map"), then a row
+for the connector, then the legend. The title is gone, and what was under it moved up.
+
+- **The connector is the title.** Its name, Copy table, CSV, and the Static and
+  Dynamic switch share one 46 px row (`.ph-map-head`), with the legend right under
+  it. The name gives way first and wraps in place; the switch drops to a second row
+  only when the panel is too narrow for all four.
+- **The row serves both views,** so the switch does not move when it is used. The
+  Dynamic views no longer repeat the connector's name, and say which way up the
+  board is beside their own buttons instead of on another line.
+- **On the board page** the name shares a row with the pin search.
+- The section keeps "Pin map" as its accessible name. Links that lead to a map from
+  other pages still say "Pin map", because there it says where they go.
+- **Large targets in a small row.** The switch's buttons are 44 px and fill its
+  frame; the selected fill is drawn inside them.

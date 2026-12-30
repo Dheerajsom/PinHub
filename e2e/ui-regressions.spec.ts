@@ -73,7 +73,7 @@ test.describe("catalog workspace", () => {
     const search = page.getByRole("textbox", { name: "Search boards" });
     await search.fill("Arduino UNO Rev3");
     await search.press("Enter");
-    const preview = page.locator(".ph-identity .ph-portrait svg [data-product-artwork]");
+    const preview = page.locator(".ph-inspector .ph-portrait svg [data-product-artwork]");
     await expect(preview).toHaveAttribute("data-product-artwork", "arduino-uno-rev3");
     await expect(preview).toBeVisible();
   });
@@ -92,18 +92,17 @@ test.describe("catalog workspace", () => {
         await search.press("Enter");
         const detail = page.locator("#mobile-board-detail");
         await expect(detail).toBeFocused();
-        const portrait = detail.locator(".ph-portrait");
-        await expect(portrait.locator("[data-product-artwork]")).toBeVisible();
-        await expect(portrait).toBeInViewport({ ratio: 1 });
+        const title = detail.locator(".ph-board-name");
+        await expect(title).toBeInViewport({ ratio: 1 });
         const header = page.locator("[data-sticky-header]");
         await expect.poll(async () => (await detail.boundingBox())!.y - (await header.boundingBox())!.height)
           .toBeGreaterThanOrEqual(0);
 
         await page.evaluate(() => window.scrollTo({ top: 4000, behavior: "instant" }));
-        await expect(portrait).not.toBeInViewport({ ratio: 1 });
+        await expect(title).not.toBeInViewport({ ratio: 1 });
         await search.press("Enter");
         await expect(detail).toBeFocused();
-        await expect(portrait).toBeInViewport({ ratio: 1 });
+        await expect(title).toBeInViewport({ ratio: 1 });
 
         const name = (await detail.getAttribute("aria-label"))!.replace(/ details$/, "");
         await detail.getByRole("button", { name: "Back to results" }).tap();
@@ -115,9 +114,10 @@ test.describe("catalog workspace", () => {
 
   test("fits the long Teensy drawing in the first screen of its board page", async ({ page }) => {
     await page.goto("/boards/teensy-41");
-    const cell = page.locator(".ph-board-heading > .ph-portrait");
+    const cell = page.locator(".ph-board-page > .ph-portrait");
     const board = cell.locator('[data-product-artwork="teensy-41"]');
-    for (const width of [1024, 1440, 390]) {
+    // On a phone the drawing follows the pin map (board-layout.spec.ts).
+    for (const width of [1024, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await expect(board).toBeInViewport({ ratio: 1 });
       // Measure painted geometry. The SVG viewport itself always spans the cell.

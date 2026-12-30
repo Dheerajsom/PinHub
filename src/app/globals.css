@@ -45,8 +45,7 @@
   --pi-accent: #087480;
   --pi-caution: #c2410c;
 }
-.pi-workbench-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px; border-bottom: 1px solid var(--pi-rule); }
-.pi-workbench-heading h3 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.pi-workbench-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--pi-rule); }
 .pi-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pi-tools > button, .pi-tools > a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 11px; border: 1px solid var(--pi-rule); border-radius: 6px; font-size: 12px; background: var(--pi-well); }
 .pi-workbench button, .pi-workbench a { cursor: pointer; }
@@ -56,7 +55,7 @@
 .pi-component-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
 .pi-canvas { min-width: 0; background: radial-gradient(ellipse at 45% 35%, #1d2927, #0c1316 78%); color: #aebfbc; }
 /* The pin viewport pans independently of the catalog panel. */
-.pi-board-orientation { padding: 10px 14px 0; font-size: 11px; line-height: 1.5; color: #aebfbc; }
+.pi-board-orientation { flex: 1 1 10rem; min-width: 0; font-size: 12px; line-height: 1.5; color: #aebfbc; }
 .board-view-scroll { overflow: hidden; border-radius: 6px; }
 /* Zoomed, the drawing keeps its full height and pans only sideways, so a
    vertical swipe on it scrolls the page instead of trapping the reader inside
@@ -245,7 +244,7 @@ body {
 
 
 h1, .brand-title, .ph-brand, .ph-row h2, .ph-identity h2,
-.discovery-card a, #pins-heading {
+.discovery-card a {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -275,17 +274,16 @@ footer { background: var(--panel); }
 }
 .price-board, .price-actions { grid-column: 1 / -1; }
 .price-checked { grid-column: 1 / -1; }
-.price-search::-webkit-search-cancel-button { display: none; }
-.price-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.price-filter-search { grid-column: 1 / -1; grid-row: 1; }
-.price-filter-category { grid-column: 1 / -1; grid-row: 2; }
-.price-filter-sort, .price-filter-stock { grid-row: 3; }
-@media (min-width: 640px) {
-  .price-filters { grid-template-columns: minmax(0, 1fr) 12rem; }
-  .price-filter-search { grid-column: 1; }
-  .price-filter-sort { grid-column: 2; grid-row: 1; }
-  .price-filter-category { grid-column: 1; }
-  .price-filter-stock { grid-column: 2; grid-row: 2; }
+/* The search for this list is in the header. */
+.price-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.price-filter-category { flex: none; margin-right: auto; }
+/* Narrow enough to keep one row on a small phone held sideways. */
+.price-filter-sort { flex: 1 0 10rem; max-width: 12rem; }
+@media (max-width: 639px) {
+  .price-filter-category { flex-basis: 100%; }
+  .price-filter-stock { order: 1; }
+  /* Room for "Price: low to high"; with less than that it takes its own row. */
+  .price-filter-sort { flex-basis: 11rem; max-width: none; }
 }
 @media (min-width: 1024px) {
   .price-grid { grid-template-columns: minmax(0, 1fr) 9rem 12rem 8rem 8rem; gap: 1.25rem; }
@@ -2988,6 +2986,9 @@ button {
 .ph-redline { margin-top: 8px; border-collapse: collapse; font-family: var(--font-mono), monospace; font-size: 14px; color: var(--foreground); }
 .ph-redline thead th { padding: 0 20px 4px 0; text-align: left; font-family: var(--font-sans), sans-serif; font-size: 12px; font-weight: 500; opacity: 0.78; }
 .ph-redline tbody :is(th, td) { padding: 4px 20px 4px 0; text-align: left; vertical-align: middle; font-weight: 500; }
+@media (max-width: 359px) {
+  .ph-redline :is(thead th, tbody th, td) { padding-right: 12px; }
+}
 .ph-redline-pad {
   display: inline-grid; place-items: center; width: 30px; height: 30px;
   border: 2px solid; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--well);

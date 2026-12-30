@@ -14,7 +14,9 @@ import {
 } from "@/components/board-visual/PinoutTable";
 import { PlanPinsLink } from "@/components/planner/PlanPinsLink";
 import { PinCautions } from "@/components/board-visual/PinCautions";
+import { useReplacedFieldTyping } from "@/components/catalog/useEarlyTyping";
 
+const searchId = "pin-search";
 const noUrlState: PinoutState = { role: null, pin: null };
 
 /**
@@ -62,7 +64,8 @@ function BoardWorkbenchView({
   }, []);
   const selectedKey = urlState.pin;
   const [activeKey, setActiveKey] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState(useReplacedFieldTyping(searchRef, searchId));
   // `?show=` holds the active "Show pins" chips, so a filtered view can be
   // shared and the back button steps through filter changes. An old `?role=`
   // link opens with the matching chip on; a role with no chip (debug, system,
@@ -122,9 +125,9 @@ function BoardWorkbenchView({
           className="pin-screen-reference surface-panel mb-4 scroll-mt-4 rounded-lg p-3"
         >
           <p className="text-xs font-medium text-cyan-200">Selected pin</p>
-          <h3 className="mt-1 break-words font-mono text-sm font-semibold text-white">
+          <h2 className="mt-1 break-words font-mono text-sm font-semibold text-white">
             {selectedAnchor.pin.label} · Physical pin {selectedAnchor.pin.position}
-          </h3>
+          </h2>
           {selectedAnchor.group ? <p className="mt-1 text-xs text-zinc-400">{selectedAnchor.group}</p> : null}
           {selectedAnchor.pin.aliases?.length ? (
             <p className="mt-1 break-words font-mono text-xs text-zinc-300">{selectedAnchor.pin.aliases.join(" · ")}</p>
@@ -149,12 +152,17 @@ function BoardWorkbenchView({
       ) : null}
 
       <div className="pin-screen-reference">
-        <label className="relative mb-3 block">
+        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        {/* Names the map; it gives way to the search before the search wraps. */}
+        <h2 className="min-w-0 text-[15px] font-semibold leading-snug tracking-tight text-white">{board.pinout?.connector}</h2>
+        <label className="relative block min-w-0 flex-[1_1_18rem]">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
             aria-hidden="true"
           />
           <input
+            ref={searchRef}
+            id={searchId}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Find a pin by name, number, or function…"
@@ -172,6 +180,7 @@ function BoardWorkbenchView({
             </button>
           ) : null}
         </label>
+        </div>
         {query ? (
           <div className="mb-3 flex max-h-24 flex-wrap gap-1.5 overflow-y-auto">
             {matches.length ? (

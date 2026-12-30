@@ -23,6 +23,13 @@ tasks.
 - Without that request, follow the change workflow below; it is complete on
   its own and never waits on a council pass.
 
+## mobile-mojo only on explicit request (strict)
+
+- **Never run the `mobile-mojo` agent unless the user says so.** Do not start
+  it, its skill, or its sweep script on your own, whatever its description says
+  about running before a commit or push, and however large the UI change. An
+  earlier request does not cover later work.
+
 ## Change workflow
 
 Follow these steps, in order, for any refactor, bug fix, security fix, or UI/UX
@@ -124,18 +131,13 @@ user-facing feature, update the route table in `README.md` in the same commit.
    `check:boards` yourself before pushing so it never gets that far. Look
    at the changed pages in the browser, in the themes and colorways
    `AGENTS.md` asks for.
-7. **Mobile gate (mandatory for any UI or UX change).** Before committing and
-   pushing, spawn the `mobile-mojo` subagent. `AGENTS.md` sets the viewports,
-   the checks, and the rule for blocked runs; the subagent's preloaded skill
-   holds the method, sweep script, and report format. The brief only needs:
-   the URL of the running production build, the changed routes and journeys,
-   the base branch, the `--storage` keys, and whether it may edit code
-   (default: audit only). Fix the new defects it confirms, then have it
-   recheck those flows. Report pre-existing defects separately.
+7. **Phone check.** Look at the changed pages at one phone width yourself, as
+   `AGENTS.md` describes. **Never run the `mobile-mojo` agent unless the user
+   says so** (see above).
 8. **Record.** Audits and cleanups get a dated write-up in `docs/`
    (`code-audit-YYYY-MM-DD.md`): findings, changes, verification evidence, and
    known limits, including anything flagged but not fixed.
-9. **Commit.** Commit only after steps 6–7 pass, with a descriptive message
+9. **Commit.** Commit only after steps 6–7 are done, with a descriptive message
    covering the fixes, refactors, and design changes. Push and open a pull
    request only when asked (see `AGENTS.md`).
 
@@ -147,7 +149,7 @@ without being asked again:
 1. **Audit first.** Re-check the branch's feature against the current
    catalog and `main`: claims, counts, and copy in its `docs/` write-up must
    match what the code derives today. Fix what is wrong with regression tests
-   (change workflow steps 2–8, including the mobile gate for UI/UX changes).
+   (change workflow steps 2–8).
 2. **Bring in `main`.** Merge `origin/main` into the branch, resolve
    conflicts, and rerun the checks if anything came in.
 3. **Commit and push** the branch, then open a pull request into `main`.

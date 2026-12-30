@@ -18,10 +18,12 @@ import { PinoutTabs } from "@/components/PinoutTabs";
 import { BoardActions } from "@/components/BoardActions";
 import { BoardPriceLink } from "@/components/BoardPriceLink";
 import { classifySource, isOfficialVerificationSource, verificationSourceFor } from "@/lib/source-trust";
-import { revisionNotesFor } from "@/lib/board-utilities";
 import { pinReportContextFor, pinReportUrl } from "@/lib/pin-report";
 import { BoardPortrait } from "@/components/board-visual/BoardPortrait";
+import { SharedPinNotes } from "@/components/SharedPinNotes";
 import { SpecTable } from "@/components/SpecTable";
+import { useLevelColumns } from "@/components/useLevelColumns";
+import { usePinoutTab } from "@/lib/pinout-tab";
 
 export type DetailState =
   | { status: "ready"; board: Board }
@@ -126,9 +128,10 @@ function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailPr
   const verifySource = verificationSourceFor(board);
   const verifySourceOfficial = isOfficialVerificationSource(board, verifySource);
   const reportUrl = pinReportUrl(pinReportContextFor(board));
-  const revisionNotes = revisionNotesFor(board);
+  const panelRef = useLevelColumns<HTMLElement>(board.id);
+  const pinoutTab = usePinoutTab();
   return (
-    <aside className="ph-inspector min-w-0 space-y-3">
+    <aside ref={panelRef} className="ph-inspector min-w-0">
       {/* Stacked-layout escape hatch: the detail panel sits below the result
           list below the desktop workspace, so offer a quick way back up. */}
       <button
@@ -139,11 +142,10 @@ function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailPr
         <ArrowUp className="size-4" aria-hidden="true" />
         Back to results
       </button>
-      {/* Identity, the four specs people check first, and where to go next.
-          No eyebrow or category chip: the panel's position says it is the
-          selection, and the catalog row already names the category. */}
+      {/* Identity and where to go next. No eyebrow or category chip: the
+          panel's position says it is the selection, and the catalog row
+          already names the category. */}
       <section className="ph-identity surface-panel rounded-xl p-4">
-        <BoardPortrait id={board.id} />
         <h2 className="ph-board-name flex items-center gap-3 text-[22px] font-semibold leading-tight tracking-tight text-white">
           <span className="grid size-7 shrink-0 place-items-center">
             <VendorLogo vendor={board.vendor} size={22} />
@@ -152,21 +154,36 @@ function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailPr
         </h2>
         {/* Below lg the open row right above already says this. */}
         {beside ? <p className="ph-board-line">{platform} · {board.processor} · {board.logicLevel}</p> : null}
-        <SpecTable board={board} className="mt-2 border-y border-white/10" />
         <div className="ph-board-actions mt-4">
           <BoardActions board={board} showBoardPage />
         </div>
       </section>
 
+      {/* The drawing is decorative, so a narrow panel can show it after the map
+          without changing what is read or focused first. All recorded hazards
+          come before the map, including board revisions whose critical warning
+          appears late in the list. */}
       <div className="ph-board-facts">
-      {/* All recorded hazards stay visible before the map, including board
-          revisions whose critical warning appears late in the list. */}
+      <BoardPortrait id={board.id} />
+      <SpecTable board={board} />
       <WiringCautions
         warnings={board.warnings}
         verifySource={beside ? undefined : verifySource}
         verifySourceOfficial={verifySourceOfficial}
         reportUrl={beside ? null : reportUrl}
       />
+      {/* Only the Static map's pins point to these letters. */}
+      {pinoutTab === "static" && board.pinout ? (
+        <SharedPinNotes pinout={board.pinout} flagNotes={board.pinFunctions?.flagNotes} panel />
+      ) : null}
+      </div>
+
+      <section className="ph-board-map surface-panel rounded-xl p-4">
+        <PinoutTabs board={board} />
+      </section>
+
+      {/* Beside the map while there is room, then in columns under it. */}
+      <div className="ph-board-notes">
       <BoardPriceLink boardId={board.id} />
       {beside ? (
         <div className="ph-board-check">
@@ -187,13 +204,7 @@ function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailPr
           ) : null}
         </div>
       ) : null}
-      </div>
 
-      <section className="ph-board-map surface-panel rounded-xl p-4">
-        <PinoutTabs board={board} />
-      </section>
-
-      <div className="ph-board-notes">
       <section className="surface-panel rounded-xl p-4">
         <div className="mb-3 flex items-center gap-2">
           <span className="grid size-7 place-items-center rounded-md border border-white/10 bg-[#0a0c11]">
@@ -204,20 +215,6 @@ function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailPr
         <div className="flex flex-wrap gap-1.5">{board.interfaces.map((item) => <span key={item} className="surface-well rounded-md px-2 py-1 font-mono text-[11px] font-medium text-zinc-300">{item}</span>)}</div>
       </section>
 
-      {revisionNotes.length ? (
-        <section className="surface-panel rounded-xl p-4">
-          <h2 className="text-[13px] font-semibold tracking-tight text-white">Revision notes</h2>
-          <ul className="mt-2 grid gap-2 text-sm leading-6 text-zinc-400">
-            {revisionNotes.map((note) => (
-              <li key={note} className="flex gap-2">
-                <span className="mt-2.5 size-1 shrink-0 rounded-full bg-cyan-300/70" aria-hidden="true" />
-                {note}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
       {board.highlights.length ? (
         <InfoBlock
           title="Why it matters"
@@ -226,7 +223,7 @@ function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailPr
         />
       ) : null}
 
-      <section className="surface-panel rounded-xl p-4">
+      <section className="ph-sources surface-panel rounded-xl p-4">
         <div className="mb-3 flex items-center gap-2">
           <span className="grid size-7 place-items-center rounded-md border border-white/10 bg-[#0a0c11]">
             <BookOpen className="size-3.5 text-cyan-200" aria-hidden="true" />
@@ -235,7 +232,7 @@ function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailPr
             Source references
           </h2>
         </div>
-        <div className="grid gap-2">
+        <div className="ph-source-list grid gap-2">
           {board.sourceLinks.map((source) => {
             const official =
               classifySource(board.vendor, source.url) === "official";
@@ -247,7 +244,7 @@ function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailPr
                 rel="noopener noreferrer"
                 className="ph-source-row surface-well group flex min-w-0 items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm text-zinc-300 hover:border-white/25 hover:text-white"
               >
-                <span className="flex min-w-0 items-baseline gap-2">
+                <span className="ph-source-name flex min-w-0 items-baseline gap-2">
                   <span className="shrink-0 rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 transition group-hover:text-zinc-300">
                     {source.type}
                   </span>

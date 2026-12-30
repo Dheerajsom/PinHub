@@ -164,3 +164,21 @@ test("a comparison link says which boards it could not find", async ({ page }) =
   await page.getByRole("button", { name: /^Remove Raspberry Pi 5/ }).filter({ visible: true }).click();
   await expect(page.getByText(/nope-board/)).toHaveCount(0);
 });
+
+test("a pin search typed before the page's code loads is kept", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/boards/raspberry-pi-pico", { waitUntil: "commit" });
+  const search = page.getByRole("textbox", { name: "Search pins", exact: true });
+  await search.fill("GP28");
+  release();
+  await expect(page.getByText("Showing 1 of 40 pins", { exact: true })).toBeVisible();
+  await expect(search).toHaveValue("GP28");
+  await expect(search).toBeFocused();
+  await page.keyboard.type("x");
+  await expect(search).toHaveValue("GP28x");
+});

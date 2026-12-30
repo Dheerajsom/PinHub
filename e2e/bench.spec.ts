@@ -111,7 +111,7 @@ for (const width of [1024, 1360, 1920]) {
     await page.goto("/");
     const spill = () => page.evaluate(() => {
       const frame = document.querySelector(".ph-bench")!.getBoundingClientRect();
-      const parts = document.querySelectorAll(".ph-bench-bar > *, .ph-bench-board .ph-inspector > *, .ph-bench-board .ph-identity > *");
+      const parts = document.querySelectorAll(".ph-bench-bar > *, .ph-bench-board :is(.ph-inspector, .ph-identity, .ph-board-facts, .ph-board-notes) > *");
       return document.documentElement.scrollWidth > document.documentElement.clientWidth
         || [...parts].some((part) => part.getBoundingClientRect().right > frame.right + 1);
     });
@@ -122,3 +122,44 @@ for (const width of [1024, 1360, 1920]) {
     expect(await spill()).toBe(false);
   });
 }
+
+test("tabs and filters that would list nothing stay readable in every colorway", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/?q=pico");
+  await page.getByRole("button", { name: /^Filters/ }).first().click();
+  await expect(page.locator(".ph-option[data-empty]").filter({ visible: true }).first()).toBeVisible();
+  await page.addStyleTag({ content: "* { transition: none !important; }" });
+  const faint = await page.evaluate(() => {
+    const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+    const luminance = (layers: string[]) => {
+      for (const layer of layers) {
+        context.fillStyle = layer;
+        context.fillRect(0, 0, 1, 1);
+      }
+      const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((part) => {
+        const channel = part / 255;
+        return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (node: Element) => {
+      const layers: string[] = [];
+      for (let part: Element | null = node; part; part = part.parentElement) layers.unshift(getComputedStyle(part).backgroundColor);
+      const [light, dark] = [luminance(layers), luminance([...layers, getComputedStyle(node).color])].sort((a, b) => b - a);
+      return (light + 0.05) / (dark + 0.05);
+    };
+    const root = document.documentElement;
+    const found: string[] = [];
+    for (const colorway of ["workbench", "fab-purple", "blueprint", "silkscreen", "anodized"]) {
+      for (const theme of ["dark", "light"]) {
+        root.dataset.colorway = colorway;
+        root.dataset.theme = theme;
+        for (const node of document.querySelectorAll(".ph-platforms button[data-empty], .ph-option[data-empty], .ph-option[data-empty] span, .ph-token[data-empty]")) {
+          if (contrast(node) < 4.5) found.push(`${colorway} ${theme}: ${node.textContent} ${contrast(node).toFixed(2)}`);
+        }
+      }
+    }
+    return found;
+  });
+  expect(faint).toEqual([]);
+});

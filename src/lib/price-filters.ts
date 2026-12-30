@@ -5,9 +5,11 @@ export type PriceListing = BoardPrice & { name: string; vendor: string; category
 export type PriceFilters = { query: string; board: string; category: string; sort: string; inStock: boolean };
 export const defaultPriceFilters: PriceFilters = { query: "", board: "", category: "all", sort: "featured", inStock: false };
 
+export const maxPriceQueryLength = 100;
+
 export function parsePriceFilters(params: URLSearchParams): PriceFilters {
   return {
-    query: (params.get("q") ?? "").slice(0, 100),
+    query: (params.get("q") ?? "").slice(0, maxPriceQueryLength),
     board: (params.get("board") ?? "").slice(0, 100),
     category: ["SBC", "Microcontroller"].includes(params.get("category") ?? "") ? params.get("category")! : "all",
     sort: ["price-asc", "price-desc", "name"].includes(params.get("sort") ?? "") ? params.get("sort")! : "featured",

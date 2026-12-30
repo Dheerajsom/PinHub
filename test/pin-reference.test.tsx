@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { boards } from "@/lib/boards";
 import { buildBoardGeometry } from "@/lib/board-visual-geometry";
-import { isReferenceGpio, pinCautionTexts, referenceFunctions } from "@/lib/pin-reference";
+import { isReferenceGpio, pinCautionLines, pinCautionTexts, referenceFunctions, sharedPinNotes } from "@/lib/pin-reference";
 import { PrintPinReference } from "@/components/board-visual/PrintPinReference";
 import { PinDetails } from "@/components/board-visual/PinDetails";
 import { PinoutDiagram } from "@/components/PinoutDiagram";
@@ -57,8 +57,66 @@ describe("recorded reference safety", () => {
   it("keeps ESP32 reset restrictions visible in the static map", () => {
     const esp = board("esp32-devkit-v1");
     render(<PinoutDiagram pinout={esp.pinout} board={esp} />);
-    expect(screen.getByText("Boot strap: must be low at reset")).toBeTruthy();
-    expect(screen.getByText("Boot strap: keep high at reset")).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Boot strap: must be low at reset, note/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Boot strap: keep high at reset, note/ })).toBeTruthy();
+  });
+
+  it("loses no caution when a map writes a shared note once", () => {
+    for (const { pinout, pinFunctions } of boards) {
+      if (!pinout) continue;
+      const notes = pinFunctions?.flagNotes;
+      const shared = sharedPinNotes(pinout, notes);
+      expect(new Set(shared.values()).size).toBe(shared.size);
+      const pins = [...(pinout.pins ? [...pinout.pins.left, ...pinout.pins.right] : []), ...(pinout.groups ?? []).flatMap((group) => group.pins)];
+      for (const pin of pins) {
+        const lines = pinCautionLines(pin, notes, shared);
+        const shown = lines.map((line) => line.text).join("\n");
+        for (const text of pinCautionTexts(pin, notes)) {
+          const letter = shared.get(text);
+          if (letter) expect(lines.filter((line) => line.note?.letter === letter && line.note.text === text)).toHaveLength(1);
+          else expect(shown.toLowerCase()).toContain(text.toLowerCase().replace(/\.$/, ""));
+        }
+      }
+    }
+  });
+
+  it("puts the shared notes before the pins, which still name the caution", () => {
+    const esp = board("esp32-devkitc");
+    render(<PinoutDiagram pinout={esp.pinout} board={esp} />);
+    const key = screen.getByRole("region", { name: "Notes on several pins" });
+    const note = esp.pinFunctions!.flagNotes["input-only"]!;
+    expect(screen.getAllByText(note)).toHaveLength(1);
+    expect(key.textContent).toContain(note);
+    const vp = screen.getByRole("list", { name: "Cautions for VP" });
+    expect(vp.textContent?.trim()).toBe("Input only, note A");
+    expect(key.compareDocumentPosition(vp) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("writes a lettered note out under its pin when pressed", () => {
+    const esp = board("esp32-devkitc");
+    render(<PinoutDiagram pinout={esp.pinout} board={esp} />);
+    const note = esp.pinFunctions!.flagNotes["input-only"]!;
+    const vp = screen.getByRole("list", { name: "Cautions for VP" });
+    const button = within(vp).getByRole("button", { name: "Input only, note A" });
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(button);
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    expect(vp.textContent).toContain(note);
+    fireEvent.click(button);
+    expect(vp.textContent).not.toContain(note);
+  });
+
+  it("names a caution once when the pin's own note already says it, and keeps the whole note", () => {
+    const strapping = "This strapping pin is sampled at reset and sets the boot mode.";
+    const shared = new Map([[strapping, "D"]]);
+    const lines = (note?: string) =>
+      pinCautionLines({ position: 1, label: "IO0", role: "gpio", note, flags: ["strapping"] }, { strapping }, shared);
+    const letter = { letter: "D", text: strapping };
+    expect(lines("Boot strap")).toEqual([{ text: "Boot strap", note: letter }]);
+    expect(lines("Boot-strap: must be LOW at reset.")).toEqual([{ text: "Boot-strap: must be LOW at reset", note: letter }]);
+    // A note about something else stays a line of its own.
+    expect(lines("Drives the LED.")).toEqual([{ text: "Drives the LED." }, { text: "Strapping pin", note: letter }]);
+    expect(lines()).toEqual([{ text: "Strapping pin", note: letter }]);
   });
 
   it("shows the Nano GPIO3 strapping warning and names its flag to assistive technology", () => {

@@ -37,6 +37,8 @@ export function WiringCautions({
   return (
     <section
       aria-labelledby={headingId}
+      // Enough to need a second column where a layout can give them one.
+      data-many={warnings.length > 4 || undefined}
       className={clsx("ph-cautions min-w-0 rounded-xl", className)}
     >
       <div className="ph-cautions-head flex min-h-11 items-center gap-2 rounded-t-[11px] px-4 py-2.5">

@@ -32,6 +32,7 @@ import type { Board } from "@/lib/boards";
 import type { BoardSummary } from "@/lib/board-summary";
 import { createBoardSearchIndex, shownMatchReason } from "@/lib/board-search";
 import { createBoardDetailLoader } from "@/lib/board-detail-loader";
+import { createFacetCounter, type FacetCounts } from "@/lib/catalog-facets";
 import { useFavorites } from "@/lib/favorites";
 import { CircuitBackground } from "@/components/CircuitBackground";
 import { VendorLogo } from "@/components/VendorLogo";
@@ -124,30 +125,13 @@ const documentationOptions: Record<TriState, string> = {
   none: "No official source",
 };
 
-const noFavorites: ReadonlySet<string> = new Set();
-
-// Boards in the whole catalog per option, as the Category panel has always
-// shown. Counted with the same predicate the filters apply, so a count is
-// exactly what choosing that option alone returns.
-function catalogCounts(
-  catalog: readonly BoardSummary[],
+/** A facet's options with the number of boards each would list right now. */
+function countItems(
   items: readonly string[],
-  stateFor: (item: string) => Partial<CatalogState>,
+  counts: FacetCounts,
+  valueOf: (item: string) => string = (item) => item,
 ): Map<string, number> {
-  return new Map(
-    items.map((item) => [
-      item,
-      item === all
-        ? catalog.length
-        : catalog.filter((board) =>
-            matchesCatalogFilters(
-              board,
-              { ...defaultCatalogState, ...stateFor(item) },
-              noFavorites,
-            ),
-          ).length,
-    ]),
-  );
+  return new Map(items.map((item) => [item, item === all ? counts.total : counts.of(valueOf(item))]));
 }
 
 function optionKey(options: Record<TriState, string>, label: string): TriState {
@@ -247,9 +231,11 @@ export function PinHubApp({
     }),
     [catalog],
   );
+  // Counts follow the search and the other filters, so a tab never promises
+  // boards that choosing it would not list.
   const facetCounts = useMemo(() => {
-    const byKey = (key: CatalogFilterKey) =>
-      catalogCounts(catalog, facetItems[key as keyof typeof facetItems], (item) => ({ [key]: [item] }));
+    const countsFor = createFacetCounter(boardSearchEntries, catalogState, favorites);
+    const byKey = (key: keyof typeof facetItems) => countItems(facetItems[key], countsFor(key));
     return {
       category: byKey("category"),
       vendor: byKey("vendor"),
@@ -260,14 +246,12 @@ export function PinHubApp({
       form: byKey("form"),
       platform: byKey("platform"),
       connector: byKey("connector"),
-      wireless: catalogCounts(catalog, Object.values(wirelessOptions), (item) => ({
-        wirelessCapability: optionKey(wirelessOptions, item),
-      })),
-      documentation: catalogCounts(catalog, Object.values(documentationOptions), (item) => ({
-        officialDocumentation: optionKey(documentationOptions, item),
-      })),
+      wireless: countItems(Object.values(wirelessOptions), countsFor("wirelessCapability"), (item) =>
+        optionKey(wirelessOptions, item)),
+      documentation: countItems(Object.values(documentationOptions), countsFor("officialDocumentation"), (item) =>
+        optionKey(documentationOptions, item)),
     };
-  }, [catalog, facetItems]);
+  }, [boardSearchEntries, catalogState, facetItems, favorites]);
   const results = useCatalogResults(boardSearchEntries, catalogState, favorites);
   const lookupEntries = useMemo(() => boardSearchEntries.filter((entry) => matchesCatalogFilters(entry.board, catalogState, favorites)), [boardSearchEntries, catalogState, favorites]);
   const filteredBoards = useMemo(
@@ -687,6 +671,7 @@ export function PinHubApp({
                   <button
                     key={platform}
                     type="button"
+                    data-empty={facetCounts.platform.get(platform) === 0 || undefined}
                     aria-pressed={platform === (catalogState.platform[0] ?? all)}
                     onClick={() => selectFacet("platform", platform)}
                   >

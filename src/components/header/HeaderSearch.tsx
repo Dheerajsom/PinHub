@@ -56,7 +56,7 @@ export function HeaderFilters() {
 }
 
 function CatalogField({ catalog }: { catalog: CatalogSearch }) {
-  const { inputRef, query, onQuery, onKeyDown } = catalog;
+  const { inputRef, query, onQuery, onKeyDown, field } = catalog;
   // The empty field offers searches to try, until a key says where to go.
   const [trying, setTrying] = useState(false);
   useSlashToFocus(inputRef);
@@ -72,11 +72,16 @@ function CatalogField({ catalog }: { catalog: CatalogSearch }) {
       <SearchField
         inputRef={inputRef}
         query={query}
-        onClear={() => onQuery("")}
+        onClear={() => {
+          onQuery("");
+          inputRef.current?.focus();
+        }}
         input={{
-          "aria-label": "Search boards",
-          "aria-controls": "board-results",
-          maxLength: maxCatalogQueryLength,
+          "aria-label": field?.label ?? "Search boards",
+          "aria-controls": field?.listId ?? "board-results",
+          "aria-describedby": field?.describedBy,
+          maxLength: field?.maxLength ?? maxCatalogQueryLength,
+          ...(field ? { placeholder: field.placeholder } : {}),
           value: query,
           onFocus: () => setTrying(true),
           onClick: () => setTrying(true),
@@ -92,7 +97,7 @@ function CatalogField({ catalog }: { catalog: CatalogSearch }) {
           },
         }}
       />
-      {trying && !query ? (
+      {trying && !query && !field ? (
         <TrySearches>
           {trySearches.map((search) => (
             <button

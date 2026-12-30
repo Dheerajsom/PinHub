@@ -297,6 +297,7 @@ export function FacetMenu({
                 id={`${id}-option-${index}`}
                 role="option"
                 aria-selected={selected}
+                data-empty={counts.get(item) === 0 ? "" : undefined}
                 data-active={open && index === activeIndex ? "" : undefined}
                 onPointerMove={() => setActiveIndex(index)}
                 onPointerDown={(event) => event.preventDefault()}

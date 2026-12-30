@@ -39,6 +39,15 @@
 .ph-filter-heading { min-height: 26px; }
 .ph-filter-heading svg, .ph-filter-rail summary svg { color: var(--signal); }
 .ph-option > span:last-child { font-size: 11px; }
+/* Options that would list no boards, like the empty tabs: quieter by ink and
+   weight, not by opacity, so they still read at 4.5:1 in every colorway. */
+:root { --ph-empty: color-mix(in srgb, var(--foreground) 56%, var(--panel)); }
+:root[data-theme="light"] { --ph-empty: color-mix(in srgb, var(--foreground) 62%, var(--panel)); }
+/* A menu lies on a darker surface, and its rows start from full ink. */
+:root[data-theme="light"] .ph-menu-option { --ph-empty: color-mix(in srgb, var(--foreground) 70%, var(--panel)); }
+:root :is(.ph-option, .ph-token)[data-empty]:not([aria-pressed="true"], :hover),
+:root .ph-menu-option[data-empty]:not([aria-selected="true"], [data-active]) { font-weight: 400; color: var(--ph-empty); }
+:root :is(.ph-option, .ph-menu-option)[data-empty]:not([aria-pressed="true"], [aria-selected="true"]) > span:last-of-type { background: transparent; color: inherit; }
 .ph-filter-rail .ph-option[aria-pressed="true"] {
   background: var(--selection);
   color: var(--signal);
@@ -94,16 +103,22 @@
 .ph-planner-art .ph-components {
   filter: drop-shadow(1px 2px 1px #07131b70);
 }
-.ph-identity {
-  container-type: inline-size;
+/* Name, specs, cautions, then the pin map. The drawing and price follow it. */
+.ph-inspector { display: flex; flex-direction: column; gap: 12px; }
+/* Choosing a connector swaps the pins above the notes. Held in place by scroll
+   anchoring, the notes would drag the page down past the pins just chosen. */
+.ph-inspector { overflow-anchor: none; }
+.ph-inspector > :is(.ph-board-facts, .ph-board-notes) { display: contents; }
+.ph-inspector .ph-portrait { order: 1; flex: none; width: 100%; height: 194px; border: 1px solid var(--panel-border); border-radius: var(--radius-lg); }
+.ph-board-notes > * { order: 2; }
+/* In a narrow column a source's name takes its own line, in full. */
+.ph-sources { container: sources / inline-size; }
+@container sources (max-width: 30rem) {
+  .ph-source-name { flex-direction: column; gap: 5px; }
+  .ph-source-name > :last-child { overflow: visible; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
 }
-.ph-identity > .ph-portrait {
-  margin: 0 0 14px;
-  width: 100%;
-  height: clamp(120px, 48cqi, 194px);
-  border-radius: var(--radius-lg);
-}
-.ph-identity > .ph-portrait::after, .ph-board-heading > .ph-portrait::after {
+.ph-inspector .ph-spec-table { padding: 2px 16px; border: 1px solid var(--panel-border); border-radius: var(--radius-lg); background: var(--panel); }
+.ph-inspector .ph-portrait::after, .ph-board-page > .ph-portrait::after {
   content: "";
   position: absolute;
   inset: 12px;
@@ -116,25 +131,48 @@
   opacity: .42;
   clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 0,1px 1px,1px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) 1px,1px 1px);
 }
-.ph-board-heading { display: grid; grid-template-columns: minmax(0,1fr); }
-.ph-board-heading > .ph-portrait {
-  grid-row: 1;
-  width: calc(100% - 40px);
-  max-width: 420px;
-  max-height: 160px;
-  margin: 16px auto 0;
-  border-radius: var(--radius-lg);
+/* Where they have the width, cautions run in two columns, and the links under them
+   share a row. */
+.ph-cautions { container: cautions / inline-size; }
+@container cautions (min-width: 33rem) {
+  .ph-cautions-text { columns: 2; column-gap: 28px; }
+  .ph-cautions-text > li { break-inside: avoid; }
+}
+/* The board page. On a wide screen the title, drawing, and cautions share the
+   first row, so the pin map comes straight after. */
+.ph-board-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.ph-board-page > .ph-portrait { order: 1; width: 100%; max-height: 220px; border: 1px solid var(--panel-border); border-radius: var(--radius-xl); }
+.ph-board-page > :is(.ph-board-price, .ph-board-more) { order: 2; }
+@media (min-width: 640px) {
+  .ph-board-heading .ph-spec-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .ph-board-heading .ph-spec-table > div:nth-child(2) { border-top: 0; }
 }
 @media (min-width: 1024px) {
-  .ph-board-heading { grid-template-columns: minmax(0,1fr) 22rem; }
-  .ph-board-heading:has(.ph-portrait) { grid-template-columns: minmax(0,1fr) 26% 22rem; }
-  .ph-board-heading > .ph-portrait {
-    grid-row: auto;
-    align-self: center;
-    width: calc(100% - 24px);
-    max-height: 260px;
-    margin: 16px 20px 16px 4px;
-  }
+  .ph-board-page { grid-template-columns: minmax(0, 1fr) minmax(0, 24%) minmax(20rem, 32%); align-items: start; }
+  .ph-board-page:not(:has(> .ph-portrait)) .ph-board-intro { grid-column: 1 / -1; }
+  /* The title's panel runs under the drawing, which has a cell of its own. */
+  .ph-board-heading { grid-area: 1 / 1 / 2 / 3; align-self: stretch; display: grid; grid-template: 1fr auto / subgrid; }
+  .ph-board-heading > .ph-board-intro { padding-right: 0; }
+  .ph-board-heading > .ph-spec-table { grid-column: 1 / -1; }
+  .ph-board-page > .ph-portrait { grid-area: 1 / 2; order: 0; width: calc(100% - 20px); max-height: 230px; margin-top: 20px; border: 0; border-radius: var(--radius-lg); }
+  .ph-board-page > .ph-cautions { grid-area: 1 / 3; }
+  .ph-board-page > .ph-board-pins { grid-area: 2 / 1 / 3 / -1; }
+  .ph-board-page > .ph-board-more { grid-area: 3 / 1 / 4 / 3; }
+  .ph-board-page > .ph-board-price { grid-area: 3 / 3; }
+  .ph-board-more:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  /* Many cautions get half the row, so they do not hold the map down. */
+  .ph-board-page:has(> .ph-cautions[data-many]) { grid-template-columns: minmax(0, 1fr) minmax(0, 17%) minmax(0, 42%); }
+  .ph-board-page > .ph-cautions[data-many] .ph-cautions-text { font-size: 13px; line-height: 20px; }
+  .ph-board-page:not(:has(> .ph-board-price > *)) > .ph-board-more { grid-column: 1 / -1; }
+}
+@media (min-width: 1280px) {
+  .ph-board-page:has(> .ph-cautions[data-many]) { grid-template-columns: minmax(0, 1fr) minmax(0, 17%) minmax(0, 50%); }
+  .ph-board-heading .ph-spec-table { grid-template-columns: repeat(4, auto); }
+  .ph-board-heading .ph-spec-table > div { display: block; border-top: 0; }
+}
+/* The drawing stays in view beside a longer pin table (useStuckDrawing). */
+@media (min-width: 1024px) {
+  .ph-pin-stage { position: sticky; top: calc(var(--header-h) + 12px - var(--above, 0px)); align-self: start; }
 }
 /* The row above the compare picker's list. */
 .ph-list-tools { display: flex; justify-content: flex-end; padding-bottom: 12px; }
@@ -209,7 +247,6 @@
 [data-theme="light"] .ph-bench-note { color: var(--ph-ink-muted); }
 .ph-active-filters { padding-bottom: 6px; }
 .ph-filter-rail > .ph-active-filters { padding: 4px 12px 8px; border-bottom: 1px solid var(--panel-border); }
-.ph-board-facts, .ph-board-notes { display: grid; gap: 12px; }
 @media (min-width: 640px) {
   .ph-workspace { padding: 20px 24px; }
 }
@@ -320,6 +357,7 @@
     transition: color .15s;
   }
   [data-theme="light"] .ph-platforms button { color: var(--ph-ink-muted); }
+  :root .ph-platforms button[data-empty]:not([aria-pressed="true"], :hover) { font-weight: 400; color: var(--ph-empty); }
   .ph-platforms button span { margin-left: 3px; font: 500 11px/1 var(--font-mono); }
   .ph-platforms button::after { content: ""; position: absolute; inset: auto 11px 0; height: 2px; border-radius: 2px 2px 0 0; }
   :root .ph-platforms button:hover { color: var(--foreground); }
@@ -335,16 +373,13 @@
    except the pin map's field and the cautions and price, whose colour means
    something. */
 @media (min-width: 1024px) {
-  .ph-bench-board .ph-inspector > * { margin-block: 0; }
+  .ph-bench-board .ph-inspector { gap: 20px; }
   .ph-bench-board .surface-panel { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-  .ph-bench-board .ph-inspector > :not(button) + * { margin-top: 20px; }
-  .ph-bench-board .ph-identity { display: flex; flex-direction: column; container-type: normal; }
   .ph-bench-board .ph-board-name { min-height: 40px; font-size: 27px; }
   .ph-board-line { margin-top: 2px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--color-zinc-400); }
   [data-theme="light"] .ph-board-line { color: var(--ph-ink-muted); }
-  /* The name leads here; under a row on a phone, the drawing does. */
-  .ph-bench-board .ph-identity > :is(.ph-board-name, .ph-board-line) { order: -1; }
-  .ph-bench-board .ph-identity > .ph-portrait { flex: none; height: 190px; margin: 14px 0 0; }
+  .ph-bench-board .ph-portrait { border: 0; }
+  .ph-bench-board .ph-spec-table { padding: 0; border: 0; border-radius: 0; background: transparent; }
   .ph-bench-board .ph-spec-table > div { grid-template-columns: minmax(5rem, 36%) minmax(0, 1fr); }
   .ph-bench-board .ph-spec-table dd { font-weight: 550; color: var(--foreground); }
   :root .ph-bench-board .ph-cautions { padding-bottom: 2px; background: color-mix(in srgb, #fb923c 9%, var(--panel)); }
@@ -355,55 +390,104 @@
   :root[data-theme="light"] .ph-bench-board .ph-price-card { background: color-mix(in srgb, #22c55e 5%, var(--panel)); }
   :root .ph-bench-board .ph-price-card:hover { background: color-mix(in srgb, #22c55e 15%, var(--panel)); }
   .ph-bench-board .ph-price-perf { margin-top: 2px; padding-top: 0; border: 0; }
-  .ph-board-check { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; font-size: 13px; font-weight: 550; }
+  .ph-board-check { display: flex; flex-wrap: wrap; column-gap: 20px; font-size: 13px; font-weight: 550; }
   .ph-board-check a { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--signal); }
   .ph-board-check a + a { font-weight: 500; color: var(--color-zinc-400); }
   [data-theme="light"] .ph-board-check a + a { color: var(--ph-ink-muted); }
   .ph-board-check a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .ph-board-check svg { width: 15px; height: 15px; }
-  .ph-bench-board .board-actions a { justify-content: center; }
-  .ph-bench-board .ph-map-title { font-size: 20px; letter-spacing: -.01em; }
-  .ph-bench-board .ph-board-notes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 28px 32px; }
+  .ph-bench-board .board-actions > div:first-child > a { justify-content: center; }
 }
+@container board (min-width: 33rem) {
+  .ph-bench-board .ph-identity { display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 18rem); column-gap: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--panel-border); }
+  .ph-bench-board .ph-board-actions { grid-area: 1 / 2 / 3 / 3; align-self: start; margin: 9px 0; }
+}
+/* One column: the specs pair up, so the map starts sooner, and the drawing and
+   the price share a row under it. */
 @container board (min-width: 33rem) and (max-width: 42.99rem) {
-  .ph-bench-board .ph-identity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-  .ph-bench-board .ph-identity > * { grid-column: 1 / -1; }
-  .ph-bench-board .ph-identity:has(> .ph-portrait) > .ph-spec-table { grid-area: 3 / 1; margin-top: 14px; border-top: 0; }
-  .ph-bench-board .ph-identity > .ph-portrait { grid-area: 3 / 2; height: auto; min-height: 190px; }
-  .ph-bench-board .ph-board-facts { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
-  .ph-bench-board .ph-board-facts > :is(:only-child, .ph-board-check) { grid-column: 1 / -1; }
+  .ph-bench-board .ph-inspector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ph-bench-board .ph-inspector > *, .ph-bench-board :is(.ph-board-facts, .ph-board-notes) > * { grid-column: 1 / -1; }
+  .ph-bench-board .ph-spec-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; margin-block: -12px -4px; }
+  .ph-bench-board .ph-spec-table > div:nth-child(2) { border-top: 0; }
+  .ph-bench-board .ph-inspector:has(.ph-price-card) .ph-portrait { grid-column: 1; }
+  .ph-bench-board .ph-inspector:has(.ph-portrait) .ph-price-card { grid-column: 2; align-self: center; }
 }
 /* With room for two columns the pin map leads, and what to check before wiring
-   stands beside it. The wrappers step aside so their parts can take their own
-   places. */
+   stands beside it. The rest runs on down that column while the map lasts, then
+   spreads into columns under it, so a 40-pin map and an 8-pin one both close up.
+   Floats do this on their own; a grid would have to know each map's height. */
 @container board (min-width: 43rem) {
-  .ph-bench-board .ph-inspector { display: grid; grid-template: repeat(8, auto) 1fr auto / minmax(0, 1fr) clamp(16.5rem, 33%, 27.5rem); column-gap: 20px; }
-  .ph-bench-board .ph-inspector::before { content: ""; grid-area: 3 / 1 / 4 / -1; margin-top: 14px; border-top: 1px solid var(--panel-border); }
-  .ph-bench-board :is(.ph-identity, .ph-board-facts) { display: contents; }
-  .ph-bench-board .ph-board-name { grid-area: 1 / 1; }
-  .ph-bench-board .ph-board-line { grid-area: 2 / 1; }
-  .ph-bench-board .ph-board-actions { grid-area: 1 / 2 / 3 / 3; align-self: center; justify-self: end; width: min(100%, 20rem); margin: 0; }
-  .ph-bench-board .ph-inspector > .ph-board-map { grid-area: 4 / 1 / 10 / 2; margin-top: 18px; }
-  .ph-bench-board .ph-identity > .ph-portrait { grid-area: 4 / 2; height: clamp(180px, 25cqi, 232px); margin: 18px 0 0; }
-  .ph-bench-board .ph-spec-table { grid-area: 5 / 2; margin-top: 8px; border-top: 0; }
-  .ph-bench-board .ph-cautions { grid-area: 6 / 2; margin-top: 10px; }
-  .ph-bench-board .ph-price-card { grid-area: 7 / 2; margin-top: 12px; }
-  .ph-bench-board .ph-board-check { grid-area: 8 / 2; margin-top: 6px; }
-  .ph-bench-board .ph-inspector > .ph-board-notes { grid-area: 10 / 1 / 11 / -1; margin-top: 32px; }
+  .ph-bench-board .ph-inspector { --side: clamp(16.5rem, calc((100cqi - 41px) / 3), 27.5rem); display: flow-root; }
+  .ph-bench-board .ph-identity { margin-bottom: 10px; }
+  .ph-bench-board .ph-board-facts { display: flow-root; float: right; width: var(--side); margin: 0 1px 12px 0; }
+  .ph-bench-board .ph-portrait { height: clamp(180px, 25cqi, 232px); }
+  .ph-bench-board .ph-spec-table { margin-top: 8px; }
+  .ph-bench-board .ph-cautions { margin-top: 10px; }
+  .ph-bench-board .ph-shared-notes { margin-top: 20px; }
+  .ph-bench-board .ph-inspector > .ph-board-map { float: left; width: calc(100% - var(--side) - 21px); margin-bottom: 24px; }
+  .ph-bench-board .ph-board-notes { display: block; margin-left: -20px; }
+  .ph-bench-board .ph-board-notes > * { display: inline-block; width: var(--side); margin: 0 0 24px 20px; vertical-align: top; }
+  .ph-bench-board .ph-board-notes > .ph-price-card { margin-bottom: 6px; }
+  .ph-bench-board .ph-board-notes > .ph-board-check { display: inline-flex; margin-bottom: 14px; }
+}
+
+/* Several connectors make a long map. It wraps around the facts instead of
+   keeping to their left: panels that start below them take the full width. */
+@container board (min-width: 43rem) {
+  .ph-bench-board .ph-inspector:not([data-beside]):has(.ph-map-flow) > .ph-board-map { float: none; width: auto; margin-bottom: 24px; }
+  .ph-bench-board .ph-inspector:not([data-beside]):has(.ph-map-flow) > .ph-board-facts { margin: 0 1px 12px 21px; }
+  .ph-bench-board .ph-inspector:has(.ph-map-flow) .ph-portrait { height: 180px; }
+}
+
+/* Blocks that would mostly run on past the column beside them (useLevelColumns). */
+@container board (min-width: 43rem) {
+  .ph-bench-board .ph-pin-group[data-below] { clear: right; }
+  /* The map's notes, in the blank strip beside it. */
+  .ph-bench-board .ph-map-notes[data-aside] { position: absolute; top: var(--aside-top); left: calc(100% + 20px); width: var(--side); margin: 0; }
+  .ph-bench-board .ph-inspector:not([data-beside]) .ph-map-flow > .ph-map-notes[data-aside] { left: calc(100% - var(--side) - 1px); }
+  .ph-bench-board .ph-board-notes > .ph-sources[data-below] { display: block; clear: both; width: auto; }
+  .ph-sources[data-below] .ph-source-name { flex-direction: column; gap: 5px; }
+  .ph-sources[data-below] .ph-source-name > :last-child { overflow: visible; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+  .ph-bench-board .ph-sources[data-below] .ph-source-list { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
 }
 
 /* The static pin map: a connector body down the middle, and a line in each
    pin's role colour out to its signal. */
-.ph-map { container: map / inline-size; }
-.ph-map-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
-.ph-map-head h3 { font-size: 14px; font-weight: 550; color: var(--color-zinc-300); }
-[data-theme="light"] .ph-map-head h3 { color: var(--ph-ink-soft); }
-.ph-map-head :is(button, a) { font-size: 13px; padding-inline: 8px; }
-:root .ph-map-head :is(button, a):not(:hover, [class*="emerald"], [class*="red-"]) { border-color: transparent; background: transparent; }
-.ph-map-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 0 14px; font-size: 13px; color: var(--color-zinc-400); }
+.ph-map { position: relative; container: map / inline-size; }
+.ph-map-notes { margin-top: 20px; }
+.ph-map-notes h4 { margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--foreground); }
+/* One row names the connector and holds everything to do with its map. The name
+   gives way first and wraps in place, so a long one does not push the rest down. */
+.ph-map-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+.ph-map-head h3 { flex: 1 1 7rem; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; overflow-wrap: anywhere; color: var(--foreground); }
+.ph-map-head > :not([role]) :is(button, a) { font-size: 13px; padding-inline: 8px; }
+:root .ph-map-head > :not([role]) :is(button, a):not(:hover, [class*="emerald"], [class*="red-"]) { border-color: transparent; background: transparent; }
+/* The buttons fill the frame, so 44 px targets fit a 46 px row; the selected
+   one's fill is drawn inside its edges. */
+.ph-view-switch { display: inline-flex; flex: none; border: 1px solid var(--panel-border); border-radius: var(--radius-lg); background: var(--well); }
+.ph-view-switch button { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 13px; font-size: 12px; font-weight: 500; color: var(--color-zinc-400); transition: color .15s; }
+[data-theme="light"] .ph-view-switch button { color: var(--ph-ink-muted); }
+.ph-view-switch button::before { content: ""; position: absolute; z-index: -1; inset: 3px; border-radius: calc(var(--radius-lg) - 2px); transition: background-color .15s; }
+:root .ph-view-switch button:hover { color: var(--foreground); }
+:root .ph-view-switch button[aria-selected="true"] { color: var(--signal); }
+.ph-view-switch button[aria-selected="true"]::before { background: color-mix(in srgb, var(--signal) 14%, var(--panel)); }
+.ph-view-switch button:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; border-radius: var(--radius-lg); }
+[role="tabpanel"] > section:not(.ph-map) { margin-top: 8px; }
+.ph-map-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 5px 0 10px; font-size: 13px; color: var(--color-zinc-400); }
 [data-theme="light"] .ph-map-legend { color: var(--ph-ink-muted); }
 .ph-map-legend li { display: inline-flex; align-items: center; gap: 7px; }
 .ph-map-legend span { width: 9px; height: 9px; border-radius: 2px; }
+/* Notes several pins share, once. Each pin names its caution and the letter. */
+.ph-shared-notes { font-size: 13px; line-height: 20px; }
+.ph-map > .ph-shared-notes { overflow: hidden; margin-bottom: 14px; }
+.ph-shared-notes > :is(h2, h4) { margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--foreground); }
+.ph-shared-notes ul { columns: 17rem; column-gap: 24px; }
+.ph-shared-notes ul:has(> li:only-child) { columns: auto; }
+.ph-shared-notes li { display: flex; gap: 10px; padding-block: 4px; break-inside: avoid; color: var(--color-zinc-300); }
+.ph-shared-notes b { flex: none; width: 20px; height: 20px; border-radius: 4px; background: color-mix(in srgb, var(--color-orange-400) 16%, transparent); color: var(--color-orange-200); font: 600 12px/20px var(--font-mono); text-align: center; }
+.ph-shared-notes span { min-width: 0; overflow-wrap: anywhere; }
+[data-theme="light"] .ph-shared-notes li { color: var(--ph-ink-soft); }
+[data-theme="light"] .ph-shared-notes b { color: var(--color-orange-800); }
 .ph-map-field {
   --pad: 32px;
   --gap: 4px;
@@ -434,8 +518,39 @@
 .ph-pin-signal[data-side="left"] > button { margin-left: -12px; }
 .ph-pin-signal[data-side="right"] > button { margin-right: -12px; }
 .ph-pin-signal > ul { grid-area: notes; margin: 2px 0 8px; }
-.ph-pin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); column-gap: 16px; }
-.ph-pin-cell { display: flex; gap: 10px; min-width: 0; min-height: 48px; }
+/* Cautions that point to the key. Pressing them writes the notes out here. */
+.ph-pin-notes { display: block; width: 100%; text-align: inherit; border-radius: 4px; }
+.ph-pin-notes > span { display: block; }
+.ph-pin-notes > span + span { margin-top: 4px; }
+.ph-pin-notes u { text-decoration: underline dotted; text-underline-offset: 3px; white-space: nowrap; }
+.ph-pin-notes:is(:hover, [aria-expanded="true"]) u { text-decoration-style: solid; }
+@media (pointer: coarse) { .ph-pin-notes { min-height: 44px; } }
+.ph-pin-notes-text { margin-top: 6px; text-align: left; color: var(--color-zinc-300); }
+[data-theme="light"] .ph-pin-notes-text { color: var(--ph-ink-soft); }
+.ph-pin-notes-text p + p { margin-top: 6px; }
+.ph-pin-notes-text b { font: 600 12px/20px var(--font-mono); color: var(--color-orange-200); }
+[data-theme="light"] .ph-pin-notes-text b { color: var(--color-orange-800); }
+/* Columns, not rows, so a pin with a long note leaves no gap beside it. */
+.ph-pin-grid { columns: 10.5rem; column-gap: 16px; }
+.ph-pin-group > h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: var(--foreground); }
+.ph-pin-group > h4 span { flex: none; font: 500 12px/1 var(--font-mono); color: var(--color-zinc-400); }
+[data-theme="light"] .ph-pin-group > h4 span { color: var(--ph-ink-muted); }
+.ph-connectors { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px -10px; }
+.ph-connectors button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding-inline: 10px; border-radius: var(--radius-lg); font-size: 13px; font-weight: 550; text-align: left; color: var(--color-zinc-400); transition: background-color .15s, color .15s; }
+[data-theme="light"] .ph-connectors button { color: var(--ph-ink-muted); }
+.ph-connectors button span { font: 500 11px/1 var(--font-mono); }
+:root .ph-connectors button:hover { background: var(--well); color: var(--foreground); }
+:root .ph-connectors button[aria-pressed="true"] { color: var(--signal); background: color-mix(in srgb, var(--signal) 14%, var(--panel)); }
+@media (max-width: 639px) {
+  /* One row that scrolls; a fade over the cut-off name says so. */
+  .ph-connectors { flex-wrap: nowrap; margin-right: -16px; padding-right: 32px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to left, transparent, #000 32px); }
+  .ph-connectors button { flex: none; }
+}
+/* Several connectors: each is a panel of its own that measures itself, so it can
+   be wider than the one above it. */
+.ph-map-flow { container: none; }
+.ph-map-flow .ph-pin-group { container: map / inline-size; margin-bottom: 12px; }
+.ph-pin-cell { break-inside: avoid; display: flex; gap: 10px; min-width: 0; min-height: 48px; }
 .ph-pin-cell .ph-pin-signal { flex: 1; grid-template: "label copy" auto "aliases copy" auto "notes notes" auto / minmax(0, 1fr) auto; }
 .ph-pin-cell .ph-pin-aliases { padding: 0; }
 .ph-pin-cell .ph-pin-signal:has(> .ph-pin-aliases) > .ph-pin-label { padding-top: 4px; }

@@ -19,6 +19,7 @@ import {
   type PinoutFilterCategory,
 } from "@/components/board-visual/PinoutTable";
 import { countRoles, roleLabels } from "@/components/board-visual/roles";
+import { useStuckDrawing } from "@/components/board-visual/useStuckDrawing";
 import { probedNet, useBoardNets } from "@/components/board-visual/use-board-nets";
 import { classifySource, verificationSourceFor } from "@/lib/source-trust";
 import { pinReportContextFor } from "@/lib/pin-report";
@@ -117,6 +118,9 @@ export function InspectorBody({
     [geometry.anchors],
   );
   const baseId = useId();
+  // The full page only: the inspector dialog scrolls in a box of its own.
+  const fullPage = query !== undefined;
+  const stageRef = useStuckDrawing<HTMLDivElement>(fullPage);
   const showPinsId = `${baseId}-show-pins`;
   const activeCategoryLabels = explorerCategories.map(
     (category) =>
@@ -134,8 +138,8 @@ export function InspectorBody({
 
   return (
     <div className="@container grid min-h-0 gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-      <div className="min-w-0">
-        {query === undefined ? (
+      <div ref={stageRef} className={clsx("min-w-0", fullPage && "ph-pin-stage")}>
+        {!fullPage ? (
           <label className="relative block">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
@@ -161,7 +165,7 @@ export function InspectorBody({
           </label>
         ) : null}
 
-        <div className={clsx("space-y-2", query === undefined ? "mt-3" : "mt-0")}>
+        <div className={clsx("space-y-2", fullPage ? "mt-0" : "mt-3")}>
           <div className="flex items-center justify-between gap-2">
             <span id={showPinsId} className="text-[13px] font-semibold text-zinc-300">
               Show pins

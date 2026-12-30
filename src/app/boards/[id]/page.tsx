@@ -17,7 +17,6 @@ import {
 import { classifySource, isOfficialVerificationSource, verificationSourceFor } from "@/lib/source-trust";
 import { siteName } from "@/lib/site";
 import { boardVisuals } from "@/lib/board-visuals";
-import { revisionNotesFor } from "@/lib/board-utilities";
 import { pinReportContextFor, pinReportUrl } from "@/lib/pin-report";
 import { CircuitBackground } from "@/components/CircuitBackground";
 import { PinoutDiagram } from "@/components/PinoutDiagram";
@@ -102,12 +101,11 @@ export default async function BoardPage({
   const verifySource = verificationSourceFor(board);
   const hasDrawing = buildBoardGeometry(board) !== null;
   const related = similarBoards(board);
-  const revisionNotes = [
-    ...revisionNotesFor(board),
-    ...(boardVisuals[board.id]?.revisionNote
-      ? [boardVisuals[board.id].revisionNote]
-      : []),
-  ].filter((note, index, all) => all.indexOf(note) === index);
+  // Revision cautions are in "Before you wire" and in the notes under the pin
+  // map; this is only for one that neither states.
+  const drawingNote = boardVisuals[board.id]?.revisionNote;
+  const stated = [...board.warnings, ...(board.pinout?.notes ?? [])];
+  const revisionNote = drawingNote && !stated.includes(drawingNote) ? drawingNote : null;
 
   return (
     <main className="relative isolate min-h-screen pb-10">
@@ -115,12 +113,14 @@ export default async function BoardPage({
       <SiteHeader />
 
       <div className="relative mx-auto max-w-[1560px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
-        {/* Title block: identity and the four characteristics people check
-            first, laid out as a ruled key/value table like a datasheet's
-            front page rather than as four floating tiles. */}
-        <section className="surface-panel overflow-hidden rounded-2xl">
-          <div className="ph-board-heading">
-            <div className="min-w-0 p-5 sm:p-6">
+        {/* One grid, so the drawing can sit in the title block on a wide screen
+            and after the map on a phone. It is decorative, so moving it changes
+            nothing that is read or focused. Cautions come before the map in
+            reading order on every screen, so a hazard is read before the pins
+            it applies to. */}
+        <div className="ph-board-page">
+          <section className="ph-board-heading surface-panel rounded-2xl">
+            <div className="ph-board-intro min-w-0 p-5 sm:p-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-200">
                 {classification}
               </p>
@@ -147,43 +147,21 @@ export default async function BoardPage({
                 <BoardActions board={board} />
               </div>
             </div>
-            <BoardPortrait id={board.id} />
-            <SpecTable
-              board={board}
-              className="border-t border-white/10 bg-[#0e1118] px-5 py-1 lg:border-l lg:border-t-0"
-            />
-          </div>
-        </section>
-
-        {/* Cautions come before the map in reading order on every screen, so
-            a hazard is read before the pins it applies to. Price and revision
-            notes sit beside the cautions on wide screens and after the map on
-            phones, where they would otherwise push the map off the first
-            screens. */}
-        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+            <SpecTable board={board} className="border-t border-white/10 px-5 py-1 sm:px-6" />
+          </section>
+          <BoardPortrait id={board.id} />
           <WiringCautions
             warnings={board.warnings}
             verifySource={verifySource}
             verifySourceOfficial={isOfficialVerificationSource(board, verifySource)}
             reportUrl={pinReportUrl(pinReportContextFor(board))}
-            className="lg:col-start-1 lg:row-start-1"
           />
 
           <section
             id="pins"
-            aria-labelledby="pins-heading"
-            className="surface-panel min-w-0 scroll-mt-4 rounded-xl p-4 sm:p-5 lg:col-span-2 lg:row-start-2"
+            aria-label="Pin map"
+            className="ph-board-pins surface-panel min-w-0 scroll-mt-4 rounded-xl p-4 sm:p-5"
           >
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h2 id="pins-heading" className="text-lg font-semibold tracking-tight text-white">
-                Pin map
-              </h2>
-              {/* The static map titles its own connector; only the workbench
-                  needs the name here. */}
-              {board.pinout && hasDrawing ? (
-                <p className="font-mono text-xs text-zinc-500">{board.pinout.connector}</p>
-              ) : null}
-            </div>
             <PrintPinReference board={board} />
             {hasDrawing ? (
               <Suspense fallback={<BoardWorkbenchFallback board={board} />}>
@@ -196,22 +174,20 @@ export default async function BoardPage({
             )}
           </section>
 
-          <div className="min-w-0 space-y-5 lg:col-start-2 lg:row-start-1">
+          <div className="ph-board-price min-w-0 space-y-5 empty:hidden">
             <BoardPriceLink boardId={board.id} />
 
-            {revisionNotes.length ? (
+            {revisionNote ? (
               <section className="surface-panel rounded-xl p-4">
                 <h2 className="flex items-center gap-2 text-[13px] font-semibold tracking-tight text-white">
-                  <GitBranch className="size-4 text-amber-200" aria-hidden="true" /> Revision notes
+                  <GitBranch className="size-4 text-amber-200" aria-hidden="true" /> Revision note
                 </h2>
-                <ul className="mt-3 grid gap-2 text-sm leading-6 text-zinc-400">
-                  {revisionNotes.map((note) => <li key={note} className="surface-well rounded-lg p-3">{note}</li>)}
-                </ul>
+                <p className="mt-2 text-sm leading-6 text-zinc-400">{revisionNote}</p>
               </section>
             ) : null}
           </div>
 
-          <div className={`grid min-w-0 gap-5 lg:col-span-2 lg:row-start-3 ${board.highlights.length ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}`}>
+          <div className="ph-board-more grid min-w-0 gap-5">
             {board.highlights.length ? (
               <section className="surface-panel min-w-0 rounded-xl p-4 sm:p-5">
                 <h2 className="flex items-center gap-2 text-[13px] font-semibold tracking-tight text-white">

@@ -60,6 +60,15 @@ describe("PinoutTabs", () => {
     render(<PinoutTabs board={{ ...board, pinout: undefined }} />);
     expect(screen.queryByRole("tablist")).toBeNull();
   });
+  it("names the connector once, beside the switch, in both views", () => {
+    render(<PinoutTabs board={board} />);
+    for (const view of ["Static", "Dynamic"]) {
+      fireEvent.click(screen.getByRole("tab", { name: view }));
+      expect(screen.getAllByRole("heading", { name: "Header" })).toHaveLength(1);
+      expect(screen.queryByText("Pin map")).toBeNull();
+      expect(screen.queryAllByRole("link", { name: "Download pin table as CSV" })).toHaveLength(view === "Static" ? 1 : 0);
+    }
+  });
   it("uses the original pin-only Static view for Raspberry Pi boards", () => {
     render(<PinoutTabs board={{ ...board, id: "raspberry-pi-4-model-b" }} />);
     fireEvent.click(screen.getByRole("tab", { name: "Dynamic" }));

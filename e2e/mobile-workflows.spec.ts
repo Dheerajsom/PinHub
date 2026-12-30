@@ -179,9 +179,9 @@ for (const viewport of viewports) {
       await page.goto("/prices");
       await expectPageFits(page);
       await page.screenshot({ path: testInfo.outputPath("prices.png") });
-      await page.getByRole("searchbox", { name: "Search board prices" }).fill("not-a-real-board-xyz");
+      await page.getByRole("textbox", { name: "Search board prices" }).fill("not-a-real-board-xyz");
       await expect(page.getByRole("heading", { name: "No matching listings" })).toBeVisible();
-      await page.getByRole("button", { name: "Clear price search" }).tap();
+      await page.getByRole("button", { name: "Clear search" }).tap();
       await page.getByRole("button", { name: "SBCs", exact: true }).tap();
       await expect(page.getByRole("button", { name: "SBCs", exact: true })).toHaveAttribute("aria-pressed", "true");
       await page.reload();

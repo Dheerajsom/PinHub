@@ -93,7 +93,8 @@ for (const viewport of viewports) {
         await page.screenshot({ path: testInfo.outputPath("static.png"), scale: "css", animations: "disabled" });
         await reference.getByRole("button", { name: `Copy pin 1, ${model.firstPin}`, exact: true }).tap();
         await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain(`Pin 1: ${model.firstPin}`);
-        await reference.getByRole("button", { name: "Copy pin table as Markdown" }).tap();
+        // In the row above, which both views share.
+        await page.getByRole("button", { name: "Copy pin table as Markdown" }).tap();
         await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain(model.firstPin);
         await page.getByRole("tab", { name: "Dynamic", exact: true }).tap();
         const interactive = page.getByRole("region", { name: `${model.name} dynamic pinout`, exact: true });

@@ -128,6 +128,7 @@ export function FilterPanel({
                 type="button"
                 onClick={() => onChange(item)}
                 aria-pressed={isActive}
+                data-empty={count === 0 ? "" : undefined}
                 aria-label={count === undefined ? undefined : `${item}, ${count} boards`}
                 title={count === undefined ? undefined : `${count} boards`}
                 className={clsx(
@@ -158,6 +159,7 @@ export function FilterPanel({
                     : "ph-filter-option border-transparent text-zinc-400 hover:text-white",
                 )}
                 aria-pressed={isActive}
+                data-empty={counts?.get(item) === 0 ? "" : undefined}
               >
                 <span className="truncate">{item}</span>
                 {counts?.has(item) ? (
