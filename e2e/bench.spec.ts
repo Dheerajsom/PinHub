@@ -28,7 +28,8 @@ test("the static map is centred, each pin joined to its signal", async ({ page }
       return {
         offCentre: Math.abs((left.left + right.right) / 2 - (box.left + box.right) / 2),
         crossed: signals[0].right > left.left || signals[1].left < right.right,
-        slanted: Math.abs(signals[0].top + 24 - (left.top + left.height / 2)),
+        // The middle of the name's first 20 px line against the middle of its pad.
+        slanted: Math.max(Math.abs(signals[0].top + 10 - (left.top + left.height / 2)), Math.abs(signals[1].top + 10 - (right.top + right.height / 2))),
       };
     });
   });

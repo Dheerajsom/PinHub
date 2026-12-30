@@ -74,8 +74,8 @@ test("a long connector keeps the rest of the record beside it", async ({ page })
 });
 
 test("the map's notes fill the strip beside a long map", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page, "ESP32-S2-Saola-1");
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await open(page, "Teensy 4.1");
   const notes = await box(page, ".ph-bench-board .ph-map-notes[data-aside]");
   const pins = await box(page, ".ph-bench-board .ph-map-header");
   const facts = await box(page, ".ph-bench-board .ph-board-facts");

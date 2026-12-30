@@ -1033,9 +1033,9 @@ near the bottom of the board page, and of the catalog in a narrow window.
   side and fills the other. They come after the map in reading order either way.
 - **Sources never sit alone in a narrow column.** When the source list lands in a
   row of its own under both columns, it takes the full width, sources side by side.
-- **Columns need not end level.** At 1440 px wide, 238 of the 253 boards leave no
-  blank run over 400 px in either column. The other 15 reach up to about 700 px
-  (SparkFun Pro Micro - RP2350), mostly small boards with a long list of facts.
+- **Columns need not end level.** At 1440 px wide, 241 of the 253 boards end
+  their two columns within 400 px of each other. The other 12 reach up to about 680 px
+  (SparkFun IoT RedBoard RP2350), mostly small boards with a long list of facts.
 - **The drawing stays in view** beside a longer pin table on the board page, so a
   pin in row 90 still shows where it is. The filters, and the picture above a
   separate diagram, scroll away first. The readout under it changes height, so it
@@ -1068,3 +1068,7 @@ for the connector, then the legend. The title is gone, and what was under it mov
   other pages still say "Pin map", because there it says where they go.
 - **Large targets in a small row.** The switch's buttons are 44 px and fill its
   frame; the selected fill is drawn inside them.
+- **A pin name is never cut in two.** Half of `GPIO11` reads as `GPIO1`, another
+  pin. Lines end between names, and functions that do not fit beside the pin's name
+  take the next line whole. Only a name over nine characters may break, after an
+  underscore or a hyphen, where a phone's line is too short for it.

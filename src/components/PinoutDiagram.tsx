@@ -1,5 +1,5 @@
 import { ProductPortrait } from "@/components/board-visual/ProductPortrait";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { clsx } from "clsx";
 import type { Pin, PinRole, Pinout, PinoutGroup } from "@/lib/boards";
 import {
@@ -133,6 +133,32 @@ function DualRowPins({ pins, flagNotes, shared }: DualRowPinsProps) {
   );
 }
 
+// As many characters as a name can have and still fit a line on a phone.
+const longestWholeName = 9;
+
+/**
+ * Text that wraps between pin names and never inside one: half of GPIO11 reads as
+ * GPIO1, which is another pin. A line may end after a space, a comma, or a slash.
+ * Browsers would also end one after a hyphen, as in SPI1-MOSI. A name too long for
+ * a phone's line may end one after a hyphen or an underscore, which shows that it
+ * goes on.
+ */
+function wholeNames(text: string) {
+  const names = text.replaceAll(" / ", "\u00a0/ ").split(/(?<=[\s,/])(?!\s)/);
+  return names.map((name, index) => {
+    const word = name.trimEnd();
+    const long = word.length > longestWholeName;
+    return (
+      <Fragment key={index}>
+        {long
+          ? word.split(/(?<=_)(?!_)/).map((part, at) => <Fragment key={at}>{at ? <wbr /> : null}{part}</Fragment>)
+          : word.includes("-") ? <span className="whitespace-nowrap">{word}</span> : word}
+        {name.length > word.length ? " " : <wbr />}
+      </Fragment>
+    );
+  });
+}
+
 type PinSignalProps = {
   pin: Pin;
   side?: "left" | "right";
@@ -144,8 +170,8 @@ type PinSignalProps = {
 function PinSignal({ pin, side, flagNotes, shared }: PinSignalProps) {
   return (
     <div className="ph-pin-signal" data-side={side} style={roleEdge(pin)}>
-      <span className="ph-pin-label">{pin.label}</span>
-      {pin.aliases?.length ? <span className="ph-pin-aliases">{pin.aliases.join(" / ")}</span> : null}
+      <span className="ph-pin-label">{wholeNames(pin.label)}</span>
+      {pin.aliases?.length ? <span className="ph-pin-aliases">{wholeNames(pin.aliases.join(" / "))}</span> : null}
       <CopyPinButton pin={pin} flagNotes={flagNotes} />
       <PinCautions pin={pin} flagNotes={flagNotes} shared={shared} />
     </div>
