@@ -391,6 +391,18 @@ export function PinHubApp({
     resetResultView();
   }
 
+  // The brand leads here from every page, this one included: the catalog as it
+  // first opens. The copy is a new object so the state always changes, and with it
+  // the pending history mode; Back returns to the search it left.
+  function goHome() {
+    setCatalogState({ ...defaultCatalogState });
+    resetResultView();
+    setSelectedId(initialBoard.id);
+    setFiltersOpen(false);
+    setCategoryOpen(false);
+    window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  }
+
   // Every filter in effect, whichever panel (or shared URL) set it.
   const activeFilters: ActiveFilter[] = chipOrder.flatMap((key) =>
     catalogState[key].map((value) => ({
@@ -608,6 +620,7 @@ export function PinHubApp({
   const headerSearch = {
     query,
     onQuery: changeQuery,
+    onHome: goHome,
     inputRef: searchRef,
     onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
       if (event.key === "Enter" && filteredBoards.length) {

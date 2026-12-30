@@ -902,6 +902,9 @@ section 21. The styles are in `src/app/header.css`.
   button cannot push it along.
 - **The bar is pinned**, so `--header-h` and `scroll-padding-top` keep links,
   focus, and sticky panels clear of it. Use the variable, not a fixed offset.
+- **The brand is the way home, from the catalog too.** There it clears the search,
+  filters, and open board and returns to the top, as the page first opens. Back
+  returns to the search.
 - **Four entries:** Pin Maps, Tools, Prices, Updates. The current one is accent
   text over a line on the bar's lower edge, with no fill. The rest are neutral,
   except Prices, which is the green of prices everywhere. Nothing marks an

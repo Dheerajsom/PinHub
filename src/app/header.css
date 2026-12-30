@@ -55,6 +55,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 @media (min-width: 640px) { .ph-bar { column-gap: 16px; padding-inline: 24px; } }
 
 .ph-home { grid-area: home; display: flex; align-items: center; min-width: 44px; min-height: 44px; border-radius: var(--radius-lg); }
+/* On the catalog the brand is a heading with the link inside it. */
+.ph-home > a { display: flex; align-items: center; min-width: 44px; min-height: 44px; border-radius: inherit; }
 .ph-header .ph-brand { gap: 9px; font-size: 25px; color: var(--bar-ink-strong); }
 .ph-header .ph-brand svg { width: 34px; height: 34px; color: var(--bar-accent); }
 /* A narrow phone keeps the chip and gives the word's room to search. The name
@@ -107,7 +109,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .ph-header .ph-nav-prices:hover { color: #b6f5d4; }
 :root[data-theme="light"][data-colorway] .ph-header .ph-nav-prices { color: #166534; }
 :root[data-theme="light"][data-colorway] .ph-header .ph-nav-prices:hover { color: #14532d; }
-.ph-header :is(.ph-section-link, .ph-chrome-button, .ph-home):focus-visible { outline-color: var(--bar-ink-strong); outline-offset: -2px; }
+.ph-header :is(.ph-section-link, .ph-chrome-button, .ph-home, .ph-home > a):focus-visible { outline-color: var(--bar-ink-strong); outline-offset: -2px; }
+/* Its box ends at the chip and the last letter, so the ring goes around them. */
+.ph-header :is(.ph-home, .ph-home > a):focus-visible { outline-offset: 2px; }
 @media (max-width: 639px), (max-height: 500px) { .ph-section-icon { display: none; } }
 
 /* Buttons */

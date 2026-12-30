@@ -442,3 +442,46 @@ describe("PinHubApp active filters", () => {
     );
   });
 });
+
+describe("the brand on the catalog", () => {
+  it("starts the catalog over: search, filters, open panels, and selected board", async () => {
+    setViewport(true);
+    const scrollTo = vi.fn();
+    vi.stubGlobal("scrollTo", scrollTo);
+    history.replaceState(null, "", "/?q=filler&category=Microcontroller");
+    renderApp();
+    const search = screen.getByLabelText("Search boards") as HTMLInputElement;
+    await screen.findByRole("group", { name: "Active filters" });
+    expect(search.value).toBe("filler");
+    fireEvent.click(screen.getByRole("button", { name: "Select Filler Board 1" }));
+
+    const brand = within(screen.getByRole("heading", { level: 1, name: "PinHub" })).getByRole("link");
+    expect(brand.getAttribute("href")).toBe("/");
+    expect(fireEvent.click(brand)).toBe(false);
+
+    expect(search.value).toBe("");
+    expect(screen.queryByRole("group", { name: "Active filters" })).toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "Raspberry Pi 5" })).toBeTruthy();
+    expect(location.pathname + location.search).toBe("/");
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
+  });
+
+  it("closes the board that is open on a phone", () => {
+    setViewport(false);
+    vi.stubGlobal("scrollTo", vi.fn());
+    renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "Show Sensor HAT details" }));
+    expect(screen.getByRole("region", { name: "Sensor HAT details" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("link", { name: "PinHub" }));
+    expect(screen.queryByRole("region", { name: "Sensor HAT details" })).toBeNull();
+  });
+
+  it("leaves a click that asks for a new tab to the browser", () => {
+    setViewport(true);
+    renderApp();
+    const search = screen.getByLabelText("Search boards") as HTMLInputElement;
+    fireEvent.change(search, { target: { value: "sensor" } });
+    fireEvent.click(screen.getByRole("link", { name: "PinHub" }), { ctrlKey: true });
+    expect(search.value).toBe("sensor");
+  });
+});

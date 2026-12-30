@@ -13,6 +13,8 @@ export type CatalogSearch = {
   inputRef: RefObject<HTMLInputElement | null>;
   /** Keys beyond Escape, which clears the query and leaves the field. */
   onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
+  /** Puts the page back as it first opens, when the brand is pressed on it. */
+  onHome?: () => void;
   /** For a page whose list is not the board catalog, such as Prices. */
   field?: { label: string; placeholder: string; listId: string; maxLength: number; describedBy?: string };
   /** Left out where the page keeps its few filters on screen. */

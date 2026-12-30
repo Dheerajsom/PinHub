@@ -85,6 +85,30 @@ test("a search that names no board continues in the catalog", async ({ page }) =
   await expect(page.locator(".ph-results article").first()).toBeVisible();
 });
 
+test("the brand starts the catalog over, and Back returns to the search", async ({ page }) => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/?q=esp32&interface=I2C");
+    const rows = page.locator(".ph-results article");
+    await expect(search(page)).toHaveValue("esp32");
+    await expect(rows.first()).toContainText("ESP32");
+    await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
+
+    const brand = page.locator(".ph-home").getByRole("link", { name: "PinHub" });
+    const box = (await brand.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    await brand.click();
+    await expect(page).toHaveURL(/:\d+\/$/);
+    await expect(search(page)).toHaveValue("");
+    await expect(rows.first()).toContainText("Raspberry Pi 5");
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+
+    await page.goBack();
+    await expect(search(page)).toHaveValue("esp32");
+    await expect(rows.first()).toContainText("ESP32");
+  }
+});
+
 test("typing from deep in the list brings the first match into view", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => window.scrollTo({ top: 2500, behavior: "instant" }));

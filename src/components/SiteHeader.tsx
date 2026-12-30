@@ -1,6 +1,7 @@
 import { Brand } from "@/components/Brand";
 import Link from "next/link";
 import { HeaderFilters, HeaderSearch } from "@/components/header/HeaderSearch";
+import { HomeLink } from "@/components/header/HomeLink";
 import { SectionNav } from "@/components/SectionNav";
 import { SettingsMenu } from "@/components/SettingsMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -17,15 +18,15 @@ type SiteHeaderProps = {
  * pinned, and it is as wide on a narrow page as on a wide one, so nothing in it
  * moves between pages. The layouts are in `header.css`: one row on a desktop, with Updates after the search,
  * two on a tablet or phone, where phones leave the theme to Settings and
- * GitHub to the footer. On the catalog the brand is the page's heading instead
- * of a link to itself.
+ * GitHub to the footer. On the catalog the brand is also the page's heading, and
+ * its link starts the catalog over.
  */
 export function SiteHeader({ current = "" }: SiteHeaderProps) {
   return (
     <header className="ph-header ph-site-header" data-sticky-header>
       <div className="ph-bar">
         {current === "/" ? (
-          <h1 className="ph-home"><Brand /></h1>
+          <h1 className="ph-home"><HomeLink><Brand /></HomeLink></h1>
         ) : (
           <Link href="/" aria-label="PinHub catalog home" className="ph-home">
             <Brand />
