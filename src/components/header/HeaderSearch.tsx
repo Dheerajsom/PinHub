@@ -13,9 +13,9 @@ import Link from "next/link";
 import { clsx } from "clsx";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { loadBoardNames, type BoardName } from "@/lib/board-index-client";
-import { tokenizeQuery, type BoardSearchEntry } from "@/lib/board-search";
+import { type BoardSearchEntry } from "@/lib/board-search";
 import { maxCatalogQueryLength } from "@/lib/catalog-state";
-import { pinBoardQuery } from "@/lib/pin-match";
+import { searchTokens } from "@/lib/search-words";
 import { trySearches } from "@/components/header/try-searches";
 import { CatalogSearchContext, type CatalogSearch } from "@/components/header/catalog-search";
 import { useBoardCombobox } from "@/components/catalog/useBoardCombobox";
@@ -129,8 +129,6 @@ function TrySearches({ children }: { children: ReactNode }) {
 }
 
 const noBoards: readonly BoardSearchEntry<BoardName>[] = [];
-/** Names only: "pico sda" suggests the Pico, as it does in the catalog. */
-const boardTokens = (query: string) => tokenizeQuery(pinBoardQuery(query));
 
 /**
  * Board suggestions as links. The names are fetched when the field is first
@@ -150,7 +148,8 @@ function BoardJump() {
     index: names ?? noBoards,
     limit: 7,
     maxQueryLength: maxCatalogQueryLength,
-    tokenize: boardTokens,
+    // "pico sda" suggests the Pico, as it does in the catalog.
+    tokenize: searchTokens,
     // Enter follows the highlighted link, so a click and a key do one thing.
     onPick: (id) => document.getElementById(`${listId}-${id}`)?.click(),
   });

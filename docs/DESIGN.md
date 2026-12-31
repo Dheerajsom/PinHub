@@ -288,6 +288,20 @@ else is a note on the specific pin).
   whose record states that some pins tolerate 5 V, and "not 5V tolerant" finds the
   boards that say they do not (§31). A search ending in a pin or a bus finds the
   boards that have it (§31).
+- **"pinout" is not a word to find.** Every board here has one or lacks one, so
+  "raspberry pi pinout" is answered as "raspberry pi". "Pin map", "pin diagram", and
+  "pinout diagram" too. Alone, the word is searched for as usual.
+- **"no", "not", and "without" belong to the word after them** (`excludeWords`). "no
+  wifi" leaves out boards whose name, maker, specs, or interfaces state Wi-Fi, and only
+  "not 5V tolerant" denies tolerance. A result means the record does not list the thing.
+  When fewer than two boards state it ("not recommended"), the words are searched for.
+- **One thing, any spelling.** wifi, Wi-Fi, and wi fi find the same boards, as do riscv
+  and RISC-V, and canbus and CAN bus.
+- **A misspelling is corrected only when no board matches it, and the page says so**
+  (`respellQuery`, `RespelledNote`): "No board matches “ardiuno”. Showing arduino." Words
+  with a digit are never corrected, because RP2060 is not a slip for RP2040. The field
+  and the URL keep what was typed. The header's suggestions and the board pickers do not
+  correct, since Enter there opens a board at once.
 - **Ranking**: per-token scoring, all tokens must match, word-boundary name
   matches dominate.
 - **Filters**: the rail carries Category, Manufacturer, Processor family,

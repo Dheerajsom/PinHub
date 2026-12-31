@@ -1,7 +1,7 @@
 import type { BoardSummary } from "@/lib/board-summary";
-import { matchBoardSearchEntry, tokenizeQuery, type BoardSearchEntry } from "@/lib/board-search";
+import { matchBoardSearchEntry, type BoardSearchEntry } from "@/lib/board-search";
 import { matchesCatalogFilters, type CatalogFilterKey, type CatalogState } from "@/lib/catalog-state";
-import { pinBoardQuery } from "@/lib/pin-match";
+import { searchTokens } from "@/lib/search-words";
 
 type TriStateKey = "wirelessCapability" | "officialDocumentation";
 type FacetKey = CatalogFilterKey | TriStateKey;
@@ -40,7 +40,7 @@ export function createFacetCounter(
   favorites: ReadonlySet<string>,
   answered: Pick<ReadonlyMap<string, unknown>, "has"> | null = null,
 ): (key: FacetKey) => FacetCounts {
-  const tokens = tokenizeQuery(pinBoardQuery(state.query));
+  const tokens = searchTokens(state.query, entries);
   const found = entries
     .filter((entry) => (answered ? answered.has(entry.board.id) : matchBoardSearchEntry(entry, tokens)))
     .map((entry) => entry.board);

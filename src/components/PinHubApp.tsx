@@ -31,6 +31,7 @@ import { clsx } from "clsx";
 import type { Board } from "@/lib/boards";
 import type { BoardSummary } from "@/lib/board-summary";
 import { asksForFiveVoltTolerance, createBoardSearchIndex, shownMatchReason } from "@/lib/board-search";
+import { respellQuery } from "@/lib/search-words";
 import { createBoardDetailLoader } from "@/lib/board-detail-loader";
 import { createFacetCounter, type FacetCounts } from "@/lib/catalog-facets";
 import { useFavorites } from "@/lib/favorites";
@@ -48,6 +49,7 @@ import { CatalogSearchContext } from "@/components/header/catalog-search";
 import { revealBelowHeader } from "@/components/catalog/reveal-below-header";
 import { PinSearchAnswer } from "@/components/catalog/PinLookupAnswer";
 import { usePinSearch } from "@/components/catalog/usePinSearch";
+import { RespelledNote } from "@/components/catalog/RespelledNote";
 import { ListControls } from "@/components/catalog/ListControls";
 import {
   isDesktopCatalogLayout,
@@ -243,11 +245,18 @@ export function PinHubApp({
     }),
     [catalog],
   );
-  const pinSearch = usePinSearch(query, boardSearchEntries);
+  // Everything below answers this reading of the search; the field and the URL
+  // keep what was typed.
+  const respelled = useMemo(() => respellQuery(query, boardSearchEntries), [boardSearchEntries, query]);
+  const searchState = useMemo(
+    () => (respelled.changes.length ? { ...catalogState, query: respelled.query } : catalogState),
+    [catalogState, respelled],
+  );
+  const pinSearch = usePinSearch(searchState.query, boardSearchEntries);
   // Counts follow the search and the other filters, so a tab never promises
   // boards that choosing it would not list.
   const facetCounts = useMemo(() => {
-    const countsFor = createFacetCounter(boardSearchEntries, catalogState, favorites, pinSearch.boards);
+    const countsFor = createFacetCounter(boardSearchEntries, searchState, favorites, pinSearch.boards);
     const byKey = (key: keyof typeof facetItems) => countItems(facetItems[key], countsFor(key));
     return {
       category: byKey("category"),
@@ -264,9 +273,9 @@ export function PinHubApp({
       documentation: countItems(Object.values(documentationOptions), countsFor("officialDocumentation"), (item) =>
         optionKey(documentationOptions, item)),
     };
-  }, [boardSearchEntries, catalogState, facetItems, favorites, pinSearch.boards]);
-  const results = useCatalogResults(boardSearchEntries, catalogState, favorites, pinSearch.boards);
-  const asksForTolerance = asksForFiveVoltTolerance(query);
+  }, [boardSearchEntries, facetItems, favorites, pinSearch.boards, searchState]);
+  const results = useCatalogResults(boardSearchEntries, searchState, favorites, pinSearch.boards);
+  const asksForTolerance = asksForFiveVoltTolerance(searchState.query);
   const filteredBoards = useMemo(
     () => results.map((result) => result.board),
     [results],
@@ -826,7 +835,7 @@ export function PinHubApp({
 
         <div className="ph-bench-answer">
           <PinSearchAnswer
-            query={query}
+            query={searchState.query}
             search={pinSearch}
             listed={visibleBoards.map((board) => board.id)}
             total={filteredBoards.length}
@@ -842,6 +851,7 @@ export function PinHubApp({
           aria-label="Board results"
         >
           {chipsInPanel ? null : chips}
+          <RespelledNote changes={respelled.changes} />
           <div className="ph-results grid grid-cols-1">
             {visibleBoards.map((board) => (
               <Fragment key={board.id}>

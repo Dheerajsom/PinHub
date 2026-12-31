@@ -246,6 +246,9 @@
    a few lines, and what is left of a 650 px window still shows the first pins. */
 .ph-answer { font-size: 13px; line-height: 20px; color: var(--color-zinc-400); }
 [data-theme="light"] .ph-answer { color: var(--ph-ink-muted); }
+.ph-respelled { padding: 0 8px 10px; font-size: 13px; line-height: 20px; color: var(--color-zinc-400); }
+[data-theme="light"] .ph-respelled { color: var(--ph-ink-muted); }
+.ph-respelled strong { font-weight: 600; color: var(--foreground); }
 .ph-answer strong { font-weight: 600; color: var(--foreground); }
 .ph-answer h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 14px; font-weight: 600; color: var(--foreground); }
 .ph-answer h2 span { font-size: 12px; font-weight: 400; color: var(--color-zinc-400); }

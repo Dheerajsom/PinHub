@@ -62,6 +62,8 @@ import { ListControls } from "@/components/catalog/ListControls";
 import { PinLookupAnswer } from "@/components/catalog/PinLookupAnswer";
 import { matchesCatalogFilters } from "@/lib/catalog-state";
 import { isPinLikeQuery } from "@/lib/pin-match";
+import { respellQuery } from "@/lib/search-words";
+import { RespelledNote } from "@/components/catalog/RespelledNote";
 
 const discoveryDefaultState = defaultCatalogState;
 const discoverySorts: CatalogSort[] = ["relevance", "catalog", "name", "vendor", "recentlyAdded", "interfaceCount"];
@@ -136,11 +138,13 @@ export function DiscoveryApp({
     [catalog],
   );
   const searchIndex = useMemo(() => createBoardSearchIndex(catalog), [catalog]);
-  const filtered = useCatalogResults(searchIndex, state, favorites);
+  const respelled = useMemo(() => respellQuery(state.query, searchIndex), [searchIndex, state.query]);
+  const searchState = useMemo(() => (respelled.changes.length ? { ...state, query: respelled.query } : state), [respelled, state]);
+  const filtered = useCatalogResults(searchIndex, searchState, favorites);
   const lookupEntries = useMemo(() => searchIndex.filter((entry) => matchesCatalogFilters(entry.board, state, favorites)), [searchIndex, state, favorites]);
   // Favorites-only with nothing starred is its own state, not a failed filter.
   const favoritesEmpty = state.favoritesOnly && favorites.size === 0;
-  const asksForTolerance = asksForFiveVoltTolerance(state.query);
+  const asksForTolerance = asksForFiveVoltTolerance(searchState.query);
   const activeCount = activeCatalogFilterCount(state);
   const visible = state.page * 24;
 
@@ -253,8 +257,9 @@ export function DiscoveryApp({
 
         <section id="board-results" aria-label="Board results" className="min-w-0">
           <FavoriteLimitToast message={favoriteMessage} />
-          <PinLookupAnswer query={state.query} search={lookupEntries} />
-          {isPinLikeQuery(state.query) ? <p className="mb-3 text-xs leading-5 text-zinc-400">Board results use the board part of your query and active filters. Open pin lookup above for recorded signal matches.</p> : null}
+          <RespelledNote changes={respelled.changes} />
+          <PinLookupAnswer query={searchState.query} search={lookupEntries} />
+          {isPinLikeQuery(searchState.query) ? <p className="mb-3 text-xs leading-5 text-zinc-400">Board results use the board part of your query and active filters. Open pin lookup above for recorded signal matches.</p> : null}
           <div className="ph-list-tools">
             <ListControls
               favoritesOnly={state.favoritesOnly}

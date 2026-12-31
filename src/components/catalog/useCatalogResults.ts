@@ -1,14 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import { pinBoardQuery } from "@/lib/pin-match";
 import type { BoardSummary } from "@/lib/board-summary";
 import {
   matchBoardSearchEntry,
-  tokenizeQuery,
   type BoardMatchField,
   type BoardSearchEntry,
 } from "@/lib/board-search";
+import { searchTokens } from "@/lib/search-words";
 import {
   compareCatalogBoards,
   matchesCatalogFilters,
@@ -37,7 +36,7 @@ export function useCatalogResults(
   answered: ReadonlyMap<string, { rank: number }> | null = null,
 ): CatalogResult[] {
   return useMemo(() => {
-    const tokens = tokenizeQuery(pinBoardQuery(state.query));
+    const tokens = searchTokens(state.query, entries);
     const scored: CatalogResult[] = [];
     for (const entry of entries) {
       if (!matchesCatalogFilters(entry.board, state, favorites)) continue;
