@@ -62,13 +62,16 @@ function mergeOwnedSearchParams(
 export function useCatalogUrlState(
   pathname: string,
   defaults: CatalogState = defaultCatalogState,
-  ownedSearchParams: string | URLSearchParams = "",
+  /** Parameters the page keeps itself, or how to get them from the catalog's state. */
+  ownedSearchParams: string | URLSearchParams | ((state: CatalogState) => string) = "",
   restoreOwnedSearchParams?: (params: URLSearchParams) => void,
 ) {
   const [state, setState] = useState<CatalogState>(defaults);
   const ready = useRef(false);
   const historyMode = useRef<HistoryMode>("replace");
-  const ownedSearch = new URLSearchParams(ownedSearchParams).toString();
+  const ownedSearch = new URLSearchParams(
+    typeof ownedSearchParams === "function" ? ownedSearchParams(state) : ownedSearchParams,
+  ).toString();
 
   useEffect(() => {
     const restore = () => {

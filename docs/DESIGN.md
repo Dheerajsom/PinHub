@@ -284,6 +284,10 @@ else is a note on the specific pin).
 - **Fields searched**: name, vendor, family, processor, category, tags,
   interfaces, description, warnings — so "strap", "5V tolerant", or
   "RP2040" all work today.
+- **"5V tolerant" is a claim, not two words.** In any spelling it finds only boards
+  whose record states that some pins tolerate 5 V, and "not 5V tolerant" finds the
+  boards that say they do not (§31). A search ending in a pin or a bus finds the
+  boards that have it (§31).
 - **Ranking**: per-token scoring, all tokens must match, word-boundary name
   matches dominate.
 - **Filters**: the rail carries Category, Manufacturer, Processor family,
@@ -478,7 +482,7 @@ and keyboard speed over decoration. Sections 2–4 are the layout spec,
 - **Logic caption**: under a 3.3 V logic level the UI quotes an explicit
   "Not 5 V tolerant" from the record (logic level, warnings, or connector
   notes), says "Treat as not 5 V tolerant" when the record is silent, and
-  shows nothing when the record describes any 5 V tolerance itself
+  shows nothing only when the record states that some pins tolerate 5 V
   (`fiveVoltCaution`).
 
 ## 15. Pin readout (2026-09-26)
@@ -971,7 +975,8 @@ replaces the three-column parts of sections 2, 3, and 9. The styles are in
   open while used. Active filters are listed above the boards at every width, so
   a folded panel never hides one. On a phone they lead the panel while it is
   open.
-- **A pin search answers on the board side**, above the board it is about.
+- **A pin search answers on the board side**, in a few lines above the board it is
+  about, and the list holds the boards that answer it (§31).
 - **Below 1024 px** nothing moved: the same parts stack, with the latest-update line and
   the Try suggestions above them until a search starts; rows keep their
   description and interfaces, and a row opens its board underneath.
@@ -1072,3 +1077,39 @@ for the connector, then the legend. The title is gone, and what was under it mov
   pin. Lines end between names, and functions that do not fit beside the pin's name
   take the next line whole. Only a name over nine characters may break, after an
   underscore or a hyphen, where a phone's line is too short for it.
+
+## 31. Answers that agree, on a small laptop (2026-12-30)
+
+Checked at 1366 × 650, which is what a small laptop has left after the browser's own
+bars.
+
+- **A pin search has one answer.** The list, its count, the filter counts, and the
+  lookup used to be worked out apart, so `esp32 gpio27` chose a board with no GPIO27.
+  `usePinSearch` now ranks the boards that record the pin, and everything reads that:
+  same boards, same order, first one selected. Sorts and filters apply to all of it.
+  A board whose name holds the whole search (Arty A7, LOLIN D1 mini) leads even
+  without such a pin, and says it was matched by name.
+- **The answer is a few lines.** How many boards, then up to three pins of the selected
+  board with their cautions in full. Pins on the other boards are behind one button.
+  The map starts on screen at 1366 × 650, and the Static map fills in the name of
+  every pin that matches. The fill is the accent, as for anything chosen. The Dynamic
+  view does not mark them.
+- **It says when it cannot answer.** While the pin records load, if they fail, or if
+  nothing matches, the list shows the boards that match the other words, and the
+  answer says so. The records still load only when a pin search needs them.
+- **Compare is unchanged:** its lookup stays folded and its list matches the board
+  words, as the note above it says.
+- **5 V tolerance is never inferred.** A record that is silent, says tolerance is "not
+  stated" or "not documented", or gives two answers does not count as tolerant
+  (`statedFiveVoltTolerance`), and its caption is "Treat as not 5 V tolerant". The
+  boards that do state some all have limits, so a "5V tolerant" search quotes them in
+  the row, in caution orange.
+- **The selected board is in the URL** (`?board=`, `src/lib/selected-board.ts`), so Back
+  and reload bring it back with the search and filters. It replaces the history entry,
+  through the same paced writer as typing, and is left out for the board the catalog
+  opens on. Ids the catalog does not have are ignored.
+- **The … menu floats.** It opens over the page (`.ph-board-popover`), so the map stays
+  where it is. It stays on screen, opens upward when there is little room below, and
+  scrolls inside itself. What a copy did is written at its foot.
+- **Pin Maps resets the catalog** when pressed on it, exactly as the logo does.
+- `e2e/desktop-catalog.spec.ts` checks all of this.

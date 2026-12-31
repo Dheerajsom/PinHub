@@ -30,15 +30,19 @@ export type FacetCounts = {
  * How many boards each option of a facet would list, given the search and every
  * other filter in effect: choosing "FPGA 2" lists two boards. The facet's own
  * value is left out, because choosing another one replaces it.
+ *
+ * `answered` is a search answered elsewhere (a pin search): the ids it found, in
+ * place of matching the query's words here.
  */
 export function createFacetCounter(
   entries: readonly BoardSearchEntry[],
   state: CatalogState,
   favorites: ReadonlySet<string>,
+  answered: Pick<ReadonlyMap<string, unknown>, "has"> | null = null,
 ): (key: FacetKey) => FacetCounts {
   const tokens = tokenizeQuery(pinBoardQuery(state.query));
   const found = entries
-    .filter((entry) => matchBoardSearchEntry(entry, tokens))
+    .filter((entry) => (answered ? answered.has(entry.board.id) : matchBoardSearchEntry(entry, tokens)))
     .map((entry) => entry.board);
   const listed = (patch: Partial<CatalogState>) =>
     found.filter((board) => matchesCatalogFilters(board, { ...state, ...patch }, favorites));

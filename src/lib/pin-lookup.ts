@@ -107,3 +107,31 @@ export function lookupPins(query: string, search: readonly BoardSearchEntry[], i
   const limit = Number.isFinite(boardLimit) ? Math.max(1, Math.min(512, Math.floor(boardLimit))) : maxLookupBoards;
   return { boards: results.slice(0, limit), totalBoards: results.length, primaryBoards: results.filter((board) => !board.secondary).length, truncated: results.length > limit || results.some((board) => board.pinCount > maxLookupRows) };
 }
+
+export type PinSearchBoard = PinLookupResult["boards"][number] & { rank: number };
+
+/** More boards than the catalog has, and the most `lookupPins` will return. */
+const everyBoard = 512;
+
+/**
+ * Every board that answers a pin search, best first, keyed by board id.
+ *
+ * D1 and A7 are pin labels and board-name words too (LOLIN D1 mini, Arty A7), so
+ * a board whose name holds the whole search leads, even with no such pin. Empty
+ * when no recorded pin matches: a name alone is an ordinary board search.
+ */
+export function searchPins(
+  query: string,
+  search: readonly BoardSearchEntry[],
+  index: readonly PinIndexBoard[],
+): ReadonlyMap<string, PinSearchBoard> {
+  const { boards } = lookupPins(query, search, index, everyBoard);
+  if (!boards.length) return new Map();
+  const found = new Map(boards.map((board) => [board.id, board]));
+  const words = ` ${pinQueryTokens(query).join(" ")} `;
+  const named = search
+    .filter((entry) => ` ${entry.normalizedName} `.includes(words))
+    .map(({ board }) => found.get(board.id) ?? { id: board.id, name: board.name, pins: [], pinCount: 0, secondary: false });
+  return new Map([...new Map([...named, ...boards].map((board) => [board.id, board])).values()]
+    .map((board, rank) => [board.id, { ...board, rank }]));
+}

@@ -253,7 +253,7 @@ export function DiscoveryApp({
 
         <section id="board-results" aria-label="Board results" className="min-w-0">
           <FavoriteLimitToast message={favoriteMessage} />
-          <PinLookupAnswer query={state.query} search={lookupEntries} collapsed />
+          <PinLookupAnswer query={state.query} search={lookupEntries} />
           {isPinLikeQuery(state.query) ? <p className="mb-3 text-xs leading-5 text-zinc-400">Board results use the board part of your query and active filters. Open pin lookup above for recorded signal matches.</p> : null}
           <div className="ph-list-tools">
             <ListControls

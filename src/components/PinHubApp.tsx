@@ -46,8 +46,8 @@ import { FavoriteLimitToast, useFavoriteToggle } from "@/components/catalog/useF
 import { trySearches } from "@/components/header/try-searches";
 import { CatalogSearchContext } from "@/components/header/catalog-search";
 import { revealBelowHeader } from "@/components/catalog/reveal-below-header";
-import { PinLookupAnswer } from "@/components/catalog/PinLookupAnswer";
-import { isPinLikeQuery } from "@/lib/pin-match";
+import { PinSearchAnswer } from "@/components/catalog/PinLookupAnswer";
+import { usePinSearch } from "@/components/catalog/usePinSearch";
 import { ListControls } from "@/components/catalog/ListControls";
 import {
   isDesktopCatalogLayout,
@@ -57,12 +57,13 @@ import {
   activeCatalogFilterCount,
   boundCatalogQuery,
   defaultCatalogState,
-  matchesCatalogFilters,
+  parseCatalogState,
   type CatalogFilterKey,
   type CatalogSort,
   type CatalogState,
 } from "@/lib/catalog-state";
 import { scrollBehavior } from "@/lib/motion";
+import { parseSelectedBoard, selectedBoardSearch } from "@/lib/selected-board";
 
 const all = "All";
 const catalogSorts: CatalogSort[] = [
@@ -158,9 +159,24 @@ export function PinHubApp({
   header,
   latestUpdate,
 }: PinHubAppProps) {
-  const [catalogState, setCatalogState] = useCatalogUrlState("/");
-  const query = catalogState.query;
+  const catalogIds = useMemo(
+    () => new Set(catalog.map((board) => board.id)),
+    [catalog],
+  );
+  // Empty means the first board in the list, whichever that is.
   const [selectedId, setSelectedId] = useState(initialBoard.id);
+  const restoreSelection = useCallback((params: URLSearchParams) => {
+    const state = parseCatalogState(params);
+    const narrowed = state.query.trim() !== "" || activeCatalogFilterCount(state) > 0;
+    setSelectedId(parseSelectedBoard(params, catalogIds) ?? (narrowed ? "" : initialBoard.id));
+  }, [catalogIds, initialBoard.id]);
+  // The board the URL would open on by itself is left out of it.
+  const selectionSearch = (state: CatalogState) =>
+    selectedId === initialBoard.id && !state.query.trim() && !activeCatalogFilterCount(state)
+      ? ""
+      : selectedBoardSearch(selectedId || null);
+  const [catalogState, setCatalogState] = useCatalogUrlState("/", defaultCatalogState, selectionSearch, restoreSelection);
+  const query = catalogState.query;
   const showFavoritesOnly = catalogState.favoritesOnly;
   const visibleLimit =
     initialResultLimit + (catalogState.page - 1) * resultPageSize;
@@ -202,10 +218,6 @@ export function PinHubApp({
     createBoardDetailLoader([initialBoard]),
   );
 
-  const catalogIds = useMemo(
-    () => new Set(catalog.map((board) => board.id)),
-    [catalog],
-  );
   const favorites = useMemo(
     () =>
       new Set(
@@ -231,10 +243,11 @@ export function PinHubApp({
     }),
     [catalog],
   );
+  const pinSearch = usePinSearch(query, boardSearchEntries);
   // Counts follow the search and the other filters, so a tab never promises
   // boards that choosing it would not list.
   const facetCounts = useMemo(() => {
-    const countsFor = createFacetCounter(boardSearchEntries, catalogState, favorites);
+    const countsFor = createFacetCounter(boardSearchEntries, catalogState, favorites, pinSearch.boards);
     const byKey = (key: keyof typeof facetItems) => countItems(facetItems[key], countsFor(key));
     return {
       category: byKey("category"),
@@ -251,10 +264,9 @@ export function PinHubApp({
       documentation: countItems(Object.values(documentationOptions), countsFor("officialDocumentation"), (item) =>
         optionKey(documentationOptions, item)),
     };
-  }, [boardSearchEntries, catalogState, facetItems, favorites]);
-  const results = useCatalogResults(boardSearchEntries, catalogState, favorites);
+  }, [boardSearchEntries, catalogState, facetItems, favorites, pinSearch.boards]);
+  const results = useCatalogResults(boardSearchEntries, catalogState, favorites, pinSearch.boards);
   const asksForTolerance = asksForFiveVoltTolerance(query);
-  const lookupEntries = useMemo(() => boardSearchEntries.filter((entry) => matchesCatalogFilters(entry.board, catalogState, favorites)), [boardSearchEntries, catalogState, favorites]);
   const filteredBoards = useMemo(
     () => results.map((result) => result.board),
     [results],
@@ -272,6 +284,10 @@ export function PinHubApp({
     filteredBoards[0] ??
     catalog[0];
   const visibleBoards = filteredBoards.slice(0, visibleLimit);
+  const matchedPins = useMemo(
+    () => pinSearch.boards?.get(selectedBoard.id)?.pins.map((pin) => pin.key),
+    [pinSearch.boards, selectedBoard.id],
+  );
   // Read by the stable `selectBoard` callback, which must not close over the
   // selection without re-rendering every memoized row.
   const selectedIdRef = useRef(selectedBoard.id);
@@ -392,9 +408,10 @@ export function PinHubApp({
     resetResultView();
   }
 
-  // The brand leads here from every page, this one included: the catalog as it
-  // first opens. The copy is a new object so the state always changes, and with it
-  // the pending history mode; Back returns to the search it left.
+  // The brand and Pin Maps lead here from every page, this one included: the
+  // catalog as it first opens. The copy is a new object so the state always
+  // changes, and with it the pending history mode; Back returns to the search it
+  // left.
   function goHome() {
     setCatalogState({ ...defaultCatalogState });
     resetResultView();
@@ -808,7 +825,14 @@ export function PinHubApp({
         </aside>
 
         <div className="ph-bench-answer">
-          <PinLookupAnswer query={query} search={lookupEntries} />
+          <PinSearchAnswer
+            query={query}
+            search={pinSearch}
+            listed={visibleBoards.map((board) => board.id)}
+            total={filteredBoards.length}
+            selectedId={selectedBoard.id}
+            onShowMore={showMore}
+          />
         </div>
 
         <section
@@ -818,7 +842,6 @@ export function PinHubApp({
           aria-label="Board results"
         >
           {chipsInPanel ? null : chips}
-          {isPinLikeQuery(query) ? <p className="ph-bench-note">These boards match the board part of your search.</p> : null}
           <div className="ph-results grid grid-cols-1">
             {visibleBoards.map((board) => (
               <Fragment key={board.id}>
@@ -851,6 +874,7 @@ export function PinHubApp({
                     <BoardDetailPanel
                       expectedBoard={board}
                       detailState={detailState}
+                      matchedPins={matchedPins}
                       onRetry={retryBoardDetail}
                       onBackToResults={() => {
                         setMobileDetailOpen(false);
@@ -975,6 +999,7 @@ export function PinHubApp({
                 beside
                 expectedBoard={selectedBoard}
                 detailState={detailState}
+                matchedPins={matchedPins}
                 onRetry={retryBoardDetail}
                 onBackToResults={() =>
                   resultsRef.current?.scrollIntoView({

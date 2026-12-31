@@ -79,7 +79,7 @@ test("a typed search is in the URL that Back returns to", async ({ page }) => {
   await page.getByRole("link", { name: /Board page/ }).first().click();
   await expect(page).toHaveURL(/\/boards\//);
   await page.goBack();
-  await expect(page).toHaveURL(/\/\?q=pico/);
+  await expect(page).toHaveURL((url) => url.pathname === "/" && url.searchParams.get("q") === "pico");
   await expect(search).toHaveValue("pico");
 });
 

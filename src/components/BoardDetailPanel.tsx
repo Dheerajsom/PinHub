@@ -34,6 +34,7 @@ type BoardDetailProps = {
   board: Board;
   /** Linux SBC, Microcontroller, and so on, as the catalog groups boards. */
   platform: string;
+  matchedPins?: readonly string[];
   beside: boolean;
   onBackToResults: () => void;
 };
@@ -41,6 +42,8 @@ type BoardDetailProps = {
 type BoardDetailPanelProps = {
   expectedBoard: BoardSummary;
   detailState: DetailState;
+  /** Keys of the pins that answer the search, marked on the Static map. */
+  matchedPins?: readonly string[];
   onRetry: () => void;
   onBackToResults: () => void;
   /** Beside the list, rather than opened under its row. */
@@ -50,6 +53,7 @@ type BoardDetailPanelProps = {
 export function BoardDetailPanel({
   expectedBoard,
   detailState,
+  matchedPins,
   onRetry,
   onBackToResults,
   beside = false,
@@ -72,7 +76,7 @@ export function BoardDetailPanel({
             : `Loading ${expectedBoard.name} details.`}
       </span>
       {board ? (
-        <BoardDetail board={board} platform={expectedBoard.discovery.computeClass} beside={beside} onBackToResults={onBackToResults} />
+        <BoardDetail board={board} platform={expectedBoard.discovery.computeClass} matchedPins={matchedPins} beside={beside} onBackToResults={onBackToResults} />
       ) : (
         <aside
           className="min-w-0 space-y-4"
@@ -124,7 +128,7 @@ export function BoardDetailPanel({
     </>
   );
 }
-function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailProps) {
+function BoardDetail({ board, platform, matchedPins, beside, onBackToResults }: BoardDetailProps) {
   const verifySource = verificationSourceFor(board);
   const verifySourceOfficial = isOfficialVerificationSource(board, verifySource);
   const reportUrl = pinReportUrl(pinReportContextFor(board));
@@ -179,7 +183,7 @@ function BoardDetail({ board, platform, beside, onBackToResults }: BoardDetailPr
       </div>
 
       <section className="ph-board-map surface-panel rounded-xl p-4">
-        <PinoutTabs board={board} />
+        <PinoutTabs board={board} matchedPins={matchedPins} />
       </section>
 
       {/* Beside the map while there is room, then in columns under it. */}

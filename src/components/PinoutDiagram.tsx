@@ -13,6 +13,7 @@ import { CopyPinTable, type PinExportBoard } from "@/components/CopyPinTable";
 import { CopyPinButton } from "@/components/CopyPinButton";
 import { SharedPinNotes } from "@/components/SharedPinNotes";
 import { PinCautions } from "@/components/board-visual/PinCautions";
+import { pinsForKeys } from "@/lib/pin-keys";
 import { sharedPinNotes, type PinFlagNotes } from "@/lib/pin-reference";
 import type { Board } from "@/lib/boards";
 
@@ -22,9 +23,11 @@ type PinoutDiagramProps = {
   board?: PinExportBoard & Partial<Pick<Board, "pinFunctions">>;
   /** The caller shows this map's title row and its `SharedPinNotes`, before the map. */
   embedded?: boolean;
+  /** Keys of the pins that answer a search. Their names are filled in. */
+  matchedPins?: readonly string[];
 };
 
-export function PinoutDiagram({ pinout, board, embedded = false }: PinoutDiagramProps) {
+export function PinoutDiagram({ pinout, board, embedded = false, matchedPins }: PinoutDiagramProps) {
   if (!pinout) {
     return (
       <section className="rounded-lg border border-dashed border-white/15 bg-[#101319] p-4">
@@ -42,6 +45,7 @@ export function PinoutDiagram({ pinout, board, embedded = false }: PinoutDiagram
   const flows = (pinout.groups?.length ?? 0) > 1;
   const flagNotes = board?.pinFunctions?.flagNotes;
   const shared = sharedPinNotes(pinout, flagNotes);
+  const matched = matchedPins?.length ? pinsForKeys(pinout, matchedPins) : undefined;
   const presentRoles = new Set<PinRole>(
     [
       ...(pinout.pins ? [...pinout.pins.left, ...pinout.pins.right] : []),
@@ -69,14 +73,14 @@ export function PinoutDiagram({ pinout, board, embedded = false }: PinoutDiagram
 
       {embedded ? null : <SharedPinNotes pinout={pinout} flagNotes={flagNotes} />}
 
-      {pinout.pins ? <DualRowPins pins={pinout.pins} flagNotes={flagNotes} shared={shared} /> : null}
+      {pinout.pins ? <DualRowPins pins={pinout.pins} flagNotes={flagNotes} shared={shared} matched={matched} /> : null}
       {pinout.groups ? (
         <ConnectorPicker
           key={board?.id}
           connectors={pinout.groups.map((group) => ({ label: group.label, pins: group.pins.length }))}
         >
           {pinout.groups.map((group) => (
-            <PinGroup key={group.label} group={group} titled={flows} flagNotes={flagNotes} shared={shared} />
+            <PinGroup key={group.label} group={group} titled={flows} flagNotes={flagNotes} shared={shared} matched={matched} />
           ))}
         </ConnectorPicker>
       ) : null}
@@ -107,23 +111,24 @@ type DualRowPinsProps = {
   pins: NonNullable<Pinout["pins"]>;
   flagNotes?: PinFlagNotes;
   shared: ReadonlyMap<string, string>;
+  matched?: ReadonlySet<Pin>;
 };
 
 // Two columns of pads on a connector body, each joined to its signal by a line
 // in its role's colour, so the layout reads like a real dual-row header.
-function DualRowPins({ pins, flagNotes, shared }: DualRowPinsProps) {
+function DualRowPins({ pins, flagNotes, shared, matched }: DualRowPinsProps) {
   return (
     <div className="ph-map-field ph-map-header">
       {pins.left.map((leftPin, index) => {
         const rightPin = pins.right[index];
         return (
           <div key={`${leftPin.position}-${rightPin?.position ?? "empty"}`} className="ph-pin-row">
-            <PinSignal pin={leftPin} side="left" flagNotes={flagNotes} shared={shared} />
+            <PinSignal pin={leftPin} side="left" flagNotes={flagNotes} shared={shared} matched={matched} />
             <PinPad pin={leftPin} />
             {rightPin ? (
               <>
                 <PinPad pin={rightPin} />
-                <PinSignal pin={rightPin} side="right" flagNotes={flagNotes} shared={shared} />
+                <PinSignal pin={rightPin} side="right" flagNotes={flagNotes} shared={shared} matched={matched} />
               </>
             ) : null}
           </div>
@@ -164,13 +169,15 @@ type PinSignalProps = {
   side?: "left" | "right";
   flagNotes?: PinFlagNotes;
   shared: ReadonlyMap<string, string>;
+  matched?: ReadonlySet<Pin>;
 };
 
 // The signal's name sits next to its line; other functions follow it outward.
-function PinSignal({ pin, side, flagNotes, shared }: PinSignalProps) {
+function PinSignal({ pin, side, flagNotes, shared, matched }: PinSignalProps) {
+  const match = matched?.has(pin);
   return (
-    <div className="ph-pin-signal" data-side={side} style={roleEdge(pin)}>
-      <span className="ph-pin-label">{wholeNames(pin.label)}</span>
+    <div className="ph-pin-signal" data-side={side} data-match={match || undefined} style={roleEdge(pin)}>
+      <span className="ph-pin-label">{match ? <mark>{wholeNames(pin.label)}</mark> : wholeNames(pin.label)}</span>
       {pin.aliases?.length ? <span className="ph-pin-aliases">{wholeNames(pin.aliases.join(" / "))}</span> : null}
       <CopyPinButton pin={pin} flagNotes={flagNotes} />
       <PinCautions pin={pin} flagNotes={flagNotes} shared={shared} />
@@ -180,9 +187,9 @@ function PinSignal({ pin, side, flagNotes, shared }: PinSignalProps) {
 
 // A connector without a clean two-column geometry, in as many columns as its
 // panel has room for. Positions read down each column.
-type PinGroupProps = Pick<PinSignalProps, "flagNotes" | "shared"> & { group: PinoutGroup; titled: boolean };
+type PinGroupProps = Pick<PinSignalProps, "flagNotes" | "shared" | "matched"> & { group: PinoutGroup; titled: boolean };
 
-function PinGroup({ group, titled, flagNotes, shared }: PinGroupProps) {
+function PinGroup({ group, titled, flagNotes, shared, matched }: PinGroupProps) {
   return (
     <div className="ph-map-field ph-pin-group">
       <h4>
@@ -193,7 +200,7 @@ function PinGroup({ group, titled, flagNotes, shared }: PinGroupProps) {
         {group.pins.map((pin) => (
           <div key={`${group.label}-${pin.position}-${pin.label}`} className="ph-pin-cell">
             <PinPad pin={pin} />
-            <PinSignal pin={pin} flagNotes={flagNotes} shared={shared} />
+            <PinSignal pin={pin} flagNotes={flagNotes} shared={shared} matched={matched} />
           </div>
         ))}
       </div>

@@ -242,9 +242,22 @@
 .ph-bench { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .ph-bench-bar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .ph-bench-answer:empty { display: none; }
-.ph-bench-answer > section { margin-bottom: 0; }
-.ph-bench-note { padding-bottom: 10px; font-size: 12px; line-height: 1.5; color: var(--color-zinc-400); }
-[data-theme="light"] .ph-bench-note { color: var(--ph-ink-muted); }
+/* The answer to a pin search. The map under it is the full answer, so this stays
+   a few lines, and what is left of a 650 px window still shows the first pins. */
+.ph-answer { font-size: 13px; line-height: 20px; color: var(--color-zinc-400); }
+[data-theme="light"] .ph-answer { color: var(--ph-ink-muted); }
+.ph-answer strong { font-weight: 600; color: var(--foreground); }
+.ph-answer h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 14px; font-weight: 600; color: var(--foreground); }
+.ph-answer h2 span { font-size: 12px; font-weight: 400; color: var(--color-zinc-400); }
+[data-theme="light"] .ph-answer h2 span { color: var(--ph-ink-muted); }
+.ph-answer-pins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 6px; margin-top: 4px; }
+.ph-answer-pins > a { background: var(--well); }
+.ph-answer-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 16px; }
+.ph-answer-head > p { flex: 1 1 16rem; }
+.ph-answer-more { min-height: 44px; font-size: 13px; font-weight: 500; color: var(--signal); }
+.ph-answer-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ph-answer-boards { max-height: min(24rem, 50svh); overflow-y: auto; overscroll-behavior: contain; border-radius: var(--radius-lg); }
+.ph-answer-boards:focus-visible { outline: 2px solid var(--focus); }
 .ph-active-filters { padding-bottom: 6px; }
 .ph-filter-rail > .ph-active-filters { padding: 4px 12px 8px; border-bottom: 1px solid var(--panel-border); }
 @media (min-width: 640px) {
@@ -272,7 +285,7 @@
     border-radius: var(--radius-xl);
     background: var(--panel);
   }
-  .ph-bench-empty { grid-template: "bar bar" auto "filters list" auto / auto minmax(0, 1fr); }
+  .ph-bench-empty { grid-template: "bar bar" auto "filters answer" auto "filters list" auto / auto minmax(0, 1fr); }
 
   .ph-bench-bar {
     grid-area: bar;
@@ -315,7 +328,7 @@
     border-radius: 0;
   }
   .ph-bench-empty .ph-bench-list { height: auto; border-right: 0; mask-image: none; }
-  .ph-bench-answer { grid-area: answer; padding: 16px 20px 0; }
+  .ph-bench-answer { grid-area: answer; padding: 6px 20px 0; }
   .ph-bench-board { grid-area: board; min-width: 0; padding: 16px 20px 28px; container: board / inline-size; }
 
   /* Rows are for finding a board; the board itself is alongside. */
@@ -337,7 +350,6 @@
   .ph-bench-list .ph-row-warning { flex: none; margin: 0; font-size: 12px; }
   :root:not([data-theme="light"]) .ph-bench-list .ph-row-selected .ph-row-meta { color: var(--color-zinc-300); }
   .ph-bench-list .ph-row > button:last-child { top: 10px; right: 4px; }
-  .ph-bench-note { padding: 4px 12px 8px 10px; }
   .ph-active-filters { padding: 0 8px 8px 10px; }
   .ph-bench-library { margin-top: 20px; }
 }
@@ -517,6 +529,9 @@
 .ph-pin-signal[data-side]::before { content: ""; position: absolute; top: 23.5px; left: 6px; width: 8px; height: 1px; background: var(--role); }
 .ph-pin-signal[data-side="left"]::before { left: auto; right: 6px; }
 .ph-pin-label { grid-area: label; min-width: 0; font: 600 14px/20px var(--font-mono); color: var(--foreground); }
+/* A pin that answers the search: a fill round its name, as for anything chosen. */
+.ph-pin-label mark { padding: 2px 5px; margin-inline: -5px; border-radius: 4px; color: inherit; background: color-mix(in srgb, var(--signal) 26%, var(--panel)); }
+[data-theme="light"] .ph-pin-label mark { background: color-mix(in srgb, var(--signal) 18%, var(--panel)); }
 .ph-pin-aliases { grid-area: aliases; min-width: 0; font: 500 11px/20px var(--font-mono); color: color-mix(in oklab, var(--role) 82%, #fff); }
 [data-theme="light"] .ph-pin-aliases { color: color-mix(in oklab, var(--role) 38%, #0b1220); }
 .ph-pin-signal > button { grid-area: copy; align-self: start; }

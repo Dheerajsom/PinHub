@@ -15,7 +15,13 @@ import { pinoutTabOrder as tabOrder, setPinoutTab, usePinoutTab, type PinoutTab 
 // is the dense, scannable list map; "Dynamic" is the interactive board diagram.
 // Its one title row serves both views: the connector, what to do with the pin
 // table, and the switch. The panel around it shows the Static map's `SharedPinNotes`.
-export function PinoutTabs({ board }: { board: Board }) {
+type PinoutTabsProps = {
+  board: Board;
+  /** Keys of the pins that answer a search, marked on the Static map. */
+  matchedPins?: readonly string[];
+};
+
+export function PinoutTabs({ board, matchedPins }: PinoutTabsProps) {
   const isRaspberryPi = Boolean(raspberryPiModel(board.id));
   const instanceId = useId();
   const tab = usePinoutTab();
@@ -97,7 +103,7 @@ export function PinoutTabs({ board }: { board: Board }) {
         aria-labelledby={`${instanceId}-pinout-tab-static`}
         hidden={tab !== "static"}
       >
-        {tab === "static" ? <PinoutDiagram pinout={board.pinout} board={board} embedded /> : null}
+        {tab === "static" ? <PinoutDiagram pinout={board.pinout} board={board} matchedPins={matchedPins} embedded /> : null}
       </div>
       <div
         role="tabpanel"

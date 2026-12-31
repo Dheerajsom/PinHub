@@ -1,4 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** Opens the answer's full list: every pin of one board, or some on each of many. */
+async function openMatches(page: Page) {
+  await page.getByRole("region", { name: "Pin lookup", exact: true }).getByRole("button", { name: /^Show (all \d+ pins|pins on)/ }).click();
+  return page.getByRole("region", { name: "Recorded pin matches" });
+}
 
 function luminance(rgb: string) {
   const channels = rgb.match(/[\d.]+/g)!.slice(0, 3).map((value) => {
@@ -13,9 +19,10 @@ test("pin lookup keeps board results and known alternate signals coherent", asyn
   const answer = page.getByRole("region", { name: "Pin lookup" });
   await expect(answer.getByRole("link").first()).toContainText("GP4");
   await expect(answer.getByRole("link").first()).toContainText("Recorded default");
-  expect((await answer.boundingBox())!.height).toBeLessThan(680);
-  await answer.getByRole("button", { name: /Show .* more pins for Raspberry Pi Pico$/, exact: false }).click();
-  await expect(answer.getByRole("link").filter({ hasText: "GP0" }).first()).toContainText("Alternate function");
+  expect((await answer.boundingBox())!.height).toBeLessThan(200);
+  const matches = await openMatches(page);
+  await matches.getByRole("button", { name: /Show .* more pins for Raspberry Pi Pico$/ }).click();
+  await expect(matches.getByRole("link").filter({ hasText: "GP0" }).first()).toContainText("Alternate function");
   await expect(page.getByRole("heading", { name: "No boards match that filter" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Select Raspberry Pi Pico$/, exact: false })).toBeVisible();
 });
@@ -37,7 +44,7 @@ test("exact display names with decimal and plus tokens produce pin answers", asy
   ]) {
     await page.goto(`/?${new URLSearchParams({ q: query })}`);
     const answer = page.getByRole("region", { name: "Pin lookup", exact: true });
-    await expect(answer.getByRole("heading", { name: `${heading} (1 pin)` })).toBeVisible();
+    await expect(answer.getByRole("heading", { name: `${heading} 1 matching pin` })).toBeVisible();
     await expect(answer.getByRole("link").first()).toContainText(signal);
   }
 });
@@ -56,20 +63,19 @@ test("numbered secondary bus pads stay in their family filters", async ({ page }
 test("shorthand lookup explains recorded alternate lines and timer channels", async ({ page }) => {
   await page.goto("/?q=teensy4.1+i2c");
   let answer = page.getByRole("region", { name: "Pin lookup", exact: true });
-  await expect(answer.getByRole("heading", { name: "Teensy 4.1 (6 pins)" })).toBeVisible();
-  await answer.getByRole("button", { name: /Show 4 more pins for Teensy 4\.1$/ }).click();
-  await expect(answer.getByRole("link")).toHaveCount(6);
-  for (const row of await answer.getByRole("link").all()) await expect(row).toContainText(/SDA|SCL/);
-  await expect(answer.getByRole("link").filter({ hasText: "I2C Wire2 SCL" })).toBeVisible();
+  let matches = await openMatches(page);
+  await expect(matches.getByRole("heading", { name: "Teensy 4.1 (6 pins)" })).toBeVisible();
+  await expect(matches.getByRole("link")).toHaveCount(6);
+  for (const row of await matches.getByRole("link").all()) await expect(row).toContainText(/SDA|SCL/);
+  await expect(matches.getByRole("link").filter({ hasText: "I2C Wire2 SCL" })).toBeVisible();
   await page.goto("/?q=uno+r3+sda");
   answer = page.getByRole("region", { name: "Pin lookup", exact: true });
   await expect(answer.getByRole("heading", { name: /Arduino UNO Rev3/ })).toBeVisible();
   await expect(answer.getByRole("link").first()).toContainText("SDA");
   await page.goto("/?q=uno+r3+pwm");
-  answer = page.getByRole("region", { name: "Pin lookup", exact: true });
-  await answer.getByRole("button", { name: /Show 4 more pins for Arduino UNO Rev3$/ }).click();
-  await expect(answer.getByRole("link").filter({ hasText: "D10 / CS" })).toContainText("PWM TIMER1 B");
-  await expect(answer.getByRole("link").filter({ hasText: "D11 / COPI" })).toContainText("PWM TIMER2 A");
+  matches = await openMatches(page);
+  await expect(matches.getByRole("link").filter({ hasText: "D10 / CS" })).toContainText("PWM TIMER1 B");
+  await expect(matches.getByRole("link").filter({ hasText: "D11 / COPI" })).toContainText("PWM TIMER2 A");
 });
 
 for (const viewport of [{ width: 360, height: 800 }, { width: 390, height: 844 }, { width: 412, height: 915 }, { width: 844, height: 390 }]) {
@@ -79,8 +85,9 @@ for (const viewport of [{ width: 360, height: 800 }, { width: 390, height: 844 }
       await page.addInitScript((value) => localStorage.setItem("pinhub.theme", value), theme);
       await page.goto("/?q=teensy4+i2c");
       let answer = page.getByRole("region", { name: "Pin lookup", exact: true });
-      await expect(answer.getByRole("heading", { name: "Teensy 4.0 (4 pins)" })).toBeVisible();
-      await expect(answer.getByRole("heading", { name: "Teensy 4.1 (6 pins)" })).toBeVisible();
+      const matches = await openMatches(page);
+      await expect(matches.getByRole("heading", { name: "Teensy 4.0 (4 pins)" })).toBeVisible();
+      await expect(matches.getByRole("heading", { name: "Teensy 4.1 (6 pins)" })).toBeVisible();
       await expect(answer.getByRole("link").first()).toContainText(/SDA|SCL/);
       await page.goto(theme === "light" ? "/?q=uno+rev.+3+sda" : "/?q=uno+rev+3+sda");
       answer = page.getByRole("region", { name: "Pin lookup", exact: true });
