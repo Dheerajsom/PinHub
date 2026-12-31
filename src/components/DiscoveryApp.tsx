@@ -30,6 +30,7 @@ import {
 } from "react";
 import type { BoardSummary } from "@/lib/board-summary";
 import {
+  asksForFiveVoltTolerance,
   createBoardSearchIndex,
   matchFieldLabels,
   shownMatchReason,
@@ -139,6 +140,7 @@ export function DiscoveryApp({
   const lookupEntries = useMemo(() => searchIndex.filter((entry) => matchesCatalogFilters(entry.board, state, favorites)), [searchIndex, state, favorites]);
   // Favorites-only with nothing starred is its own state, not a failed filter.
   const favoritesEmpty = state.favoritesOnly && favorites.size === 0;
+  const asksForTolerance = asksForFiveVoltTolerance(state.query);
   const activeCount = activeCatalogFilterCount(state);
   const visible = state.page * 24;
 
@@ -266,7 +268,7 @@ export function DiscoveryApp({
           </div>
           <div className="grid gap-3 xl:grid-cols-2">
             {filtered.slice(0, visible).map(({ board, matchedBy }, index) => (
-              <BoardCard key={board.id} board={board} matchedBy={shownMatchReason(matchedBy)} favorite={favorites.has(board.id)} comparing={compareIds.includes(board.id)} compareFull={compareIds.length === maxComparedBoards} onFavorite={onToggleFavorite} onCompare={toggleCompare} index={index} />
+              <BoardCard key={board.id} board={board} matchedBy={shownMatchReason(matchedBy)} limits={asksForTolerance ? board.fiveVoltLimits : undefined} favorite={favorites.has(board.id)} comparing={compareIds.includes(board.id)} compareFull={compareIds.length === maxComparedBoards} onFavorite={onToggleFavorite} onCompare={toggleCompare} index={index} />
             ))}
           </div>
           {visible < filtered.length ? (
@@ -371,6 +373,7 @@ function Facet({
 function BoardCard({
   board,
   matchedBy,
+  limits,
   favorite,
   comparing,
   compareFull,
@@ -380,6 +383,8 @@ function BoardCard({
 }: {
   board: BoardSummary;
   matchedBy: BoardMatchField | null;
+  /** The record's words on which pins tolerate 5 V, when that is the search. */
+  limits?: string;
   favorite: boolean;
   comparing: boolean;
   compareFull: boolean;
@@ -409,6 +414,7 @@ function BoardCard({
         <button type="button" onClick={() => onFavorite(board.id)} aria-label={favorite ? `Remove ${board.name} from favorites` : `Add ${board.name} to favorites`} aria-pressed={favorite} className="relative z-10 grid size-11 place-items-center rounded-md text-zinc-500 transition hover:bg-white/[0.06] hover:text-amber-200"><Star className={clsx("size-4", favorite && "fill-amber-300 text-amber-300")} /></button>
       </div>
       <p className="mt-3 line-clamp-2 text-sm leading-6 text-zinc-400">{board.description}</p>
+      {limits ? <p className="mt-2 text-[13px] leading-5 text-orange-200">{limits}</p> : null}
       <dl className="my-3 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[var(--panel-border)] bg-[var(--panel-border)] text-[13px]">
         <CardSpec label="Processor" value={board.processor} />
         <CardSpec label="Logic" value={board.discovery.logicProfile} />

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boardPinSnippet, fiveVoltCaution, revisionNotesFor } from "@/lib/board-utilities";
+import { boardPinSnippet, fiveVoltCaution, fiveVoltLimits, revisionNotesFor, statedFiveVoltTolerance } from "@/lib/board-utilities";
 import { boards } from "@/lib/boards";
 import type { Board } from "@/lib/boards";
 
@@ -61,12 +61,34 @@ describe("fiveVoltCaution", () => {
     expect(caution("3.3 V GPIO")).toBe("Treat as not 5 V tolerant");
   });
 
-  it("stays silent when the record describes any 5 V tolerance itself", () => {
+  it("stays silent when the record states some 5 V tolerance itself", () => {
     // Regression: the old heuristic labelled these boards "not 5V tolerant"
     // even though their records describe tolerant or limited-tolerance pins.
     expect(caution("3.3 V GPIO", ["5 V tolerant behavior is limited; check PJRC electrical notes before wiring."])).toBeNull();
     expect(caution("3.3 V GPIO (many pins 5 V tolerant)", ["Only FT-marked pins are 5 V tolerant; PA0 is NOT 5 V tolerant."])).toBeNull();
-    expect(caution("3.3 V GPIO (5 V tolerance not documented by Espressif)")).toBeNull();
+  });
+
+  it("does not read a record that only mentions tolerance as stating it", () => {
+    // Regression: any mention of tolerance removed the caution, so boards that
+    // say they are "not stated as 5 V tolerant" showed none at all.
+    for (const words of [
+      "GPIO is 3.3 V and is not stated as 5 V tolerant.",
+      "The manual does not document 5 V tolerance.",
+      "A 5 V supply does not imply 5 V tolerance.",
+      "Use an external 5 V tolerant buffer.",
+    ]) expect(caution("3.3 V GPIO", [words]), words).toBe("Treat as not 5 V tolerant");
+    expect(caution("3.3 V GPIO (5 V tolerance not documented by Espressif)")).toBe("Treat as not 5 V tolerant");
+    const byId = (id: string) => boards.find((record) => record.id === id)!;
+    for (const id of ["orange-pi-5-plus", "orange-pi-zero-2w", "libre-computer-alta", "libre-computer-solitude"]) {
+      expect(fiveVoltCaution(byId(id)), id).toBe("Treat as not 5 V tolerant");
+    }
+  });
+
+  it("never settles a record that contradicts itself in favour of 5 V", () => {
+    const byId = (id: string) => boards.find((record) => record.id === id)!;
+    expect(fiveVoltCaution(byId("teensy-lc"))).toBe("Not 5 V tolerant");
+    expect(fiveVoltCaution(byId("sparkfun-thing-plus-rp2350"))).toBe("Treat as not 5 V tolerant");
+    expect(fiveVoltCaution(byId("sparkfun-iot-redboard-rp2350"))).toBe("Treat as not 5 V tolerant");
   });
 
   it("reads connector notes, where many records state tolerance", () => {
@@ -84,11 +106,12 @@ describe("fiveVoltCaution", () => {
     expect(caution("5 V operating voltage")).toBeNull();
   });
 
-  it("never contradicts a catalog record that mentions tolerant pins", () => {
-    for (const record of boards) {
-      const text = [record.logicLevel, ...record.warnings, ...(record.pinout?.notes ?? [])].join(" ");
-      const positive = /\b5\s?V\s+tolerant\b/i.test(text.replace(/\bnot\s+5\s?V\s+tolerant\b/gi, ""));
-      if (positive) expect(fiveVoltCaution(record), record.id).toBeNull();
-    }
+  it("stays silent on exactly the 3.3 V boards whose record states some tolerance", () => {
+    const silent = boards.filter((record) => !fiveVoltCaution(record) && statedFiveVoltTolerance(record) !== null);
+    expect(silent.map((record) => record.id).sort()).toEqual([
+      "arduino-uno-q", "stm32f103-blue-pill", "teensy-32", "weact-black-pill-stm32f411",
+    ]);
+    for (const record of silent) expect(fiveVoltLimits(record), record.id).toBeTruthy();
+    expect(fiveVoltLimits(boards.find((record) => record.id === "raspberry-pi-5")!)).toBeNull();
   });
 });

@@ -3,6 +3,7 @@ import {
   getBoardDiscoveryProfile,
   type BoardDiscoveryProfile,
 } from "@/lib/board-discovery";
+import { fiveVoltLimits } from "@/lib/board-utilities";
 import { classifySource } from "@/lib/source-trust";
 
 // The catalog only needs fields used by search and result rows. Keeping pin
@@ -29,11 +30,14 @@ export type BoardSummary = Pick<
   hasOfficialDocumentation?: boolean;
   warningCount: number;
   warningSearchText: string;
+  /** Which pins tolerate 5 V, in the record's words. Absent unless it states that some do. */
+  fiveVoltLimits?: string;
   /** Zero-based insertion position in the static catalog. */
   catalogIndex?: number;
 };
 
 export function summarizeBoard(board: Board, catalogIndex = 0): BoardSummary {
+  const limits = fiveVoltLimits(board);
   return {
     id: board.id,
     name: board.name,
@@ -54,6 +58,7 @@ export function summarizeBoard(board: Board, catalogIndex = 0): BoardSummary {
     discovery: getBoardDiscoveryProfile(board),
     warningCount: board.warnings.length,
     warningSearchText: board.warnings.join(" "),
+    ...(limits ? { fiveVoltLimits: limits } : {}),
     catalogIndex,
   };
 }

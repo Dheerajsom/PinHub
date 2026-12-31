@@ -30,7 +30,7 @@ import {
 import { clsx } from "clsx";
 import type { Board } from "@/lib/boards";
 import type { BoardSummary } from "@/lib/board-summary";
-import { createBoardSearchIndex, shownMatchReason } from "@/lib/board-search";
+import { asksForFiveVoltTolerance, createBoardSearchIndex, shownMatchReason } from "@/lib/board-search";
 import { createBoardDetailLoader } from "@/lib/board-detail-loader";
 import { createFacetCounter, type FacetCounts } from "@/lib/catalog-facets";
 import { useFavorites } from "@/lib/favorites";
@@ -253,6 +253,7 @@ export function PinHubApp({
     };
   }, [boardSearchEntries, catalogState, facetItems, favorites]);
   const results = useCatalogResults(boardSearchEntries, catalogState, favorites);
+  const asksForTolerance = asksForFiveVoltTolerance(query);
   const lookupEntries = useMemo(() => boardSearchEntries.filter((entry) => matchesCatalogFilters(entry.board, catalogState, favorites)), [boardSearchEntries, catalogState, favorites]);
   const filteredBoards = useMemo(
     () => results.map((result) => result.board),
@@ -830,6 +831,7 @@ export function PinHubApp({
                       : mobileDetailOpen && board.id === selectedBoard.id
                   }
                   matchedBy={matchReasons.get(board.id) ?? null}
+                  limits={asksForTolerance ? board.fiveVoltLimits : undefined}
                   favorite={favorites.has(board.id)}
                   onSelect={selectBoard}
                   onNavigate={navigateBoard}

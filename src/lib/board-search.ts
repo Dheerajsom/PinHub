@@ -50,6 +50,9 @@ export type BoardSearchMatch = {
 
 export type BoardSearchEntry<B = BoardSummary> = BoardSearchText & { board: B };
 
+/** What the board's own record states about 5 V on its pins (`statedFiveVoltTolerance`). */
+type StatedTolerance = "some" | "not" | null;
+
 /** The searchable text of one board, whatever record it came from. */
 export type BoardSearchText = {
   /** Lowercased board name, for substring hits. */
@@ -64,6 +67,7 @@ export type BoardSearchText = {
   fields: Record<Exclude<BoardMatchField, "name">, string>;
   /** Everything worth matching, lowercased and joined. */
   text: string;
+  fiveVolt: StatedTolerance;
 };
 
 // Token scores. A token is scored once, by the strongest field it hits.
@@ -162,11 +166,16 @@ export function createBoardSearchIndex(
       description: board.description.toLowerCase(),
     };
 
-    return { board, ...searchText(board.name, fields) };
+    const fiveVolt = board.fiveVoltLimits ? "some" : board.discovery.fiveVoltTolerance === "No" ? "not" : null;
+    return { board, ...searchText(board.name, fields, fiveVolt) };
   });
 }
 
-function searchText(boardName: string, rawFields: BoardSearchText["fields"]): BoardSearchText {
+function searchText(
+  boardName: string,
+  rawFields: BoardSearchText["fields"],
+  fiveVolt: StatedTolerance = null,
+): BoardSearchText {
   const name = canonicalizeUnits(boardName.toLowerCase());
   const fields = { ...rawFields };
   for (const field of Object.keys(fields) as (keyof typeof fields)[]) {
@@ -179,6 +188,7 @@ function searchText(boardName: string, rawFields: BoardSearchText["fields"]): Bo
     compactNames: compactNameVariants(name),
     fields,
     text: [name, ...Object.values(fields)].join(" "),
+    fiveVolt,
   };
 }
 
@@ -230,6 +240,38 @@ export function tokenizeQuery(query: string): string[] {
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, maxQueryTokens);
+}
+
+// "5V tolerant" is a claim about a board, not two words to find: matched apart,
+// they also find "not 5 V tolerant". Every spelling is read here, in any order
+// and while the last word is still being typed.
+const fiveVolts = /^5(?:\.0)?(?:v|volts?)$/;
+const tolerantWord = /^tol(?:e(?:r(?:a(?:n(?:t|c(?:e)?)?)?)?)?)?$/;
+const denial = /^(?:not|non|no|never|isn['’]?t|without)$/;
+
+/**
+ * Takes a 5 V tolerance claim out of a query. `asks` is which stated answer the
+ * reader wants, or null when the query makes no such claim; `rest` is the words
+ * to match as usual ("esp32 5V tolerant" is still about ESP32 boards).
+ */
+export function readToleranceQuery(tokens: readonly string[]): { asks: StatedTolerance; rest: readonly string[] } {
+  // "5v-tolerant" and "non-5v-tolerant" are one token; "5 volt" is two.
+  const words = tokens.flatMap((token) => (/5(?:\.0)?v/.test(token) && /tol/.test(token) ? token.split(/[-/]+|(?<=5v)(?=tol)/) : token));
+  for (let index = 0; index < words.length - 1; index += 1) {
+    if (words[index] === "5" && /^volts?$/.test(words[index + 1])) words.splice(index, 2, "5v");
+  }
+  if (!words.some((word) => fiveVolts.test(word)) || !words.some((word) => tolerantWord.test(word))) {
+    return { asks: null, rest: tokens };
+  }
+  return {
+    asks: words.some((word) => denial.test(word)) ? "not" : "some",
+    rest: words.filter((word) => word && !fiveVolts.test(word) && !tolerantWord.test(word) && !denial.test(word)),
+  };
+}
+
+/** True when a query asks for boards that tolerate 5 V, whose limits a result must show. */
+export function asksForFiveVoltTolerance(query: string): boolean {
+  return readToleranceQuery(tokenizeQuery(query)).asks === "some";
 }
 
 // True when the token starts a word in the haystack, without allocating a
@@ -314,16 +356,20 @@ function scoreSplitToken(
  * earned it the most. Every token must appear somewhere or the board is
  * excluded (null); the whole query matching the board name outranks everything
  * else, then name words, vendor, specs, interfaces, warnings, and prose. An
- * empty query matches every board equally so ordering falls to the sort key.
+ * empty query matches every board equally so ordering falls to the sort key. A
+ * 5 V tolerance claim matches only boards whose record states that answer.
  */
 export function matchBoardSearchEntry(
   entry: BoardSearchText,
-  tokens: readonly string[],
+  queryTokens: readonly string[],
 ): BoardSearchMatch | null {
-  if (!tokens.length) return { score: 1, matchedBy: null };
+  if (!queryTokens.length) return { score: 1, matchedBy: null };
 
-  let total = 0;
-  let best: BoardSearchMatch | null = null;
+  const { asks, rest: tokens } = readToleranceQuery(queryTokens);
+  if (asks && entry.fiveVolt !== asks) return null;
+
+  let total = asks ? fieldScores.spec : 0;
+  let best: BoardSearchMatch | null = asks ? { score: fieldScores.spec, matchedBy: "spec" } : null;
   for (const token of tokens) {
     const hit = scoreToken(entry, token) ?? scoreSplitToken(entry, token);
     if (!hit) return null;
@@ -331,6 +377,7 @@ export function matchBoardSearchEntry(
     if (!best || hit.score > best.score) best = hit;
   }
 
+  if (!tokens.length) return { score: total, matchedBy: best?.matchedBy ?? null };
   const query = normalize(tokens.join(" "));
   if (
     query === entry.normalizedName ||

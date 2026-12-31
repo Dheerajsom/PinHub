@@ -194,6 +194,8 @@ type BoardResultProps = {
   detailOpen: boolean | null;
   /** Field that put this board in the results; null when nothing is typed. */
   matchedBy: BoardMatchField | null;
+  /** The record's words on which pins tolerate 5 V, when that is the search. */
+  limits?: string;
   favorite: boolean;
   onSelect: (id: string) => void;
   onNavigate: (
@@ -213,6 +215,7 @@ export const BoardResult = memo(function BoardResult({
   selected,
   detailOpen,
   matchedBy,
+  limits,
   favorite,
   onSelect,
   onNavigate,
@@ -308,6 +311,8 @@ export const BoardResult = memo(function BoardResult({
             </div>
           </div>
         </div>
+
+        {limits ? <p className="mt-1.5 text-xs leading-[1.45] text-orange-200">{limits}</p> : null}
 
         <p
           className={clsx(
