@@ -290,7 +290,8 @@
   .ph-bench .ph-bench-bar .ph-favorites[aria-pressed="true"] { background: #fcd34d; }
   .ph-bench-bar .ph-list-controls { gap: 0; }
 
-  .ph-bench-list, .ph-filter-rail {
+  /* Compare uses the same rail in a grid of its own, so this is the bench's. */
+  .ph-bench-list, .ph-bench > .ph-filter-rail {
     position: sticky;
     top: var(--bench-top);
     align-self: start;
@@ -305,7 +306,7 @@
     scrollbar-width: none;
     mask-image: linear-gradient(to top, transparent, #000 40px);
   }
-  .ph-filter-rail {
+  .ph-bench > .ph-filter-rail {
     grid-area: filters;
     width: 15.5rem;
     overflow-y: auto;

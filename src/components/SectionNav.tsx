@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CircuitBoard, History, Tags, type LucideIcon } from "lucide-react";
 import { clsx } from "clsx";
+import { HomeLink } from "@/components/header/HomeLink";
 import { ToolsMenu } from "@/components/ToolsMenu";
 
 /**
@@ -27,11 +28,15 @@ function SectionLink({ href, label, icon: Icon, current, ink }: {
   ink?: string;
 }) {
   const active = current === href;
-  return (
-    <Link href={href} aria-current={active ? "page" : undefined}
-      className={clsx("ph-section-link", active && "ph-current", ink)}>
-      <Icon className="ph-section-icon" aria-hidden="true" />
-      <span className="ph-nav-label">{label}</span>
-    </Link>
-  );
+  const link = {
+    "aria-current": active ? "page" : undefined,
+    className: clsx("ph-section-link", active && "ph-current", ink),
+    children: (
+      <>
+        <Icon className="ph-section-icon" aria-hidden="true" />
+        <span className="ph-nav-label">{label}</span>
+      </>
+    ),
+  } as const;
+  return href === "/" ? <HomeLink {...link} /> : <Link href={href} {...link} />;
 }

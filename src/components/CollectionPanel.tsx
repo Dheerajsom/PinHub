@@ -100,7 +100,7 @@ export function CollectionPanel({ id, name, onClose }: {
       tabIndex={-1}
       role="dialog"
       aria-label={`Collections for ${name}`}
-      className="surface-well col-span-full min-w-0 rounded-lg p-3 outline-none"
+      className="min-w-0 p-3 outline-none"
     >
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400">

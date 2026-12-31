@@ -3,7 +3,9 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { createRef } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { CatalogSearchContext } from "@/components/header/catalog-search";
 import { SectionNav } from "@/components/SectionNav";
 import { siteToolGroups, siteTools } from "@/components/site-sections";
 
@@ -20,6 +22,23 @@ describe("SectionNav", () => {
     // The date is on the catalog's update line, not up here.
     expect(updates.textContent).not.toMatch(/\d/);
     expect(screen.getByRole("link", { name: "Pin Maps" }).getAttribute("aria-current")).toBeNull();
+  });
+
+  it("puts the catalog back as it opened when Pin Maps is pressed on it", () => {
+    // Regression: the link cleared the address and left the search and results.
+    const onHome = vi.fn();
+    render(
+      <CatalogSearchContext value={{ query: "esp32", onQuery: () => {}, inputRef: createRef(), onHome }}>
+        <SectionNav current="/" />
+      </CatalogSearchContext>,
+    );
+    const link = screen.getByRole("link", { name: "Pin Maps" });
+    expect(link.getAttribute("aria-current")).toBe("page");
+    expect(fireEvent.click(link)).toBe(false);
+    expect(onHome).toHaveBeenCalledOnce();
+    // Asking for a new tab stays the browser's to handle.
+    for (const key of ["metaKey", "ctrlKey", "shiftKey", "altKey"]) fireEvent.click(link, { [key]: true });
+    expect(onHome).toHaveBeenCalledOnce();
   });
 
   it("lists every tool with a plain description behind the Tools button", () => {

@@ -1075,11 +1075,32 @@ button {
   background-color: var(--ph-accent-ink-strong);
 }
 
-.ph-tools-panel {
+.ph-tools-panel,
+.ph-board-popover {
   box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85);
 }
 
-:root[data-theme="light"] .ph-tools-panel {
+/* The board's … menu, over the pin map. The bench strips `.surface-panel` bare,
+   so this is a surface of its own. */
+.ph-board-popover {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+}
+
+/* What a copy did, in view however far the menu has scrolled. */
+.ph-board-popover-note {
+  position: sticky;
+  bottom: 0;
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--panel-border);
+  background: var(--panel);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:root[data-theme="light"] :is(.ph-tools-panel, .ph-board-popover) {
   box-shadow: 0 18px 40px -18px rgb(var(--ph-line-rgb) / 0.35);
 }
 
