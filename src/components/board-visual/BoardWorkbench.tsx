@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { Board } from "@/lib/boards";
 import type { PinoutState } from "@/lib/pinout-state";
-import { usePinoutUrlState } from "@/components/board-visual/usePinoutUrlState";
+import { usePinoutUrlState, type PinoutStateChange } from "@/components/board-visual/usePinoutUrlState";
 import { buildBoardGeometry } from "@/lib/board-visual-geometry";
 import { InspectorBody } from "@/components/board-visual/InspectorBody";
 import {
@@ -18,6 +18,16 @@ import { useReplacedFieldTyping } from "@/components/catalog/useEarlyTyping";
 
 const searchId = "pin-search";
 const noUrlState: PinoutState = { role: null, pin: null };
+
+/** The filter an old `?role=` link stands for, when that role has a chip. */
+const seededCategoryOf = (state: PinoutState) => (state.role ? categoryForRole(state.role) : null);
+
+/** The "Show pins" chips a state has on: its own, or the one its role seeds. */
+function shownCategories(state: PinoutState): PinoutFilterCategory[] {
+  if (state.show?.length) return [...state.show];
+  const seeded = seededCategoryOf(state);
+  return seeded ? [seeded] : [];
+}
 
 /**
  * The pin workbench on a board's page: pin search, one "Show pins" filter that
@@ -47,7 +57,7 @@ function BoardWorkbenchView({
 }: {
   board: Board;
   urlState: PinoutState;
-  onUrlState: (next: PinoutState) => void;
+  onUrlState: (change: PinoutStateChange) => void;
 }) {
   const geometry = useMemo(() => buildBoardGeometry(board), [board]);
   const inspectorRef = useRef<HTMLDivElement>(null);
@@ -70,20 +80,24 @@ function BoardWorkbenchView({
   // shared and the back button steps through filter changes. An old `?role=`
   // link opens with the matching chip on; a role with no chip (debug, system,
   // alternate) stays a plain highlight instead.
-  const seededCategory = urlState.role ? categoryForRole(urlState.role) : null;
+  const seededCategory = seededCategoryOf(urlState);
   // The URL is parsed afresh each render, so memo on its text, not the array:
   // hovering a pad re-renders, and the filter must not be rebuilt for it.
-  const showKey = urlState.show?.join(",") ?? "";
+  const showKey = shownCategories(urlState).join(",");
   const activeCategories = useMemo<PinoutFilterCategory[]>(
-    () => (showKey ? (showKey.split(",") as PinoutFilterCategory[]) : seededCategory ? [seededCategory] : []),
-    [seededCategory, showKey],
+    () => (showKey ? (showKey.split(",") as PinoutFilterCategory[]) : []),
+    [showKey],
   );
   const activeRole = urlState.role && !seededCategory ? urlState.role : null;
 
-  const setSelectedKey = (pin: string | null) => onUrlState({ ...urlState, pin });
+  const setSelectedKey = (pin: string | null) => onUrlState((current) => ({ ...current, pin }));
   // Picking a filter replaces a seeded role, which no longer describes the view.
-  const changeCategories = (next: PinoutFilterCategory[]) =>
-    onUrlState({ role: seededCategory ? null : urlState.role, pin: urlState.pin, show: next });
+  const changeCategories = (change: (current: PinoutFilterCategory[]) => PinoutFilterCategory[]) =>
+    onUrlState((current) => ({
+      role: seededCategoryOf(current) ? null : current.role,
+      pin: current.pin,
+      show: change(shownCategories(current)),
+    }));
 
   const anchorsByKey = useMemo(() => {
     const map = new Map<string, NonNullable<typeof geometry>["anchors"][number]>();
@@ -114,7 +128,7 @@ function BoardWorkbenchView({
           setSelectedKey(null);
           setActiveKey(null);
         } else if (activeRole) {
-          onUrlState({ ...urlState, role: null });
+          onUrlState((current) => ({ ...current, role: null }));
         }
       }}
     >
@@ -216,7 +230,7 @@ function BoardWorkbenchView({
               setActiveKey(key);
             }}
             onActiveKey={setActiveKey}
-            onToggleRole={(role) => onUrlState({ ...urlState, role })}
+            onToggleRole={(role) => onUrlState((current) => ({ ...current, role }))}
             query={query}
             onQueryChange={setQuery}
             activeCategories={activeCategories}

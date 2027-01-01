@@ -85,7 +85,7 @@ export function BoardDetailPanel({
           <button
             type="button"
             onClick={onBackToResults}
-            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181f] px-3 text-sm font-medium text-zinc-300 transition hover:border-white/25 hover:text-white lg:hidden"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[var(--panel)] px-3 text-sm font-medium text-zinc-300 transition hover:border-white/25 hover:text-white lg:hidden"
           >
             <ArrowUp className="size-4" aria-hidden="true" />
             Back to results
@@ -141,7 +141,7 @@ function BoardDetail({ board, platform, matchedPins, beside, onBackToResults }: 
       <button
         type="button"
         onClick={onBackToResults}
-        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181f] px-3 text-sm font-medium text-zinc-300 shadow-[0_1px_2px_rgba(0,0,0,0.4)] transition hover:border-white/25 hover:bg-[#1c2029] hover:text-white active:scale-[0.99] lg:hidden"
+        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[var(--panel)] px-3 text-sm font-medium text-zinc-300 shadow-[0_1px_2px_rgba(0,0,0,0.4)] transition hover:border-white/25 hover:bg-[var(--panel-hover)] hover:text-white active:scale-[0.99] lg:hidden"
       >
         <ArrowUp className="size-4" aria-hidden="true" />
         Back to results

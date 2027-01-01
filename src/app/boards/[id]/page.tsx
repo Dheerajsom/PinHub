@@ -128,7 +128,7 @@ export default async function BoardPage({
                 <span className="mt-0.5 grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[#0a0c11] sm:size-11">
                   <VendorLogo vendor={board.vendor} size={26} />
                 </span>
-                <span className="min-w-0 break-words">{board.name}</span>
+                <span className="min-w-0 text-balance break-words">{board.name}</span>
               </h1>
               <p className="mt-3 max-w-2xl text-[15px] leading-7 text-zinc-400">
                 {board.description}

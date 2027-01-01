@@ -188,6 +188,9 @@
   --panel: #192232;
   --well: #121a29;
   --panel-border: #ffffff21;
+  /* A panel under the pointer. Mixed from the live panel and ink, so it follows
+     the theme and the colorway without a rule for each. */
+  --panel-hover: color-mix(in srgb, var(--foreground) 7%, var(--panel));
   /* Tailwind's stock zinc-500/600 values fall below WCAG AA on the dark
      workbench surfaces. Keep the same muted hierarchy while making labels,
      counts, and helper copy readable at small sizes. */
@@ -1853,15 +1856,6 @@ button {
 /* Focus and disabled variants. */
 :root[data-theme="light"] .disabled\:border-white\/10:disabled {
   border-color: rgb(var(--ph-line-rgb) / 0.16);
-}
-
-/* Dark-only hover fills: hover:bg-[#hex] variants never matched the light
-   hex allowlist, so hovering flashed a card dark on paper. Pin them back. */
-:root[data-theme="light"] :is(
-  .hover\:bg-\[\#171b22\]:hover, .hover\:bg-\[\#171b23\]:hover,
-  .hover\:bg-\[\#191c24\]:hover, .hover\:bg-\[\#1c2029\]:hover
-) {
-  background-color: #e9eff2;
 }
 
 @media print {

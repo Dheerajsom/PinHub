@@ -1127,3 +1127,25 @@ bars.
   scrolls inside itself. What a copy did is written at its foot.
 - **Pin Maps resets the catalog** when pressed on it, exactly as the logo does.
 - `e2e/desktop-catalog.spec.ts` checks all of this.
+
+## 32. Names beside numbers, and voltage first (2027-01-01)
+
+- **A pin number always comes with its header.** Two headers on one board can both
+  start at 1 (J2 and J3 on the ESP32-DevKitC). The drawing's geometry now carries the
+  header name on every pad (`edgeRows` in `src/lib/board-visual-geometry.ts`), so the
+  pin table, pin details, pin search, planner, and board link all say which one.
+  `test/pin-header-names.test.tsx` fails on any board whose numbers repeat unnamed.
+- **Header rows in the pin table read as headings:** 15 px, semibold, in the main ink,
+  and spelled as the board spells them, not in small capitals.
+- **Voltage first, never cut.** A catalog row gives the logic level before the
+  category. In the narrow list the category is shortened and the logic level is not; it
+  takes a second line if it has to. "3.3 V GPIO; not…" hid the half that matters.
+- **One hover fill.** `--panel-hover` is the live panel with a little ink mixed in, so it
+  suits every theme and colorway. Use `bg-[var(--panel)] hover:bg-[var(--panel-hover)]`.
+  A fixed `hover:bg-[#…]` is not allowed (`test/global-css.test.ts`).
+- **Board names wrap evenly** (`text-balance`), so `ESP32-C3-DevKitC-02` no longer leaves
+  "02" alone on a line.
+- **URL state changes start from the address bar.** Next re-renders a pushed URL a moment
+  later, so a change built on the rendered state can undo the one before it.
+  `usePinoutUrlState` takes a function of the current state.
+- `e2e/pin-table-and-rows.spec.ts` checks these in a browser.

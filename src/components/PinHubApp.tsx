@@ -915,7 +915,7 @@ export function PinHubApp({
               disabled={paging}
               aria-disabled={paging}
               aria-controls="board-results"
-              className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#14161d] px-4 text-sm font-medium text-zinc-300 transition hover:border-white/25 hover:bg-[#191c24] hover:text-white disabled:cursor-progress disabled:border-white/10 disabled:bg-[#14161d] disabled:text-zinc-500"
+              className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[var(--panel)] px-4 text-sm font-medium text-zinc-300 transition hover:border-white/25 hover:bg-[var(--panel-hover)] hover:text-white disabled:cursor-progress disabled:border-white/10 disabled:bg-[var(--panel)] disabled:text-zinc-500"
             >
               {paging ? (
                 <>

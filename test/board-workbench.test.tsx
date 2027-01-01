@@ -20,10 +20,13 @@ vi.mock("next/navigation", async () => {
     useSearchParams: () => new URLSearchParams(useSyncExternalStore(subscribe, () => window.location.search)),
   };
 });
+// Next re-renders a pushed URL in a transition, so the address bar leads the page
+// for a moment. Holding renders keeps a test inside that moment.
+let holdRenders = false;
 const realPushState = window.history.pushState.bind(window.history);
 window.history.pushState = (...args: Parameters<History["pushState"]>) => {
   realPushState(...args);
-  window.dispatchEvent(new Event("ph-test-url"));
+  if (!holdRenders) window.dispatchEvent(new Event("ph-test-url"));
 };
 const arriveAt = (search: string) => {
   window.history.replaceState(null, "", `/boards/raspberry-pi-pico${search ? `?${search}` : ""}`);
@@ -32,6 +35,7 @@ const arriveAt = (search: string) => {
 beforeAll(() => vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} }));
 afterEach(() => {
   cleanup();
+  holdRenders = false;
   window.history.replaceState(null, "", "/");
   vi.restoreAllMocks();
 });
@@ -69,6 +73,29 @@ describe("one Show pins control drives the drawing and the table", () => {
     render(<BoardWorkbench board={pico} />);
     expect(screen.queryByRole("group", { name: "Highlight pins by role" })).toBeNull();
     expect(screen.getByRole("list", { name: "Pin colour key" })).toBeTruthy();
+  });
+});
+
+describe("clicks that land before the page catches up with the URL", () => {
+  const shown = () => new URLSearchParams(window.location.search);
+
+  it("keep the filter when a pin is picked right after it", () => {
+    arriveAt("");
+    render(<BoardWorkbench board={pico} />);
+    holdRenders = true;
+    fireEvent.click(screen.getByRole("button", { name: "I2C" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Select pin 1,/ }));
+    expect(shown().get("show")).toBe("i2c");
+    expect(shown().get("pin")).toBe("pL:0");
+  });
+
+  it("keep the first filter when a second is picked right after it", () => {
+    arriveAt("");
+    render(<BoardWorkbench board={pico} />);
+    holdRenders = true;
+    fireEvent.click(screen.getByRole("button", { name: "I2C" }));
+    fireEvent.click(screen.getByRole("button", { name: "SPI" }));
+    expect(shown().get("show")).toBe("i2c,spi");
   });
 });
 

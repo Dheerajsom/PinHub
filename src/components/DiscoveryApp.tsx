@@ -398,7 +398,7 @@ function BoardCard({
   index: number;
 }) {
   return (
-    <article className="discovery-card surface-panel group relative flex flex-col overflow-hidden rounded-xl p-4 transition hover:border-white/25 hover:bg-[#171b22]" style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}>
+    <article className="discovery-card surface-panel group relative flex flex-col overflow-hidden rounded-xl p-4 transition hover:border-white/25 hover:bg-[var(--panel-hover)]" style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}>
       <div className="flex items-start gap-3">
         <VendorLogo vendor={board.vendor} size={30} />
         <div className="min-w-0 flex-1">

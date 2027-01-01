@@ -56,7 +56,7 @@ export function InspectorBody({
   query?: string;
   onQueryChange?: (query: string) => void;
   activeCategories?: readonly PinoutFilterCategory[];
-  onActiveCategoriesChange?: (categories: PinoutFilterCategory[]) => void;
+  onActiveCategoriesChange?: (change: (current: PinoutFilterCategory[]) => PinoutFilterCategory[]) => void;
 }) {
   const nets = useBoardNets(geometry.anchors);
   const probe = probedNet(nets, activeKey);
@@ -101,17 +101,17 @@ export function InspectorBody({
   const report = useMemo(() => pinReportContextFor(board), [board]);
   const clearExplorerFilters = useCallback(() => {
     setExplorerQuery("");
-    setExplorerCategories([]);
+    setExplorerCategories(() => []);
   }, [setExplorerCategories, setExplorerQuery]);
   const toggleCategory = useCallback(
     (category: PinoutFilterCategory) => {
-      setExplorerCategories(
-        explorerCategories.includes(category)
-          ? explorerCategories.filter((item) => item !== category)
-          : [...explorerCategories, category],
+      setExplorerCategories((current) =>
+        current.includes(category)
+          ? current.filter((item) => item !== category)
+          : [...current, category],
       );
     },
-    [explorerCategories, setExplorerCategories],
+    [setExplorerCategories],
   );
   const roleCounts = useMemo(
     () => countRoles(geometry.anchors.map((anchor) => anchor.pin)),

@@ -349,7 +349,10 @@
   .ph-bench-list .ph-row-body > div { padding-right: 40px; }
   .ph-bench-list .ph-row h2 { font-size: 15px; }
   .ph-bench-list .ph-row-specs { flex-wrap: nowrap; }
-  .ph-bench-list .ph-row-meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ph-bench-list .ph-row-meta { display: flex; min-width: 0; }
+  /* The logic level takes the width it needs, and a second line if it must; the
+     category gets what is left. */
+  .ph-bench-list .ph-row-category { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ph-bench-list .ph-row-warning { flex: none; margin: 0; font-size: 12px; }
   :root:not([data-theme="light"]) .ph-bench-list .ph-row-selected .ph-row-meta { color: var(--color-zinc-300); }
   .ph-bench-list .ph-row > button:last-child { top: 10px; right: 4px; }

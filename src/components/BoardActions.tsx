@@ -21,7 +21,7 @@ import { CollectionPanel } from "@/components/CollectionPanel";
 import { usePopoverPlacement } from "@/components/usePopoverPlacement";
 
 const actionLink =
-  "flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#15181f] px-2.5 text-zinc-300 transition hover:border-white/25 hover:bg-[#1c2029] hover:text-white";
+  "flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 rounded-lg border border-white/10 bg-[var(--panel)] px-2.5 text-zinc-300 transition hover:border-white/25 hover:bg-[var(--panel-hover)] hover:text-white";
 
 type BoardActionsProps = {
   board: Board;
@@ -114,7 +114,7 @@ function BoardActionToolbar({ board, showBoardPage = false }: BoardActionsProps)
         }}>
         <button ref={moreButton} type="button" aria-label="More board actions" title="More board actions" aria-expanded={panel === "tools"} aria-controls={toolsId}
           onClick={() => setPanel(panel === "tools" ? null : "tools")}
-          className="grid size-11 place-items-center rounded-lg border border-white/10 bg-[#15181f] text-zinc-300 transition hover:border-white/25 hover:text-white">
+          className="grid size-11 place-items-center rounded-lg border border-white/10 bg-[var(--panel)] text-zinc-300 transition hover:border-white/25 hover:text-white">
           <MoreHorizontal className="size-5" aria-hidden="true" />
         </button>
         {panel ? (

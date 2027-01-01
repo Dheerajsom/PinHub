@@ -293,8 +293,10 @@ export const BoardResult = memo(function BoardResult({
                 {detailOpen === null ? null : cautions}
               </div>
               <div className="ph-row-specs mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                {/* Voltage first and never cut: "3.3 V GPIO; not…" hides the
+                    half that matters. The narrow list shortens the category. */}
                 <span className="ph-row-meta text-xs text-zinc-500">
-                  <span className="ph-row-vendor">{board.vendor} · </span>{board.category} · {board.logicLevel}
+                  <span className="ph-row-vendor">{board.vendor} · </span><span className="ph-row-logic">{board.logicLevel}</span><span className="ph-row-category">{`\u00a0· ${board.category}`}</span>
                 </span>
                 {detailOpen === null ? cautions : null}
                 {matchedBy ? (

@@ -16,11 +16,15 @@ for (const width of [1366, 1920]) {
     // results were squeezed to about 272 px.
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/compare");
-    const results = (await page.locator("#board-results").boundingBox())!;
-    const filters = (await page.locator(".ph-filter-rail").first().boundingBox())!;
-    expect(results.width).toBeGreaterThan(width * 0.6);
-    expect(filters.x + filters.width).toBeLessThanOrEqual(results.x);
-    expect(Math.abs(filters.y - results.y)).toBeLessThan(160);
+    // Measured again if the page swaps its prerendered list for the live one
+    // mid-measurement, when an element has no box at all.
+    await expect(async () => {
+      const results = (await page.locator("#board-results").boundingBox())!;
+      const filters = (await page.locator(".ph-filter-rail").first().boundingBox())!;
+      expect(results.width).toBeGreaterThan(width * 0.6);
+      expect(filters.x + filters.width).toBeLessThanOrEqual(results.x);
+      expect(Math.abs(filters.y - results.y)).toBeLessThan(160);
+    }).toPass({ timeout: 5_000 });
   });
 }
 

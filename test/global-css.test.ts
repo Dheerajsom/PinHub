@@ -86,6 +86,16 @@ describe("global stylesheet", () => {
     expect(css).toMatch(/@media \(pointer: coarse\) \{\s*:root \.ph-link-select \{\s*font-size: 16px;/);
   });
 
+  it("has no fixed hover fills, which miss the theme and the colorway", () => {
+    // `hover:bg-[#1c2029]` lost to the unlayered resting rule, so the button never
+    // lit in the dark theme, and `hover:bg-[#171b22]` turned a Fab Purple card grey.
+    const sourceDir = join(process.cwd(), "src");
+    const fixed = (readdirSync(sourceDir, { recursive: true }) as string[])
+      .filter((file) => file.endsWith(".tsx"))
+      .flatMap((file) => [...readFileSync(join(sourceDir, file), "utf8").matchAll(/hover:bg-\[#[^\]]+\]/g)].map((found) => `${file}: ${found[0]}`));
+    expect(fixed).toEqual([]);
+  });
+
   describe("light theme colour coverage", () => {
     const text = css.replace(/\/\*[\s\S]*?\*\//g, "");
     const lightSelectors = [...text.matchAll(/:root\[data-theme="light"\][^{]*\{/g)].map((found) => found[0]);
