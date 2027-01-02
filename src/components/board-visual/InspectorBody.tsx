@@ -18,6 +18,7 @@ import {
   PinoutTable,
   type PinoutFilterCategory,
 } from "@/components/board-visual/PinoutTable";
+import { searchHeader } from "@/components/board-visual/pin-header-search";
 import { countRoles, roleLabels } from "@/components/board-visual/roles";
 import { useStuckDrawing } from "@/components/board-visual/useStuckDrawing";
 import { probedNet, useBoardNets } from "@/components/board-visual/use-board-nets";
@@ -80,6 +81,11 @@ export function InspectorBody({
       }),
     [board.pinFunctions, connector, explorerCategories, explorerQuery, geometry.anchors],
   );
+  const headerSearch = useMemo(
+    () => searchHeader(geometry.anchors, explorerQuery, connector),
+    [connector, explorerQuery, geometry.anchors],
+  );
+  const unrecordedHeader = headerSearch?.unrecorded ? explorerQuery.trim().toUpperCase() : null;
   // The drawing highlights exactly what the table lists, so "Show pins" is one
   // control with one meaning on both halves of the workbench.
   const filtering = explorerCategories.length > 0 || explorerQuery.trim() !== "";
@@ -127,8 +133,10 @@ export function InspectorBody({
       pinoutFilterOptions.find((option) => option.id === category)?.label ??
       category,
   );
+  // Listing every pin because none records the header is not a match.
+  const queryMatched = !unrecordedHeader || headerSearch?.matches !== geometry.anchors;
   const filterStatus = [
-    explorerQuery.trim() ? `matching “${explorerQuery.trim()}”` : "",
+    explorerQuery.trim() && queryMatched ? `matching “${explorerQuery.trim()}”` : "",
     activeCategoryLabels.length
       ? `in ${activeCategoryLabels.join(", ")}`
       : "",
@@ -214,6 +222,11 @@ export function InspectorBody({
             {filtering
               ? `Showing ${filteredAnchors.length} of ${geometry.anchors.length} pins${filterStatus ? ` · ${filterStatus}` : ""}`
               : `All ${geometry.anchors.length} pins`}
+            {unrecordedHeader ? (
+              <span className="block leading-5">
+                PinHub doesn’t record which of these pins are on {unrecordedHeader}. Check the board’s own pinout.
+              </span>
+            ) : null}
           </p>
           {explorerCategories.length ? (
             <p className="text-[11px] leading-5 text-zinc-500">

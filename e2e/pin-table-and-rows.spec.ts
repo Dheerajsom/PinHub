@@ -27,6 +27,21 @@ test("the pin table names each header above its own pins", async ({ page }) => {
   await expect(page.locator(".ph-pin-table tbody th[colspan]")).toHaveText(["J2", "J3"]);
 });
 
+test("searching a header's name lists that header's pins", async ({ page }) => {
+  await page.goto("/boards/esp32-devkitc");
+  const search = page.getByRole("textbox", { name: "Search pins", exact: true });
+  await search.fill("J3");
+  await expect(page.getByRole("heading", { name: "Showing 19 of 38 pins" })).toBeVisible();
+  await expect(page.locator(".ph-pin-table tbody th[colspan]")).toHaveText(["J3"]);
+
+  // This board's record does not split its pins by header, and the page says so.
+  await page.goto("/boards/esp32-s3-devkitc-1");
+  await search.fill("J1");
+  await expect(page.getByText("PinHub doesn’t record which of these pins are on J1.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "All 44 pins" })).toBeVisible();
+  await expect(page.getByText("matching “J1”")).toHaveCount(0);
+});
+
 for (const width of [1024, 1280, 1366]) {
   test(`no catalog row cuts off its logic level at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

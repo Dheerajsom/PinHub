@@ -1135,6 +1135,10 @@ bars.
   header name on every pad (`edgeRows` in `src/lib/board-visual-geometry.ts`), so the
   pin table, pin details, pin search, planner, and board link all say which one.
   `test/pin-header-names.test.tsx` fails on any board whose numbers repeat unnamed.
+- **Searching a header's name lists that header's pins** (`pin-header-search.ts`), by
+  whole word, so `J1` is not `J10`. Where the record does not say which header a pin is
+  on, every pin stays listed and the page says it is not recorded. Never guess a header
+  from the pin order.
 - **Header rows in the pin table read as headings:** 15 px, semibold, in the main ink,
   and spelled as the board spells them, not in small capitals.
 - **Voltage first, never cut.** A catalog row gives the logic level before the

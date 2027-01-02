@@ -47,3 +47,29 @@ regenerated, so it has the header names as well.
   light. At 390 × 844: the pin table and the catalog in both themes, and the DevKitC-02
   page in dark. No sideways overflow and no console errors. No real phone was used, and
   `mobile-mojo` was not run.
+
+## Follow-up the same day: searching a header's name
+
+A second review made seven points. One was a bug.
+
+- **Finding.** The pin search on a board's page read the connector's text as if it belonged
+  to every pin. "ESP32-DevKitC V4 J2/J3 headers" names both headers, so searching `J3`
+  listed all 38 pins instead of 19. BeagleBone Black did the same with `P8` and `P9`.
+  Searching "gpio" on a Raspberry Pi 5 also listed its power and ground pins.
+- **Change.** A header's name now finds the pins recorded on that header, by whole word
+  (`src/components/board-visual/pin-header-search.ts`). Some boards name several headers
+  but do not record which pins are on each, such as the ESP32-S3-DevKitC-1. There, every
+  pin stays listed and the page says the header is not recorded. Simply dropping the
+  connector from the search would have shown those boards as having no such header.
+- **Not reproduced.** "Show 32 more" kept the open board at 1440, 1280, and 1024 px and
+  below. The phone's Try row already fades at its cut edge. The Settings dialog is opaque.
+- **True, left alone.** The six boards with no pin map, the 126 of 253 with pin function
+  data, and the fixed dark backgrounds, as above.
+- **Limit.** Adding the missing header names needs each maker's pinout. They were not
+  guessed from the pin order.
+
+Verification: lint, typecheck, `audit:ci`, the production build, and the CLI's
+`check:boards` pass, as do all 3,402 unit tests (16 new; 10 of them fail on the old code)
+and all 352 browser tests with no retries (1 new). Both cases were looked at by eye at
+1440 × 900 and 390 × 844 in both themes, with no sideways overflow or console errors. No
+real phone was used, and `mobile-mojo` was not run.
