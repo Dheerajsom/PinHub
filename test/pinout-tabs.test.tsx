@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Board } from "@/lib/boards";
 import { PinoutTabs } from "@/components/PinoutTabs";
+import { dynamicPinout } from "@/components/board-visual/dynamic-view";
 
 vi.mock("@/components/PinoutDiagram", () => ({
   PinoutDiagram: () => <div>Static pin map</div>,
@@ -49,6 +50,9 @@ const board: Board = {
     ],
   },
 };
+
+// The drawing loads apart from the page (test/split-views.test.tsx covers the wait).
+beforeAll(() => dynamicPinout.preload());
 
 afterEach(() => {
   cleanup();

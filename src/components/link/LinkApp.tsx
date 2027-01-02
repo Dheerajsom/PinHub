@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeftRight, Ban, ChevronDown, CircleCheck, TriangleAlert } from "lucide-react";
 import type { Board } from "@/lib/boards";
 import type { BoardSummary } from "@/lib/board-summary";
@@ -11,7 +11,8 @@ import { linkChecklist } from "@/lib/link-checklist";
 import { linkSearch, linkStateFromSearch, type LinkState } from "@/lib/link-params";
 import { LinkBoardSlot, useLinkSearchIndex } from "@/components/link/LinkBoardSlot";
 import { LinkHarness } from "@/components/link/LinkHarness";
-import { LinkSheets } from "@/components/link/LinkSheets";
+import { linkSheets } from "@/components/link/sheets-view";
+import { preloadWhenIdle, withViewCode } from "@/components/lazy-view";
 import { useBoardDetails, type BoardDetailEntry } from "@/components/catalog/useBoardDetail";
 import { useLocationSync } from "@/components/catalog/useLocationSync";
 
@@ -31,7 +32,11 @@ export function LinkApp({
 }) {
   const byId = useMemo(() => new Map(catalog.map((board) => [board.id, board])), [catalog]);
   const index = useLinkSearchIndex(catalog);
-  const loader = useMemo(() => providedLoader ?? createBoardDetailLoader([]), [providedLoader]);
+  const loader = useMemo(
+    () => withViewCode(providedLoader ?? createBoardDetailLoader([]), linkSheets),
+    [providedLoader],
+  );
+  useEffect(() => preloadWhenIdle(linkSheets), []);
   const [state, setState] = useState<LinkState>(emptyState);
   const { details, ensure: load } = useBoardDetails(loader);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -189,7 +194,7 @@ function LinkResult({
             <PortChoice side="b" board={b} bus={link.bus} ports={link.ports.b} chosen={link.port.b} onPort={onPort} />
           </div>
           <LinkHarness link={link} a={a} b={b} activeIndex={activeIndex} onActivate={onActivate} />
-          <LinkSheets link={link} a={a} b={b} activeIndex={activeIndex} onActivate={onActivate} />
+          <linkSheets.View link={link} a={a} b={b} activeIndex={activeIndex} onActivate={onActivate} />
         </>
       ) : null}
 

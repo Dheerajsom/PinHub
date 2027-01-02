@@ -7,6 +7,7 @@ import { summarizeBoard } from "@/lib/board-summary";
 import { BoardDetailPanel } from "@/components/BoardDetailPanel";
 import { sharedPinNotes } from "@/lib/pin-reference";
 import { setPinoutTab } from "@/lib/pinout-tab";
+import { dynamicPinout } from "@/components/board-visual/dynamic-view";
 
 function catalogBoard(id: string): Board {
   const found = boards.find((item) => item.id === id);
@@ -25,7 +26,9 @@ function renderPanel(board: Board) {
   );
 }
 
-beforeAll(() => {
+beforeAll(async () => {
+  // The Dynamic drawing loads apart from the page (test/split-views.test.tsx covers the wait).
+  await dynamicPinout.preload();
   vi.stubGlobal(
     "ResizeObserver",
     class {

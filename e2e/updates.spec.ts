@@ -86,6 +86,8 @@ test.describe("the new-update signals", () => {
 
       await link.click();
       await expect(page).toHaveURL(/\/updates$/);
+      // The loading screen has no navbar, so "no trace" alone can pass before the page has run.
+      await expect.poll(() => page.evaluate(() => localStorage.getItem("pinhub.updates.seen"))).toBe(releases[0].date);
       await expect(page.locator(".ph-nav-trace")).toHaveCount(0);
       await page.goto("/");
       await expect(page.getByRole("navigation", { name: "PinHub sections" }).getByRole("link", { name: "Updates", exact: true })).toBeVisible();

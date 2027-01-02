@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import type { BoardSummary } from "@/lib/board-summary";
 import { createBoardDetailLoader, type BoardDetailLoader } from "@/lib/board-detail-loader";
 import { boardFromSearch, boardParam } from "@/lib/plan-params";
 import { useBoardDetail } from "@/components/catalog/useBoardDetail";
 import { pushSearchParam, useLocationSync } from "@/components/catalog/useLocationSync";
 import { PlannerBoardPicker } from "@/components/planner/PlannerBoardPicker";
-import { PlannerWorkspace } from "@/components/planner/PlannerWorkspace";
+import { plannerWorkspace } from "@/components/planner/workspace-view";
+import { preloadWhenIdle, withViewCode } from "@/components/lazy-view";
 
 /**
  * The planner page: pick a board, then plan it. The board lives in `?board=`
@@ -24,7 +25,11 @@ export function PlannerApp({
   loader?: BoardDetailLoader;
 }) {
   const byId = useMemo(() => new Map(catalog.map((board) => [board.id, board])), [catalog]);
-  const loader = useMemo(() => providedLoader ?? createBoardDetailLoader([]), [providedLoader]);
+  const loader = useMemo(
+    () => withViewCode(providedLoader ?? createBoardDetailLoader([]), plannerWorkspace),
+    [providedLoader],
+  );
+  useEffect(() => preloadWhenIdle(plannerWorkspace), []);
   const { detail, open: load, reset } = useBoardDetail(loader);
 
   const open = useCallback(
@@ -50,7 +55,7 @@ export function PlannerApp({
   }
 
   if (detail.status === "ready") {
-    return <PlannerWorkspace key={detail.board.id} board={detail.board} onChangeBoard={changeBoard} />;
+    return <plannerWorkspace.View key={detail.board.id} board={detail.board} onChangeBoard={changeBoard} />;
   }
 
   if (detail.status === "loading" || detail.status === "error") {

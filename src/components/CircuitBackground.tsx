@@ -166,7 +166,9 @@ const LogoField = memo(function LogoField({ lit }: { lit: boolean }) {
           alt=""
           width={logo.size}
           height={logo.size}
-          loading={lit ? "eager" : "lazy"}
+          // Lazy for the lit copy too: an eager image loads even where CSS hides
+          // the field. Lit marks reuse the files the dim ones have loaded.
+          loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
           className="ph-logo"

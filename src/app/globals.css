@@ -805,6 +805,13 @@ button {
   }
 }
 
+/* Below this width even the innermost marks sit outside the window. Hidden,
+   their lazy images are never requested. test/background-field.test.ts holds
+   this width, and the catalog's in catalog.css, to the placements. */
+@media (max-width: 1504px) {
+  .ph-logo-field { display: none; }
+}
+
 /* A shared catalog link waits for its filters instead of painting the whole
    catalog first (src/lib/catalog-restore.ts). The animation is the way out
    when the page's JavaScript never runs. */

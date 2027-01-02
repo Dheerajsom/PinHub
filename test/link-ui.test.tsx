@@ -6,12 +6,16 @@ import { boards } from "@/lib/boards";
 import { summarizeBoard } from "@/lib/board-summary";
 import { createBoardDetailLoader } from "@/lib/board-detail-loader";
 import { LinkApp } from "@/components/link/LinkApp";
+import { linkSheets } from "@/components/link/sheets-view";
 import { CompareTable } from "@/components/CompareTable";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
 
 const catalog = boards.map(summarizeBoard);
 const loader = createBoardDetailLoader(boards);
+
+// The drawings load apart from the page (test/split-views.test.tsx covers the wait).
+beforeAll(() => linkSheets.preload());
 
 beforeAll(() => {
   vi.stubGlobal(

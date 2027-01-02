@@ -152,9 +152,10 @@ function needsOutput(peripheral: PlanPeripheral, signal: string): boolean {
   return !inputSignals.has(signal);
 }
 
-function naturalCompare(a: string, b: string): number {
-  return a.localeCompare(b, "en", { numeric: true });
-}
+// One shared collator: `localeCompare` with options builds a new one per call,
+// which was most of a search's time.
+const naturalCollator = new Intl.Collator("en", { numeric: true });
+const naturalCompare = naturalCollator.compare;
 
 function clampCount(value: unknown): number {
   if (typeof value !== "number" || !Number.isFinite(value)) return 0;
@@ -440,7 +441,29 @@ function solve(
   // instance) later in the ordering than the previous one: the same plan is
   // never searched twice in a different order.
   const lastIndex = new Map<PlanPeripheral, number>();
+  // Instances and ordered options depend only on the board, so each list is
+  // built once per search rather than at every step that reads it.
   const orderedCache = new Map<string, Option[]>();
+  const instanceCache = new Map<BusPeripheral, string[]>();
+  const ordered = (key: string, build: () => Option[]) => {
+    let options = orderedCache.get(key);
+    if (!options) orderedCache.set(key, (options = build()));
+    return options;
+  };
+  const orderedBusOptions = (
+    peripheral: BusPeripheral,
+    instance: string,
+    signal: string,
+    anchorOrder: number | null,
+  ) =>
+    ordered(`${peripheral}:${instance}:${signal}:${anchorOrder}`, () =>
+      orderOptions(model.busOptions(peripheral, instance, signal), peripheral, anchorOrder),
+    );
+  const busInstances = (peripheral: BusPeripheral) => {
+    let instances = instanceCache.get(peripheral);
+    if (!instances) instanceCache.set(peripheral, (instances = model.busInstances(peripheral)));
+    return instances;
+  };
 
   // Pins the remaining units still need: outputs can only use output-capable
   // pins, and every signal needs a pin of its own. Checking these counts at
@@ -455,16 +478,17 @@ function solve(
       outputsFrom[i + 1] + signals.filter((signal) => needsOutput(peripheral, signal)).length;
     pinsFrom[i] = pinsFrom[i + 1] + signals.length;
   }
+  // Every used pin came from `usable`: without `allowRisky`, `allowed` turns
+  // away at least the pins left out here. So free pins are a subtraction.
+  const usable = allowRisky
+    ? model.candidates
+    : model.candidates.filter(({ pin }) => !pin.flags?.some((flag) => riskFlags.has(flag)));
+  const inputOnlyPins = new Set(usable.filter((item) => item.inputOnly).map((item) => item.pin));
   const canFinish = (index: number) => {
-    let freeOutputs = 0;
-    let freePins = 0;
-    for (const candidate of model.candidates) {
-      if (state.used.has(candidate.pin)) continue;
-      if (!allowRisky && (candidate.pin.flags ?? []).some((flag) => riskFlags.has(flag))) continue;
-      freePins += 1;
-      if (!candidate.inputOnly) freeOutputs += 1;
-    }
-    return outputsFrom[index] <= freeOutputs && pinsFrom[index] <= freePins;
+    const freePins = usable.length - state.used.size;
+    let freeInputOnly = inputOnlyPins.size;
+    if (freeInputOnly) for (const pin of state.used) if (inputOnlyPins.has(pin)) freeInputOnly -= 1;
+    return outputsFrom[index] <= freePins - freeInputOnly && pinsFrom[index] <= freePins;
   };
 
   // A software chip select can sit on any free pin, so it is chosen after every
@@ -476,7 +500,7 @@ function solve(
   function placeChipSelects(): boolean {
     const placed: Option[] = [];
     for (const { unit, instance, anchorOrder } of pendingCs) {
-      const free = orderOptions(model.busOptions("SPI", instance, "CS"), "SPI", anchorOrder).filter(
+      const free = orderedBusOptions("SPI", instance, "CS", anchorOrder).filter(
         (item) => allowed(item, "SPI"),
       );
       // The pin the chip names for this bus reads best on a wiring list.
@@ -504,7 +528,7 @@ function solve(
     const floor = lastIndex.get(peripheral) ?? -1;
 
     if (isBus(peripheral)) {
-      const instances = model.busInstances(peripheral);
+      const instances = busInstances(peripheral);
       for (let i = floor + 1; i < instances.length; i += 1) {
         const instance = instances[i];
         const key = `${peripheral}:${instance}`;
@@ -519,18 +543,13 @@ function solve(
       return false;
     }
 
-    const cacheKey = peripheral;
-    let options = orderedCache.get(cacheKey);
-    if (!options) {
-      options = orderOptions(
-        peripheral === "GPIO"
-          ? model.gpioOptions()
-          : model.channelOptions(peripheral as "PWM" | "ADC" | "DAC"),
+    const options = ordered(peripheral, () =>
+      orderOptions(
+        peripheral === "GPIO" ? model.gpioOptions() : model.channelOptions(peripheral),
         peripheral,
         null,
-      );
-      orderedCache.set(cacheKey, options);
-    }
+      ),
+    );
     for (let i = floor + 1; i < options.length; i += 1) {
       const option = options[i];
       if (!allowed(option, peripheral)) continue;
@@ -568,11 +587,7 @@ function solve(
       pendingCs.pop();
       return false;
     }
-    const options = orderOptions(
-      model.busOptions(peripheral, instance, signals[signalIndex]),
-      peripheral,
-      anchorOrder,
-    );
+    const options = orderedBusOptions(peripheral, instance, signals[signalIndex], anchorOrder);
     for (const option of options) {
       if (!allowed(option, peripheral)) continue;
       tick();

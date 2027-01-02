@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { cleanup, render } from "@testing-library/react";
 import { createElement } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   HIDDEN_MESSAGE,
   I2C_DEVICES,
@@ -41,6 +43,54 @@ describe("background vendor marks", () => {
         const b = logoPlacements[j];
         expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan((a.size + b.size) / 2);
       }
+    }
+  });
+});
+
+describe("widths where no mark fits", () => {
+  // An unseen mark still costs a request: laptops used to fetch all 35 logos
+  // without showing one.
+  const css = (file: string) => readFileSync(join(process.cwd(), "src", "app", file), "utf8");
+  const hiddenUpTo = (source: string, selector: string) => {
+    const rule = new RegExp(`@media \\(max-width: (\\d+)px\\) \\{\\s*${selector.replaceAll(".", "\\.")} \\{ display: none; \\}`);
+    return Number(rule.exec(source)?.[1]);
+  };
+  /** The narrowest window with any part of a mark in it, with marks pushed out by `shift`. */
+  const firstVisibleWidth = (shift: number) =>
+    Math.min(
+      ...logoPlacements.map((logo) => {
+        const angle = (Math.abs(logo.rotate) * Math.PI) / 180;
+        const halfWidth = (logo.size / 2) * (Math.cos(angle) + Math.sin(angle));
+        return 2 * (Math.abs(logo.x) + shift - halfWidth);
+      }),
+    );
+
+  it("hides the field just below the first width that shows a mark", () => {
+    const width = hiddenUpTo(css("globals.css"), ".ph-logo-field");
+    expect(width).toBeLessThanOrEqual(firstVisibleWidth(0));
+    expect(width).toBeGreaterThan(firstVisibleWidth(0) - 24);
+  });
+
+  it("does the same for the catalog, whose marks sit further out", () => {
+    const catalog = css("catalog.css");
+    const shift = Number(/\.ph-catalog \.ph-logo \{ translate: calc\(var\(--side\) \* (\d+)px\)/.exec(catalog)?.[1]);
+    expect(shift).toBeGreaterThan(0);
+    const width = hiddenUpTo(catalog, ".ph-catalog .ph-logo-field");
+    expect(width).toBeLessThanOrEqual(firstVisibleWidth(shift));
+    expect(width).toBeGreaterThan(firstVisibleWidth(shift) - 24);
+  });
+
+  it("loads every mark lazily, so a hidden field requests nothing", () => {
+    // A desktop pointer, so the probe's lit copy is drawn too.
+    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+    try {
+      const { container } = render(createElement(CircuitBackground));
+      const marks = [...container.querySelectorAll("img")];
+      expect(marks).toHaveLength(logoPlacements.length * 2);
+      for (const mark of marks) expect(mark.getAttribute("loading")).toBe("lazy");
+    } finally {
+      cleanup();
+      vi.unstubAllGlobals();
     }
   });
 });

@@ -23,7 +23,7 @@ import { BoardPortrait } from "@/components/board-visual/BoardPortrait";
 import { SharedPinNotes } from "@/components/SharedPinNotes";
 import { SpecTable } from "@/components/SpecTable";
 import { useLevelColumns } from "@/components/useLevelColumns";
-import { usePinoutTab } from "@/lib/pinout-tab";
+import { useShownPinoutTab } from "@/components/board-visual/dynamic-view";
 
 export type DetailState =
   | { status: "ready"; board: Board }
@@ -133,7 +133,7 @@ function BoardDetail({ board, platform, matchedPins, beside, onBackToResults }: 
   const verifySourceOfficial = isOfficialVerificationSource(board, verifySource);
   const reportUrl = pinReportUrl(pinReportContextFor(board));
   const panelRef = useLevelColumns<HTMLElement>(board.id);
-  const pinoutTab = usePinoutTab();
+  const pinoutTab = useShownPinoutTab();
   return (
     <aside ref={panelRef} className="ph-inspector min-w-0">
       {/* Stacked-layout escape hatch: the detail panel sits below the result

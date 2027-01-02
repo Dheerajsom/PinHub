@@ -120,8 +120,10 @@ every rendering of a pin agrees.
   return to color and a field of bus bytes shows through: I2C writes to common
   parts, address bytes in the I2C role ink, and a hidden ASCII message. Marks
   load from Google's favicon service like `VendorLogo`, so no logo files ship.
-  Hidden below 1024px, and the probe needs a fine hovering pointer. All widgets
-  are opaque — no glass/blur.
+  Both are hidden below 1024px, and the probe needs a fine hovering pointer. The
+  marks also stay hidden, and so are never requested, below the first width
+  that shows one: 1505px, or 1905px on the catalog, whose marks sit 200px
+  further out. All widgets are opaque — no glass/blur.
 - **Typography**: Geist (UI), Geist Mono (pin labels, numbers, metrics —
   anything an engineer might transcribe), Space Grotesk (wordmark and main
   headings), Chivo Mono (static pin-map annotations only).

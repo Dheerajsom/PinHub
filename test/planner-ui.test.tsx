@@ -7,6 +7,7 @@ import { summarizeBoard } from "@/lib/board-summary";
 import { createBoardDetailLoader } from "@/lib/board-detail-loader";
 import { PlannerApp } from "@/components/planner/PlannerApp";
 import { PlannerBoardPicker } from "@/components/planner/PlannerBoardPicker";
+import { plannerWorkspace } from "@/components/planner/workspace-view";
 import { PlannerWorkspace } from "@/components/planner/PlannerWorkspace";
 
 const catalog = boards.map(summarizeBoard);
@@ -19,6 +20,9 @@ function board(id: string): Board {
   if (!found) throw new Error(`${id} missing`);
   return found;
 }
+
+// The workspace loads apart from the page (test/split-views.test.tsx covers the wait).
+beforeAll(() => plannerWorkspace.preload());
 
 beforeAll(() => {
   vi.stubGlobal(

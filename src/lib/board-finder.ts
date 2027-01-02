@@ -134,6 +134,8 @@ export function hasRequirements(requirements: PlanRequirements): boolean {
 }
 
 function passesFilters(board: Board, filters: FinderQuery["filters"]): boolean {
+  // Reading a profile parses the record's text; skip it when nothing is asked.
+  if (!finderFilterKeys.some((key) => filters[key])) return true;
   const profile = getBoardDiscoveryProfile(board);
   const want = <K extends FinderFilterKey>(key: K) =>
     finderFilters[key].find((option) => option.value === filters[key])?.match;
