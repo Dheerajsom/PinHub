@@ -26,7 +26,7 @@ export default function ErrorBoundary({
         <button
           type="button"
           onClick={() => retry()}
-          className="mt-5 min-h-11 rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-4 text-sm font-medium text-cyan-50 hover:bg-cyan-300/15"
+          className="mt-5 min-h-11 rounded-lg border border-transparent bg-cyan-300/10 px-4 text-sm font-medium text-cyan-50 hover:bg-cyan-300/15"
         >
           Try again
         </button>

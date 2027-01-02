@@ -5249,6 +5249,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "3V3",
         "role": "power",
         "gpio": false,
+        "group": "J2",
         "net": "3V3"
       },
       {
@@ -5256,7 +5257,8 @@ export const pinIndex: PinIndexBoard[] = [
         "position": 2,
         "label": "EN",
         "role": "system",
-        "gpio": false
+        "gpio": false,
+        "group": "J2"
       },
       {
         "key": "pL:2",
@@ -5282,7 +5284,8 @@ export const pinIndex: PinIndexBoard[] = [
           "UART",
           "RX",
           "UART2 RX"
-        ]
+        ],
+        "group": "J2"
       },
       {
         "key": "pL:3",
@@ -5308,7 +5311,8 @@ export const pinIndex: PinIndexBoard[] = [
           "UART",
           "RX",
           "UART2 RX"
-        ]
+        ],
+        "group": "J2"
       },
       {
         "key": "pL:4",
@@ -5334,7 +5338,8 @@ export const pinIndex: PinIndexBoard[] = [
           "UART",
           "RX",
           "UART2 RX"
-        ]
+        ],
+        "group": "J2"
       },
       {
         "key": "pL:5",
@@ -5360,7 +5365,8 @@ export const pinIndex: PinIndexBoard[] = [
           "UART",
           "RX",
           "UART2 RX"
-        ]
+        ],
+        "group": "J2"
       },
       {
         "key": "pL:6",
@@ -5412,7 +5418,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J2"
       },
       {
         "key": "pL:7",
@@ -5464,7 +5471,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J2"
       },
       {
         "key": "pL:8",
@@ -5522,7 +5530,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J2"
       },
       {
         "key": "pL:9",
@@ -5580,7 +5589,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J2"
       },
       {
         "key": "pL:10",
@@ -5635,7 +5645,8 @@ export const pinIndex: PinIndexBoard[] = [
           "CH6",
           "PWM LEDC CH6",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J2"
       },
       {
         "key": "pL:11",
@@ -5698,6 +5709,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J2",
         "net": "JTAG"
       },
       {
@@ -5762,7 +5774,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J2"
       },
       {
         "key": "pL:13",
@@ -5770,6 +5783,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J2",
         "net": "GND"
       },
       {
@@ -5833,6 +5847,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J2",
         "net": "JTAG"
       },
       {
@@ -5845,7 +5860,8 @@ export const pinIndex: PinIndexBoard[] = [
           "GPIO9",
           "Flash HD"
         ],
-        "note": "Connected to module flash"
+        "note": "Connected to module flash",
+        "group": "J2"
       },
       {
         "key": "pL:16",
@@ -5857,7 +5873,8 @@ export const pinIndex: PinIndexBoard[] = [
           "GPIO10",
           "Flash WP"
         ],
-        "note": "Connected to module flash"
+        "note": "Connected to module flash",
+        "group": "J2"
       },
       {
         "key": "pL:17",
@@ -5869,7 +5886,8 @@ export const pinIndex: PinIndexBoard[] = [
           "GPIO11",
           "Flash CMD"
         ],
-        "note": "Connected to module flash"
+        "note": "Connected to module flash",
+        "group": "J2"
       },
       {
         "key": "pL:18",
@@ -5877,6 +5895,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "5V",
         "role": "power",
         "gpio": false,
+        "group": "J2",
         "net": "5V"
       },
       {
@@ -5885,6 +5904,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -5940,6 +5960,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "SPI"
       },
       {
@@ -5995,6 +6016,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "I2C"
       },
       {
@@ -6053,6 +6075,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "UART"
       },
       {
@@ -6111,6 +6134,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "UART"
       },
       {
@@ -6166,6 +6190,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "I2C"
       },
       {
@@ -6174,6 +6199,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -6229,6 +6255,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "SPI"
       },
       {
@@ -6284,6 +6311,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "SPI"
       },
       {
@@ -6341,7 +6369,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:10",
@@ -6400,6 +6429,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "UART2"
       },
       {
@@ -6459,6 +6489,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "UART2"
       },
       {
@@ -6514,7 +6545,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:13",
@@ -6573,7 +6605,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:14",
@@ -6630,7 +6663,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:15",
@@ -6694,7 +6728,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:16",
@@ -6706,7 +6741,8 @@ export const pinIndex: PinIndexBoard[] = [
           "GPIO8",
           "Flash SD1"
         ],
-        "note": "Connected to module flash"
+        "note": "Connected to module flash",
+        "group": "J3"
       },
       {
         "key": "pR:17",
@@ -6718,7 +6754,8 @@ export const pinIndex: PinIndexBoard[] = [
           "GPIO7",
           "Flash SD0"
         ],
-        "note": "Connected to module flash"
+        "note": "Connected to module flash",
+        "group": "J3"
       },
       {
         "key": "pR:18",
@@ -6730,7 +6767,8 @@ export const pinIndex: PinIndexBoard[] = [
           "GPIO6",
           "Flash CLK"
         ],
-        "note": "Connected to module flash"
+        "note": "Connected to module flash",
+        "group": "J3"
       }
     ]
   },
@@ -35005,6 +35043,7 @@ export const pinIndex: PinIndexBoard[] = [
           "I2C0_SCL",
           "UART1_TX"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "I2C"
       },
       {
@@ -35017,6 +35056,7 @@ export const pinIndex: PinIndexBoard[] = [
           "I2C0_SDA",
           "UART1_RX"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "I2C"
       },
       {
@@ -35025,6 +35065,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "Left edge (pins 1-20)",
         "net": "GND"
       },
       {
@@ -35037,6 +35078,7 @@ export const pinIndex: PinIndexBoard[] = [
           "UART4_TX",
           "PWM10"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "UART"
       },
       {
@@ -35049,6 +35091,7 @@ export const pinIndex: PinIndexBoard[] = [
           "UART4_RX",
           "PWM11"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "UART"
       },
       {
@@ -35062,6 +35105,7 @@ export const pinIndex: PinIndexBoard[] = [
           "UART3_TX",
           "PWM5"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "I2C"
       },
       {
@@ -35075,6 +35119,7 @@ export const pinIndex: PinIndexBoard[] = [
           "UART3_RX",
           "PWM6"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "I2C"
       },
       {
@@ -35083,6 +35128,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "Left edge (pins 1-20)",
         "net": "GND"
       },
       {
@@ -35096,6 +35142,7 @@ export const pinIndex: PinIndexBoard[] = [
           "I2C3_SDA",
           "PWM9"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "SPI"
       },
       {
@@ -35109,6 +35156,7 @@ export const pinIndex: PinIndexBoard[] = [
           "I2C3_SCL",
           "PWM8"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "SPI"
       },
       {
@@ -35121,6 +35169,7 @@ export const pinIndex: PinIndexBoard[] = [
           "SPI2_SDI",
           "PWM7"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "SPI"
       },
       {
@@ -35133,6 +35182,7 @@ export const pinIndex: PinIndexBoard[] = [
           "SPI2_CS_X",
           "PWM4"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "SPI"
       },
       {
@@ -35141,6 +35191,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "Left edge (pins 1-20)",
         "net": "GND"
       },
       {
@@ -35148,14 +35199,16 @@ export const pinIndex: PinIndexBoard[] = [
         "position": 14,
         "label": "GP10",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Left edge (pins 1-20)"
       },
       {
         "key": "pL:14",
         "position": 15,
         "label": "GP11",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Left edge (pins 1-20)"
       },
       {
         "key": "pL:15",
@@ -35167,6 +35220,7 @@ export const pinIndex: PinIndexBoard[] = [
           "UART0_TX",
           "PWM4"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "UART"
       },
       {
@@ -35179,6 +35233,7 @@ export const pinIndex: PinIndexBoard[] = [
           "UART0_RX",
           "PWM5"
         ],
+        "group": "Left edge (pins 1-20)",
         "net": "UART"
       },
       {
@@ -35187,6 +35242,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "Left edge (pins 1-20)",
         "net": "GND"
       },
       {
@@ -35194,28 +35250,32 @@ export const pinIndex: PinIndexBoard[] = [
         "position": 19,
         "label": "GP14",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Left edge (pins 1-20)"
       },
       {
         "key": "pL:19",
         "position": 20,
         "label": "GP15",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Left edge (pins 1-20)"
       },
       {
         "key": "pR:0",
         "position": 21,
         "label": "GP16",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:1",
         "position": 22,
         "label": "GP17",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:2",
@@ -35223,6 +35283,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "Right edge (pins 21-40)",
         "net": "GND"
       },
       {
@@ -35230,28 +35291,32 @@ export const pinIndex: PinIndexBoard[] = [
         "position": 24,
         "label": "GP18",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:4",
         "position": 25,
         "label": "GP19",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:5",
         "position": 26,
         "label": "GP20",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:6",
         "position": 27,
         "label": "GP21",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:7",
@@ -35259,6 +35324,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "Right edge (pins 21-40)",
         "net": "GND"
       },
       {
@@ -35266,28 +35332,32 @@ export const pinIndex: PinIndexBoard[] = [
         "position": 29,
         "label": "GP22",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:9",
         "position": 30,
         "label": "RUN",
         "role": "system",
-        "gpio": false
+        "gpio": false,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:10",
         "position": 31,
         "label": "GP26",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:11",
         "position": 32,
         "label": "GP27",
         "role": "gpio",
-        "gpio": true
+        "gpio": true,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:12",
@@ -35295,6 +35365,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "Right edge (pins 21-40)",
         "net": "GND"
       },
       {
@@ -35302,14 +35373,16 @@ export const pinIndex: PinIndexBoard[] = [
         "position": 34,
         "label": "NC",
         "role": "reserved",
-        "gpio": false
+        "gpio": false,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:14",
         "position": 35,
         "label": "NC",
         "role": "reserved",
-        "gpio": false
+        "gpio": false,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:15",
@@ -35317,6 +35390,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "3V3",
         "role": "power",
         "gpio": false,
+        "group": "Right edge (pins 21-40)",
         "net": "3V3"
       },
       {
@@ -35324,7 +35398,8 @@ export const pinIndex: PinIndexBoard[] = [
         "position": 37,
         "label": "3V3_EN",
         "role": "system",
-        "gpio": false
+        "gpio": false,
+        "group": "Right edge (pins 21-40)"
       },
       {
         "key": "pR:17",
@@ -35332,6 +35407,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "Right edge (pins 21-40)",
         "net": "GND"
       },
       {
@@ -35340,6 +35416,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "VSYS",
         "role": "power",
         "gpio": false,
+        "group": "Right edge (pins 21-40)",
         "net": "VSYS"
       },
       {
@@ -35348,6 +35425,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "VBUS",
         "role": "power",
         "gpio": false,
+        "group": "Right edge (pins 21-40)",
         "net": "VBUS"
       }
     ]
@@ -86251,6 +86329,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "3V3",
         "role": "power",
         "gpio": false,
+        "group": "J1",
         "net": "3V3"
       },
       {
@@ -86259,7 +86338,8 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "RST",
         "role": "system",
         "gpio": false,
-        "note": "High enables the chip, low disables it."
+        "note": "High enables the chip, low disables it.",
+        "group": "J1"
       },
       {
         "key": "pL:2",
@@ -86307,6 +86387,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J1",
         "net": "JTAG"
       },
       {
@@ -86355,6 +86436,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J1",
         "net": "JTAG"
       },
       {
@@ -86401,6 +86483,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J1",
         "net": "JTAG"
       },
       {
@@ -86449,7 +86532,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:6",
@@ -86491,7 +86575,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:7",
@@ -86535,7 +86620,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:8",
@@ -86584,7 +86670,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:9",
@@ -86625,7 +86712,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:10",
@@ -86633,7 +86721,8 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "NC / GPIO14",
         "role": "reserved",
         "gpio": false,
-        "note": "No connection on modules with integrated SPI PSRAM (the pad is consumed as SPICS1); usable as GPIO14 only on modules without PSRAM."
+        "note": "No connection on modules with integrated SPI PSRAM (the pad is consumed as SPICS1); usable as GPIO14 only on modules without PSRAM.",
+        "group": "J1"
       },
       {
         "key": "pL:11",
@@ -86675,7 +86764,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:12",
@@ -86723,6 +86813,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J1",
         "net": "JTAG"
       },
       {
@@ -86731,6 +86822,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "5V",
         "role": "power",
         "gpio": false,
+        "group": "J1",
         "net": "5V"
       },
       {
@@ -86739,6 +86831,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J1",
         "net": "GND"
       },
       {
@@ -86747,7 +86840,8 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "NC",
         "role": "reserved",
         "gpio": false,
-        "note": "No connection."
+        "note": "No connection.",
+        "group": "J1"
       },
       {
         "key": "pR:0",
@@ -86755,6 +86849,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -86805,6 +86900,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J3",
         "net": "UART"
       },
       {
@@ -86855,6 +86951,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J3",
         "net": "UART"
       },
       {
@@ -86896,7 +86993,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:4",
@@ -86943,7 +87041,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:5",
@@ -86990,7 +87089,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:6",
@@ -87037,7 +87137,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:7",
@@ -87084,7 +87185,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:8",
@@ -87131,7 +87233,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:9",
@@ -87178,7 +87281,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:10",
@@ -87226,7 +87330,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:11",
@@ -87234,6 +87339,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -87281,7 +87387,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:13",
@@ -87328,7 +87435,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:14",
@@ -87336,6 +87444,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -87344,7 +87453,8 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "NC",
         "role": "reserved",
         "gpio": false,
-        "note": "No connection."
+        "note": "No connection.",
+        "group": "J3"
       }
     ]
   },
@@ -87357,6 +87467,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J1",
         "net": "GND"
       },
       {
@@ -87365,6 +87476,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "3V3",
         "role": "power",
         "gpio": false,
+        "group": "J1",
         "net": "3V3"
       },
       {
@@ -87373,6 +87485,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "3V3",
         "role": "power",
         "gpio": false,
+        "group": "J1",
         "net": "3V3"
       },
       {
@@ -87417,7 +87530,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:4",
@@ -87461,7 +87575,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:5",
@@ -87469,6 +87584,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J1",
         "net": "GND"
       },
       {
@@ -87477,7 +87593,8 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "RST",
         "role": "system",
         "gpio": false,
-        "note": "High enables the chip, low powers it off."
+        "note": "High enables the chip, low powers it off.",
+        "group": "J1"
       },
       {
         "key": "pL:7",
@@ -87485,6 +87602,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J1",
         "net": "GND"
       },
       {
@@ -87529,7 +87647,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:9",
@@ -87573,7 +87692,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:10",
@@ -87616,6 +87736,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J1",
         "net": "SPI"
       },
       {
@@ -87624,6 +87745,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J1",
         "net": "GND"
       },
       {
@@ -87632,6 +87754,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "5V",
         "role": "power",
         "gpio": false,
+        "group": "J1",
         "net": "5V"
       },
       {
@@ -87640,6 +87763,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "5V",
         "role": "power",
         "gpio": false,
+        "group": "J1",
         "net": "5V"
       },
       {
@@ -87648,6 +87772,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J1",
         "net": "GND"
       },
       {
@@ -87656,6 +87781,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -87706,6 +87832,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J3",
         "net": "UART"
       },
       {
@@ -87756,6 +87883,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J3",
         "net": "UART"
       },
       {
@@ -87764,6 +87892,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -87816,7 +87945,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:5",
@@ -87869,7 +87999,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:6",
@@ -87877,6 +88008,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -87928,6 +88060,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J3",
         "net": "JTAG"
       },
       {
@@ -87979,6 +88112,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J3",
         "net": "JTAG"
       },
       {
@@ -88032,6 +88166,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J3",
         "net": "JTAG"
       },
       {
@@ -88085,6 +88220,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J3",
         "net": "JTAG"
       },
       {
@@ -88093,6 +88229,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -88134,7 +88271,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:13",
@@ -88142,6 +88280,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -88150,6 +88289,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       }
     ]
@@ -88163,6 +88303,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "3V3",
         "role": "power",
         "gpio": false,
+        "group": "J1",
         "net": "3V3"
       },
       {
@@ -88215,7 +88356,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:2",
@@ -88263,7 +88405,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:3",
@@ -88311,7 +88454,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:4",
@@ -88365,7 +88509,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:5",
@@ -88413,7 +88558,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:6",
@@ -88461,7 +88607,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:7",
@@ -88509,7 +88656,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:8",
@@ -88557,7 +88705,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:9",
@@ -88610,7 +88759,8 @@ export const pinIndex: PinIndexBoard[] = [
           "CH6",
           "PWM LEDC CH6",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:10",
@@ -88665,6 +88815,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J1",
         "net": "SPI"
       },
       {
@@ -88720,6 +88871,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J1",
         "net": "SPI"
       },
       {
@@ -88774,6 +88926,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J1",
         "net": "SPI"
       },
       {
@@ -88828,6 +88981,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J1",
         "net": "SPI"
       },
       {
@@ -88882,6 +89036,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J1",
         "net": "SPI"
       },
       {
@@ -88931,6 +89086,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J1",
         "net": "SPI"
       },
       {
@@ -88980,6 +89136,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J1",
         "net": "UART"
       },
       {
@@ -89029,6 +89186,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J1",
         "net": "UART"
       },
       {
@@ -89078,6 +89236,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J1",
         "net": "UART"
       },
       {
@@ -89127,6 +89286,7 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "PWM LEDC CH7"
         ],
+        "group": "J1",
         "net": "UART"
       },
       {
@@ -89135,6 +89295,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "5V",
         "role": "power",
         "gpio": false,
+        "group": "J1",
         "net": "5V"
       },
       {
@@ -89143,6 +89304,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J1",
         "net": "GND"
       },
       {
@@ -89151,6 +89313,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -89161,7 +89324,8 @@ export const pinIndex: PinIndexBoard[] = [
         "gpio": false,
         "aliases": [
           "EN"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:2",
@@ -89213,7 +89377,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:3",
@@ -89265,7 +89430,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:4",
@@ -89320,6 +89486,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "UART"
       },
       {
@@ -89375,6 +89542,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "UART"
       },
       {
@@ -89424,6 +89592,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "JTAG"
       },
       {
@@ -89474,6 +89643,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "JTAG"
       },
       {
@@ -89524,6 +89694,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "JTAG"
       },
       {
@@ -89574,6 +89745,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "JTAG"
       },
       {
@@ -89621,6 +89793,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH7",
           "PWM LEDC CH7"
         ],
+        "group": "J3",
         "net": "SPI"
       },
       {
@@ -89632,7 +89805,8 @@ export const pinIndex: PinIndexBoard[] = [
         "aliases": [
           "SPIDQS"
         ],
-        "note": "FSPIQ, SUBSPIQ. Consumed by the octal PSRAM/flash bus on octal module variants."
+        "note": "FSPIQ, SUBSPIQ. Consumed by the octal PSRAM/flash bus on octal module variants.",
+        "group": "J3"
       },
       {
         "key": "pR:12",
@@ -89643,7 +89817,8 @@ export const pinIndex: PinIndexBoard[] = [
         "aliases": [
           "SPIIO7"
         ],
-        "note": "FSPICLK, SUBSPICLK. Consumed by the octal PSRAM/flash bus on octal module variants."
+        "note": "FSPICLK, SUBSPICLK. Consumed by the octal PSRAM/flash bus on octal module variants.",
+        "group": "J3"
       },
       {
         "key": "pR:13",
@@ -89654,7 +89829,8 @@ export const pinIndex: PinIndexBoard[] = [
         "aliases": [
           "SPIIO6"
         ],
-        "note": "FSPID, SUBSPID. Consumed by the octal PSRAM/flash bus on octal module variants."
+        "note": "FSPID, SUBSPID. Consumed by the octal PSRAM/flash bus on octal module variants.",
+        "group": "J3"
       },
       {
         "key": "pR:14",
@@ -89665,7 +89841,8 @@ export const pinIndex: PinIndexBoard[] = [
         "aliases": [
           "SPIIO5"
         ],
-        "note": "FSPICS0, SUBSPICS0. Consumed by the octal PSRAM/flash bus on octal module variants."
+        "note": "FSPICS0, SUBSPICS0. Consumed by the octal PSRAM/flash bus on octal module variants.",
+        "group": "J3"
       },
       {
         "key": "pR:15",
@@ -89676,7 +89853,8 @@ export const pinIndex: PinIndexBoard[] = [
         "aliases": [
           "SPIIO4"
         ],
-        "note": "FSPIHD, SUBSPIHD. Consumed by the octal PSRAM/flash bus on octal module variants."
+        "note": "FSPIHD, SUBSPIHD. Consumed by the octal PSRAM/flash bus on octal module variants.",
+        "group": "J3"
       },
       {
         "key": "pR:16",
@@ -89687,7 +89865,8 @@ export const pinIndex: PinIndexBoard[] = [
         "aliases": [
           "SPICS1"
         ],
-        "note": "Tied to the module's SPI flash/PSRAM chip select."
+        "note": "Tied to the module's SPI flash/PSRAM chip select.",
+        "group": "J3"
       },
       {
         "key": "pR:17",
@@ -89733,7 +89912,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:18",
@@ -89788,7 +89968,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:19",
@@ -89843,7 +90024,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:20",
@@ -89892,7 +90074,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:21",
@@ -89938,7 +90121,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH6",
           "CH7",
           "PWM LEDC CH7"
-        ]
+        ],
+        "group": "J3"
       }
     ]
   },
@@ -89951,6 +90135,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "3V3",
         "role": "power",
         "gpio": false,
+        "group": "J1",
         "net": "3V3"
       },
       {
@@ -89958,7 +90143,8 @@ export const pinIndex: PinIndexBoard[] = [
         "position": 2,
         "label": "RST",
         "role": "system",
-        "gpio": false
+        "gpio": false,
+        "group": "J1"
       },
       {
         "key": "pL:2",
@@ -90002,7 +90188,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:3",
@@ -90046,7 +90233,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:4",
@@ -90097,7 +90285,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:5",
@@ -90148,7 +90337,8 @@ export const pinIndex: PinIndexBoard[] = [
           "CH4",
           "PWM LEDC CH4",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:6",
@@ -90192,7 +90382,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:7",
@@ -90236,7 +90427,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:8",
@@ -90285,7 +90477,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:9",
@@ -90334,6 +90527,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J1",
         "net": "JTAG"
       },
       {
@@ -90380,6 +90574,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J1",
         "net": "JTAG"
       },
       {
@@ -90421,7 +90616,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J1"
       },
       {
         "key": "pL:12",
@@ -90429,6 +90625,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J1",
         "net": "GND"
       },
       {
@@ -90437,6 +90634,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "5V",
         "role": "power",
         "gpio": false,
+        "group": "J1",
         "net": "5V"
       },
       {
@@ -90445,6 +90643,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J1",
         "net": "GND"
       },
       {
@@ -90453,6 +90652,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -90504,6 +90704,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J3",
         "net": "UART"
       },
       {
@@ -90555,6 +90756,7 @@ export const pinIndex: PinIndexBoard[] = [
           "CH5",
           "PWM LEDC CH5"
         ],
+        "group": "J3",
         "net": "UART"
       },
       {
@@ -90602,7 +90804,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:4",
@@ -90649,7 +90852,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:5",
@@ -90696,7 +90900,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:6",
@@ -90743,7 +90948,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:7",
@@ -90790,7 +90996,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:8",
@@ -90837,7 +91044,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:9",
@@ -90884,7 +91092,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:10",
@@ -90931,7 +91140,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:11",
@@ -90939,6 +91149,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       },
       {
@@ -90986,7 +91197,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:13",
@@ -91033,7 +91245,8 @@ export const pinIndex: PinIndexBoard[] = [
           "PWM LEDC CH4",
           "CH5",
           "PWM LEDC CH5"
-        ]
+        ],
+        "group": "J3"
       },
       {
         "key": "pR:14",
@@ -91041,6 +91254,7 @@ export const pinIndex: PinIndexBoard[] = [
         "label": "GND",
         "role": "ground",
         "gpio": false,
+        "group": "J3",
         "net": "GND"
       }
     ]

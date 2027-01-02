@@ -100,7 +100,7 @@ export function CollectionPanel({ id, name, onClose }: {
       tabIndex={-1}
       role="dialog"
       aria-label={`Collections for ${name}`}
-      className="surface-well col-span-full min-w-0 rounded-lg p-3 outline-none"
+      className="min-w-0 p-3 outline-none"
     >
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400">
@@ -127,7 +127,7 @@ export function CollectionPanel({ id, name, onClose }: {
                 onClick={() => toggle(collection.id, collection.name, !included)}
                 aria-pressed={included}
                 disabled={full}
-                className="surface-well flex min-h-11 items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm text-zinc-300 transition hover:border-cyan-300/40 hover:text-white"
+                className="surface-well flex min-h-11 items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm text-zinc-300 transition hover:border-white/25 hover:text-white"
               >
                 <span className="truncate">{collection.name}</span>
                 {full ? <span className="shrink-0 text-xs text-zinc-400">Full ({collectionBoardLimit})</span> : null}
@@ -153,13 +153,13 @@ export function CollectionPanel({ id, name, onClose }: {
             onChange={(event) => setCollectionName(event.target.value)}
             maxLength={collectionNameLimit}
             placeholder="Robotics boards"
-            className="h-11 w-full rounded-md border border-white/10 bg-[#0a0c11] px-3 text-base text-white outline-none focus:border-cyan-300/60 sm:text-sm"
+            className="h-11 w-full rounded-md border border-white/10 bg-[#0a0c11] px-3 text-base text-white outline-none focus:border-[var(--focus)] sm:text-sm"
           />
         </label>
         <button
           type="submit"
           disabled={atLimit || !collectionName.trim()}
-          className="h-11 rounded-md border border-cyan-300/40 bg-cyan-300/10 px-3 text-sm text-cyan-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="h-11 rounded-md border border-transparent bg-cyan-300/10 px-3 text-sm text-cyan-50 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Create
         </button>

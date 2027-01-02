@@ -23,6 +23,13 @@ tasks.
 - Without that request, follow the change workflow below; it is complete on
   its own and never waits on a council pass.
 
+## mobile-mojo only on explicit request (strict)
+
+- **Never run the `mobile-mojo` agent unless the user says so.** Do not start
+  it, its skill, or its sweep script on your own, whatever its description says
+  about running before a commit or push, and however large the UI change. An
+  earlier request does not cover later work.
+
 ## Change workflow
 
 Follow these steps, in order, for any refactor, bug fix, security fix, or UI/UX
@@ -60,11 +67,33 @@ user-facing feature, update the route table in `README.md` in the same commit.
    within PinHub's established language, recorded in `docs/DESIGN.md`:
    - Opaque, lightly raised surfaces (`.surface-panel`, `.surface-well`); no
      translucent glass or `backdrop-blur` on widgets. Keep `CircuitBackground`.
+   - **Be creative, and use motion.** The owner wants PinHub to feel lively and
+     well thought out. Try something new rather than the safe layout, and take
+     ideas from the hardware: traces that route themselves, vias, plated holes,
+     carrier tape (`docs/DESIGN.md`, section 25, has the first set). Animation should show something: what is new, what changed, where to
+     look. Never make a reader wait for it to read a pin or a caution.
+   - **Not everything needs a box.** Prefer plain headings and lists, with
+     plated-hole bullets (`.ph-holes`) for ordinary changes and notes, and keep
+     panels for tools and objects. Boards are not bullets: list them in a table,
+     separated by brand, with the name only. Put what people came for first; the
+     rest is extra.
+   - Every animation has a still version that says the same thing. Gate it on
+     `prefers-reduced-motion: no-preference` *and*
+     `:root:not([data-motion="reduce"])` (the Settings switch does not stop
+     scroll-driven animation by itself), give anything that moves content on its
+     own a stop button, and animate cheap things: transform,
+     opacity, an SVG stroke, a background size.
    - Color encodes meaning only: the accent = interaction/selection, orange =
      hardware caution, emerald = official/present, green = prices (the
-     `.ph-price-*` classes), amber = favorites and older-check notes.
-     Pin-role hues come from `board-visual/roles.ts`, and cyan `#22d3ee`
-     belongs to the pin probe alone.
+     `.ph-price-*` classes), amber = favorites and older-check notes, PCB green
+     (`--pcb-trace`) = updates.
+     Pin-role hues come from `board-visual/roles.ts`, and the pin probe is
+     white.
+   - **No accent outlines.** The owner does not want blue edges anywhere. Never
+     draw a border, ring, or outline in the accent. Selection is a fill, hover
+     edges are `var(--edge-hover)`, and keyboard focus is a neutral ring
+     (`var(--focus)`). The accent is for text, fills, and the line under the
+     current tab. `e2e/bench.spec.ts` checks the catalog.
    - The accent follows the colorway: blue in the default Workbench skin,
      something else in the other four. Use the `cyan-*` utilities, which
      `globals.css` remaps per colorway, or `var(--signal)`; never a literal
@@ -76,14 +105,13 @@ user-facing feature, update the route table in `README.md` in the same commit.
      marketing sections, no rankings or "trending" claims the data cannot
      back, and nothing drawn in a board diagram that the catalog cannot back.
    - Layout inside the detail panel is container-relative (auto-fill grids,
-     `min-w-0`), never viewport breakpoints, because that panel is ~22–30rem
-     wide even on large screens.
+     `min-w-0`), never viewport breakpoints, because that panel's width does
+     not follow the screen's.
    - Every new color class needs a light-theme counterpart. The light theme
      overrides utilities by class name in `src/app/globals.css`, so
      `text-amber-200/90` needs its own rule beside `text-amber-200`.
      `test/global-css.test.ts` fails on the ones that are missing.
-   - Touch targets are at least 44 px (`min-h-11`), focus stays visible, and
-     motion respects `prefers-reduced-motion`.
+   - Touch targets are at least 44 px (`min-h-11`), and focus stays visible.
 6. **Verify on desktop.** Run `npm run lint`, `npm run typecheck`,
    `npm test`, `npm run audit:ci`, `npm run build` (the build is also the
    board-visual and source-link validation gate), and then the browser suite
@@ -103,18 +131,13 @@ user-facing feature, update the route table in `README.md` in the same commit.
    `check:boards` yourself before pushing so it never gets that far. Look
    at the changed pages in the browser, in the themes and colorways
    `AGENTS.md` asks for.
-7. **Mobile gate (mandatory for any UI or UX change).** Before committing and
-   pushing, spawn the `mobile-mojo` subagent. `AGENTS.md` sets the viewports,
-   the checks, and the rule for blocked runs; the subagent's preloaded skill
-   holds the method, sweep script, and report format. The brief only needs:
-   the URL of the running production build, the changed routes and journeys,
-   the base branch, the `--storage` keys, and whether it may edit code
-   (default: audit only). Fix the new defects it confirms, then have it
-   recheck those flows. Report pre-existing defects separately.
+7. **Phone check.** Look at the changed pages at one phone width yourself, as
+   `AGENTS.md` describes. **Never run the `mobile-mojo` agent unless the user
+   says so** (see above).
 8. **Record.** Audits and cleanups get a dated write-up in `docs/`
    (`code-audit-YYYY-MM-DD.md`): findings, changes, verification evidence, and
    known limits, including anything flagged but not fixed.
-9. **Commit.** Commit only after steps 6–7 pass, with a descriptive message
+9. **Commit.** Commit only after steps 6–7 are done, with a descriptive message
    covering the fixes, refactors, and design changes. Push and open a pull
    request only when asked (see `AGENTS.md`).
 
@@ -126,7 +149,7 @@ without being asked again:
 1. **Audit first.** Re-check the branch's feature against the current
    catalog and `main`: claims, counts, and copy in its `docs/` write-up must
    match what the code derives today. Fix what is wrong with regression tests
-   (change workflow steps 2–8, including the mobile gate for UI/UX changes).
+   (change workflow steps 2–8).
 2. **Bring in `main`.** Merge `origin/main` into the branch, resolve
    conflicts, and rerun the checks if anything came in.
 3. **Commit and push** the branch, then open a pull request into `main`.

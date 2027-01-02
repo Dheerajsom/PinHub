@@ -10,7 +10,7 @@ export function Brand() {
         <circle cx="21" cy="23" r="2.7" fill="var(--brand-trace)" />
         <circle cx="14" cy="28" r="2.7" fill="var(--brand-trace)" />
       </svg>
-      PinHub
+      <span className="ph-wordmark">PinHub</span>
     </span>
   );
 }

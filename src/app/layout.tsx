@@ -8,6 +8,7 @@ import { colorwayBootScript } from "@/lib/colorway-options";
 import { catalogRestoreScript } from "@/lib/catalog-restore";
 import "./globals.css";
 import "./catalog.css";
+import "./header.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 export type PinoutTab = "static" | "dynamic";
 export const pinoutTabStorageKey = "pinhub.pinoutTab";
-export const defaultPinoutTab: PinoutTab = "dynamic";
+export const defaultPinoutTab: PinoutTab = "static";
 export const pinoutTabOrder: readonly PinoutTab[] = ["static", "dynamic"];
 
 export function parsePinoutTab(stored: string | null): PinoutTab {

@@ -150,11 +150,18 @@ function clampPitch(pitch: number, count: number, max: number): number {
   return max / (count - 1);
 }
 
-/** Resolve the two edge rows for an edge-dual board (from pins or groups). */
-function edgeRows(board: Board, visual: BoardVisual): { left: Pin[]; right: Pin[] } {
+type EdgeRows = { left: Pin[]; right: Pin[]; leftGroup?: string; rightGroup?: string };
+
+/**
+ * Resolve the two edge rows for an edge-dual board (from pins or groups). A
+ * grouped board's header names come along: J2 and J3 can both start at pin 1,
+ * so a position without its header names two pads.
+ */
+function edgeRows(board: Board, visual: BoardVisual): EdgeRows {
   const p = board.pinout;
   if (visual.source === "groups" && p?.groups && p.groups.length >= 2) {
-    return { left: p.groups[0].pins, right: p.groups[1].pins };
+    const [left, right] = p.groups;
+    return { left: left.pins, right: right.pins, leftGroup: left.label, rightGroup: right.label };
   }
   return { left: p?.pins?.left ?? [], right: p?.pins?.right ?? [] };
 }
@@ -165,7 +172,7 @@ function mapPortrait(id: string) {
 }
 
 function buildEdgeDual(board: Board, visual: BoardVisual): Omit<BoardGeometry, "kind"> {
-  const { left, right } = edgeRows(board, visual);
+  const { left, right, leftGroup, rightGroup } = edgeRows(board, visual);
   const n = Math.max(left.length, right.length, 1);
   const pitch = EDGE_PITCH;
   const headerLen = (n - 1) * pitch;
@@ -200,6 +207,7 @@ function buildEdgeDual(board: Board, visual: BoardVisual): Omit<BoardGeometry, "
     anchors.push({
       key: `pL:${i}`,
       pin,
+      ...(leftGroup ? { group: leftGroup } : {}),
       cx: leftX,
       cy,
       side: "left",
@@ -214,6 +222,7 @@ function buildEdgeDual(board: Board, visual: BoardVisual): Omit<BoardGeometry, "
     anchors.push({
       key: `pR:${i}`,
       pin,
+      ...(rightGroup ? { group: rightGroup } : {}),
       cx: rightX,
       cy,
       side: "right",
@@ -962,7 +971,7 @@ const builders: Record<
 function buildPlanSheet(board: Board, visual: BoardVisual): Omit<BoardGeometry, "kind"> | null {
   const edges = visual.headerKind === "edge-dual";
   if (!edges && visual.headerKind !== "header2x") return null;
-  const { left, right } = edges
+  const { left, right, leftGroup, rightGroup }: EdgeRows = edges
     ? edgeRows(board, visual)
     : { left: board.pinout?.pins?.left ?? [], right: board.pinout?.pins?.right ?? [] };
   if (!left.length && !right.length) return null;
@@ -984,11 +993,13 @@ function buildPlanSheet(board: Board, visual: BoardVisual): Omit<BoardGeometry, 
   const anchors: PinAnchor[] = [];
   const column = (pins: Pin[], side: "left" | "right") => {
     const cx = side === "left" ? body.x + inset : body.x + body.w - inset;
+    const group = side === "left" ? leftGroup : rightGroup;
     pins.forEach((pin, i) => {
       const cy = body.y + inset + i * pitch;
       anchors.push({
         key: `${side === "left" ? "pL" : "pR"}:${i}`,
         pin,
+        ...(group ? { group } : {}),
         cx,
         cy,
         side,

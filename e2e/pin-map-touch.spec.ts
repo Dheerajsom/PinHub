@@ -122,3 +122,19 @@ test("a picture with a diagram below it offers each pad once to the keyboard", a
   await page.keyboard.press("Escape");
   await expect(picture.locator(".bv-pad[data-selected]")).toHaveCount(0);
 });
+
+test("a slow press on the picture selects its pad after the keyboard was on the diagram", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/boards/raspberry-pi-5");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("group", { name: "Connector diagram, zoomable" }).locator(".bv-pad").first().focus();
+  const picture = page.locator(".board-view-frame");
+  const pad = picture.locator(".bv-pad").nth(7);
+  await pad.hover();
+  await expect(pad.locator(".bv-pad-ring")).toHaveCount(1);
+  // Pressing takes focus off the diagram, which redraws the ring under the pointer.
+  await page.mouse.down();
+  await page.waitForTimeout(150);
+  await page.mouse.up();
+  await expect(pad).toHaveAttribute("data-selected", "true");
+});

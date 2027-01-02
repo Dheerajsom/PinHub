@@ -7,6 +7,7 @@ import { clsx } from "clsx";
 import type { PinRole, PinFunctionData } from "@/lib/boards";
 import type { PinAnchor } from "@/lib/board-visual-geometry";
 import type { PinNet } from "@/lib/pin-nets";
+import { searchHeader } from "@/components/board-visual/pin-header-search";
 import { roleChipStyle, roleLabels } from "@/components/board-visual/roles";
 import { isReferenceGpio, referenceFunctions, pinCautionTexts, type PinFlagNotes } from "@/lib/pin-reference";
 import type { PinoutCategory } from "@/lib/pinout-state";
@@ -99,11 +100,14 @@ export function pinMatchesCategory(
   }
 }
 
-/** Search fields shared by the full-view chips and the filtered table. */
+/**
+ * Search fields shared by the full-view chips and the filtered table: what is
+ * recorded about this pin. The connector's text describes every pin at once,
+ * so it is not one of them.
+ */
 export function pinMatchesQuery(
   anchor: PinAnchor,
   query: string,
-  connector = "",
   functionData?: PinFunctionData,
 ): boolean {
   const needle = query.trim().toLowerCase();
@@ -114,7 +118,6 @@ export function pinMatchesQuery(
     anchor.pin.label,
     anchor.pin.role,
     anchor.group ?? "",
-    connector,
     ...(anchor.pin.aliases ?? []),
     anchor.pin.note ?? "",
     ...(anchor.pin.flags ?? []),
@@ -123,6 +126,20 @@ export function pinMatchesQuery(
     .join(" ")
     .toLowerCase()
     .includes(needle);
+}
+
+function pinsMatchingQuery(
+  anchors: PinAnchor[],
+  query: string,
+  connector: string,
+  functionData?: PinFunctionData,
+): PinAnchor[] {
+  const header = searchHeader(anchors, query, connector);
+  if (header) return header.matches;
+  const matches = anchors.filter((anchor) => pinMatchesQuery(anchor, query, functionData));
+  // Words only the connector has ("castellated") still find its pins.
+  if (!matches.length && connector.toLowerCase().includes(query.trim().toLowerCase())) return anchors;
+  return matches;
 }
 
 export function filterPinAnchors(
@@ -139,11 +156,10 @@ export function filterPinAnchors(
     functionData?: PinFunctionData;
   } = {},
 ): PinAnchor[] {
-  return anchors.filter(
+  return pinsMatchingQuery(anchors, query, connector, functionData).filter(
     (anchor) =>
-      pinMatchesQuery(anchor, query, connector, functionData) &&
-      (!categories.length ||
-        categories.some((category) => pinMatchesCategory(anchor.pin, category, functionData))),
+      !categories.length ||
+      categories.some((category) => pinMatchesCategory(anchor.pin, category, functionData)),
   );
 }
 
@@ -217,11 +233,11 @@ export function PinoutTable({
           return (
             <Fragment key={anchor.key}>
               {showGroupHeader ? (
-                <tr className="border-t border-white/10">
+                <tr className="border-t border-white/15">
                   {/* Spanning a hidden Net column creates a phantom column on phones. */}
                   <th
                     colSpan={4}
-                    className="pb-1.5 pt-5 text-left text-[10px] uppercase tracking-[0.14em] text-zinc-400"
+                    className="pb-2 pt-5 text-left text-[15px] font-semibold text-white"
                   >
                     {anchor.group}
                   </th>
@@ -253,7 +269,7 @@ export function PinoutTable({
                       event.stopPropagation();
                       toggleSelection();
                     }}
-                    className="print-reference-control min-h-11 min-w-11 w-full truncate rounded text-left font-mono text-[13px] font-semibold text-white outline-none transition hover:text-cyan-200 focus-visible:ring-1 focus-visible:ring-cyan-300"
+                    className="print-reference-control min-h-11 min-w-11 w-full truncate rounded text-left font-mono text-[13px] font-semibold text-white outline-none transition hover:text-cyan-200 focus-visible:ring-1 focus-visible:ring-[var(--focus)]"
                     aria-label={`${isSelected ? "Unselect" : "Select"} pin ${anchor.pin.position}, ${anchor.pin.label}`}
                     aria-pressed={isSelected}
                   >

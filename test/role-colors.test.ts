@@ -17,14 +17,17 @@ function hue(hex: string): number {
 
 describe("role palette", () => {
   it("never reuses the probe colour, which marks the probed pin alone", () => {
-    // The I2C edge was #22d3ee, so an I2C pad's ring read as "probed".
     for (const [role, steps] of Object.entries(roleColors)) {
       for (const value of Object.values(steps)) expect(value.toLowerCase(), role).not.toBe(PROBE_COLOR.toLowerCase());
     }
   });
 
-  it("keeps the I2C role clearly off the probe's cyan hue", () => {
-    const distance = Math.abs(hue(roleColors.i2c.edge) - hue(PROBE_COLOR));
-    expect(Math.min(distance, 360 - distance)).toBeGreaterThan(40);
+  it("draws the probe in white, since every hue names a role", () => {
+    expect(PROBE_COLOR).toBe("#ffffff");
+  });
+
+  it("keeps I2C apart from its neighbour UART", () => {
+    const distance = Math.abs(hue(roleColors.i2c.edge) - hue(roleColors.uart.edge));
+    expect(Math.min(distance, 360 - distance)).toBeGreaterThan(25);
   });
 });

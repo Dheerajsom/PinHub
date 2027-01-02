@@ -81,7 +81,7 @@ describe("planner render", () => {
     );
     const rings = container.querySelectorAll(".bv-claimed-ring");
     expect(rings).toHaveLength(1);
-    expect(rings[0].getAttribute("stroke")?.toLowerCase()).not.toBe("#22d3ee");
+    expect(rings[0].getAttribute("stroke")?.toLowerCase()).not.toBe("#ffffff");
     expect(rings[0].getAttribute("stroke-dasharray")).toBeNull();
     const pads = container.querySelectorAll<SVGGElement>(".bv-pad");
     expect(pads[geometry.anchors.indexOf(first)].style.opacity).toBe("1");

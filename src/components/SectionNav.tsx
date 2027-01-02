@@ -1,37 +1,42 @@
 import Link from "next/link";
-import { CircuitBoard, GitCompareArrows, Tags } from "lucide-react";
+import { CircuitBoard, History, Tags, type LucideIcon } from "lucide-react";
 import { clsx } from "clsx";
+import { HomeLink } from "@/components/header/HomeLink";
 import { ToolsMenu } from "@/components/ToolsMenu";
 
-// The three places to browse boards, then Tools for the workflows. Tools sits
-// last so its list opens leftward from the row's end and stays on screen at
-// 360 px, where the nav takes a full-width row of its own.
-const sections = [
-  { href: "/", label: "Pin Maps", icon: CircuitBoard },
-  { href: "/compare", label: "Compare", icon: GitCompareArrows },
-  { href: "/prices", label: "Prices", icon: Tags },
-] as const;
-
-export function SectionNav({ current, className }: { current: string; className?: string }) {
+/**
+ * The four entries every page's header carries. With one row to work with, the
+ * first three lead the search and Updates follows it (`header.css`).
+ */
+export function SectionNav({ current }: { current: string }) {
   return (
-    <nav aria-label="PinHub sections" className={clsx("ph-navigation flex w-fit shrink-0 items-center gap-1 max-[440px]:gap-0.5", className)}>
-      {sections.map(({ href, label, icon: Icon }) => {
-        const active = current === href;
-        return (
-          <Link key={href} href={href} aria-current={active ? "page" : undefined}
-            // Below 560 px the icons give way to the labels; 44 px tall at
-            // every width, because a phone in landscape is wider than `sm`.
-            className={clsx("ph-section-link inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium transition max-[440px]:px-2",
-              active
-                ? "ph-current"
-                : href === "/prices"
-                  ? "ph-price-ink ph-price-nav"
-                  : "ph-nav-link text-zinc-500")}>
-            <Icon className="size-3.5 max-[559px]:hidden" aria-hidden="true" />{label}
-          </Link>
-        );
-      })}
+    <nav aria-label="PinHub sections" className="ph-navigation">
+      <SectionLink href="/" label="Pin Maps" icon={CircuitBoard} current={current} />
       <ToolsMenu current={current} />
+      <SectionLink href="/prices" label="Prices" icon={Tags} current={current} ink="ph-nav-prices" />
+      <SectionLink href="/updates" label="Updates" icon={History} current={current} />
     </nav>
   );
+}
+
+function SectionLink({ href, label, icon: Icon, current, ink }: {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  current: string;
+  /** A class for an entry whose colour means something. */
+  ink?: string;
+}) {
+  const active = current === href;
+  const link = {
+    "aria-current": active ? "page" : undefined,
+    className: clsx("ph-section-link", active && "ph-current", ink),
+    children: (
+      <>
+        <Icon className="ph-section-icon" aria-hidden="true" />
+        <span className="ph-nav-label">{label}</span>
+      </>
+    ),
+  } as const;
+  return href === "/" ? <HomeLink {...link} /> : <Link href={href} {...link} />;
 }

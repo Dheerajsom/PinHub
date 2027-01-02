@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { SquareTerminal, Braces } from "lucide-react";
-import { cliGuideUrl } from "@/lib/site";
+import { SquareTerminal, Braces, CodeXml } from "lucide-react";
+import { cliGuideUrl, repoUrl } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -19,20 +19,38 @@ export function Footer() {
           arising from its use.{" "}
           <Link
             href="/privacy"
-            className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-2 transition hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-cyan-300"
+            className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-2 transition hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-[var(--focus)]"
           >
             Privacy
           </Link>
+          <span aria-hidden="true"> · </span>
+          <Link
+            href="/updates"
+            className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-2 transition hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-[var(--focus)]"
+          >
+            Updates
+          </Link>
         </span>
-        {/* Both chips lead where their label says: the terminal client's
-            install guide, and the JSON index that lists every board record. */}
+        {/* Phones have no room for GitHub in the header, so it is here on every
+            screen. The other two lead where their label says: the terminal
+            client's install guide, and the JSON index of every board record. */}
         <span className="flex flex-wrap items-center gap-1.5">
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="PinHub on GitHub (opens in a new tab)"
+            className="ph-quick-chip inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-zinc-400 hover:border-white/25 hover:text-cyan-100"
+          >
+            <CodeXml className="size-3" aria-hidden="true" />
+            GitHub
+          </a>
           <a
             href={cliGuideUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="PinHub terminal client: ph rpi5 (opens the install guide in a new tab)"
-            className="ph-quick-chip inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-zinc-400 hover:border-cyan-300/40 hover:text-cyan-100"
+            className="ph-quick-chip inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-zinc-400 hover:border-white/25 hover:text-cyan-100"
           >
             <SquareTerminal className="size-3" aria-hidden="true" />
             ph rpi5
@@ -43,7 +61,7 @@ export function Footer() {
           <a
             href="/api/boards"
             aria-label="Board JSON API index"
-            className="ph-quick-chip inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-zinc-400 hover:border-cyan-300/40 hover:text-cyan-100"
+            className="ph-quick-chip inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-zinc-400 hover:border-white/25 hover:text-cyan-100"
           >
             <Braces className="size-3" aria-hidden="true" />
             /api/boards

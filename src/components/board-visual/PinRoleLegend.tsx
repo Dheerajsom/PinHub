@@ -49,7 +49,7 @@ export function PinRoleLegend({ counts, activeRole, onToggle }: PinRoleLegendPro
             className={clsx(
               "touch-target pin-role-control inline-flex min-h-11 items-center rounded-md border px-2 py-1 text-[11px] font-semibold leading-none transition",
               active
-                ? "ring-2 ring-cyan-300/80 ring-offset-1 ring-offset-[#0a0c11]"
+                ? "ring-2 ring-[var(--focus)] ring-offset-1 ring-offset-[#0a0c11]"
                 : activeRole !== null
                   ? "opacity-45 hover:opacity-80"
                   : "hover:brightness-125",

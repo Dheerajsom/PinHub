@@ -98,7 +98,7 @@ for (const viewport of [{ width: 360, height: 800 }, { width: 390, height: 844 }
         await page.goto("/");
         await touchSize(page.getByRole("button", { name: "Favorites", exact: true }));
         await touchSize(page.getByRole("button", { name: "Add Raspberry Pi Pico to favorites", exact: true }));
-        await touchSize(page.getByRole("link", { name: /View PinHub source on GitHub/ }));
+        await touchSize(page.getByRole("link", { name: /^PinHub on GitHub/ }));
         await page.getByRole("textbox", { name: "Search boards", exact: true }).fill("raspberry pi pico");
         await touchSize(page.getByRole("button", { name: "Clear search", exact: true }));
         await page.getByRole("button", { name: "Clear search", exact: true }).tap();
@@ -106,6 +106,9 @@ for (const viewport of [{ width: 360, height: 800 }, { width: 390, height: 844 }
         await noOverflow(page);
         // The Raspberry Pi connector workbench is the catalog panel's pin map;
         // the board page carries the full workbench, checked above.
+        const dynamicTab = page.getByRole("tab", { name: "Dynamic", exact: true });
+        await touchSize(dynamicTab);
+        await dynamicTab.tap();
         const connector = page.getByRole("group", { name: "Select a physical pin from the connector" });
         const firstPin = connector.getByRole("button", { name: /^Pin 1,/ });
         await touchSize(firstPin);
@@ -143,6 +146,8 @@ for (const viewport of [{ width: 360, height: 800 }, { width: 390, height: 844 }
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.goto("/");
         await touchSize(page.getByRole("button", { name: /^Use (light|dark) theme$/ }));
+        await page.locator("#catalog-workspace").getByRole("button", { name: /^Filters/ }).click();
+        await expect(page.locator(".ph-token").first()).toBeVisible();
         for (const token of await page.locator(".ph-token").all()) await touchSize(token);
         await touchSize(page.locator(".ph-filter-option").first());
         await noOverflow(page);

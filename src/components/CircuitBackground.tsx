@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   HEX_LINE_HEIGHT,
   HEX_TOKEN_WIDTH,
@@ -171,10 +171,11 @@ const LogoField = memo(function LogoField({ lit }: { lit: boolean }) {
           referrerPolicy="no-referrer"
           className="ph-logo"
           style={{
+            "--side": Math.sign(logo.x),
             left: `calc(50% + ${logo.x - logo.size / 2}px)`,
             top: logo.y - logo.size / 2,
             transform: `rotate(${logo.rotate}deg)`,
-          }}
+          } as CSSProperties}
         />
       ))}
     </div>

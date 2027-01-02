@@ -28,8 +28,7 @@ export default async function PricesPage({ searchParams }: {
 
   return (
     <main className="relative min-h-screen pb-10">
-      <SiteHeader current="/prices" width="wide" />
-      <PricesApp listings={listings} now={now} initialSource={data.source} />
+      <PricesApp header={<SiteHeader current="/prices" />} listings={listings} now={now} initialSource={data.source} />
     </main>
   );
 }

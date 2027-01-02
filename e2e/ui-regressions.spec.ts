@@ -67,19 +67,13 @@ test.describe("catalog workspace", () => {
     )).toBe(true);
   });
 
-  test("the four shortcut names fit and the preview follows selection", async ({ page }) => {
+  test("the preview follows the board selected from search", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
-    const shortcuts = page.getByRole("region", { name: "Common boards" });
-    await expect(shortcuts.getByRole("button", { name: /^Inspect / })).toHaveCount(4);
-    await page.evaluate(() => document.fonts.ready);
-    const names = shortcuts.locator(".ph-shortcut-name");
-    await expect(names).toHaveCount(4);
-    expect(await names.evaluateAll((labels) =>
-      labels.filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent),
-    )).toEqual([]);
-    await shortcuts.getByRole("button", { name: "Inspect Arduino UNO Rev3" }).click();
-    const preview = page.locator(".ph-identity .ph-portrait svg [data-product-artwork]");
+    const search = page.getByRole("textbox", { name: "Search boards" });
+    await search.fill("Arduino UNO Rev3");
+    await search.press("Enter");
+    const preview = page.locator(".ph-inspector .ph-portrait svg [data-product-artwork]");
     await expect(preview).toHaveAttribute("data-product-artwork", "arduino-uno-rev3");
     await expect(preview).toBeVisible();
   });
@@ -87,48 +81,43 @@ test.describe("catalog workspace", () => {
   test.describe("phone shortcuts", () => {
     test.use({ viewport: { width: 360, height: 800 }, hasTouch: true, isMobile: true });
 
-    test("reveals the portrait beyond the first page of results", async ({ page }) => {
-      await page.goto("/");
-      const row = page.locator("#board-result-arduino-uno-rev3");
-      await expect(row).toHaveCount(0);
-      await page.getByRole("button", { name: "Inspect Arduino UNO Rev3" }).tap();
-      const detail = page.getByRole("region", { name: "Arduino UNO Rev3 details" });
-      await expect(detail).toBeFocused();
-      const portrait = detail.locator(".ph-portrait");
-      await expect(portrait.locator('[data-product-artwork="arduino-uno-rev3"]')).toBeVisible();
-      await expect(portrait).toBeInViewport({ ratio: 1 });
-      const header = page.locator("[data-sticky-header]");
-      await expect.poll(async () => (await detail.boundingBox())!.y - (await header.boundingBox())!.height)
-        .toBeGreaterThanOrEqual(0);
-      await detail.getByRole("button", { name: "Back to results" }).tap();
-      await expect(detail).toHaveCount(0);
-      await expect(row.getByRole("button", { name: "Show Arduino UNO Rev3 details" })).toBeFocused();
-    });
-
-    // Raspberry Pi 5 opens near the top, UNO thousands of pixels down the list.
-    for (const name of ["Raspberry Pi 5", "Arduino UNO Rev3"]) {
-      test(`returns to the open ${name} panel when its shortcut is tapped again`, async ({ page }) => {
+    // Enter in the search opens the selected board's details. The first board is
+    // near the top; the 60th is on a page of results that is not rendered yet.
+    for (const steps of [0, 59]) {
+      test(`Enter opens the board ${steps} rows down, and returns to it when pressed again`, async ({ page }) => {
         await page.goto("/");
-        const shortcut = page.getByRole("button", { name: `Inspect ${name}`, exact: true });
-        const detail = page.getByRole("region", { name: `${name} details` });
-        const portrait = detail.locator(".ph-portrait");
-        await shortcut.tap();
+        const search = page.getByRole("textbox", { name: "Search boards" });
+        await expect(page.getByRole("button", { name: "Settings" })).toBeVisible();
+        for (let step = 0; step < steps; step += 1) await search.press("ArrowDown");
+        await search.press("Enter");
+        const detail = page.locator("#mobile-board-detail");
         await expect(detail).toBeFocused();
-        await expect(portrait).toBeInViewport({ ratio: 1 });
-        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-        await expect(portrait).not.toBeInViewport({ ratio: 1 });
-        await shortcut.tap();
+        const title = detail.locator(".ph-board-name");
+        await expect(title).toBeInViewport({ ratio: 1 });
+        const header = page.locator("[data-sticky-header]");
+        await expect.poll(async () => (await detail.boundingBox())!.y - (await header.boundingBox())!.height)
+          .toBeGreaterThanOrEqual(0);
+
+        await page.evaluate(() => window.scrollTo({ top: 4000, behavior: "instant" }));
+        await expect(title).not.toBeInViewport({ ratio: 1 });
+        await search.press("Enter");
         await expect(detail).toBeFocused();
-        await expect(portrait).toBeInViewport({ ratio: 1 });
+        await expect(title).toBeInViewport({ ratio: 1 });
+
+        const name = (await detail.getAttribute("aria-label"))!.replace(/ details$/, "");
+        await detail.getByRole("button", { name: "Back to results" }).tap();
+        await expect(detail).toHaveCount(0);
+        await expect(page.getByRole("button", { name: `Show ${name} details`, exact: true })).toBeFocused();
       });
     }
   });
 
   test("fits the long Teensy drawing in the first screen of its board page", async ({ page }) => {
     await page.goto("/boards/teensy-41");
-    const cell = page.locator(".ph-board-heading > .ph-portrait");
+    const cell = page.locator(".ph-board-page > .ph-portrait");
     const board = cell.locator('[data-product-artwork="teensy-41"]');
-    for (const width of [1024, 1440, 390]) {
+    // On a phone the drawing follows the pin map (board-layout.spec.ts).
+    for (const width of [1024, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await expect(board).toBeInViewport({ ratio: 1 });
       // Measure painted geometry. The SVG viewport itself always spans the cell.
@@ -140,8 +129,8 @@ test.describe("catalog workspace", () => {
     }
   });
 
-  test("keeps the catalog in its compact layout at 1024px", async ({ page }) => {
-    await page.setViewportSize({ width: 1024, height: 900 });
+  test("keeps the catalog in one column below 1024px", async ({ page }) => {
+    await page.setViewportSize({ width: 1023, height: 900 });
     await page.goto("/");
 
     await expect(page.locator("#catalog-workspace")).toBeVisible();
@@ -150,18 +139,6 @@ test.describe("catalog workspace", () => {
       getComputedStyle(element).gridTemplateColumns.split(" "),
     );
     expect(columns).toHaveLength(1);
-  });
-
-  test("uses the full three-column workspace at 1280px", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/");
-
-    await expect(page.locator("#catalog-workspace")).toBeVisible();
-    await expect(page.getByRole("button", { name: /filters/i })).toBeHidden();
-    const columns = await page.locator("#catalog-workspace").evaluate((element) =>
-      getComputedStyle(element).gridTemplateColumns.split(" "),
-    );
-    expect(columns).toHaveLength(3);
   });
 });
 
@@ -195,10 +172,15 @@ test("light-theme price navigation uses readable green ink", async ({ page }) =>
   await page.locator("html").evaluate((element) => {
     element.setAttribute("data-theme", "light");
   });
-  await expect(
-    page.getByRole("navigation", { name: "PinHub sections" })
-      .getByRole("link", { name: "Prices", exact: true }),
-  ).toHaveCSS("color", "rgb(22, 101, 52)");
+  const prices = page.getByRole("navigation", { name: "PinHub sections" })
+    .getByRole("link", { name: "Prices", exact: true });
+  // The default colorway keeps its navy header in the light theme; the others
+  // have a light one.
+  await expect(prices).toHaveCSS("color", "rgb(139, 234, 186)");
+  await page.locator("html").evaluate((element) => {
+    element.setAttribute("data-colorway", "blueprint");
+  });
+  await expect(prices).toHaveCSS("color", "rgb(22, 101, 52)");
 });
 
 test("pinout SVG definitions have unique IDs", async ({ page }) => {

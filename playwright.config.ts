@@ -1,5 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
+// Playwright looks for Chrome where its installer puts it. Set this to run the
+// suite with a Chrome kept somewhere else, such as a Flatpak's.
+const chromePath = process.env.PLAYWRIGHT_CHROME_PATH;
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -16,7 +20,7 @@ export default defineConfig({
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
-        channel: "chrome",
+        ...(chromePath ? { launchOptions: { executablePath: chromePath } } : { channel: "chrome" }),
       },
     },
   ],

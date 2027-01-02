@@ -85,8 +85,8 @@ export function RaspberryPiPinout({ board }: { board: Board }) {
       if (event.key === "Escape" && !expanded) { select(null); setActiveRole(null); }
     }}>
       <header className="pi-workbench-heading">
-        {/* The board is already named by the page or panel around this map. */}
-        <h3>{board.pinout.connector}</h3>
+        {/* The board and its connector are already named around this map. */}
+        <p className="pi-board-orientation">{geometry.orientation}</p>
         <div className="pi-tools">
           <button ref={expandRef} type="button" onClick={() => setExpanded(true)}><Expand size={14} aria-hidden="true" /> Inspect</button>
           <a href={`/boards/${board.id}${linkState ? `?${linkState}` : ""}#pins`} aria-label={`Open the ${board.name} full pinout`}><ExternalLink size={14} aria-hidden="true" /><span>Full view</span></a>
@@ -95,7 +95,6 @@ export function RaspberryPiPinout({ board }: { board: Board }) {
 
       <div className="pi-component-layout">
         <div className="pi-canvas">
-          <p className="pi-board-orientation">{geometry.orientation}</p>
           <BoardDrawingViewport
             board={board} geometry={geometry} selectedKey={selectedKey} activeKey={liveKey} activeRole={activeRole}
             netKeys={probe.keys} onSelect={select} onActiveKey={setHoverKey} diagramElsewhere

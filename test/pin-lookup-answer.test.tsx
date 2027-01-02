@@ -13,8 +13,15 @@ const search = createBoardSearchIndex(boards.map(summarizeBoard));
 beforeAll(() => vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(createPinIndex())))));
 afterEach(cleanup);
 
+/** Compare's lookup is folded; this opens it. */
+function open(container: HTMLElement) {
+  const details = container.querySelector("details")!;
+  details.open = true;
+  fireEvent(details, new Event("toggle"));
+}
+
 it("previews defaults, discloses alternatives, and limits text to the requested function", async () => {
-  render(<PinLookupAnswer query="pico sda" search={search} />);
+  open(render(<PinLookupAnswer query="pico sda" search={search} />).container);
   const matches = await screen.findByRole("region", { name: "Recorded pin matches" });
   expect(fetch).toHaveBeenCalledWith("/api/pins", expect.objectContaining({ cache: "no-cache", signal: expect.any(AbortSignal) }));
   const links = within(matches).getAllByRole("link");
@@ -29,7 +36,7 @@ it("previews defaults, discloses alternatives, and limits text to the requested 
 });
 
 it("lets engineers reveal later boards instead of silently dropping dense-family matches", async () => {
-  render(<PinLookupAnswer query="esp32 sda" search={search} />);
+  open(render(<PinLookupAnswer query="esp32 sda" search={search} />).container);
   const matches = await screen.findByRole("region", { name: "Recorded pin matches" });
   expect(within(matches).queryByRole("heading", { name: /DOIT ESP32 DevKit V1/ })).toBeNull();
   fireEvent.click(within(matches).getByRole("button", { name: /Show \d+ more boards/ }));
@@ -38,23 +45,22 @@ it("lets engineers reveal later boards instead of silently dropping dense-family
 });
 
 it("keeps comparison lookup collapsed until requested", async () => {
-  const { container } = render(<PinLookupAnswer query="pico sda" search={search} collapsed />);
+  const { container } = render(<PinLookupAnswer query="pico sda" search={search} />);
   expect(screen.queryByRole("region", { name: "Pin lookup" })).toBeNull();
-  const details = container.querySelector("details")!;
-  details.open = true;
-  fireEvent(details, new Event("toggle"));
+  open(container);
   expect(await screen.findByRole("region", { name: "Recorded pin matches" })).toBeTruthy();
 });
 
 it("shows the matched numbered net when no structured function describes it", async () => {
-  render(<PinLookupAnswer query="teensy 3.2 i2c" search={search} />);
+  open(render(<PinLookupAnswer query="teensy 3.2 i2c" search={search} />).container);
   const matches = await screen.findByRole("region", { name: "Recorded pin matches" });
   fireEvent.click(within(matches).getByRole("button", { name: /Show \d+ more pins\s*for Teensy 3\.2$/ }));
   expect(within(matches).getAllByRole("link").some((link) => link.textContent?.includes("I2C1"))).toBe(true);
 });
 
 it("explains alternate I2C and PWM matches using their recorded line and timer names", async () => {
-  const { rerender } = render(<PinLookupAnswer query="teensy4.1 i2c" search={search} />);
+  const { container, rerender } = render(<PinLookupAnswer query="teensy4.1 i2c" search={search} />);
+  open(container);
   let matches = await screen.findByRole("region", { name: "Recorded pin matches" });
   fireEvent.click(within(matches).getByRole("button", { name: /Show \d+ more pins\s*for Teensy 4\.1$/ }));
   const lines = within(matches).getAllByRole("link");
@@ -62,6 +68,7 @@ it("explains alternate I2C and PWM matches using their recorded line and timer n
   for (const line of lines) expect(line.textContent).toMatch(/SDA|SCL/);
   expect(lines.some((line) => line.textContent?.includes("I2C Wire2 SCL"))).toBe(true);
   rerender(<PinLookupAnswer query="uno r3 pwm" search={search} />);
+  open(container);
   matches = await screen.findByRole("region", { name: "Recorded pin matches" });
   fireEvent.click(within(matches).getByRole("button", { name: /Show \d+ more pins\s*for Arduino UNO Rev3$/ }));
   expect(within(matches).getAllByRole("link").some((link) => link.textContent?.includes("PWM TIMER1 B"))).toBe(true);

@@ -44,8 +44,7 @@ export const roleColors: Record<
   power: { ink: "#fecaca", edge: "#f87171", fill: "#7f1d2b", wash: "#2a1216" },
   ground: { ink: "#e4e4e7", edge: "#a1a1aa", fill: "#3f3f46", wash: "#232327" },
   gpio: { ink: "#a7f3d0", edge: "#34d399", fill: "#0f5132", wash: "#0d2a20" },
-  // Blue, not cyan: the probe owns #22d3ee, and an I2C pad ringed in the
-  // probe's colour read as "probed". OKLCH hue 268°, between UART and ADC.
+  // OKLCH hue 268°, between UART and ADC.
   i2c: { ink: "#c7d7fe", edge: "#8aa8fb", fill: "#2c4188", wash: "#151e37" },
   spi: { ink: "#fde68a", edge: "#fbbf24", fill: "#6b4709", wash: "#2c2109" },
   uart: { ink: "#bae6fd", edge: "#38bdf8", fill: "#0c4a6e", wash: "#0b2436" },
@@ -58,8 +57,11 @@ export const roleColors: Record<
   reserved: { ink: "#e7e5e4", edge: "#a8a29e", fill: "#44403c", wash: "#26241f" },
 };
 
-/** The one interaction color on the board: probe ring, leader line, live label. */
-export const PROBE_COLOR = "#22d3ee";
+/**
+ * The one interaction color on the board: probe ring, leader line, live label.
+ * White, because every hue here already names a pin role.
+ */
+export const PROBE_COLOR = "#ffffff";
 
 // Legend order: rails first, then the digital and bus roles in the order they
 // appear on a datasheet's pin table, then the ones that mean "read the note".

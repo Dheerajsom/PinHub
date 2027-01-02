@@ -45,7 +45,7 @@ type BoardStageProps = {
   /**
    * Pads assigned by the pin planner, keyed by anchor, with the role hue of
    * the function each carries. Planned pads get a dashed ring in that hue and
-   * the rest of the board recedes. Never the probe's cyan: the ring uses the
+   * the rest of the board recedes. Never the probe's white: the ring uses the
    * role's lighter ink step and a dash, so the probe stays unmistakable.
    */
   planned?: ReadonlyMap<string, PinRole>;
@@ -404,12 +404,16 @@ function Pad({
       {/* Generous invisible hit area for touch and mouse. */}
       <circle cx={anchor.cx} cy={anchor.cy} r={hitR} fill="transparent" />
 
+      {/* Rings come and go with focus and hover. One that took the press would be
+          gone by the release, and the browser would then drop the click. */}
+
       {onNet && !active ? (
         <circle
           cx={anchor.cx}
           cy={anchor.cy}
           r={padR + 4}
           fill="none"
+          pointerEvents="none"
           stroke={PROBE_COLOR}
           strokeOpacity={0.45}
           strokeWidth={1.5}
@@ -422,6 +426,7 @@ function Pad({
           cy={anchor.cy}
           r={padR + 4.5}
           fill="none"
+          pointerEvents="none"
           stroke="#f4f4f5"
           strokeWidth={2.5}
         />
@@ -433,6 +438,7 @@ function Pad({
           cy={anchor.cy}
           r={padR + 4.5}
           fill="none"
+          pointerEvents="none"
           stroke={roleColors[plannedRole].ink}
           strokeWidth={2.5}
           strokeDasharray="3.5 2.5"
@@ -443,17 +449,19 @@ function Pad({
           cx={anchor.cx}
           cy={anchor.cy}
           r={padR + 6}
-          fill="none"
+          fill={PROBE_COLOR}
+          fillOpacity={0.24}
           stroke={PROBE_COLOR}
           strokeWidth={3}
           className="bv-pad-ring"
+          pointerEvents="none"
         />
       ) : null}
 
       {realistic ? (
         <g pointerEvents="none">
           <rect className="bv-pad-body" x={anchor.cx - padR - 2} y={anchor.cy - padR - 2} width={padR * 2 + 4} height={padR * 2 + 4} rx="2" fill="#171f18" stroke={active || selected ? PROBE_COLOR : "#69735b"} />
-          <rect x={anchor.cx - padR * 0.66} y={anchor.cy - padR * 0.66} width={padR * 1.32} height={padR * 1.32} rx={square ? 0 : 1} fill={active || selected ? "#97eff5" : "#d6bc6e"} stroke="#efdb9b" strokeWidth="1" />
+          <rect x={anchor.cx - padR * 0.66} y={anchor.cy - padR * 0.66} width={padR * 1.32} height={padR * 1.32} rx={square ? 0 : 1} fill={active || selected ? "#fff8dc" : "#d6bc6e"} stroke="#efdb9b" strokeWidth="1" />
           <path d={`M${anchor.cx - padR * 0.6} ${anchor.cy - padR * 0.45}h${padR * 1.1}`} stroke="#fff1b4" strokeWidth="1" />
         </g>
       ) : square ? (
@@ -519,7 +527,7 @@ function LeaderLabel({
   padR: number;
 }) {
   const colors = roleColors[anchor.pin.role];
-  const fill = active ? "#eaf8ff" : onNet ? PROBE_COLOR : colors.ink;
+  const fill = active || onNet ? PROBE_COLOR : colors.ink;
   const opacity = dimmed ? 0.3 : 1;
 
   if (stacked) {

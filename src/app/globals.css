@@ -45,18 +45,17 @@
   --pi-accent: #087480;
   --pi-caution: #c2410c;
 }
-.pi-workbench-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px; border-bottom: 1px solid var(--pi-rule); }
-.pi-workbench-heading h3 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.pi-workbench-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--pi-rule); }
 .pi-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pi-tools > button, .pi-tools > a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 11px; border: 1px solid var(--pi-rule); border-radius: 6px; font-size: 12px; background: var(--pi-well); }
 .pi-workbench button, .pi-workbench a { cursor: pointer; }
-.pi-workbench :is(button, a, select, input, summary, [tabindex]):focus-visible { outline: 2px solid var(--pi-accent); outline-offset: 3px; }
+.pi-workbench :is(button, a, select, input, summary, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .pi-role-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--pi-rule); }
 .pi-role-bar button { min-height: 44px; }
 .pi-component-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
 .pi-canvas { min-width: 0; background: radial-gradient(ellipse at 45% 35%, #1d2927, #0c1316 78%); color: #aebfbc; }
 /* The pin viewport pans independently of the catalog panel. */
-.pi-board-orientation { padding: 10px 14px 0; font-size: 11px; line-height: 1.5; color: #aebfbc; }
+.pi-board-orientation { flex: 1 1 10rem; min-width: 0; font-size: 12px; line-height: 1.5; color: #aebfbc; }
 .board-view-scroll { overflow: hidden; border-radius: 6px; }
 /* Zoomed, the drawing keeps its full height and pans only sideways, so a
    vertical swipe on it scrolls the page instead of trapping the reader inside
@@ -82,8 +81,8 @@
 .pi-connector-scroll { max-height: clamp(176px, 25svh, 280px); overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; scrollbar-color: var(--pi-muted) var(--pi-well); padding: 4px 10px 10px; background: var(--pi-well); }
 .pi-connector-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
 .pi-connector-pin { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 48px; padding: 5px 7px; border: 1px solid var(--pi-rule); border-inline-start-width: 3px; border-radius: 5px; background: var(--pi-panel); text-align: left; }
-.pi-connector-pin:hover { box-shadow: inset 0 0 0 1px var(--pi-accent); }
-.pi-connector-pin[data-selected] { border-color: var(--pi-accent); box-shadow: inset 0 0 0 1px var(--pi-accent); }
+.pi-connector-pin:hover { box-shadow: inset 0 0 0 1px var(--edge-hover); }
+.pi-connector-pin[data-selected] { border-color: var(--focus); background: var(--selection); }
 .pi-connector-pin[data-dimmed] { opacity: .45; }
 .pi-connector-number { min-width: 20px; font-family: var(--font-mono), monospace; font-size: 12px; color: var(--pi-muted); }
 .pi-connector-signal { min-width: 0; overflow-wrap: anywhere; }
@@ -179,12 +178,19 @@
   --color-cyan-500: #487af8;
   --color-cyan-600: #315edc;
   --signal: rgb(var(--ph-accent-rgb));
+  /* Edges are neutral, never the accent: a selection is a fill, and focus is
+     drawn in the ink colour. */
+  --focus: color-mix(in srgb, var(--foreground) 82%, transparent);
+  --edge-hover: color-mix(in srgb, var(--foreground) 32%, transparent);
   --selection: color-mix(in srgb, var(--signal) 12%, var(--panel));
   --brand-trace: var(--background);
   --foreground: #eef3ff;
   --panel: #192232;
   --well: #121a29;
   --panel-border: #ffffff21;
+  /* A panel under the pointer. Mixed from the live panel and ink, so it follows
+     the theme and the colorway without a rule for each. */
+  --panel-hover: color-mix(in srgb, var(--foreground) 7%, var(--panel));
   /* Tailwind's stock zinc-500/600 values fall below WCAG AA on the dark
      workbench surfaces. Keep the same muted hierarchy while making labels,
      counts, and helper copy readable at small sizes. */
@@ -241,7 +247,7 @@ body {
 
 
 h1, .brand-title, .ph-brand, .ph-row h2, .ph-identity h2,
-.ph-common h2, .discovery-card a, #pins-heading {
+.discovery-card a {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -256,9 +262,6 @@ h1, .brand-title, .ph-brand, .ph-row h2, .ph-identity h2,
   color: var(--foreground);
 }
 .ph-brand svg { color: var(--signal); }
-.ph-site-header { z-index: 45; }
-.ph-site-header .ph-brand { font-size: 25px; }
-.ph-site-header .ph-brand svg { width: 32px; }
 footer { background: var(--panel); }
 
 
@@ -274,17 +277,16 @@ footer { background: var(--panel); }
 }
 .price-board, .price-actions { grid-column: 1 / -1; }
 .price-checked { grid-column: 1 / -1; }
-.price-search::-webkit-search-cancel-button { display: none; }
-.price-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.price-filter-search { grid-column: 1 / -1; grid-row: 1; }
-.price-filter-category { grid-column: 1 / -1; grid-row: 2; }
-.price-filter-sort, .price-filter-stock { grid-row: 3; }
-@media (min-width: 640px) {
-  .price-filters { grid-template-columns: minmax(0, 1fr) 12rem; }
-  .price-filter-search { grid-column: 1; }
-  .price-filter-sort { grid-column: 2; grid-row: 1; }
-  .price-filter-category { grid-column: 1; }
-  .price-filter-stock { grid-column: 2; grid-row: 2; }
+/* The search for this list is in the header. */
+.price-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.price-filter-category { flex: none; margin-right: auto; }
+/* Narrow enough to keep one row on a small phone held sideways. */
+.price-filter-sort { flex: 1 0 10rem; max-width: 12rem; }
+@media (max-width: 639px) {
+  .price-filter-category { flex-basis: 100%; }
+  .price-filter-stock { order: 1; }
+  /* Room for "Price: low to high"; with less than that it takes its own row. */
+  .price-filter-sort { flex-basis: 11rem; max-width: none; }
 }
 @media (min-width: 1024px) {
   .price-grid { grid-template-columns: minmax(0, 1fr) 9rem 12rem 8rem 8rem; gap: 1.25rem; }
@@ -298,7 +300,6 @@ footer { background: var(--panel); }
   .price-grid[aria-hidden] { background: var(--well); }
   li.price-grid:hover { background-color: var(--well); }
   .price-board h2 a { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
-  .price-filters { border-top: 3px solid var(--signal); }
 }
 
 /* ---------------------------------------------------------------------------
@@ -529,14 +530,14 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid rgb(var(--ph-accent-rgb) / 0.7);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 /* Cyan-300 focus rings and white scroll thumbs are tuned for charcoal and
    disappear against paper; light mode darkens both so they stay visible. */
 :root[data-theme="light"] :focus-visible {
-  outline-color: rgb(var(--ph-accent-ink-rgb) / 0.85);
+  outline-color: var(--focus);
 }
 
 :root[data-theme="light"] * {
@@ -663,46 +664,6 @@ button {
 }
 
 /* ---------------------------------------------------------------------------
-   Favorites filter button — the one warm control in an otherwise cool catalog.
-   Amber carries the meaning on its own, so the button states itself once: a
-   steady ring at rest that firms up on hover. No resting animation, no sheen,
-   no spin — an always-on effect stops reading as emphasis and starts reading
-   as noise, and it competes with the row the user is actually scanning.
-   --------------------------------------------------------------------------- */
-.fav-button {
-  position: relative;
-  box-shadow:
-    inset 0 0 0 1px rgba(251, 191, 36, 0.45),
-    0 1px 2px rgba(0, 0, 0, 0.4);
-  transition:
-    background-color 0.18s ease,
-    color 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.fav-button:hover {
-  box-shadow:
-    inset 0 0 0 1px rgba(252, 211, 77, 0.9),
-    0 1px 2px rgba(0, 0, 0, 0.4);
-}
-
-/* The dark-theme resting ring sits on charcoal with a black drop shadow; on
-   drafting paper that same shadow reads as a smudged halo around a washed-out
-   chip. Light mode keeps the ring but inks it darker and drops the shadow to
-   a neutral hairline. */
-:root[data-theme="light"] .fav-button {
-  box-shadow:
-    inset 0 0 0 1px rgba(146, 94, 6, 0.45),
-    0 1px 2px rgba(23, 32, 42, 0.16);
-}
-
-:root[data-theme="light"] .fav-button:hover {
-  box-shadow:
-    inset 0 0 0 1px rgba(146, 94, 6, 0.85),
-    0 1px 2px rgba(23, 32, 42, 0.16);
-}
-
-/* ---------------------------------------------------------------------------
    Board diagram
    The pinout is drawn as the board: soldermask in the vendor's colour, copper
    routed to the connector, recognizable connector shells, and a colored pad per
@@ -743,7 +704,6 @@ button {
   background-color: var(--selection);
 }
 .ph-pin-table th[scope="col"] { padding-block: 9px; }
-.ph-planner-picker { border-top: 3px solid var(--signal); }
 /* Identification art beside the picker's heading, clear of its 42rem text
    column. Only wide panels have the room, and it never takes pointer input. */
 .ph-planner-art { display: none; }
@@ -797,12 +757,12 @@ button {
   outline: none;
 }
 
-/* Keyboard focus lands on a pad, so it gets the same cyan the probe uses —
+/* Keyboard focus lands on a pad, so it gets the same white the probe uses —
    heavier, and lit, so it is unmistakable against a colored board. */
 .bv-pad:focus-visible .bv-pad-body {
-  stroke: #67e8f9;
+  stroke: #fff;
   stroke-width: 3.5;
-  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.9));
+  filter: drop-shadow(0 0 5px rgb(255 255 255 / 0.9));
 }
 
 @keyframes bv-ring-in {
@@ -915,83 +875,10 @@ button {
   100% { transform: scale(1) rotate(0deg); }
 }
 
-/* Theme-aware chrome. These use var(--panel)/var(--well) directly so both
-   themes work by construction — no hex-override allowlist to drift out of
-   date (opacity variants like bg-[#0c0e13]/95 and gradient stops never
-   matched the allowlist, which is what left dark slabs in light mode). */
-.ph-header {
-  --brand-trace: #142039;
-  background: #142039;
-  color: #b9c7de;
-  border-bottom: 1px solid #ffffff1f;
-}
-.ph-header .ph-brand, .ph-header dd { color: white; }
-.ph-header .ph-brand svg { color: #87b8ff; }
-:root[data-colorway] .ph-header {
-  --brand-trace: var(--panel);
-  background: var(--panel);
-  border-color: var(--panel-border);
-  color: var(--foreground);
-}
-:root[data-colorway] .ph-header :is(.ph-brand, dd, .ph-chrome-button) { color: var(--foreground); }
-:root[data-colorway] .ph-header .ph-brand svg { color: var(--signal); }
-:root[data-colorway] .ph-header .ph-chrome-button:hover { background: var(--well); }
-:root:not([data-colorway]) .ph-site-header .ph-section-link { color: #dce7fa; }
-:root:not([data-colorway]) .ph-site-header .ph-price-nav { color: #8beaba; }
-:root:not([data-colorway]) .ph-site-header .ph-section-link:hover {
-  color: white;
-  background: #ffffff14;
-}
-:root:not([data-colorway]) .ph-site-header .ph-current {
-  color: white;
-  background: #87b8ff26;
-}
-:root:not([data-colorway]) .ph-header :is(.ph-section-link, .ph-chrome-button, a:has(.ph-brand)):focus-visible {
-  outline-color: #a4ccff;
-}
-.ph-commandbar {
-  background: var(--panel);
-  border-bottom: 1px solid var(--panel-border);
-}
-.ph-navigation .ph-section-link {
-  border-radius: var(--radius-lg);
-  font-size: 13px;
-  font-weight: 550;
-  gap: 8px;
-}
-.ph-section-link svg:first-child { width: 17px; height: 17px; }
-.ph-section-link.ph-current {
-  color: var(--signal);
-  background: var(--selection);
-}
-.ph-navigation .ph-nav-link { color: var(--foreground); }
-@media (max-width: 440px) {
-  .ph-navigation .ph-section-link { gap: 4px; font-size: 12px; }
-}
-.ph-search-shell {
-  background: var(--well);
-  border: 1px solid var(--panel-border);
-  transition: border-color .15s, box-shadow .15s;
-}
-.ph-search-shell:focus-within {
-  border-color: var(--signal);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 18%, transparent);
-}
+/* Board and pin search fields. The header's own styles are in header.css. */
 .ph-search-input { color: var(--foreground); text-overflow: ellipsis; }
 .ph-search-input::placeholder { color: var(--color-zinc-500); }
 :root[data-theme="light"] .ph-search-input::placeholder { color: var(--ph-ink-muted); }
-
-.ph-chrome-button svg { width: 19px; height: 19px; }
-.ph-chrome-button:hover { background: var(--well); }
-:root .ph-header .ph-chrome-button {
-  color: #e1ebfc;
-  border-radius: var(--radius-lg);
-}
-:root .ph-header .ph-chrome-button:hover { background: #ffffff1a; }
-.ph-header .ph-github { margin-left: 5px; background: #ffffff0c; border: 1px solid #ffffff30; }
-@media (max-width: 639px) {
-  .ph-header .ph-github { margin-left: 0; background: transparent; border: 0; }
-}
 
 /* Verify + warning surfaces. Solid theme-aware fills replace the old
    dark-gradient slabs, whose gradient stops never matched the light-mode
@@ -1131,27 +1018,15 @@ button {
   color: #166534;
 }
 
-.ph-price-nav:hover {
-  color: #bbf7d0;
-  background-color: rgba(74, 222, 128, 0.08);
-}
-
-:root[data-theme="light"] .ph-price-nav:hover {
-  color: #14532d;
-  background-color: rgba(22, 163, 74, 0.1);
-}
-
-/* Section nav and the Tools menu. Hover fills live here, not as
+/* The Tools menu. Hover fills live here, not as
    `hover:bg-white/…` utilities, which the light theme's `bg-white/` substring
    rule would paint at rest. */
-.ph-nav-link:hover,
 .ph-tools-item:hover,
 .ph-tools-item:focus-visible {
   color: #ffffff;
   background-color: rgba(255, 255, 255, 0.06);
 }
 
-:root[data-theme="light"] .ph-nav-link:hover,
 :root[data-theme="light"] .ph-tools-item:hover,
 :root[data-theme="light"] .ph-tools-item:focus-visible {
   color: var(--ph-ink-strong);
@@ -1171,11 +1046,6 @@ button {
    nav note above), and the one primary action per result is solid cyan. */
 .ph-find-needed {
   background-color: var(--selection);
-  box-shadow: inset 0 0 0 1px rgb(var(--ph-accent-rgb) / 0.45);
-}
-
-:root[data-theme="light"] .ph-find-needed {
-  box-shadow: inset 0 0 0 1px rgb(var(--ph-accent-ink-rgb) / 0.55);
 }
 
 .ph-find-option:hover,
@@ -1208,11 +1078,32 @@ button {
   background-color: var(--ph-accent-ink-strong);
 }
 
-.ph-tools-panel {
+.ph-tools-panel,
+.ph-board-popover {
   box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85);
 }
 
-:root[data-theme="light"] .ph-tools-panel {
+/* The board's … menu, over the pin map. The bench strips `.surface-panel` bare,
+   so this is a surface of its own. */
+.ph-board-popover {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+}
+
+/* What a copy did, in view however far the menu has scrolled. */
+.ph-board-popover-note {
+  position: sticky;
+  bottom: 0;
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--panel-border);
+  background: var(--panel);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:root[data-theme="light"] :is(.ph-tools-panel, .ph-board-popover) {
   box-shadow: 0 18px 40px -18px rgb(var(--ph-line-rgb) / 0.35);
 }
 
@@ -1221,12 +1112,11 @@ button {
    tabs. Colours live here so the light theme can name each one. */
 .ph-settings-trigger[aria-expanded="true"] {
   color: var(--color-cyan-50);
-  border-color: rgb(var(--ph-accent-rgb) / 0.6);
+  border-color: var(--edge-hover);
 }
 
 :root[data-theme="light"] .ph-settings-trigger[aria-expanded="true"] {
   color: var(--ph-accent-ink-strong);
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.55);
 }
 
 .ph-settings-segment {
@@ -1264,11 +1154,10 @@ button {
 .ph-settings-option:has(input:checked) {
   color: var(--color-cyan-50);
   background-color: rgb(var(--ph-accent-rgb) / 0.15);
-  box-shadow: inset 0 0 0 1px rgb(var(--ph-accent-rgb) / 0.45);
 }
 
 .ph-settings-option:has(input:focus-visible) {
-  outline: 2px solid rgb(var(--ph-accent-rgb) / 0.8);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -1284,11 +1173,10 @@ button {
 :root[data-theme="light"] .ph-settings-option:has(input:checked) {
   color: var(--ph-accent-ink-strong);
   background-color: rgb(var(--ph-accent-ink-rgb) / 0.12);
-  box-shadow: inset 0 0 0 1px rgb(var(--ph-accent-ink-rgb) / 0.5);
 }
 
 :root[data-theme="light"] .ph-settings-option:has(input:focus-visible) {
-  outline-color: rgb(var(--ph-accent-ink-rgb) / 0.85);
+  outline-color: var(--focus);
 }
 
 .ph-settings-rule {
@@ -1315,7 +1203,7 @@ button {
 }
 
 .ph-settings-action:focus-visible {
-  outline: 2px solid rgb(var(--ph-accent-rgb) / 0.8);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -1340,7 +1228,7 @@ button {
 }
 
 :root[data-theme="light"] .ph-settings-action:focus-visible {
-  outline-color: rgb(var(--ph-accent-ink-rgb) / 0.85);
+  outline-color: var(--focus);
 }
 
 :root[data-theme="light"] .ph-settings-action[data-confirm] {
@@ -1375,8 +1263,8 @@ button {
   animation: ph-settings-in 160ms ease-out;
 }
 .ph-settings-dialog:focus { outline: none; }
-.ph-settings-dialog:focus-visible { outline: 2px solid rgb(var(--ph-accent-rgb) / 0.7); outline-offset: 2px; }
-:root[data-theme="light"] .ph-settings-dialog:focus-visible { outline-color: rgb(var(--ph-accent-ink-rgb) / 0.85); }
+.ph-settings-dialog:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:root[data-theme="light"] .ph-settings-dialog:focus-visible { outline-color: var(--focus); }
 @keyframes ph-settings-in {
   from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); }
   to { opacity: 1; transform: translate(-50%, -50%); }
@@ -1439,23 +1327,20 @@ button {
 }
 .ph-colorway-option:hover { border-color: rgba(255, 255, 255, 0.24); }
 .ph-colorway-option:has(input:checked) {
-  border-color: rgb(var(--ph-accent-rgb) / 0.75);
+  border-color: var(--focus);
   background-color: rgb(var(--ph-accent-rgb) / 0.08);
-  box-shadow: inset 0 0 0 1px rgb(var(--ph-accent-rgb) / 0.45);
 }
 .ph-colorway-option:has(input:focus-visible) {
-  outline: 2px solid rgb(var(--ph-accent-rgb) / 0.8);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .ph-colorway-check { color: var(--color-cyan-300); }
 :root[data-theme="light"] .ph-colorway-option:hover { border-color: rgb(var(--ph-line-rgb) / 0.35); }
 :root[data-theme="light"] .ph-colorway-option:has(input:checked) {
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.7);
   background-color: rgb(var(--ph-accent-ink-rgb) / 0.07);
-  box-shadow: inset 0 0 0 1px rgb(var(--ph-accent-ink-rgb) / 0.4);
 }
 :root[data-theme="light"] .ph-colorway-option:has(input:focus-visible) {
-  outline-color: rgb(var(--ph-accent-ink-rgb) / 0.85);
+  outline-color: var(--focus);
 }
 :root[data-theme="light"] .ph-colorway-check { color: var(--ph-accent-ink); }
 .ph-colorway-swatch {
@@ -1778,6 +1663,9 @@ button {
 :root[data-theme="light"] .border-white\/20 {
   border-color: rgb(var(--ph-line-rgb) / 0.16);
 }
+:root[data-theme="light"] .border-white\/25 {
+  border-color: rgb(var(--ph-line-rgb) / 0.32);
+}
 :root[data-theme="light"] .bg-white\/\[0\.025\],
 :root[data-theme="light"] .bg-white\/\[0\.03\],
 :root[data-theme="light"] .bg-white\/\[0\.04\] {
@@ -1815,23 +1703,6 @@ button {
 }
 :root[data-theme="light"] .bg-cyan-300\/70 {
   background-color: rgb(var(--ph-accent-ink-rgb) / 0.85);
-}
-:root[data-theme="light"] .border-cyan-300\/25,
-:root[data-theme="light"] .border-cyan-300\/30 {
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.35);
-}
-:root[data-theme="light"] .border-cyan-300\/40,
-:root[data-theme="light"] .border-cyan-300\/50,
-:root[data-theme="light"] .border-cyan-300\/60,
-:root[data-theme="light"] .border-cyan-300\/65,
-:root[data-theme="light"] .border-cyan-300\/70 {
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.5);
-}
-:root[data-theme="light"] .ring-cyan-300\/35 {
-  --tw-ring-color: rgb(var(--ph-accent-ink-rgb) / 0.45);
-}
-:root[data-theme="light"] .ring-cyan-300\/80 {
-  --tw-ring-color: rgb(var(--ph-accent-ink-rgb) / 0.8);
 }
 :root[data-theme="light"] .text-cyan-200\/70,
 :root[data-theme="light"] .text-cyan-200\/80,
@@ -1939,16 +1810,6 @@ button {
   :root[data-theme="light"] .hover\:bg-cyan-300\/25:hover {
     background-color: rgb(var(--ph-accent-ink-rgb) / 0.2);
   }
-  :root[data-theme="light"] .hover\:border-cyan-300\/25:hover,
-  :root[data-theme="light"] .hover\:border-cyan-300\/35:hover {
-    border-color: rgb(var(--ph-accent-ink-rgb) / 0.4);
-  }
-  :root[data-theme="light"] .hover\:border-cyan-300\/40:hover,
-  :root[data-theme="light"] .hover\:border-cyan-300\/50:hover,
-  :root[data-theme="light"] .hover\:border-cyan-300\/60:hover,
-  :root[data-theme="light"] .hover\:border-cyan-300\/80:hover {
-    border-color: rgb(var(--ph-accent-ink-rgb) / 0.6);
-  }
   :root[data-theme="light"] .hover\:bg-amber-300\/20:hover,
   :root[data-theme="light"] .hover\:bg-amber-400\/20:hover {
     background-color: rgba(217, 119, 6, 0.24);
@@ -1993,28 +1854,8 @@ button {
 }
 
 /* Focus and disabled variants. */
-:root[data-theme="light"] .focus\:border-cyan-300\/60:focus,
-:root[data-theme="light"] .focus\:border-cyan-300\/70:focus {
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.7);
-}
-:root[data-theme="light"] .focus\:ring-cyan-300\/30:focus {
-  --tw-ring-color: rgb(var(--ph-accent-ink-rgb) / 0.35);
-}
-:root[data-theme="light"] .focus-visible\:ring-cyan-300\/70:focus-visible,
-:root[data-theme="light"] .focus-visible\:ring-cyan-300\/80:focus-visible {
-  --tw-ring-color: rgb(var(--ph-accent-ink-rgb) / 0.75);
-}
 :root[data-theme="light"] .disabled\:border-white\/10:disabled {
   border-color: rgb(var(--ph-line-rgb) / 0.16);
-}
-
-/* Dark-only hover fills: hover:bg-[#hex] variants never matched the light
-   hex allowlist, so hovering flashed a card dark on paper. Pin them back. */
-:root[data-theme="light"] :is(
-  .hover\:bg-\[\#171b22\]:hover, .hover\:bg-\[\#171b23\]:hover,
-  .hover\:bg-\[\#191c24\]:hover, .hover\:bg-\[\#1c2029\]:hover
-) {
-  background-color: #e9eff2;
 }
 
 @media print {
@@ -2078,7 +1919,7 @@ button {
   .pin-print-reference tbody th { overflow-wrap: normal; }
   .pin-print-reference thead { display: table-header-group; break-inside: avoid; break-after: avoid; }
   .pin-print-reference tbody tr:first-child { break-before: avoid; }
-  [data-sticky-header], .ph-commandbar {
+  [data-sticky-header] {
     display: none !important;
   }
   .pin-reference-table, .pin-reference-table * {
@@ -2183,11 +2024,7 @@ button {
    with a dark gap between the two lines. */
 .ph-sort-trigger:focus-visible {
   outline-offset: 0;
-  border-color: rgb(var(--ph-accent-rgb) / 0.7);
-}
-
-:root[data-theme="light"] .ph-sort-trigger:focus-visible {
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.85);
+  border-color: var(--focus);
 }
 
 .ph-sort-option,
@@ -2253,11 +2090,7 @@ button {
 
 .ph-facet-trigger:focus-visible {
   outline-offset: 0;
-  border-color: rgb(var(--ph-accent-rgb) / 0.7);
-}
-
-:root[data-theme="light"] .ph-facet-trigger:focus-visible {
-  border-color: rgb(var(--ph-accent-ink-rgb) / 0.85);
+  border-color: var(--focus);
 }
 
 /* 16px below lg keeps iOS from zooming the page when the field takes focus. */
@@ -2274,17 +2107,13 @@ button {
 }
 
 /* The field sits flush inside the clipped panel, where an outline would be
-   cut off; its focus cue is the underline turning cyan instead. */
+   cut off; its focus cue is the underline instead. */
 .ph-facet-input:focus-visible {
   outline: none;
 }
 
 .ph-facet-search:focus-within {
-  border-bottom-color: rgb(var(--ph-accent-rgb) / 0.7);
-}
-
-:root[data-theme="light"] .ph-facet-search:focus-within {
-  border-bottom-color: rgb(var(--ph-accent-ink-rgb) / 0.85);
+  border-bottom-color: var(--focus);
 }
 
 .ph-facet-count {
@@ -2368,9 +2197,8 @@ button {
   --link-accent: var(--signal);
   --link-input: var(--well);
 }
-.ph-link :is(button, a, select, input):focus-visible { outline: 2px solid var(--link-accent); outline-offset: 2px; }
+.ph-link :is(button, a, select, input):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-.ph-link-ends > .surface-panel { border-top: 3px solid var(--signal); }
 .ph-link-ends { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 768px) {
   .ph-link-ends { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
@@ -2384,20 +2212,20 @@ button {
 }
 .ph-link-input { border: 1px solid var(--panel-border); background: var(--link-input); color: var(--link-text); }
 .ph-link-input::placeholder { color: var(--link-muted); }
-.ph-link-input:focus { border-color: var(--link-accent); }
+.ph-link-input:focus { border-color: var(--focus); }
 .ph-link-swap {
   display: inline-grid; place-items: center; justify-self: center; width: 44px; height: 44px;
   border: 1px solid var(--panel-border); border-radius: 999px; background: var(--panel); color: var(--link-muted);
   transition: color 150ms, border-color 150ms;
 }
-.ph-link-swap:hover:not(:disabled) { color: var(--link-text); border-color: var(--link-accent); }
+.ph-link-swap:hover:not(:disabled) { color: var(--link-text); border-color: var(--edge-hover); }
 .ph-link-swap:disabled { opacity: 0.4; cursor: not-allowed; }
 .ph-link-ghost {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px;
   border: 1px solid var(--panel-border); border-radius: 6px; background: var(--well);
   font-size: 12px; font-weight: 500; color: var(--link-text); transition: border-color 150ms;
 }
-.ph-link-ghost:hover { border-color: var(--link-accent); }
+.ph-link-ghost:hover { border-color: var(--edge-hover); }
 /* Link sheets keep 44 px pad hit areas wherever a finger may tap them; with
    only a precise pointer they shrink to their legible minimum instead, so a
    large board fits its panel rather than scrolling sideways. */
@@ -2421,7 +2249,7 @@ button {
   color: var(--link-muted); transition: color 150ms, border-color 150ms;
 }
 .ph-link-bus:hover { color: var(--link-text); }
-.ph-link-bus[aria-checked="true"] { color: var(--link-text); border-color: var(--link-accent); box-shadow: inset 0 -2px var(--link-accent); }
+.ph-link-bus[aria-checked="true"] { color: var(--signal); background: var(--selection); }
 .ph-link-bus-note { flex-basis: 100%; font-size: 12px; line-height: 1.6; color: var(--link-muted); }
 @media (min-width: 768px) { .ph-link-bus-note { flex: 1 1 16rem; } }
 
@@ -2527,7 +2355,7 @@ button {
   font-size: 13px; font-weight: 500; color: var(--link-accent); list-style: none;
 }
 .ph-link-more summary::-webkit-details-marker { display: none; }
-.ph-link-more summary:focus-visible { outline: 2px solid var(--link-accent); outline-offset: 2px; border-radius: 4px; }
+.ph-link-more summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .ph-link-more-chevron { transition: transform 150ms; }
 .ph-link-more[open] .ph-link-more-chevron { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .ph-link-more-chevron { transition: none; } }
@@ -2593,7 +2421,7 @@ button {
 @media (pointer: coarse) {
   .ph-check { --check-font: 16px; --check-line: 24px; }
 }
-.ph-check :is(button, a, input, [tabindex]):focus-visible { outline: 2px solid var(--check-accent); outline-offset: 2px; }
+.ph-check :is(button, a, input, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .ph-check-bar h2, .ph-check-board h2 { font-size: 15px; }
 .ph-check-gutter { background-color: var(--well); }
@@ -2614,13 +2442,13 @@ button {
 
 /* Editor */
 /* The code area clips its layers; the toolbar does not, so the language menu can open past the panel. */
-.ph-check-editor { min-width: 0; border-radius: var(--radius-xl); border-top: 3px solid var(--signal); }
+.ph-check-editor { min-width: 0; border-radius: var(--radius-xl); }
 .ph-check-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--panel-border); }
 .ph-check-icon-button {
   display: inline-grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0;
   border: 1px solid var(--panel-border); border-radius: 8px; color: var(--check-muted); transition: color 150ms, border-color 150ms;
 }
-.ph-check-icon-button:hover { color: var(--check-text); border-color: var(--check-accent); }
+.ph-check-icon-button:hover { color: var(--check-text); border-color: var(--edge-hover); }
 .ph-check-code { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr); height: clamp(320px, 62vh, 560px); background: var(--check-code-bg); }
 .ph-check-gutter { overflow: hidden; border-right: 1px solid var(--panel-border); user-select: none; }
 .ph-check-gutter-inner { padding: 14px 0; will-change: transform; }
@@ -2648,7 +2476,7 @@ button {
 .ph-check-input::selection { background: rgb(var(--ph-accent-rgb) / 0.28); }
 :root[data-theme="light"] .ph-check-input::selection { background: rgba(8, 116, 128, 0.2); }
 .ph-check-input:focus-visible { outline: none; }
-.ph-check-editor:has(.ph-check-input:focus-visible) { box-shadow: 0 0 0 2px var(--check-accent); }
+.ph-check-editor:has(.ph-check-input:focus-visible) { box-shadow: 0 0 0 2px var(--focus); }
 .ph-check-placeholder { color: var(--check-faint); }
 .ph-check-tok-comment { color: var(--check-faint); }
 .ph-check-tok-string { color: var(--check-muted); }
@@ -2669,7 +2497,7 @@ button {
 .ph-check-hint[data-status="fix"] { color: var(--check-fix-ink); border-color: var(--check-fix-rule); background: var(--check-fix-wash); }
 .ph-check-hint[data-status="check"] { color: var(--check-check); border-color: var(--check-check-rule); }
 .ph-check-hint[data-status="clear"] { color: var(--check-clear-ink); }
-.ph-check-hint[data-selected] { border-color: var(--check-accent); }
+.ph-check-hint[data-selected] { border-color: var(--focus); }
 .ph-check-hint-glyph { display: inline-block; width: 1.4ch; margin-right: 4px; text-align: center; font-weight: 700; }
 .ph-check-hint[data-status="fix"] .ph-check-hint-glyph { font-weight: 800; }
 .ph-check-cut {
@@ -2687,13 +2515,13 @@ button {
 .ph-check-board { min-width: 0; padding: 14px; border-radius: 14px; }
 .ph-check-input-field { border: 1px solid var(--panel-border); background: var(--check-input); color: var(--check-text); }
 .ph-check-input-field::placeholder { color: var(--check-faint); }
-.ph-check-input-field:focus { border-color: var(--check-accent); }
+.ph-check-input-field:focus { border-color: var(--focus); }
 .ph-check-ghost {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; flex-shrink: 0;
   border: 1px solid var(--panel-border); border-radius: 8px; background: var(--well);
   font-size: 12px; font-weight: 500; color: var(--check-text); transition: border-color 150ms;
 }
-.ph-check-ghost:hover { border-color: var(--check-accent); }
+.ph-check-ghost:hover { border-color: var(--edge-hover); }
 .ph-check-link { color: var(--check-accent); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Summary */
@@ -2731,13 +2559,13 @@ button {
 .ph-check-strip-pad[data-status="check"] span { box-shadow: inset 0 0 0 2px var(--check-check); color: var(--check-check); }
 .ph-check-strip-pad[data-status="clear"] span { background: var(--check-clear); color: var(--check-on-clear); font-size: 12px; }
 .ph-check-strip-pad:hover span { transform: scale(1.12); }
-.ph-check-strip-pad[aria-pressed="true"] span { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--check-accent); }
-.ph-check-strip-pad[data-status="check"][aria-pressed="true"] span { box-shadow: inset 0 0 0 2px var(--check-check), 0 0 0 3px var(--panel), 0 0 0 5px var(--check-accent); }
+.ph-check-strip-pad[aria-pressed="true"] span { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--focus); }
+.ph-check-strip-pad[data-status="check"][aria-pressed="true"] span { box-shadow: inset 0 0 0 2px var(--check-check), 0 0 0 3px var(--panel), 0 0 0 5px var(--focus); }
 
 /* Pin cards */
 .ph-check-card { min-width: 0; border-radius: 12px; border: 1px solid var(--panel-border); background: var(--panel); transition: border-color 160ms; }
 .ph-check-card[data-status="fix"] { border-color: var(--check-fix-rule); }
-.ph-check-card[data-selected] { border-color: var(--check-accent); box-shadow: 0 0 0 1px var(--check-accent); }
+.ph-check-card[data-selected] { border-color: var(--focus); }
 .ph-check-card-head { display: flex; width: 100%; min-height: 56px; align-items: center; gap: 12px; padding: 12px 14px 6px; text-align: left; border-radius: 12px 12px 0 0; }
 .ph-check-pad {
   display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 999px; border: 2px solid;
@@ -2782,13 +2610,13 @@ button {
   display: block; width: 100%; min-height: 44px; padding: 11px 14px; text-align: left; border-radius: 10px;
   border: 1px solid var(--panel-border); background: var(--well); transition: border-color 150ms;
 }
-.ph-check-example:hover { border-color: var(--check-accent); background: var(--selection); }
+.ph-check-example:hover { border-color: var(--edge-hover); background: var(--selection); }
 .ph-check-action {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 8px;
   border: 1px solid var(--panel-border); background: var(--panel); font-size: 13px; font-weight: 500; color: var(--check-text);
   transition: border-color 150ms;
 }
-.ph-check-action:hover { border-color: var(--check-accent); }
+.ph-check-action:hover { border-color: var(--edge-hover); }
 .ph-check-fine { font-size: 12px; line-height: 1.6; color: var(--check-faint); }
 .ph-check-sheet { min-width: 0; padding: 14px; border-radius: 14px; }
 .ph-check-readout { min-height: 2.5rem; margin-bottom: 8px; font-family: var(--font-mono), monospace; font-size: 11px; line-height: 1.25rem; color: var(--check-muted); }
@@ -3079,3 +2907,173 @@ button {
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 3px),
     linear-gradient(90deg, #d5d9e1 0%, #e8eaef 30%, #f3f4f7 50%, #e8eaef 70%, #d5d9e1 100%);
 }
+
+/* ---------------------------------------------------------------------------
+   Updates (/updates, the catalog's update line, and the nav LED). Releases hang
+   off one PCB trace; list bullets are plated holes. Surfaces and text come from
+   the theme variables, so both themes and every colorway follow. `--pcb-trace`
+   is the same in every colorway and means "update" and nothing else.
+   Every animation sits in the one motion block at the end of this section.
+   --------------------------------------------------------------------------- */
+:root { --pcb-trace: #35c274; --pcb-signal: #c9ffdf; }
+:root[data-theme="light"] { --pcb-trace: #15803d; --pcb-signal: #86efac; }
+
+.ph-update-filters { display: flex; flex-wrap: wrap; gap: 0 clamp(12px, 4vw, 20px); margin-top: 8px; }
+.ph-update-filter {
+  display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 500; color: var(--color-zinc-400);
+}
+:root[data-theme="light"] .ph-update-filter { color: var(--ph-ink-muted); }
+.ph-update-filter span { font-family: var(--font-mono), monospace; font-size: 12px; }
+:root .ph-update-filter:hover { color: var(--foreground); }
+:root .ph-update-filter[aria-current] { color: var(--foreground); box-shadow: inset 0 -2px var(--signal); }
+.ph-update-link {
+  display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; gap: 4px;
+  font-weight: 500; color: var(--signal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+.ph-update-link:hover { text-decoration-thickness: 2px; }
+
+/* The trace: a via at each date, a rail down to the next one, and a 45° branch
+   to each section. All three share x = 11.5px, the middle of the rail. */
+.ph-releases { margin-top: 20px; }
+.ph-release { position: relative; padding: 0 0 48px 40px; }
+.ph-release::before {
+  content: ""; position: absolute; left: 10px; top: 26px; bottom: -4px; width: 3px;
+  background: var(--pcb-trace); transform-origin: top;
+}
+.ph-release:last-child::before { bottom: 48px; }
+.ph-release::after {
+  content: ""; position: absolute; left: 0; top: 4px; width: 23px; height: 23px;
+  border: 6px solid var(--pcb-trace); border-radius: 999px; background: var(--background);
+}
+.ph-release > h2 { font-size: 22px; font-weight: 600; line-height: 31px; letter-spacing: -0.01em; color: var(--foreground); }
+.ph-release > section { margin-top: 24px; }
+.ph-release > section + section { margin-top: 36px; }
+.ph-branch { position: relative; margin-bottom: 10px; font-size: 17px; font-weight: 600; line-height: 24px; color: var(--foreground); }
+.ph-branch svg { position: absolute; left: -40px; top: -4px; fill: none; stroke: var(--pcb-trace); stroke-width: 3; }
+.ph-branch circle { fill: var(--background); }
+
+/* The new boards: a row per brand, its names in columns beside it. On a phone
+   the brand sits above its names, and the table takes the full width, so the
+   trace runs under it as it would under a part. */
+.ph-board-table { position: relative; z-index: 1; overflow: clip; font-size: 14px; line-height: 1.35; }
+.ph-board-table table { width: 100%; border-collapse: collapse; text-align: left; color: var(--foreground); }
+.ph-board-table thead th { padding: 10px 16px; font-size: 13px; font-weight: 500; color: var(--color-zinc-300); }
+:root[data-theme="light"] .ph-board-table thead th { color: var(--ph-ink-muted); }
+.ph-board-table tbody tr { border-top: 1px solid var(--panel-border); }
+.ph-board-table tbody th { width: 13.5rem; padding: 6px 16px; vertical-align: top; background: var(--well); font-weight: 600; }
+.ph-board-table tbody th > span { display: flex; min-height: 44px; align-items: center; gap: 10px; }
+.ph-board-table td { padding: 6px 16px; }
+.ph-board-table ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr)); gap: 0 20px; }
+.ph-board-table a { display: flex; min-height: 44px; align-items: center; }
+.ph-board-name {
+  overflow-wrap: anywhere; text-wrap: balance;
+  background: linear-gradient(var(--pcb-trace), var(--pcb-trace)) no-repeat left 100% / 0 2px;
+}
+.ph-board-table a:is(:hover, :focus-visible) .ph-board-name { background-size: 100% 2px; }
+@media (max-width: 767px) {
+  .ph-board-table { margin-left: -40px; }
+  .ph-board-table :is(table, tbody, tbody tr, tbody th, td) { display: block; width: auto; }
+  .ph-board-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ph-board-table :is(tbody th, td) { padding-inline: 12px; }
+  .ph-board-table tbody th { padding-block: 0; }
+  .ph-board-table ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+}
+@media (min-width: 768px) {
+  .ph-release { padding-left: 48px; }
+  .ph-branch svg { left: -48px; }
+}
+
+.ph-holes { display: grid; gap: 20px; max-width: 46rem; }
+.ph-holes > li { position: relative; padding-left: 26px; font-size: 14px; line-height: 1.6; color: var(--color-zinc-300); }
+:root[data-theme="light"] .ph-holes > li { color: var(--ph-ink-muted); }
+/* A plated through-hole for a bullet; square for a caution, like pin 1. */
+.ph-holes > li::before {
+  content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px;
+  border: 4px solid var(--pcb-trace); border-radius: 999px; background: var(--background);
+}
+.ph-holes > li[data-caution]::before { border-color: #fb923c; border-radius: 2px; }
+:root[data-theme="light"] .ph-holes > li[data-caution]::before { border-color: #c2410c; }
+.ph-holes h4 { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--foreground); }
+.ph-update-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+
+/* A corrected pin, redlined: pad number, old name struck out, new name. */
+.ph-redline { margin-top: 8px; border-collapse: collapse; font-family: var(--font-mono), monospace; font-size: 14px; color: var(--foreground); }
+.ph-redline thead th { padding: 0 20px 4px 0; text-align: left; font-family: var(--font-sans), sans-serif; font-size: 12px; font-weight: 500; opacity: 0.78; }
+.ph-redline tbody :is(th, td) { padding: 4px 20px 4px 0; text-align: left; vertical-align: middle; font-weight: 500; }
+@media (max-width: 359px) {
+  .ph-redline :is(thead th, tbody th, td) { padding-right: 12px; }
+}
+.ph-redline-pad {
+  display: inline-grid; place-items: center; width: 30px; height: 30px;
+  border: 2px solid; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--well);
+}
+.ph-redline del { opacity: 0.8; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #f87171; }
+.ph-redline ins { display: inline-block; padding: 2px 8px; border: 1px solid; border-radius: 5px; font-weight: 600; text-decoration: none; }
+
+/* Carrier tape: sprocket holes along the top edge, one board to a pocket. Six
+   holes span a pocket, so the row stays in step as the tape advances. */
+.ph-tape-feed { margin-bottom: 12px; }
+.ph-tape { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-block: 1px solid var(--panel-border); background: var(--panel); }
+.ph-tape::-webkit-scrollbar { display: none; }
+.ph-tape > ol {
+  display: flex; width: max-content; padding-top: 28px;
+  background: radial-gradient(circle at 15px 14px, var(--background) 6px, var(--panel-border) 6.5px 7px, transparent 7.5px) 0 0 / 30px 28px repeat-x;
+}
+.ph-tape li { flex: none; width: 180px; padding: 0 5px 12px; }
+.ph-tape a { display: block; border-radius: 4px; outline-offset: -2px; }
+.ph-tape .ph-portrait { width: 100%; height: 112px; border: 1px solid var(--panel-border); border-radius: 4px; box-shadow: inset 0 3px 7px rgb(0 0 0 / 0.28); }
+.ph-tape a:hover .ph-portrait { border-color: var(--pcb-trace); }
+.ph-tape-name, .ph-tape-maker { display: block; overflow: hidden; padding-inline: 3px; text-overflow: ellipsis; white-space: nowrap; }
+.ph-tape-name { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--foreground); }
+.ph-tape-maker, .ph-tape-note { font-size: 12px; color: var(--color-zinc-400); }
+:root[data-theme="light"] :is(.ph-tape-maker, .ph-tape-note) { color: var(--ph-ink-muted); }
+.ph-tape-note { display: flex; min-height: 44px; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
+.ph-tape-note button { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--signal); }
+.ph-tape-note svg { width: 14px; height: 14px; }
+
+/* The catalog's one-line summary of the newest release. While that release is
+   unopened the box is drawn by the trace: 45° corners instead of round ones. */
+.ph-latest-update {
+  position: relative; isolation: isolate;
+  display: flex; min-height: 44px; align-items: center; gap: 10px;
+  margin-bottom: 16px; padding: 8px 12px; border-radius: var(--radius-lg);
+  font-size: 13px; line-height: 1.4; color: var(--foreground);
+}
+.ph-latest-update:hover { border-color: var(--edge-hover); }
+.ph-latest-update time { margin-right: 6px; font-weight: 600; }
+.ph-latest-more { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; font-weight: 550; color: var(--signal); }
+:root .ph-latest-update:has(.ph-update-trace) { border-color: transparent; background: transparent; box-shadow: none; }
+.ph-update-trace { position: absolute; inset: -1px; z-index: -1; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; fill: none; stroke-width: 2; stroke-linejoin: round; }
+.ph-trace-board { fill: var(--panel); stroke: var(--panel-border); }
+.ph-trace-copper { stroke: var(--pcb-trace); stroke-dasharray: 1; }
+.ph-trace-signal { display: none; stroke: var(--pcb-signal); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.05 0.95; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) {
+    /* Routes itself once, then a signal laps it. */
+    & .ph-trace-copper { animation: ph-trace-route 1.6s cubic-bezier(.6, 0, .2, 1) backwards; }
+    & .ph-trace-signal { display: inline; animation: ph-trace-signal 5s linear 1.6s infinite backwards; }
+    & .ph-board-name { transition: background-size .22s ease-out; }
+    & .ph-tools-panel { animation: ph-tools-in .16s ease-out; }
+
+    /* The page's trace is drawn by scrolling: its tip stays three quarters of
+       the way down the screen, and holes and redlines finish as it passes. */
+    @supports (animation-timeline: view()) {
+      & .ph-release:not(:last-child)::before { animation: ph-rail linear both; animation-timeline: view(block 0px 25%); animation-range: entry-crossing 0% entry-crossing 100%; }
+      & .ph-branch path { stroke-dasharray: 1; animation: ph-trace-route linear both; animation-timeline: view(block 0px 12%); animation-range: entry 0% cover 14%; }
+      & .ph-holes > li::before { animation: ph-plate linear both; animation-timeline: view(); animation-range: entry 0% cover 14%; }
+      & .ph-redline del {
+        text-decoration-color: transparent;
+        background: linear-gradient(#f87171, #f87171) no-repeat left 55% / 100% 2px;
+        animation: ph-strike linear both; animation-timeline: view(); animation-range: cover 12% cover 32%;
+      }
+    }
+  }
+}
+@keyframes ph-trace-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ph-trace-signal { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+@keyframes ph-tools-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes ph-rail { from { transform: scaleY(0); } }
+@keyframes ph-plate { from { transform: scale(.2); } }
+@keyframes ph-strike { from { background-size: 0 2px; } }

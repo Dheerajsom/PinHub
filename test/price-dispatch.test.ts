@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { handlePriceDispatch, minDispatchIntervalMs, priceWorkflowUrl } from "@/lib/server/price-dispatch";
 import { DELETE, GET, HEAD, OPTIONS, POST } from "@/app/api/cron/prices/route";
-import { memoryDispatchLease, type DispatchLease } from "@/lib/server/dispatch-lease";
+import { memoryDispatchLease, type DispatchLease, type LeaseClaim } from "@/lib/server/dispatch-lease";
 
 const secret = "s".repeat(40);
 const env = { CRON_SECRET: secret, PRICE_WORKFLOW_TOKEN: "github-test-token" };
@@ -98,8 +98,11 @@ describe("price workflow trigger", () => {
       return line;
     };
     expect(await outcome(undefined, github(null))).toBe("Price trigger: dispatched");
-    expect(await outcome(undefined, github(run("completed", 5)))).toMatch(/skipped \(A price check started recently\)/);
+    expect(await outcome(undefined, github(run("completed", 5)))).toBe("Price trigger: skipped (GitHub ran a price check recently)");
     expect(await outcome(undefined, github(run("queued", 1)))).toMatch(/skipped \(A price check is already running\)/);
+    const leaseThat = (claim: LeaseClaim) => ({ lease: { claim: async () => claim, release: async () => {} } });
+    expect(await outcome(undefined, github(null), leaseThat("active"))).toBe("Price trigger: skipped (Another trigger claimed this window)");
+    expect(await outcome(undefined, github(null), leaseThat("lost"))).toBe("Price trigger: skipped (Another trigger's lease write landed first)");
     expect(await outcome("Bearer wrong", github(null))).toBe("Price trigger: unauthorized");
     expect(await outcome(undefined, github(null), { lease: null })).toBe("Price trigger: not configured");
     expect(await outcome(undefined, github(null), { env: {} })).toBe("Price trigger: not configured");

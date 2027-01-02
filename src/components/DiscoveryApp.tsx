@@ -12,7 +12,6 @@ import {
   GitCompareArrows,
   Layers3,
   LoaderCircle,
-  Search,
   ShieldAlert,
   SlidersHorizontal,
   Star,
@@ -27,9 +26,11 @@ import {
   useRef,
   useState,
   useTransition,
+  type ReactNode,
 } from "react";
 import type { BoardSummary } from "@/lib/board-summary";
 import {
+  asksForFiveVoltTolerance,
   createBoardSearchIndex,
   matchFieldLabels,
   shownMatchReason,
@@ -38,13 +39,11 @@ import {
 import { useFavorites } from "@/lib/favorites";
 import { CircuitBackground } from "@/components/CircuitBackground";
 import { VendorLogo } from "@/components/VendorLogo";
-import { SiteHeader } from "@/components/SiteHeader";
 import { UnknownBoardsNotice } from "@/components/UnknownBoardsNotice";
 import {
   activeCatalogFilterCount,
   boundCatalogQuery,
   defaultCatalogState,
-  maxCatalogQueryLength,
   type CatalogFilterKey,
   type CatalogSort,
 } from "@/lib/catalog-state";
@@ -57,11 +56,14 @@ import {
 import { useCatalogUrlState } from "@/components/catalog/useCatalogUrlState";
 import { useCatalogResults } from "@/components/catalog/useCatalogResults";
 import { FavoriteLimitToast, useFavoriteToggle } from "@/components/catalog/useFavoriteToggle";
-import { useSlashToFocus } from "@/components/catalog/useSlashToFocus";
-import { SortMenu, sortOptionsFor } from "@/components/catalog/SortMenu";
+import { CatalogSearchContext } from "@/components/header/catalog-search";
+import { revealBelowHeader } from "@/components/catalog/reveal-below-header";
+import { ListControls } from "@/components/catalog/ListControls";
 import { PinLookupAnswer } from "@/components/catalog/PinLookupAnswer";
 import { matchesCatalogFilters } from "@/lib/catalog-state";
 import { isPinLikeQuery } from "@/lib/pin-match";
+import { respellQuery } from "@/lib/search-words";
+import { RespelledNote } from "@/components/catalog/RespelledNote";
 
 const discoveryDefaultState = defaultCatalogState;
 const discoverySorts: CatalogSort[] = ["relevance", "catalog", "name", "vendor", "recentlyAdded", "interfaceCount"];
@@ -70,11 +72,14 @@ export function DiscoveryApp({
   catalog,
   initialCompareIds = [],
   unknownBoards,
+  header,
 }: {
   catalog: BoardSummary[];
   initialCompareIds?: string[];
   /** Boards the link asked for that the catalog does not have. */
   unknownBoards?: UnknownBoards;
+  /** `SiteHeader`, rendered by the page on the server. */
+  header?: ReactNode;
 }) {
   const ids = useMemo(() => new Set(catalog.map((board) => board.id)), [catalog]);
   const [compareIds, setCompareIds] = useState<string[]>(() =>
@@ -107,9 +112,9 @@ export function DiscoveryApp({
   // clicks until the new rows are on screen.
   const [paging, startPaging] = useTransition();
   const searchRef = useRef<HTMLInputElement>(null);
+  const filtersToggleRef = useRef<HTMLButtonElement>(null);
   const storedFavorites = useFavorites();
   const { onToggleFavorite, favoriteMessage } = useFavoriteToggle();
-  useSlashToFocus(searchRef);
   const favorites = useMemo(
     () => new Set([...storedFavorites].filter((id) => ids.has(id))),
     [ids, storedFavorites],
@@ -133,10 +138,13 @@ export function DiscoveryApp({
     [catalog],
   );
   const searchIndex = useMemo(() => createBoardSearchIndex(catalog), [catalog]);
-  const filtered = useCatalogResults(searchIndex, state, favorites);
+  const respelled = useMemo(() => respellQuery(state.query, searchIndex), [searchIndex, state.query]);
+  const searchState = useMemo(() => (respelled.changes.length ? { ...state, query: respelled.query } : state), [respelled, state]);
+  const filtered = useCatalogResults(searchIndex, searchState, favorites);
   const lookupEntries = useMemo(() => searchIndex.filter((entry) => matchesCatalogFilters(entry.board, state, favorites)), [searchIndex, state, favorites]);
   // Favorites-only with nothing starred is its own state, not a failed filter.
   const favoritesEmpty = state.favoritesOnly && favorites.size === 0;
+  const asksForTolerance = asksForFiveVoltTolerance(searchState.query);
   const activeCount = activeCatalogFilterCount(state);
   const visible = state.page * 24;
 
@@ -155,6 +163,9 @@ export function DiscoveryApp({
               : current.sort,
       }),
       "replace",
+    );
+    window.requestAnimationFrame(() =>
+      revealBelowHeader(document.getElementById("board-results"), "instant"),
     );
   };
   const toggleFilter = useCallback((key: CatalogFilterKey, value: string) => {
@@ -179,7 +190,28 @@ export function DiscoveryApp({
   return (
     <main className="relative isolate min-h-screen pb-28">
       <CircuitBackground />
-      <SiteHeader current="/compare" width="wide" />
+      <CatalogSearchContext
+        value={{
+          query: state.query,
+          onQuery: setQuery,
+          inputRef: searchRef,
+          filters: {
+            open: filtersOpen,
+            active: activeCount,
+            onToggle: () => {
+              setFiltersOpen(!filtersOpen);
+              if (filtersOpen) return;
+              window.requestAnimationFrame(() =>
+                revealBelowHeader(document.getElementById("compare-filters")),
+              );
+            },
+            panelId: "compare-filters",
+            buttonRef: filtersToggleRef,
+          },
+        }}
+      >
+        {header}
+      </CatalogSearchContext>
       <div className="relative mx-auto max-w-[1560px] px-4 pb-3 pt-5 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-semibold tracking-tight text-white">Compare boards</h1>
         <p className="mt-1 max-w-2xl text-sm leading-6 text-zinc-400">
@@ -189,58 +221,8 @@ export function DiscoveryApp({
         {unknownBoards ? <UnknownBoardsNotice {...unknownBoards} className="mt-3" /> : null}
       </div>
 
-      <div className="sticky top-0 z-40 border-b border-white/10 bg-[var(--panel)]">
-        {/* Below sm the controls wrap into full-width rows, like the catalog
-            command bar and SiteHeader: search; the section links; Filters,
-            Favorites, and the match count; then the sort select on its own
-            row, because its longer labels ("Recently added", "Most
-            interfaces") need ~130px that a shared row at 360px cannot give.
-            A single horizontally scrolling row used to hide Filters and
-            Favorites past the right edge of a 360px screen. From sm up the
-            wrapper below becomes `contents` and the sm: spacing applies, so
-            the toolbar lays out exactly as it always has. */}
-        <div className="mx-auto flex max-w-[1560px] flex-col gap-2 px-4 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5 sm:px-6 sm:py-3 lg:px-8">
-          <label className="relative order-first min-w-0 sm:order-2 sm:flex-1 sm:basis-80">
-            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
-            <input
-              ref={searchRef}
-              value={state.query}
-              maxLength={maxCatalogQueryLength}
-              onChange={(event) => setQuery(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Escape") {
-                  setQuery("");
-                  event.currentTarget.blur();
-                }
-              }}
-              placeholder="Search boards, vendors, pins…"
-              aria-label="Search boards"
-              className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-12 text-sm text-white outline-none transition focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
-            />
-            {state.query ? (
-              <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center text-zinc-500 hover:text-white">
-                <X className="size-4" />
-              </button>
-            ) : (
-              <kbd className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-white/15 px-1.5 py-0.5 font-mono text-[11px] text-zinc-500 sm:block">/</kbd>
-            )}
-          </label>
-          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:contents">
-            <button type="button" onClick={() => setFiltersOpen((open) => !open)} aria-expanded={filtersOpen} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-white/10 bg-[#15181f] px-3 text-sm text-zinc-200 sm:order-3 sm:shrink lg:hidden">
-              <SlidersHorizontal className="size-4 text-cyan-200" /> Filters
-              {activeCount ? <span className="rounded bg-cyan-300/15 px-1.5 font-mono text-xs text-cyan-100">{activeCount}</span> : null}
-            </button>
-            <button type="button" onClick={() => setState((current) => ({ ...current, favoritesOnly: !current.favoritesOnly }))} aria-pressed={state.favoritesOnly} className={clsx("inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border px-3 text-sm transition sm:order-4 sm:shrink", state.favoritesOnly ? "fav-button border-amber-300/60 bg-amber-300/10 text-amber-100" : "border-white/10 bg-[#15181f] text-zinc-300 hover:text-white")}>
-              <Star className={clsx("fav-star size-4", state.favoritesOnly && "fill-amber-300")} /> Favorites
-            </button>
-            <SortMenu value={state.sort} options={sortOptionsFor(discoverySorts, Boolean(state.query))} onChange={(sort) => setState((current) => ({ ...current, sort, page: 1 }))} className="min-w-0 shrink-0 max-sm:order-last max-sm:basis-full sm:order-5" />
-            <span className="sr-only" role="status" aria-live="polite">{filtered.length} matches</span>
-          </div>
-        </div>
-      </div>
-
       <div data-catalog-view className="relative mx-auto grid max-w-[1560px] gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:px-8">
-        <aside className={clsx("ph-filter-rail self-start lg:sticky lg:top-[5.25rem] lg:block lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto", filtersOpen ? "block" : "hidden")}>
+        <aside id="compare-filters" className={clsx("ph-filter-rail self-start lg:sticky lg:top-[5.25rem] lg:block lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto", filtersOpen ? "block" : "hidden")}>
           <div className="flex min-h-11 items-center justify-between border-b border-[var(--panel-border)] bg-[var(--well)] px-3">
             <span className="text-sm font-semibold text-zinc-300">Filters</span>
             {activeCount ? <button type="button" onClick={() => setState(discoveryDefaultState)} className="min-h-11 min-w-11 text-xs text-cyan-200 hover:text-white">Clear all</button> : null}
@@ -257,13 +239,13 @@ export function DiscoveryApp({
           <Facet title="Interfaces" icon={<SlidersHorizontal className="size-4" />} filterKey="interface" values={options.interface} selected={state.interface} onToggle={toggleFilter} collapsed />
           <section className="surface-panel grid gap-2 rounded-lg p-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-white"><Wifi className="size-4" /> Wireless capability</div>
-            <select aria-label="Wireless capability" value={state.wirelessCapability} onChange={(event) => setState((current) => ({ ...current, wirelessCapability: event.target.value as "any" | "has" | "none", page: 1 }))} className="min-h-11 rounded-md border border-white/10 bg-[#0a0c11] px-2.5 text-base sm:text-sm text-zinc-200 outline-none focus:border-cyan-300/60">
+            <select aria-label="Wireless capability" value={state.wirelessCapability} onChange={(event) => setState((current) => ({ ...current, wirelessCapability: event.target.value as "any" | "has" | "none", page: 1 }))} className="min-h-11 rounded-md border border-white/10 bg-[#0a0c11] px-2.5 text-base sm:text-sm text-zinc-200 outline-none focus:border-[var(--focus)]">
               <option value="any">Any</option><option value="has">Has wireless</option><option value="none">No wireless</option>
             </select>
           </section>
           <section className="surface-panel grid gap-2 rounded-lg p-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-white"><BookCheck className="size-4" /> Documentation</div>
-            <select aria-label="Documentation" value={state.officialDocumentation} onChange={(event) => setState((current) => ({ ...current, officialDocumentation: event.target.value as "any" | "has" | "none", page: 1 }))} className="min-h-11 rounded-md border border-white/10 bg-[#0a0c11] px-2.5 text-base sm:text-sm text-zinc-200 outline-none focus:border-cyan-300/60">
+            <select aria-label="Documentation" value={state.officialDocumentation} onChange={(event) => setState((current) => ({ ...current, officialDocumentation: event.target.value as "any" | "has" | "none", page: 1 }))} className="min-h-11 rounded-md border border-white/10 bg-[#0a0c11] px-2.5 text-base sm:text-sm text-zinc-200 outline-none focus:border-[var(--focus)]">
               <option value="any">Any</option><option value="has">Official docs available</option><option value="none">No official source</option>
             </select>
           </section>
@@ -275,11 +257,23 @@ export function DiscoveryApp({
 
         <section id="board-results" aria-label="Board results" className="min-w-0">
           <FavoriteLimitToast message={favoriteMessage} />
-          <PinLookupAnswer query={state.query} search={lookupEntries} collapsed />
-          {isPinLikeQuery(state.query) ? <p className="mb-3 text-xs leading-5 text-zinc-400">Board results use the board part of your query and active filters. Open pin lookup above for recorded signal matches.</p> : null}
+          <RespelledNote changes={respelled.changes} />
+          <PinLookupAnswer query={searchState.query} search={lookupEntries} />
+          {isPinLikeQuery(searchState.query) ? <p className="mb-3 text-xs leading-5 text-zinc-400">Board results use the board part of your query and active filters. Open pin lookup above for recorded signal matches.</p> : null}
+          <div className="ph-list-tools">
+            <ListControls
+              favoritesOnly={state.favoritesOnly}
+              favoriteCount={favorites.size}
+              onFavorites={() => setState((current) => ({ ...current, favoritesOnly: !current.favoritesOnly }))}
+              sort={state.sort}
+              sorts={discoverySorts}
+              hasQuery={Boolean(state.query)}
+              onSort={(sort) => setState((current) => ({ ...current, sort, page: 1 }))}
+            />
+          </div>
           <div className="grid gap-3 xl:grid-cols-2">
             {filtered.slice(0, visible).map(({ board, matchedBy }, index) => (
-              <BoardCard key={board.id} board={board} matchedBy={shownMatchReason(matchedBy)} favorite={favorites.has(board.id)} comparing={compareIds.includes(board.id)} compareFull={compareIds.length === maxComparedBoards} onFavorite={onToggleFavorite} onCompare={toggleCompare} index={index} />
+              <BoardCard key={board.id} board={board} matchedBy={shownMatchReason(matchedBy)} limits={asksForTolerance ? board.fiveVoltLimits : undefined} favorite={favorites.has(board.id)} comparing={compareIds.includes(board.id)} compareFull={compareIds.length === maxComparedBoards} onFavorite={onToggleFavorite} onCompare={toggleCompare} index={index} />
             ))}
           </div>
           {visible < filtered.length ? (
@@ -295,7 +289,7 @@ export function DiscoveryApp({
               }
               disabled={paging}
               aria-disabled={paging}
-              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#14161d] text-sm text-zinc-300 transition hover:border-cyan-300/40 hover:text-white disabled:cursor-progress disabled:text-zinc-500"
+              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#14161d] text-sm text-zinc-300 transition hover:border-white/25 hover:text-white disabled:cursor-progress disabled:text-zinc-500"
             >
               {paging ? (
                 <>
@@ -324,7 +318,7 @@ export function DiscoveryApp({
                 <Database className="mx-auto size-8 text-zinc-500" />
                 <h2 className="mt-4 text-lg font-semibold text-white">No boards match this stack</h2>
                 <p className="mt-2 text-sm text-zinc-400">Remove one constraint or clear the complete filter set.</p>
-                <button type="button" onClick={() => setState(discoveryDefaultState)} className="mt-4 min-h-11 rounded-lg border border-cyan-300/50 bg-cyan-300/10 px-4 py-2 text-sm text-cyan-50">Reset filters</button>
+                <button type="button" onClick={() => setState(discoveryDefaultState)} className="mt-4 min-h-11 rounded-lg border border-transparent bg-cyan-300/10 px-4 py-2 text-sm text-cyan-50">Reset filters</button>
               </div>
             )
           ) : null}
@@ -376,7 +370,7 @@ function Facet({
 }) {
   const content = <div className="mt-2 grid gap-1">{description ? <p className="mb-1 text-xs leading-5 text-zinc-400">{description}</p> : null}{values.map((value) => {
     const active = selected.includes(value);
-    return <button key={value} type="button" onClick={() => onToggle(filterKey, value)} aria-pressed={active} className={clsx("flex min-h-11 items-center gap-2 rounded-md border px-2.5 text-left text-sm transition", active ? "border-cyan-300/60 bg-cyan-300/10 text-cyan-50" : "border-transparent text-zinc-400 hover:bg-white/[0.05] hover:text-white")}>{active ? <Check className="size-3.5 text-cyan-200" /> : <span className="size-3.5 rounded border border-white/15" />}{value}</button>;
+    return <button key={value} type="button" onClick={() => onToggle(filterKey, value)} aria-pressed={active} className={clsx("flex min-h-11 items-center gap-2 rounded-md border px-2.5 text-left text-sm transition", active ? "border-transparent bg-cyan-300/10 text-cyan-50" : "border-transparent text-zinc-400 hover:bg-white/[0.05] hover:text-white")}>{active ? <Check className="size-3.5 text-cyan-200" /> : <span className="size-3.5 rounded border border-white/15" />}{value}</button>;
   })}</div>;
   return <section className="surface-panel rounded-lg p-3">{collapsed ? <details><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-white">{icon}{title}<span className="ml-auto text-xs text-zinc-500">{selected.length || values.length}</span></summary>{content}</details> : <><div className="flex items-center gap-2 text-sm font-semibold text-white">{icon}{title}</div>{content}</>}</section>;
 }
@@ -384,6 +378,7 @@ function Facet({
 function BoardCard({
   board,
   matchedBy,
+  limits,
   favorite,
   comparing,
   compareFull,
@@ -393,6 +388,8 @@ function BoardCard({
 }: {
   board: BoardSummary;
   matchedBy: BoardMatchField | null;
+  /** The record's words on which pins tolerate 5 V, when that is the search. */
+  limits?: string;
   favorite: boolean;
   comparing: boolean;
   compareFull: boolean;
@@ -401,18 +398,18 @@ function BoardCard({
   index: number;
 }) {
   return (
-    <article className="discovery-card surface-panel group relative flex flex-col overflow-hidden rounded-xl p-4 transition hover:border-cyan-300/35 hover:bg-[#171b22]" style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}>
+    <article className="discovery-card surface-panel group relative flex flex-col overflow-hidden rounded-xl p-4 transition hover:border-white/25 hover:bg-[var(--panel-hover)]" style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}>
       <div className="flex items-start gap-3">
         <VendorLogo vendor={board.vendor} size={30} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={`/boards/${board.id}`} className="text-base font-semibold text-white outline-none before:absolute before:inset-0 before:z-0 focus-visible:before:ring-2 focus-visible:before:ring-cyan-300">{board.name}</Link>
+            <Link href={`/boards/${board.id}`} className="text-base font-semibold text-white outline-none before:absolute before:inset-0 before:z-0 focus-visible:before:ring-2 focus-visible:before:ring-[var(--focus)]">{board.name}</Link>
             {board.hasPinout ? <span className="rounded border border-emerald-400/35 bg-emerald-400/10 px-1.5 py-0.5 text-[10px] text-emerald-100">Pin map</span> : null}
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-zinc-500">
             <span>{board.vendor} · {board.discovery.computeClass}</span>
             {matchedBy ? (
-              <span className="rounded border border-cyan-300/25 bg-cyan-300/[0.07] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.1em] text-cyan-200/90">
+              <span className="rounded border border-transparent bg-cyan-300/[0.07] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.1em] text-cyan-200/90">
                 <span className="sr-only">Matched by {matchFieldLabels[matchedBy]}</span>
                 <span aria-hidden="true">{matchFieldLabels[matchedBy]} match</span>
               </span>
@@ -422,6 +419,7 @@ function BoardCard({
         <button type="button" onClick={() => onFavorite(board.id)} aria-label={favorite ? `Remove ${board.name} from favorites` : `Add ${board.name} to favorites`} aria-pressed={favorite} className="relative z-10 grid size-11 place-items-center rounded-md text-zinc-500 transition hover:bg-white/[0.06] hover:text-amber-200"><Star className={clsx("size-4", favorite && "fill-amber-300 text-amber-300")} /></button>
       </div>
       <p className="mt-3 line-clamp-2 text-sm leading-6 text-zinc-400">{board.description}</p>
+      {limits ? <p className="mt-2 text-[13px] leading-5 text-orange-200">{limits}</p> : null}
       <dl className="my-3 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[var(--panel-border)] bg-[var(--panel-border)] text-[13px]">
         <CardSpec label="Processor" value={board.processor} />
         <CardSpec label="Logic" value={board.discovery.logicProfile} />
@@ -430,7 +428,7 @@ function BoardCard({
       </dl>
       <div className="relative z-10 mt-auto flex items-center justify-between gap-3 border-t border-white/8 pt-3">
         <span className={clsx("inline-flex items-center gap-1.5 text-xs", board.warningCount ? "text-orange-200" : "text-zinc-500")}><ShieldAlert className="size-3.5" />{board.warningCount} wiring {board.warningCount === 1 ? "caution" : "cautions"}</span>
-        <button type="button" onClick={() => onCompare(board.id)} disabled={compareFull && !comparing} aria-pressed={comparing} className={clsx("inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition", comparing ? "border-cyan-300/60 bg-cyan-300/12 text-cyan-50" : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-cyan-300/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-35")}><GitCompareArrows className="size-3.5" />{comparing ? "Selected" : "Compare"}</button>
+        <button type="button" onClick={() => onCompare(board.id)} disabled={compareFull && !comparing} aria-pressed={comparing} className={clsx("inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition", comparing ? "border-transparent bg-cyan-300/12 text-cyan-50" : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-35")}><GitCompareArrows className="size-3.5" />{comparing ? "Selected" : "Compare"}</button>
       </div>
     </article>
   );

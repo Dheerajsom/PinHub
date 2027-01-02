@@ -42,3 +42,55 @@ for (const { name, q } of boards) {
     expect(upright).toEqual([]);
   });
 }
+
+// GPIO11 used to wrap after its first 1, so the Nano ESP32's A4 read as GPIO1,
+// which is A0. A name longer than nine characters may break after "_" or "-".
+for (const { id, name, width, filters } of [
+  { id: "nano esp32", name: "Arduino Nano ESP32", width: 1430, filters: false },
+  { id: "raspberry pi 5", name: "Raspberry Pi 5", width: 1440, filters: true },
+  { id: "teensy 4.1", name: "Teensy 4.1", width: 1440, filters: true },
+  { id: "DOIT ESP32", name: "DOIT ESP32 DevKit V1 (30-pin)", width: 390, filters: false },
+  { id: "radxa zero 3w", name: "Radxa ZERO 3W", width: 360, filters: false },
+]) {
+  test(`no pin name is cut in two: ${name} at ${width} px${filters ? " with Filters open" : ""}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/?${new URLSearchParams({ q: id })}`);
+    const show = page.getByRole("button", { name: `Show ${name} details`, exact: true });
+    const select = page.getByRole("button", { name: `Select ${name}`, exact: true });
+    await show.or(select).click();
+    if (filters) await page.locator("button:visible", { hasText: "Filters" }).first().click();
+    await expect(page.getByRole("heading", { level: 2, name, exact: true }).last()).toBeVisible();
+    await expect(page.locator(".ph-pin-aliases:visible").first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const names = () => page.locator(".ph-pin-label:visible, .ph-pin-aliases:visible").evaluateAll((parts) => {
+      const cut: string[] = [];
+      let count = 0;
+      for (const part of parts) {
+        // Every character with the line it is on, whichever element holds it.
+        const characters: { text: string; top: number }[] = [];
+        const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          [...node.textContent!].forEach((text, at) => {
+            const range = document.createRange();
+            range.setStart(node, at);
+            range.setEnd(node, at + 1);
+            characters.push({ text, top: Math.round(range.getBoundingClientRect().top) });
+          });
+        }
+        const line = characters.map(({ text }) => text).join("");
+        for (const match of line.matchAll(/[^\s,/]+/g)) {
+          count += 1;
+          const inName = characters.slice(match.index, match.index + match[0].length);
+          const breaks = inName.filter((character, at) => at > 0 && character.top !== inName[at - 1].top
+            && !(match[0].length > 9 && /[_-]/.test(inName[at - 1].text)));
+          if (breaks.length) cut.push(match[0]);
+        }
+      }
+      return { count, cut };
+    });
+    const result = await names();
+    expect(result.count).toBeGreaterThan(25);
+    expect(result.cut).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

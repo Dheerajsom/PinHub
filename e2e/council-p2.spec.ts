@@ -29,6 +29,7 @@ test.describe("light theme", () => {
 
 test("the inspector makes the header and footer inert while open", async ({ page }) => {
   await page.goto("/");
+  await page.getByRole("tab", { name: "Dynamic", exact: true }).click();
   await page.getByRole("button", { name: "Inspect", exact: true }).first().click();
   const dialog = page.getByRole("dialog", { name: /pinout inspector$/ });
   await expect(dialog).toBeVisible();
@@ -87,6 +88,7 @@ test.describe("price trigger route", () => {
 test("the category facet stays open when its filter is cleared", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/?category=Microcontroller");
+  await page.locator("#catalog-workspace").getByRole("button", { name: /^Filters/ }).click();
   const disclosure = page.locator("details", { has: page.locator("summary", { hasText: "Catalog category" }) });
   await expect(disclosure).toHaveAttribute("open", "");
   await disclosure.getByRole("button", { name: /^All/ }).click();

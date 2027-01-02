@@ -13,6 +13,8 @@ import type { Board } from "@/lib/boards";
 import { summarizeBoard } from "@/lib/board-summary";
 import { maxCatalogQueryLength } from "@/lib/catalog-state";
 import { PinHubApp } from "@/components/PinHubApp";
+import { SiteHeader } from "@/components/SiteHeader";
+import { LatestUpdate } from "@/components/updates/LatestUpdate";
 import { flushUrl } from "@/lib/url-writer";
 
 // The detail panel is exercised by its own tests; here it is stubbed so these
@@ -58,7 +60,7 @@ const catalog = [pi5, hat, ...extras].map(summarizeBoard);
 
 function setViewport(desktop: boolean) {
   window.matchMedia = ((query: string) => ({
-    matches: query.includes("min-width: 1280px") ? desktop : false,
+    matches: query.includes("min-width: 1024px") ? desktop : false,
     media: query,
     onchange: null,
     addEventListener: () => {},
@@ -71,7 +73,7 @@ function setViewport(desktop: boolean) {
 
 function renderApp() {
   return render(
-    <PinHubApp catalog={catalog} initialBoard={pi5} sourceCount={2} />,
+    <PinHubApp catalog={catalog} initialBoard={pi5} header={<SiteHeader current="/" />} latestUpdate={<LatestUpdate />} />,
   );
 }
 
@@ -274,7 +276,7 @@ describe("PinHubApp regressions (2026-09-24 cleanup)", () => {
     const connector = withQwiic.find((item) => item.id === "qwiic-board")!.discovery.connectorEcosystems[0];
     expect(connector).toBeTruthy();
     history.replaceState(null, "", `/?connector=${encodeURIComponent(connector)}`);
-    render(<PinHubApp catalog={withQwiic} initialBoard={pi5} sourceCount={2} />);
+    render(<PinHubApp catalog={withQwiic} initialBoard={pi5} />);
 
     const chip = await screen.findByRole("button", { name: `Remove Connector: ${connector} filter` });
     fireEvent.click(chip);
@@ -339,15 +341,6 @@ describe("PinHubApp regressions (2026-09-24 cleanup)", () => {
     expect(screen.getByRole("region", { name: "Sensor HAT details" })).toBeTruthy();
   });
 
-  it("labels the first-screen shortcuts as common boards without a ranking", () => {
-    setViewport(true);
-    renderApp();
-    const section = screen.getByRole("region", { name: "Common boards" });
-    expect(within(section).getByRole("button", { name: "Inspect Raspberry Pi 5" })).toBeTruthy();
-    expect(within(section).queryByText("01")).toBeNull();
-    expect(screen.queryByText(/Trending/i)).toBeNull();
-  });
-
   it("keeps the first screen free of filler text and duplicate controls", () => {
     // Regression: the catalog announced its result count visibly, labelled
     // rows "Board diagram", counted its own "reference picks", carried a
@@ -363,36 +356,68 @@ describe("PinHubApp regressions (2026-09-24 cleanup)", () => {
     expect(screen.queryByText("Board diagram")).toBeNull();
     expect(screen.queryByText(/reference picks/)).toBeNull();
     expect(screen.queryByText("Curation notes")).toBeNull();
+    expect(screen.queryByText("Common boards")).toBeNull();
     expect(screen.queryByRole("link", { name: /^Compare Raspberry Pi/ })).toBeNull();
     // Active filters are marked by their pressed styling alone, not a dot.
     const active = screen.getAllByRole("button", { pressed: true, name: /^All/ })[0];
     expect(active.querySelector(".rounded-full.bg-cyan-300")).toBeNull();
   });
 
-  it("reads out the catalog's board, interface, and source counts in the header", () => {
+  it("says what the search box understands, and offers searches to try", () => {
+    setViewport(true);
+    renderApp();
+    expect(screen.getByRole("textbox", { name: "Search boards" }).getAttribute("placeholder")).toBe(
+      "Search boards, pins or interfaces…",
+    );
+    fireEvent.focus(screen.getByRole("textbox", { name: "Search boards" }));
+    const tries = screen.getByRole("group", { name: "Searches to try" });
+    fireEvent.click(within(tries).getByRole("button", { name: "I2C" }));
+    expect(screen.getByRole("textbox", { name: "Search boards" })).toHaveProperty("value", "I2C");
+    expect(screen.queryByRole("group", { name: "Searches to try" })).toBeNull();
+  });
+
+  it("puts the latest update above the list and drops it while searching", async () => {
+    setViewport(true);
+    renderApp();
+    const update = screen.getByRole("link", { name: /See what changed/ });
+    expect(update.getAttribute("href")).toBe("/updates");
+    const list = document.querySelector(".ph-results")!;
+    expect(update.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.change(screen.getByRole("textbox", { name: "Search boards" }), { target: { value: "sensor" } });
+    await waitFor(() => expect(screen.queryByRole("link", { name: /See what changed/ })).toBeNull());
+  });
+});
+
+describe("PinHubApp list controls", () => {
+  it("keeps Favorites and the sort above the list, with or without a search", async () => {
     setViewport(true);
     const { container } = renderApp();
-    const readout = container.querySelector("header dl")!;
-    const pairs = [...readout.querySelectorAll("div")].map((cell) => [
-      cell.querySelector("dt")?.textContent,
-      cell.querySelector("dd")?.textContent,
-    ]);
-    expect(pairs).toEqual([
-      ["Boards", String(catalog.length)],
-      ["Interfaces", expect.stringMatching(/^\d+$/)],
-      ["Sources", "2"],
-    ]);
+    const tools = container.querySelector<HTMLElement>(".ph-bench-bar")!;
+    const list = container.querySelector(".ph-results")!;
+    const favorites = () => within(tools).getByRole("button", { name: /^Favorites/ });
+    const sort = () => within(tools).getByRole("combobox", { name: "Sort boards" });
+    expect(tools.parentElement!.contains(list)).toBe(true);
+    expect(tools.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(favorites() && sort()).toBeTruthy();
+
+    // The filter panel has an I2C token too, folded away.
+    fireEvent.click(within(container.querySelector<HTMLElement>(".ph-queries")!).getByRole("button", { name: "I2C" }));
+    expect((screen.getByLabelText("Search boards") as HTMLInputElement).value).toBe("I2C");
+    await waitFor(() => expect(container.querySelector(".ph-queries")).toBeNull());
+    expect(favorites() && sort()).toBeTruthy();
   });
 });
 
 describe("PinHubApp active filters", () => {
-  it("lists them inside the Platform panel and adds nothing to the command bar", async () => {
+  it("lists them above the boards and adds only a count to the header", async () => {
     setViewport(true);
     history.replaceState(null, "", "/?category=Microcontroller&pinout=yes");
     const { container } = renderApp();
     const group = await screen.findByRole("group", { name: "Active filters" });
-    expect(group.closest("section")!.textContent).toMatch(/^Platform/);
-    expect(container.querySelector(".ph-commandbar")!.contains(group)).toBe(false);
+    expect(group.closest("section")!.id).toBe("board-results");
+    const header = container.querySelector("[data-sticky-header]")!;
+    expect(header.contains(group)).toBe(false);
+    expect(within(header as HTMLElement).getByRole("button", { name: /^Filters\s*2$/ })).toBeTruthy();
     expect(group.textContent).toMatch(/^Active filters 2/);
     expect(within(group).getAllByRole("button").map((button) => button.textContent)).toEqual([
       "Reset",
@@ -401,7 +426,7 @@ describe("PinHubApp active filters", () => {
     ]);
   });
 
-  it("keeps focus in the panel as filters are removed", async () => {
+  it("keeps focus on the bench as filters are removed", async () => {
     setViewport(true);
     history.replaceState(null, "", "/?category=Microcontroller&pinout=yes");
     renderApp();
@@ -410,9 +435,53 @@ describe("PinHubApp active filters", () => {
     expect(screen.getByRole("group", { name: "Active filters" }).textContent).toMatch(/^Active filters 1/);
     const category = screen.getByRole("button", { name: "Remove Microcontroller filter" });
     expect(document.activeElement).toBe(category);
-    const platform = category.closest("section")!;
     fireEvent.click(category);
     expect(screen.queryByRole("group", { name: "Active filters" })).toBeNull();
-    expect(document.activeElement).toBe(within(platform).getAllByRole("button")[0]);
+    expect(document.activeElement).toBe(
+      within(screen.getByRole("group", { name: "Platform" })).getAllByRole("button")[0],
+    );
+  });
+});
+
+describe("the brand on the catalog", () => {
+  it("starts the catalog over: search, filters, open panels, and selected board", async () => {
+    setViewport(true);
+    const scrollTo = vi.fn();
+    vi.stubGlobal("scrollTo", scrollTo);
+    history.replaceState(null, "", "/?q=filler&category=Microcontroller");
+    renderApp();
+    const search = screen.getByLabelText("Search boards") as HTMLInputElement;
+    await screen.findByRole("group", { name: "Active filters" });
+    expect(search.value).toBe("filler");
+    fireEvent.click(screen.getByRole("button", { name: "Select Filler Board 1" }));
+
+    const brand = within(screen.getByRole("heading", { level: 1, name: "PinHub" })).getByRole("link");
+    expect(brand.getAttribute("href")).toBe("/");
+    expect(fireEvent.click(brand)).toBe(false);
+
+    expect(search.value).toBe("");
+    expect(screen.queryByRole("group", { name: "Active filters" })).toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "Raspberry Pi 5" })).toBeTruthy();
+    expect(location.pathname + location.search).toBe("/");
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
+  });
+
+  it("closes the board that is open on a phone", () => {
+    setViewport(false);
+    vi.stubGlobal("scrollTo", vi.fn());
+    renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "Show Sensor HAT details" }));
+    expect(screen.getByRole("region", { name: "Sensor HAT details" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("link", { name: "PinHub" }));
+    expect(screen.queryByRole("region", { name: "Sensor HAT details" })).toBeNull();
+  });
+
+  it("leaves a click that asks for a new tab to the browser", () => {
+    setViewport(true);
+    renderApp();
+    const search = screen.getByLabelText("Search boards") as HTMLInputElement;
+    fireEvent.change(search, { target: { value: "sensor" } });
+    fireEvent.click(screen.getByRole("link", { name: "PinHub" }), { ctrlKey: true });
+    expect(search.value).toBe("sensor");
   });
 });

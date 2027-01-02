@@ -25,7 +25,7 @@ import { clearFavorites, useFavorites } from "@/lib/favorites";
 import { clearAllPinhubData } from "@/lib/local-data";
 import { setMotionChoice, useMotionChoice, type MotionChoice } from "@/lib/motion";
 import { usePersonalLibrary } from "@/lib/personal-library";
-import { setPinoutTab, usePinoutTab, type PinoutTab } from "@/lib/pinout-tab";
+import { defaultPinoutTab, setPinoutTab, usePinoutTab, type PinoutTab } from "@/lib/pinout-tab";
 import { setThemeChoice, useShownTheme, useThemeChoice, type ThemeChoice } from "@/lib/theme";
 
 const focusableSelector =
@@ -56,7 +56,7 @@ export function SettingsMenu() {
         aria-label="Settings"
         title="Settings"
         onClick={() => setOpen(true)}
-        className="ph-chrome-button ph-settings-trigger grid size-11 shrink-0 place-items-center rounded-xl text-zinc-300 transition hover:text-white active:scale-[0.96]"
+        className="ph-chrome-button ph-settings-trigger grid size-11 shrink-0 place-items-center rounded-xl transition active:scale-[0.96]"
       >
         <Settings className="size-4" aria-hidden="true" />
       </button>
@@ -188,7 +188,7 @@ function SettingsPanel() {
   const collectionCount = library.collections.length;
   const nothingSaved = favoriteCount === 0 && recentCount === 0 && collectionCount === 0;
   const allDefaults =
-    theme === "system" && colorway === defaultColorway && motion === "system" && pinoutTab === "dynamic";
+    theme === "system" && colorway === defaultColorway && motion === "system" && pinoutTab === defaultPinoutTab;
 
   return (
     <div className="ph-settings-body">
@@ -283,7 +283,7 @@ function SettingsPanel() {
           </p>
           <Link
             href="/privacy"
-            className="inline-flex min-h-11 items-center self-start rounded-lg text-xs text-zinc-400 underline decoration-zinc-600 underline-offset-4 hover:text-white outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70"
+            className="inline-flex min-h-11 items-center self-start rounded-lg text-xs text-zinc-400 underline decoration-zinc-600 underline-offset-4 hover:text-white outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
           >
             What PinHub stores and why
           </Link>

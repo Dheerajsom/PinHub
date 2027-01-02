@@ -30,14 +30,14 @@ export default function NotFound() {
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
             <Link
               href="/"
-              className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-cyan-300/40 bg-cyan-300/10 px-4 text-sm font-medium text-cyan-50 transition hover:bg-cyan-300/20"
+              className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-transparent bg-cyan-300/10 px-4 text-sm font-medium text-cyan-50 transition hover:bg-cyan-300/20"
             >
               <CircuitBoard className="size-4" aria-hidden="true" />
               Search the catalog
             </Link>
             <Link
               href="/compare"
-              className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#15181f] px-4 text-sm font-medium text-zinc-200 transition hover:border-cyan-300/40 hover:text-white"
+              className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#15181f] px-4 text-sm font-medium text-zinc-200 transition hover:border-white/25 hover:text-white"
             >
               <GitCompareArrows className="size-4" aria-hidden="true" />
               Browse and compare

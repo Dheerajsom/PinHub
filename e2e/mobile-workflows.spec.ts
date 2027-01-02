@@ -102,6 +102,7 @@ for (const viewport of viewports) {
       await page.goto("/");
       await page.getByRole("textbox", { name: "Search boards", exact: true }).fill("raspberry pi pico");
       await page.getByRole("button", { name: "Show Raspberry Pi Pico details", exact: true }).tap();
+      await page.getByRole("tab", { name: "Dynamic", exact: true }).tap();
       await page.getByRole("button", { name: "Inspect", exact: true }).tap();
       const inspector = page.getByRole("dialog", { name: "Raspberry Pi Pico pinout inspector" });
       await expect(inspector).toBeVisible();
@@ -178,9 +179,9 @@ for (const viewport of viewports) {
       await page.goto("/prices");
       await expectPageFits(page);
       await page.screenshot({ path: testInfo.outputPath("prices.png") });
-      await page.getByRole("searchbox", { name: "Search board prices" }).fill("not-a-real-board-xyz");
+      await page.getByRole("textbox", { name: "Search board prices" }).fill("not-a-real-board-xyz");
       await expect(page.getByRole("heading", { name: "No matching listings" })).toBeVisible();
-      await page.getByRole("button", { name: "Clear price search" }).tap();
+      await page.getByRole("button", { name: "Clear search" }).tap();
       await page.getByRole("button", { name: "SBCs", exact: true }).tap();
       await expect(page.getByRole("button", { name: "SBCs", exact: true })).toHaveAttribute("aria-pressed", "true");
       await page.reload();
@@ -195,7 +196,7 @@ for (const viewport of viewports) {
       // so expectPageFits alone could not catch it; check each control's box.
       await page.goto("/compare");
       await expectPageFits(page);
-      const toolbar = page.locator("main .sticky").first();
+      const toolbar = page.getByRole("main");
       const controls = [
         toolbar.getByRole("button", { name: /^Favorites/ }),
         toolbar.getByRole("combobox", { name: "Sort boards" }),
@@ -211,7 +212,7 @@ for (const viewport of viewports) {
       }
       // The sort menu, including "Best match" (shown once a query exists),
       // opens fully on screen with every option a full touch target.
-      await toolbar.getByRole("searchbox", { name: "Search boards" }).or(toolbar.getByRole("textbox", { name: "Search boards" })).fill("esp32");
+      await toolbar.getByRole("textbox", { name: "Search boards" }).fill("esp32");
       const sort = toolbar.getByRole("combobox", { name: "Sort boards" });
       await expect(sort).toHaveText("Best match");
       await sort.tap();
