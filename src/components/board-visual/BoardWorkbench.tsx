@@ -75,7 +75,7 @@ function BoardWorkbenchView({
   const selectedKey = urlState.pin;
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState(useReplacedFieldTyping(searchRef, searchId));
+  const [query, setQuery] = useReplacedFieldTyping(searchRef, searchId);
   // `?show=` holds the active "Show pins" chips, so a filtered view can be
   // shared and the back button steps through filter changes. An old `?role=`
   // link opens with the matching chip on; a role with no chip (debug, system,

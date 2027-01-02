@@ -73,3 +73,17 @@ Verification: lint, typecheck, `audit:ci`, the production build, and the CLI's
 and all 352 browser tests with no retries (1 new). Both cases were looked at by eye at
 1440 × 900 and 390 × 844 in both themes, with no sideways overflow or console errors. No
 real phone was used, and `mobile-mojo` was not run.
+
+## Release check: a tap on the pin search was lost
+
+- **Finding.** With `main` merged in, one browser test failed in the full run: "pinout
+  search, pin selection" at 844 × 390. Repeated under load, it failed 11 times in 200. A
+  trace showed why. The prerendered search field is replaced when the page's code arrives.
+  If it was focused but still empty, the new field did not get the focus, so everything
+  typed next went nowhere. A person on a slow phone would have met the same thing.
+- **Change.** `useReplacedFieldTyping` hands over focus from an empty field too. It also
+  keeps text typed in the moment between the new field's render and the swap.
+- **Result.** 200 passes in 200. `test/early-typing.test.tsx` covers both cases.
+- Lint, typecheck, `audit:ci`, the build, the `cli/` checks, all 3,407 unit tests, and all
+  352 browser tests pass with no retries, with `main` and its dependency updates merged in.
+  `audit:ci` and the `cli/` checks ran before this last fix, which changes neither.
