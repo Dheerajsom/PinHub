@@ -887,8 +887,11 @@ version.)
   under 30 days old, a trace routes itself around the catalog's update line and
   carries a signal round it. The box has no vias: the owner asked for the trace
   alone. Opening `/updates` turns it off (`src/lib/updates-seen.ts`). The line
-  shows below 1024 px; wider screens have only the plain Updates link. An LED
-  beside that link was tried, and the owner turned it down.
+  shows below 1024 px. The Updates link in the navbar gets the same trace on every
+  page and at every width, over a faint green fill, so anyone who opens PinHub
+  sees there is something new. There the signal rests between laps. An LED beside
+  that link was tried, and the owner turned it down; the trace is what they asked
+  for instead (2027-01-01).
 - **PCB green** (`--pcb-trace`) means "update" and is the same in every
   colorway. It is not the prices green or the official emerald.
 - **Reduced motion**, from the system or Settings, shows the finished drawing:
@@ -898,7 +901,9 @@ version.)
   filtered list can be shared.
 - **Entry points:** the navbar and footer on every page, and one line on the
   catalog below 1024 px (§26).
-- `src/lib/updates.ts` holds the log, which starts on 25 December 2026. `test/updates.test.tsx` fails when a board
+- `src/lib/updates.ts` holds the log, which starts on 1 January 2027, the
+  day the page went live. Its boards and corrections reached the catalog on 25 December 2026;
+  a release carries the day it was announced. `test/updates.test.tsx` fails when a board
   joins the catalog without being listed there.
 
 ## 26. One header (2026-12-25)
@@ -925,8 +930,8 @@ section 21. The styles are in `src/app/header.css`.
   returns to the search.
 - **Four entries:** Pin Maps, Tools, Prices, Updates. The current one is accent
   text over a line on the bar's lower edge, with no fill. The rest are neutral,
-  except Prices, which is the green of prices everywhere. Nothing marks an
-  unread release here.
+  except Prices, which is the green of prices everywhere. Updates is
+  traced in green while a release is unopened (§25).
 - **Compare is a tool.** Tools has two groups in the order a project meets them:
   *Choose a board* (Board finder, Compare boards) and *Wire and code it* (Pin
   planner, Code check, Connect two boards).

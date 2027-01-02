@@ -9,6 +9,20 @@ export function MarkUpdatesSeen({ latest }: { latest: string }) {
   return null;
 }
 
+/**
+ * In the navbar: the Updates link is traced until the newest release is opened,
+ * on every page and at every width. The word is for screen readers.
+ */
+export function UpdateNavSignal({ latest }: { latest: string }) {
+  if (!useNewUpdate(latest)) return null;
+  return (
+    <>
+      <span className="ph-nav-trace" aria-hidden="true"><UpdateTrace latest={latest} /></span>
+      <span className="sr-only"> (new)</span>
+    </>
+  );
+}
+
 const inset = 1.5;
 const chamfer = 9;
 const startX = 30;

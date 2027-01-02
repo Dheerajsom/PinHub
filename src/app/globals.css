@@ -2909,7 +2909,7 @@ button {
 }
 
 /* ---------------------------------------------------------------------------
-   Updates (/updates, the catalog's update line, and the nav LED). Releases hang
+   Updates (/updates, the catalog's update line, and the Updates link). Releases hang
    off one PCB trace; list bullets are plated holes. Surfaces and text come from
    the theme variables, so both themes and every colorway follow. `--pcb-trace`
    is the same in every colorway and means "update" and nothing else.
@@ -3054,6 +3054,8 @@ button {
     /* Routes itself once, then a signal laps it. */
     & .ph-trace-copper { animation: ph-trace-route 1.6s cubic-bezier(.6, 0, .2, 1) backwards; }
     & .ph-trace-signal { display: inline; animation: ph-trace-signal 5s linear 1.6s infinite backwards; }
+    /* On every page, so it rests between laps. */
+    & .ph-nav-trace .ph-trace-signal { animation: ph-trace-lap 6s linear 1.6s infinite backwards; }
     & .ph-board-name { transition: background-size .22s ease-out; }
     & .ph-tools-panel { animation: ph-tools-in .16s ease-out; }
 
@@ -3073,6 +3075,7 @@ button {
 }
 @keyframes ph-trace-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes ph-trace-signal { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+@keyframes ph-trace-lap { from { stroke-dashoffset: 0; } 40% { stroke-dashoffset: -1; opacity: 1; } 45%, 95% { stroke-dashoffset: -1; opacity: 0; } to { stroke-dashoffset: -1; opacity: 1; } }
 @keyframes ph-tools-in { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes ph-rail { from { transform: scaleY(0); } }
 @keyframes ph-plate { from { transform: scale(.2); } }

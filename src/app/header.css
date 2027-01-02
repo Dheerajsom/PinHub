@@ -109,6 +109,14 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .ph-header .ph-nav-prices:hover { color: #b6f5d4; }
 :root[data-theme="light"][data-colorway] .ph-header .ph-nav-prices { color: #166534; }
 :root[data-theme="light"][data-colorway] .ph-header .ph-nav-prices:hover { color: #14532d; }
+/* An unopened release: the trace from the catalog's update line, routed round
+   the Updates link (globals.css draws and animates it). It is out of the flow,
+   so nothing in the bar moves. The bar is dark in both themes of the default
+   skin, and takes the theme's own greens in the other colorways. */
+.ph-section-link:has(.ph-nav-trace) { isolation: isolate; }
+.ph-nav-trace { position: absolute; z-index: -1; inset: 4px 1px 6px; pointer-events: none; }
+:root:not([data-colorway]) .ph-nav-trace { --pcb-trace: #35c274; --pcb-signal: #c9ffdf; }
+.ph-nav-trace .ph-trace-board { fill: color-mix(in srgb, var(--pcb-trace) 16%, transparent); stroke: none; }
 .ph-header :is(.ph-section-link, .ph-chrome-button, .ph-home, .ph-home > a):focus-visible { outline-color: var(--bar-ink-strong); outline-offset: -2px; }
 /* Its box ends at the chip and the last letter, so the ring goes around them. */
 .ph-header :is(.ph-home, .ph-home > a):focus-visible { outline-offset: 2px; }
@@ -232,6 +240,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   .ph-navigation { display: contents; }
   .ph-navigation > * { grid-row: 1; align-self: stretch; }
   .ph-navigation > :last-child { grid-area: updates; }
+  .ph-nav-trace { inset: 11px 0; }
   .ph-home { margin-right: 8px; }
   .ph-bar-search { margin-inline: 12px; }
 }

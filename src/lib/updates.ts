@@ -2,7 +2,8 @@
  * What changed on PinHub, newest first: the record behind /updates.
  *
  * Rules for an entry (test/updates.test.ts enforces them):
- * - `date` is the UTC day the change reached pinhub.dev.
+ * - `date` is the day the release was announced on this page. The changes may have
+ *   been live before that.
  * - Every board added to the catalog is listed under the release that added it.
  * - A corrected pin's `now` is what the catalog says today. If a later change
  *   moves it again, edit the older entry too, or drop the pin from it.
@@ -44,7 +45,7 @@ export const boardsBeforeFirstRelease = 196;
 
 export const releases: readonly Release[] = [
   {
-    date: "2026-12-25",
+    date: "2027-01-01",
     corrections: [
       {
         title: "The 5V and 3V3 pads were numbered the wrong way round",
@@ -229,7 +230,7 @@ const shortDayFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
-/** "Dec 25", for the header and the catalog's one-line summary. */
+/** "Jan 1", for the catalog's one-line summary. */
 export function formatShortReleaseDate(date: string): string {
   return shortDayFormatter.format(new Date(`${date}T00:00:00Z`));
 }

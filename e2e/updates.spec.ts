@@ -68,11 +68,38 @@ test.describe("the new-update signals", () => {
     await expect(page.locator(".ph-update-trace")).toHaveCount(0);
   });
 
+  for (const [width, height] of [[1440, 900], [1100, 800], [768, 900], [390, 844], [844, 390]]) {
+    test(`the Updates link is traced until the release is opened, at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/boards/raspberry-pi-pico");
+      const link = page.getByRole("navigation", { name: "PinHub sections" }).getByRole("link", { name: "Updates (new)" });
+      await expect(link.locator(".ph-trace-copper")).toHaveCSS("animation-name", "ph-trace-route");
+      await expect(link.locator(".ph-trace-signal")).toHaveCSS("animation-name", "ph-trace-lap");
+      // Inside the link, clear of the words in it.
+      const box = (await link.boundingBox())!;
+      const label = (await link.locator(".ph-nav-label").boundingBox())!;
+      const outline = (await link.locator(".ph-trace-copper").boundingBox())!;
+      expect(outline.x).toBeGreaterThanOrEqual(box.x - 2);
+      expect(outline.x + outline.width).toBeLessThanOrEqual(box.x + box.width + 2);
+      expect(outline.x).toBeLessThan(label.x - 3);
+      expect(outline.x + outline.width).toBeGreaterThan(label.x + label.width + 3);
+
+      await link.click();
+      await expect(page).toHaveURL(/\/updates$/);
+      await expect(page.locator(".ph-nav-trace")).toHaveCount(0);
+      await page.goto("/");
+      await expect(page.getByRole("navigation", { name: "PinHub sections" }).getByRole("link", { name: "Updates", exact: true })).toBeVisible();
+      await expect(page.locator(".ph-nav-trace")).toHaveCount(0);
+    });
+  }
+
   test("reduced motion, from the system or Settings, keeps the finished drawing still", async ({ page }) => {
     const still = async () => {
       await page.goto("/");
-      await expect(page.locator(".ph-trace-copper")).toHaveCSS("stroke-dashoffset", "0px");
-      await expect(page.locator(".ph-trace-signal")).toHaveCSS("display", "none");
+      // One round the Updates link, one round the catalog's update line.
+      await expect(page.locator(".ph-trace-copper")).toHaveCount(2);
+      for (const copper of await page.locator(".ph-trace-copper").all()) await expect(copper).toHaveCSS("stroke-dashoffset", "0px");
+      for (const signal of await page.locator(".ph-trace-signal").all()) await expect(signal).toHaveCSS("display", "none");
       await page.goto("/updates");
       await expect(page.locator(".ph-tape li").first()).toBeVisible();
       await expect(page.getByRole("button", { name: "Stop the tape" })).toHaveCount(0);
