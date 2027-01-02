@@ -153,7 +153,7 @@ test("back and forward restore the board", async ({ page }) => {
   await page.goto("/check");
   await page.getByRole("button", { name: /ESP32 weather station/ }).click();
   await page.getByRole("button", { name: /^Change board, ESP32-DevKitC/ }).click();
-  const search = page.getByRole("combobox", { name: "Board" });
+  const search = page.getByRole("combobox", { name: "Board", exact: true });
   await expect(search).toBeFocused();
   await expect(page).toHaveURL(/\/check$/);
   await page.goBack();

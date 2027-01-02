@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { Board } from "@/lib/boards";
 import type { PinoutState } from "@/lib/pinout-state";
-import { usePinoutUrlState } from "@/components/board-visual/usePinoutUrlState";
+import { usePinoutUrlState, type PinoutStateChange } from "@/components/board-visual/usePinoutUrlState";
 import { buildBoardGeometry } from "@/lib/board-visual-geometry";
 import { InspectorBody } from "@/components/board-visual/InspectorBody";
 import {
@@ -14,8 +14,20 @@ import {
 } from "@/components/board-visual/PinoutTable";
 import { PlanPinsLink } from "@/components/planner/PlanPinsLink";
 import { PinCautions } from "@/components/board-visual/PinCautions";
+import { useReplacedFieldTyping } from "@/components/catalog/useEarlyTyping";
 
+const searchId = "pin-search";
 const noUrlState: PinoutState = { role: null, pin: null };
+
+/** The filter an old `?role=` link stands for, when that role has a chip. */
+const seededCategoryOf = (state: PinoutState) => (state.role ? categoryForRole(state.role) : null);
+
+/** The "Show pins" chips a state has on: its own, or the one its role seeds. */
+function shownCategories(state: PinoutState): PinoutFilterCategory[] {
+  if (state.show?.length) return [...state.show];
+  const seeded = seededCategoryOf(state);
+  return seeded ? [seeded] : [];
+}
 
 /**
  * The pin workbench on a board's page: pin search, one "Show pins" filter that
@@ -45,7 +57,7 @@ function BoardWorkbenchView({
 }: {
   board: Board;
   urlState: PinoutState;
-  onUrlState: (next: PinoutState) => void;
+  onUrlState: (change: PinoutStateChange) => void;
 }) {
   const geometry = useMemo(() => buildBoardGeometry(board), [board]);
   const inspectorRef = useRef<HTMLDivElement>(null);
@@ -62,25 +74,30 @@ function BoardWorkbenchView({
   }, []);
   const selectedKey = urlState.pin;
   const [activeKey, setActiveKey] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useReplacedFieldTyping(searchRef, searchId);
   // `?show=` holds the active "Show pins" chips, so a filtered view can be
   // shared and the back button steps through filter changes. An old `?role=`
   // link opens with the matching chip on; a role with no chip (debug, system,
   // alternate) stays a plain highlight instead.
-  const seededCategory = urlState.role ? categoryForRole(urlState.role) : null;
+  const seededCategory = seededCategoryOf(urlState);
   // The URL is parsed afresh each render, so memo on its text, not the array:
   // hovering a pad re-renders, and the filter must not be rebuilt for it.
-  const showKey = urlState.show?.join(",") ?? "";
+  const showKey = shownCategories(urlState).join(",");
   const activeCategories = useMemo<PinoutFilterCategory[]>(
-    () => (showKey ? (showKey.split(",") as PinoutFilterCategory[]) : seededCategory ? [seededCategory] : []),
-    [seededCategory, showKey],
+    () => (showKey ? (showKey.split(",") as PinoutFilterCategory[]) : []),
+    [showKey],
   );
   const activeRole = urlState.role && !seededCategory ? urlState.role : null;
 
-  const setSelectedKey = (pin: string | null) => onUrlState({ ...urlState, pin });
+  const setSelectedKey = (pin: string | null) => onUrlState((current) => ({ ...current, pin }));
   // Picking a filter replaces a seeded role, which no longer describes the view.
-  const changeCategories = (next: PinoutFilterCategory[]) =>
-    onUrlState({ role: seededCategory ? null : urlState.role, pin: urlState.pin, show: next });
+  const changeCategories = (change: (current: PinoutFilterCategory[]) => PinoutFilterCategory[]) =>
+    onUrlState((current) => ({
+      role: seededCategoryOf(current) ? null : current.role,
+      pin: current.pin,
+      show: change(shownCategories(current)),
+    }));
 
   const anchorsByKey = useMemo(() => {
     const map = new Map<string, NonNullable<typeof geometry>["anchors"][number]>();
@@ -111,7 +128,7 @@ function BoardWorkbenchView({
           setSelectedKey(null);
           setActiveKey(null);
         } else if (activeRole) {
-          onUrlState({ ...urlState, role: null });
+          onUrlState((current) => ({ ...current, role: null }));
         }
       }}
     >
@@ -119,12 +136,12 @@ function BoardWorkbenchView({
         <section
           ref={selectedRef}
           aria-label="Selected pin"
-          className="pin-screen-reference surface-panel mb-4 scroll-mt-4 rounded-lg border border-cyan-300/30 p-3"
+          className="pin-screen-reference surface-panel mb-4 scroll-mt-4 rounded-lg p-3"
         >
           <p className="text-xs font-medium text-cyan-200">Selected pin</p>
-          <h3 className="mt-1 break-words font-mono text-sm font-semibold text-white">
+          <h2 className="mt-1 break-words font-mono text-sm font-semibold text-white">
             {selectedAnchor.pin.label} · Physical pin {selectedAnchor.pin.position}
-          </h3>
+          </h2>
           {selectedAnchor.group ? <p className="mt-1 text-xs text-zinc-400">{selectedAnchor.group}</p> : null}
           {selectedAnchor.pin.aliases?.length ? (
             <p className="mt-1 break-words font-mono text-xs text-zinc-300">{selectedAnchor.pin.aliases.join(" · ")}</p>
@@ -132,7 +149,7 @@ function BoardWorkbenchView({
           <PinCautions pin={selectedAnchor.pin} flagNotes={board.pinFunctions?.flagNotes} />
           <button
             type="button"
-            className="mt-2 min-h-11 rounded-md border border-white/15 px-3 text-sm text-cyan-200 hover:border-cyan-300/60"
+            className="mt-2 min-h-11 rounded-md border border-white/15 px-3 text-sm text-cyan-200 hover:border-white/25"
             onClick={() => {
               // A board with a level connector diagram draws the pad twice: on
               // the picture and on the diagram. The diagram is the one to read.
@@ -149,17 +166,22 @@ function BoardWorkbenchView({
       ) : null}
 
       <div className="pin-screen-reference">
-        <label className="relative mb-3 block">
+        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        {/* Names the map; it gives way to the search before the search wraps. */}
+        <h2 className="min-w-0 text-[15px] font-semibold leading-snug tracking-tight text-white">{board.pinout?.connector}</h2>
+        <label className="relative block min-w-0 flex-[1_1_18rem]">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
             aria-hidden="true"
           />
           <input
+            ref={searchRef}
+            id={searchId}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Find a pin by name, number, or function…"
             aria-label="Search pins"
-            className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-12 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+            className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-12 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-[var(--focus)] focus:ring-1 focus:ring-[var(--focus)]"
           />
           {query ? (
             <button
@@ -172,6 +194,7 @@ function BoardWorkbenchView({
             </button>
           ) : null}
         </label>
+        </div>
         {query ? (
           <div className="mb-3 flex max-h-24 flex-wrap gap-1.5 overflow-y-auto">
             {matches.length ? (
@@ -183,7 +206,7 @@ function BoardWorkbenchView({
                     setSelectedKey(anchor.key);
                     setActiveKey(anchor.key);
                   }}
-                  className="min-h-11 min-w-11 rounded-md border border-white/15 bg-white/[0.04] px-2 py-1 font-mono text-xs text-zinc-200 transition hover:border-cyan-300/60 hover:text-white"
+                  className="min-h-11 min-w-11 rounded-md border border-white/15 bg-white/[0.04] px-2 py-1 font-mono text-xs text-zinc-200 transition hover:border-white/25 hover:text-white"
                 >
                   {anchor.pin.position} · {anchor.pin.label}
                   {anchor.group ? ` · ${anchor.group}` : ""}
@@ -207,7 +230,7 @@ function BoardWorkbenchView({
               setActiveKey(key);
             }}
             onActiveKey={setActiveKey}
-            onToggleRole={(role) => onUrlState({ ...urlState, role })}
+            onToggleRole={(role) => onUrlState((current) => ({ ...current, role }))}
             query={query}
             onQueryChange={setQuery}
             activeCategories={activeCategories}

@@ -1,5 +1,5 @@
 import { isRecordedGpioName } from "@/lib/pin-match";
-import type { Pin, PinFunction, PinFunctionData } from "@/lib/boards";
+import type { Pin, PinFlag, PinFunction, PinFunctionData, Pinout } from "@/lib/boards";
 
 export type PinFlagNotes = PinFunctionData["flagNotes"];
 
@@ -9,6 +9,77 @@ export function pinCautionTexts(pin: Pin, notes: PinFlagNotes = {}): string[] {
     ...(pin.note ? [pin.note] : []),
     ...(pin.flags ?? []).map((flag) => notes[flag] ?? `Recorded flag: ${flag.replaceAll("-", " ")}. Verify the linked documentation.`),
   ])];
+}
+
+/** What a flag means in a few words, for a pin whose full note is in the map's key. */
+const flagNames: Record<PinFlag, string> = {
+  strapping: "Strapping pin",
+  boot: "Boot pin",
+  "onboard-led": "Onboard LED",
+  usb: "USB",
+  "input-only": "Input only",
+  "adc-unavailable-with-wifi": "ADC conflicts with Wi-Fi",
+  "module-memory": "Flash or PSRAM",
+  jtag: "JTAG",
+};
+
+/**
+ * How a pin's own note names the same caution. Such a note carries the letter
+ * itself, so a pin does not say "Boot strap" and then "Strapping pin".
+ */
+const flagWords: Partial<Record<PinFlag, RegExp>> = {
+  strapping: /\bstrap/i,
+  boot: /\bboot\b/i,
+  "onboard-led": /\bLED\b/,
+  usb: /\bUSB\b/,
+  "input-only": /\binput[- ]only\b/i,
+  jtag: /\bJTAG\b/,
+};
+
+/** Shorter notes take no more room than a pointer to them would. */
+const longNote = 40;
+
+/**
+ * Long notes that two or more of a map's pins share, word for word, each with
+ * the letter its pins point to. In the order the pins are listed.
+ */
+export function sharedPinNotes(pinout: Pinout, notes?: PinFlagNotes): Map<string, string> {
+  const pins = [
+    ...(pinout.pins ? [...pinout.pins.left, ...pinout.pins.right] : []),
+    ...(pinout.groups ?? []).flatMap((group) => group.pins),
+  ];
+  const uses = new Map<string, number>();
+  for (const text of pins.flatMap((pin) => pinCautionTexts(pin, notes))) uses.set(text, (uses.get(text) ?? 0) + 1);
+  const shared = [...uses].filter(([text, count]) => count > 1 && text.length > longNote).map(([text]) => text);
+  // Past Z a letter would no longer be one, and no map comes near it.
+  return new Map(shared.slice(0, 26).map((text, index) => [text, String.fromCharCode(65 + index)]));
+}
+
+/** One caution as a map prints it. A letter stands for a note in the map's key. */
+export type PinCautionLine = { text: string; note?: { letter: string; text: string } };
+
+/**
+ * A pin's cautions where the map's key holds the shared ones. A line with a
+ * letter still names what the pin is flagged for: in the words of the pin's own
+ * note when that says it, which is always kept whole, or by the flag's name.
+ */
+export function pinCautionLines(pin: Pin, notes: PinFlagNotes = {}, shared: ReadonlyMap<string, string> = new Map()): PinCautionLine[] {
+  const lines: PinCautionLine[] = [];
+  for (const text of pinCautionTexts(pin, notes)) {
+    const letter = shared.get(text);
+    if (!letter) {
+      lines.push({ text });
+      continue;
+    }
+    const note = { letter, text };
+    const flag = pin.flags?.find((name) => notes[name] === text);
+    const own = flag && lines.find((line) => line.text === pin.note && !line.note && flagWords[flag]?.test(line.text));
+    if (own) {
+      own.text = own.text.replace(/[.\s]+$/, "");
+      own.note = note;
+    } else lines.push({ text: flag ? flagNames[flag] : "See", note });
+  }
+  return lines;
 }
 
 /** Digital GPIO identity, with explicit analog-only restrictions taking precedence. */

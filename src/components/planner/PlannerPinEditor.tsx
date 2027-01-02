@@ -107,13 +107,13 @@ export function PlannerPinEditor({
             spellCheck={false}
             placeholder="e.g. OLED SDA"
             onChange={(event) => setName(claimNameInput(event.target.value))}
-            className="mt-1 h-11 w-full rounded-md border border-white/10 bg-[#0a0c11] px-3 font-mono text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+            className="mt-1 h-11 w-full rounded-md border border-white/10 bg-[#0a0c11] px-3 font-mono text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-[var(--focus)] focus:ring-1 focus:ring-[var(--focus)]"
           />
         </div>
         <button
           type="submit"
           disabled={!claimed && !canClaim}
-          className="inline-flex min-h-11 items-center rounded-md border border-cyan-300/60 bg-cyan-300/10 px-3 text-cyan-50 transition hover:bg-cyan-300/20 disabled:cursor-not-allowed disabled:opacity-35"
+          className="inline-flex min-h-11 items-center rounded-md border border-transparent bg-cyan-300/10 px-3 text-cyan-50 transition hover:bg-cyan-300/20 disabled:cursor-not-allowed disabled:opacity-35"
         >
           <span className="text-[12px] font-medium">{claimed ? "Update name" : "Claim pin"}</span>
         </button>

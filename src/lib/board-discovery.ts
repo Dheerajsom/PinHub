@@ -1,4 +1,4 @@
-import { fiveVoltCaution } from "@/lib/board-utilities";
+import { statedFiveVoltTolerance } from "@/lib/board-utilities";
 import type { Board, BoardInterface } from "@/lib/boards";
 
 export type ComputeClass =
@@ -86,17 +86,10 @@ export function getBoardDiscoveryProfile(board: Board): BoardDiscoveryProfile {
             ? "5 V"
             : "Unknown";
 
-  const documentsFiveVoltTolerance = logic.includes("5 v tolerant");
-  const partialTolerance =
-    documentsFiveVoltTolerance &&
-    /\b(some|many|most|input|inputs|only|mixed)\b/.test(logic);
-  const fiveVoltTolerance: FiveVoltTolerance = logic.includes("not 5 v tolerant") || fiveVoltCaution(board) === "Not 5 V tolerant"
-    ? "No"
-    : partialTolerance
-      ? "Mixed"
-      : documentsFiveVoltTolerance || logicProfile === "5 V"
-        ? "Yes"
-        : "Unknown";
+  // Every record that states tolerance limits it to some pins or some modes.
+  const stated = statedFiveVoltTolerance(board);
+  const fiveVoltTolerance: FiveVoltTolerance =
+    stated === "not" ? "No" : stated === "some" ? "Mixed" : logicProfile === "5 V" ? "Yes" : "Unknown";
 
   const connectorEcosystems = new Set<string>();
   const formFactor = board.formFactor.toLowerCase();

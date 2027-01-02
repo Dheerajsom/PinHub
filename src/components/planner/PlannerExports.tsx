@@ -44,7 +44,7 @@ export function PlannerExports({ exports }: { exports: PlanExport[] }) {
               className={clsx(
                 "min-h-11 rounded-md border px-3 font-medium transition",
                 item.format === current.format
-                  ? "border-cyan-300/60 bg-cyan-300/10 text-cyan-50"
+                  ? "border-transparent bg-cyan-300/10 text-cyan-50"
                   : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white",
               )}
             >

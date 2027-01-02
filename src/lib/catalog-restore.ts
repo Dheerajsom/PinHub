@@ -1,4 +1,5 @@
 import { acceptedCatalogParamNames } from "@/lib/catalog-state";
+import { selectedBoardParam } from "@/lib/selected-board";
 
 /**
  * The catalog pages are prerendered unfiltered, and a shared link's filters
@@ -13,7 +14,7 @@ import { acceptedCatalogParamNames } from "@/lib/catalog-state";
  */
 const attribute = "data-catalog-restoring";
 
-export const catalogRestoreScript = `try{if(location.pathname==="/"||location.pathname==="/compare"){var n=${JSON.stringify([...acceptedCatalogParamNames])};new URLSearchParams(location.search.slice(0,16384)).forEach(function(v,k){if(n.indexOf(k)>-1)document.documentElement.setAttribute("${attribute}","")})}}catch(e){}`;
+export const catalogRestoreScript = `try{if(location.pathname==="/"||location.pathname==="/compare"){var n=${JSON.stringify([...acceptedCatalogParamNames, selectedBoardParam])};new URLSearchParams(location.search.slice(0,16384)).forEach(function(v,k){if(n.indexOf(k)>-1)document.documentElement.setAttribute("${attribute}","")})}}catch(e){}`;
 
 /** Shows the catalog again once the URL's state is on screen. */
 export function finishCatalogRestore() {

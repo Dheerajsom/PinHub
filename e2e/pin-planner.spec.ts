@@ -76,7 +76,7 @@ test.describe("planner page", () => {
     const rings = section.locator(".bv-planned-ring, .bv-claimed-ring");
     await expect(rings).toHaveCount(6);
     for (const stroke of await rings.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("stroke")))) {
-      expect(stroke?.toLowerCase()).not.toBe("#22d3ee");
+      expect(stroke?.toLowerCase()).not.toBe("#ffffff");
     }
 
     // The shared link reproduces the whole plan.
@@ -142,7 +142,7 @@ test.describe("planner page", () => {
   test("search results tell two similar boards apart on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto("/planner");
-    await page.getByRole("combobox").fill("nucleo g431");
+    await page.getByRole("combobox", { name: "Search for your board" }).fill("nucleo g431");
     const options = page.getByRole("option");
     await expect(options).toHaveCount(2);
     for (const span of await options.locator("span span").all()) {

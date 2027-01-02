@@ -29,7 +29,7 @@ test("prices refresh without resetting filters, focus, or the last successful ob
   await page.goto("/prices?board=raspberry-pi-5&sort=price-asc");
   const row = page.locator("#adafruit-5812");
   await expect(row.getByText("$120.00", { exact: true })).toBeVisible();
-  const search = page.getByRole("searchbox", { name: "Search board prices" });
+  const search = page.getByRole("textbox", { name: "Search board prices" });
   await search.fill("4 GB");
   feed.update();
   await page.clock.fastForward(60_000);

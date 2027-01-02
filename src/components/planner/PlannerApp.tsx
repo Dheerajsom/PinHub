@@ -69,7 +69,7 @@ export function PlannerApp({
             <button
               type="button"
               onClick={() => open(id)}
-              className="inline-flex min-h-11 items-center rounded-md border border-cyan-300/60 bg-cyan-300/10 px-3 text-cyan-50 transition hover:bg-cyan-300/20"
+              className="inline-flex min-h-11 items-center rounded-md border border-transparent bg-cyan-300/10 px-3 text-cyan-50 transition hover:bg-cyan-300/20"
             >
               <span className="text-[12px] font-medium">Try again</span>
             </button>

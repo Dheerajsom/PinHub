@@ -28,7 +28,7 @@ export function SaveSharedCollection({ name, boardIds }: { name: string; boardId
             ? "border-emerald-300/40 bg-emerald-300/10 text-emerald-100"
             : saved === "session" || atLimit
               ? "cursor-not-allowed border-white/10 bg-white/[0.03] text-zinc-500"
-              : "border-cyan-300/40 bg-cyan-300/10 text-cyan-50 hover:bg-cyan-300/20",
+              : "border-transparent bg-cyan-300/10 text-cyan-50 hover:bg-cyan-300/20",
         )}
       >
         {saved ? <Check className="size-4" aria-hidden="true" /> : <FolderPlus className="size-4" aria-hidden="true" />}

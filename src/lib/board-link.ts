@@ -381,7 +381,7 @@ function levelCheck(a: Board, b: Board, bus: LinkBus): LevelCheck {
       caution === "Not 5 V tolerant"
         ? `${lower.name}’s record states it is not 5 V tolerant, so a direct wire can damage it.`
         : caution
-          ? `${lower.name}’s record does not state 5 V tolerance, so treat a direct wire as unsafe.`
+          ? `${lower.name}’s record does not clearly state 5 V tolerance, so treat a direct wire as unsafe.`
           : `${lower.name}’s record mentions 5 V tolerance, but not whether its 3.3 V outputs reach ${higher.name}’s input threshold, so PinHub does not call a direct wire safe.`;
   }
   return {

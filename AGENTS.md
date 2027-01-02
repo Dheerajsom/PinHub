@@ -22,7 +22,7 @@
 - `npm run test:e2e` runs Playwright browser regressions (Chrome, local port 3100).
 - `npm run build` verifies the production Next.js build.
 - `npm run audit:ci` checks dependency advisories. Web CI fails on it, so run it before pushing, even when no dependency changed: new advisories appear on their own.
-- **Run one heavy job at a time:** the production build, the browser suite, the unit suite, or a mobile-mojo run, counting those started by subagents. Together they compete for CPU and memory, and tests time out. Lint and typecheck may run beside the unit suite.
+- **Run one heavy job at a time:** the production build, the browser suite, the unit suite, or a mobile-mojo run the user asked for, counting those started by subagents. Together they compete for CPU and memory, and tests time out. Lint and typecheck may run beside the unit suite.
 - The published terminal tool lives in `cli/`. For CLI changes run `npm --prefix cli run check:boards`, `npm --prefix cli run lint`, `npm --prefix cli test`, and `npm --prefix cli run build`. Regenerate its catalog with `npm --prefix cli run generate:boards` when changing shared board data; do not edit generated board records manually.
 
 ## Content Rules
@@ -44,9 +44,9 @@
 - Preserve the lightweight catalog summaries and on-demand board detail loading. Keep full pin maps out of the initial catalog payload.
 - Validate user-controlled URLs and local storage at their boundaries. Apply the same capacity limits when writing and reading saved data, with visible feedback when a limit prevents an action.
 - Add regression coverage for confirmed bugs and run lint, typecheck, unit tests, and a production build before publishing code changes.
-- **Every UI or UX change requires a mobile-mojo subagent before pushing to `main` or any other branch.** Have the subagent follow the `mobile-mojo` skill (Claude: `~/.claude/skills/mobile-mojo/SKILL.md`, preloaded by the `mobile-mojo` agent; Codex: `~/.codex/skills/mobile-mojo/SKILL.md`) and test the final changes in a browser. Start with its baseline sweep (`scripts/mobile-sweep.mjs`, PinHub theme key `--storage "pinhub.theme={theme}"`; add `"pinhub.colorway=<id>"` to sweep a colorway), then script the affected journeys. This rule explicitly authorizes that delegation.
-- Cover compact (360 × 800), common (390 × 844), and large (412 × 915) phones, plus landscape (844 × 390) for pinout and other dense views, in both themes. Exercise affected user journeys, inspect screenshots, and check overflow, touch controls, focus, navigation, and console errors.
-- Fix confirmed mobile regressions and have the subagent recheck the final affected flows before pushing. Record coverage and limitations; a blocked browser check is not a pass. If verification is blocked, report the blocker and obtain an explicit user waiver before publishing UI/UX changes.
+- **Never run the mobile-mojo agent unless the user says so (strict, every agent and model).** Not the subagent, its skill, or its sweep script, however large the UI change, and never as a step before a commit, push, or merge. A past request does not carry over to later work. Skipping it needs no waiver and blocks nothing.
+- For every UI or UX change, look at the affected pages yourself in a browser: a desktop width and one phone width (390 × 844), in both themes. Check overflow, touch controls, focus, and console errors, fix what you find, and say what was not checked. The browser suite's own phone tests still run.
+- When the user does ask for mobile-mojo, that request authorizes the delegation. Have the subagent follow the `mobile-mojo` skill (Claude: `~/.claude/skills/mobile-mojo/SKILL.md`, preloaded by the `mobile-mojo` agent; Codex: `~/.codex/skills/mobile-mojo/SKILL.md`): its baseline sweep first (`scripts/mobile-sweep.mjs`, PinHub theme key `--storage "pinhub.theme={theme}"`; add `"pinhub.colorway=<id>"` to sweep a colorway), then the affected journeys at 360 × 800, 390 × 844, and 412 × 915, plus 844 × 390 for pinout and other dense views, in both themes. Record coverage and limitations; a blocked check is not a pass.
 
 ## GitHub Commit Rules
 

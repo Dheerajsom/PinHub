@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-export const desktopCatalogMediaQuery = "(min-width: 1280px)";
+export const desktopCatalogMediaQuery = "(min-width: 1024px)";
 
 function subscribe(listener: () => void): () => void {
   const mediaQuery = window.matchMedia(desktopCatalogMediaQuery);

@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  asksForFiveVoltTolerance,
   createBoardSearchIndex,
   matchBoardSearchEntry,
   canonicalizeUnits,
   scoreBoardSearchEntry,
   tokenizeQuery,
 } from "@/lib/board-search";
+import { fiveVoltCaution } from "@/lib/board-utilities";
 import { summarizeBoard, type BoardSummary } from "@/lib/board-summary";
 import { boards } from "@/lib/boards";
 
@@ -222,12 +224,57 @@ describe("engineer shorthand against the real catalog", () => {
     expect(canonicalizeUnits("5 via")).toBe("5 via");
   });
 
-  it("returns results for the \"5V tolerant\" quick query offered on the first screen", () => {
-    // Regression: catalog text says "5 V tolerant", so the glued spelling the
-    // suggestion chip types used to land on an empty result list.
-    const hits = ranked("5V tolerant");
-    expect(hits.length).toBeGreaterThan(10);
-    expect(ranked("5 V tolerant")).toEqual(hits);
+  // Every board whose own record states that some of its pins tolerate 5 V.
+  const statesSomeTolerance = ["arduino-uno-q", "stm32f103-blue-pill", "teensy-32", "weact-black-pill-stm32f411"];
+
+  it.each(["5V tolerant", "5 V tolerant", "5v-tolerant", "5 V-tolerant", "5V tolerance", "5v toler", "tolerant 5V", "5 volt tolerant"])(
+    "answers %j only with boards whose record states some 5 V tolerance",
+    (query) => {
+      // Regression: each word used to match apart, so 50 of 71 results were
+      // boards that say "not 5 V tolerant", the first one included.
+      expect(ranked(query).sort()).toEqual(statesSomeTolerance);
+      expect(asksForFiveVoltTolerance(query)).toBe(true);
+    },
+  );
+
+  it("carries the limits of every 5 V tolerant result", () => {
+    for (const id of ranked("5V tolerant")) {
+      const { board } = index.find((entry) => entry.board.id === id)!;
+      expect(board.fiveVoltLimits, id).toMatch(/not|only|except|limit/i);
+      expect(board.discovery.fiveVoltTolerance, id).toBe("Mixed");
+    }
+  });
+
+  it("leaves out records that are silent, hedge, or contradict themselves", () => {
+    const hits = new Set(ranked("5V tolerant"));
+    for (const id of [
+      "raspberry-pi-5", // "not 5 V tolerant"
+      "orange-pi-5-plus", // "not stated as 5 V tolerant"
+      "esp32-p4-function-ev-board", // does not document tolerance
+      "teensy-lc", "sparkfun-thing-plus-rp2350", "sparkfun-iot-redboard-rp2350", // two answers in one record
+    ]) {
+      expect(index.some((entry) => entry.board.id === id), id).toBe(true);
+      expect(hits.has(id), id).toBe(false);
+    }
+  });
+
+  it.each(["not 5V tolerant", "not 5 V tolerant", "not 5v-tolerant", "non-5V-tolerant"])(
+    "answers %j with exactly the boards that say so",
+    (query) => {
+      const saying = boards.filter((board) => fiveVoltCaution(board) === "Not 5 V tolerant").map((board) => board.id);
+      expect(ranked(query).sort()).toEqual(saying.sort());
+      expect(saying).toContain("raspberry-pi-5");
+      expect(asksForFiveVoltTolerance(query)).toBe(false);
+    },
+  );
+
+  it("keeps matching the other words around a tolerance claim", () => {
+    expect(ranked("stm32 5V tolerant").sort()).toEqual(["arduino-uno-q", "stm32f103-blue-pill", "weact-black-pill-stm32f411"]);
+    expect(ranked("esp32 5V tolerant")).toEqual([]);
+    expect(ranked("teensy not 5V tolerant").sort()).toEqual(["teensy-40", "teensy-41", "teensy-lc"]);
+    // Neither word is a claim by itself.
+    expect(asksForFiveVoltTolerance("5V")).toBe(false);
+    expect(asksForFiveVoltTolerance("raspberry pi 5")).toBe(false);
   });
 
   it("finds boards by part numbers typed without separators", () => {

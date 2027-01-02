@@ -39,7 +39,7 @@ export default async function CollectionsPage({
   return (
     <main className="relative isolate min-h-screen pb-10">
       <CircuitBackground />
-      <SiteHeader width="narrow" />
+      <SiteHeader />
       <div className="relative mx-auto max-w-[860px] px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -53,7 +53,7 @@ export default async function CollectionsPage({
                 <Link
                   href={compareUrl(compared.map((board) => board.id))}
                   aria-describedby={partial ? "compare-scope" : undefined}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-[#15181f] px-3 text-sm text-zinc-200 transition hover:border-cyan-300/40 hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-[#15181f] px-3 text-sm text-zinc-200 transition hover:border-white/25 hover:text-white"
                 >
                   <GitCompareArrows className="size-4" aria-hidden="true" />
                   {partial ? `Compare first ${compared.length} of ${selected.length}` : "Compare these boards"}
@@ -85,7 +85,7 @@ export default async function CollectionsPage({
             <ShieldAlert className="mx-auto size-8 text-zinc-500" aria-hidden="true" />
             <h2 className="mt-3 text-lg font-semibold text-white">No valid boards in this link</h2>
             <p className="mt-2 text-sm text-zinc-400">The collection may be empty or refer to boards no longer in the catalog.</p>
-            <Link href="/" className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-cyan-300/40 bg-cyan-300/10 px-4 text-sm text-cyan-50">Browse boards</Link>
+            <Link href="/" className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-transparent bg-cyan-300/10 px-4 text-sm text-cyan-50">Browse boards</Link>
           </div>
         )}
       </div>

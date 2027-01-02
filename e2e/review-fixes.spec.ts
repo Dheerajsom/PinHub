@@ -33,6 +33,7 @@ for (const { path, label } of [
     await emulateSafariHistoryLimit(page);
     await page.goto(path);
     const search = page.getByLabel(label, { exact: true });
+    await expect(search).toBeVisible();
     const text = "raspberry pi pico wireless ".repeat(3).trim();
     await search.pressSequentially(text, { delay: 15 });
     for (let index = 0; index < text.length - 4; index += 1) await search.press("Backspace", { delay: 5 });
@@ -40,6 +41,32 @@ for (const { path, label } of [
     await expect(page).toHaveURL(/[?&]q=rasp(&|$)/);
     expect(errors).toEqual([]);
     expect(await page.evaluate(() => (window as unknown as { historyCalls: number }).historyCalls)).toBeLessThan(60);
+  });
+}
+
+for (const { path, label } of [
+  { path: "/", label: "Search boards" },
+  { path: "/prices", label: "Search board prices" },
+  { path: "/privacy", label: "Find a board" },
+]) {
+  test(`text typed on ${path} before the page's code loads is kept`, async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((done) => { release = done; });
+    await page.route("**/_next/static/**/*.js", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(path, { waitUntil: "commit" });
+    const search = page.getByLabel(label, { exact: true });
+    // A streamed page is hidden a moment before it shows; nobody types there.
+    await expect(search).toBeVisible();
+    await search.pressSequentially("pico");
+    release();
+    // The clear button is React's: it shows only once the page knows the text.
+    if (path !== "/privacy") await expect(page.getByRole("button", { name: /^Clear (price )?search$/ })).toBeVisible();
+    else await expect(page.getByRole("listbox", { name: "Boards" })).toBeVisible();
+    await search.pressSequentially(" 2");
+    await expect(search).toHaveValue("pico 2");
   });
 }
 
@@ -52,7 +79,7 @@ test("a typed search is in the URL that Back returns to", async ({ page }) => {
   await page.getByRole("link", { name: /Board page/ }).first().click();
   await expect(page).toHaveURL(/\/boards\//);
   await page.goBack();
-  await expect(page).toHaveURL(/\/\?q=pico/);
+  await expect(page).toHaveURL((url) => url.pathname === "/" && url.searchParams.get("q") === "pico");
   await expect(search).toHaveValue("pico");
 });
 
@@ -136,4 +163,22 @@ test("a comparison link says which boards it could not find", async ({ page }) =
   await expect(page.getByText(/nope-board/)).toBeVisible();
   await page.getByRole("button", { name: /^Remove Raspberry Pi 5/ }).filter({ visible: true }).click();
   await expect(page.getByText(/nope-board/)).toHaveCount(0);
+});
+
+test("a pin search typed before the page's code loads is kept", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/boards/raspberry-pi-pico", { waitUntil: "commit" });
+  const search = page.getByRole("textbox", { name: "Search pins", exact: true });
+  await search.fill("GP28");
+  release();
+  await expect(page.getByText("Showing 1 of 40 pins", { exact: true })).toBeVisible();
+  await expect(search).toHaveValue("GP28");
+  await expect(search).toBeFocused();
+  await page.keyboard.type("x");
+  await expect(search).toHaveValue("GP28x");
 });

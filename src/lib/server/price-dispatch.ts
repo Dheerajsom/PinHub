@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { blobDispatchLease, type DispatchLease } from "./dispatch-lease";
+import { blobDispatchLease, type DispatchLease, type LeaseClaim } from "./dispatch-lease";
 import { priceStoreConfigured } from "./price-store";
 import { noStoreHeaders, rejectQuery } from "./read-only-route";
 
@@ -13,6 +13,11 @@ export const priceWorkflowUrl = "https://api.github.com/repos/Dheerajsom/PinHub/
 export const minDispatchIntervalMs = 40 * 60 * 1000;
 const minSecretLength = 32;
 const githubTimeoutMs = 10_000;
+// One reason each, so the log says which check turned a call away.
+const leaseSkips: Record<Exclude<LeaseClaim, "claimed">, string> = {
+  active: "Another trigger claimed this window",
+  lost: "Another trigger's lease write landed first",
+};
 const activeStatuses = new Set(["queued", "in_progress", "waiting", "pending", "requested"]);
 
 export type PriceDispatchOptions = {
@@ -110,20 +115,20 @@ export async function handlePriceDispatch(request: Request, options: PriceDispat
     const latest = latestRun(await runs.json());
     if (latest && activeStatuses.has(latest.status)) return skip("A price check is already running");
     if (latest && now - latest.createdAt >= 0 && now - latest.createdAt < minDispatchIntervalMs) {
-      return skip("A price check started recently");
+      return skip("GitHub ran a price check recently");
     }
 
     // GitHub's run list lags a fresh dispatch, so two calls that land together
     // both pass the checks above. The lease is a compare-and-swap in shared
     // storage: exactly one of them proceeds.
-    let claimed: boolean;
+    let claim: LeaseClaim;
     try {
-      claimed = await lease.claim(now, minDispatchIntervalMs);
+      claim = await lease.claim(now, minDispatchIntervalMs);
     } catch (error) {
       log(`Price trigger: dispatch lease unavailable (${error instanceof Error ? error.name : "unknown error"})`);
       return json({ error: "Workflow trigger failed" }, 503);
     }
-    if (!claimed) return skip("A price check started recently");
+    if (claim !== "claimed") return skip(leaseSkips[claim]);
 
     const dispatch = await fetcher(`${priceWorkflowUrl}/dispatches`, {
       method: "POST", headers: { ...githubHeaders(token), "Content-Type": "application/json" },

@@ -24,10 +24,17 @@ links to official documentation, and most carry an interactive pin map.
 | `/link` | **Connect two boards.** Wire two boards over UART or I2C, with board cautions and logic-level mismatch warnings |
 | `/prices` | Dated USD prices and stock for 29 curated listings (Adafruit and the Arduino store), refreshed hourly |
 | `/collections` | Shareable board sets from your local library, with explicit four-board comparison subsets |
+| `/updates` | **Updates.** New boards first, then records corrected (with the old and new name of each changed pin), and site changes, by date; filter with `?show=corrections`, `boards`, or `site` |
 | `/privacy` | What PinHub stores (only in your browser, key by key), what it doesn't collect, and the no-warranty terms for pinout data |
 
-The header links to Pin Maps, Compare, and Prices; the **Tools** menu lists
-Board finder, Pin planner, Code check, and Connect two boards, each with a one-line summary.
+Every page has the same pinned header: Pin Maps, **Tools**, Prices, **Updates**,
+and a board search (press `/`). On the catalog, the compare picker, and Prices the
+search filters the list; on other pages it suggests boards and opens the one you
+pick.
+Tools lists Board finder and Compare boards, then Pin planner, Code check, and
+Connect two boards, each with a one-line summary. On phones and
+tablets the catalog also shows the newest release in one line above the list,
+outlined by a moving PCB trace until you open it.
 
 Favorites and collections use local storage; if the browser refuses a write,
 PinHub identifies changes kept for this visit only. Nothing requires an account.
@@ -62,7 +69,7 @@ Next.js App Router, TypeScript, Tailwind CSS v4. Board data is static in
 npm install
 npm run dev
 npm run lint && npm run typecheck && npm test && npm run build
-npm run test:e2e   # Playwright, port 3100
+npm run test:e2e   # Playwright, port 3100; PLAYWRIGHT_CHROME_PATH=/path/to/chrome if Chrome is not in its usual place
 ```
 
 The build also validates board visuals and source links. Prices are optional

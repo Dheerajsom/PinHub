@@ -21,21 +21,27 @@ type ActiveFiltersProps = {
 };
 
 /**
- * Every filter in effect, as the footer of the Platform panel. A removed chip
- * takes its focus with it, so focus moves to a neighbouring chip first, or to
- * the panel's own first option once none are left.
+ * Every filter in effect, above the list it narrows, or at the top of the open
+ * filter panel on a phone. A removed chip takes its focus with it, so focus
+ * moves to a neighbouring chip first, or to the nearest control once none are
+ * left.
  */
 export function ActiveFilters({ filters, onReset }: ActiveFiltersProps) {
   if (filters.length === 0) return null;
 
-  const focusPanel = (control: HTMLElement) =>
-    control.closest("section")?.querySelector("button")?.focus({ preventScroll: true });
+  const focusControls = (control: HTMLElement) => {
+    const chips = control.closest("[role=group]");
+    const home = control.closest("#mobile-filters") ?? control.closest("#catalog-workspace");
+    [...(home?.querySelectorAll("button") ?? [])]
+      .find((button) => !chips?.contains(button))
+      ?.focus({ preventScroll: true });
+  };
 
   return (
     <div
       role="group"
       aria-label="Active filters"
-      className="mt-2 flex flex-wrap items-center gap-x-1.5 border-t border-white/10"
+      className="ph-active-filters flex flex-wrap items-center gap-x-1.5"
     >
       <div className="flex w-full items-center justify-between pl-1">
         <span className="text-xs font-semibold text-zinc-300">
@@ -44,7 +50,7 @@ export function ActiveFilters({ filters, onReset }: ActiveFiltersProps) {
         <button
           type="button"
           onClick={(event) => {
-            focusPanel(event.currentTarget);
+            focusControls(event.currentTarget);
             onReset();
           }}
           className="min-h-11 min-w-11 rounded-lg px-1 text-xs text-zinc-400 underline-offset-4 transition hover:text-white hover:underline"
@@ -62,13 +68,13 @@ export function ActiveFilters({ filters, onReset }: ActiveFiltersProps) {
             const chips = event.currentTarget.parentElement?.querySelectorAll<HTMLElement>("[data-active-filter]");
             const neighbour = chips?.[index + 1] ?? chips?.[index - 1];
             if (neighbour) neighbour.focus({ preventScroll: true });
-            else focusPanel(event.currentTarget);
+            else focusControls(event.currentTarget);
             onClear();
           }}
           aria-label={`Remove ${label} filter`}
           className="group flex min-h-11 min-w-11 max-w-full items-center rounded-lg"
         >
-          <span className="flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-md border border-cyan-300/50 bg-cyan-300/10 py-1 pl-2 pr-1.5 text-left text-xs font-medium text-cyan-50">
+          <span className="flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-md border border-transparent bg-cyan-300/10 py-1 pl-2 pr-1.5 text-left text-xs font-medium text-cyan-50">
             <span className="min-w-0 break-words">{label}</span>
             <X className="size-3 shrink-0 text-cyan-100 opacity-70 transition group-hover:opacity-100" aria-hidden="true" />
           </span>
@@ -89,7 +95,6 @@ type FilterPanelProps = {
    * (interface names, logic levels) into a wrapping grid of mono tokens.
    */
   layout?: "list" | "tokens";
-  footer?: ReactNode;
   onChange: (value: string) => void;
 };
 
@@ -100,7 +105,6 @@ export function FilterPanel({
   active,
   counts,
   layout = "list",
-  footer,
   onChange,
 }: FilterPanelProps) {
   return (
@@ -124,12 +128,13 @@ export function FilterPanel({
                 type="button"
                 onClick={() => onChange(item)}
                 aria-pressed={isActive}
+                data-empty={count === 0 ? "" : undefined}
                 aria-label={count === undefined ? undefined : `${item}, ${count} boards`}
                 title={count === undefined ? undefined : `${count} boards`}
                 className={clsx(
                   "ph-token flex min-h-11 min-w-11 items-center justify-center rounded-md border px-2 transition",
                   isActive
-                    ? "border-cyan-300/60 bg-cyan-300/10 text-cyan-50"
+                    ? "border-transparent bg-cyan-300/10 text-cyan-50"
                     : "border-white/10 text-zinc-400 hover:border-white/25 hover:text-white",
                 )}
               >
@@ -150,10 +155,11 @@ export function FilterPanel({
                 className={clsx(
                   "ph-option flex min-h-11 items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[13px] transition",
                   isActive
-                    ? "border-cyan-300/60 bg-cyan-300/10 font-medium text-cyan-50 shadow-[inset_0_1px_0_rgba(103,232,249,0.12)]"
+                    ? "border-transparent bg-cyan-300/10 font-medium text-cyan-50"
                     : "ph-filter-option border-transparent text-zinc-400 hover:text-white",
                 )}
                 aria-pressed={isActive}
+                data-empty={counts?.get(item) === 0 ? "" : undefined}
               >
                 <span className="truncate">{item}</span>
                 {counts?.has(item) ? (
@@ -173,7 +179,6 @@ export function FilterPanel({
           })}
         </div>
       )}
-      {footer}
     </section>
   );
 }
@@ -189,6 +194,8 @@ type BoardResultProps = {
   detailOpen: boolean | null;
   /** Field that put this board in the results; null when nothing is typed. */
   matchedBy: BoardMatchField | null;
+  /** The record's words on which pins tolerate 5 V, when that is the search. */
+  limits?: string;
   favorite: boolean;
   onSelect: (id: string) => void;
   onNavigate: (
@@ -208,17 +215,26 @@ export const BoardResult = memo(function BoardResult({
   selected,
   detailOpen,
   matchedBy,
+  limits,
   favorite,
   onSelect,
   onNavigate,
   onPrefetch,
   onToggleFavorite,
 }: BoardResultProps) {
+  // Beside the name in the stacked layout; after the specs in the narrow list,
+  // where the name needs its line.
+  const cautions = board.warningCount ? (
+    <span className="ph-row-warning inline-flex items-center gap-1 text-[11px] text-orange-200">
+      <TriangleAlert className="size-3" aria-hidden="true" />
+      <span>{board.warningCount}<span className="sr-only"> wiring</span><span className="ph-row-warning-word"> {board.warningCount === 1 ? "caution" : "cautions"}</span></span>
+    </span>
+  ) : null;
   return (
     <article
       id={`board-result-${board.id}`}
       className={clsx(
-        "ph-row group relative scroll-mt-[var(--catalog-clearance,20rem)] [contain-intrinsic-block-size:9rem] [content-visibility:auto]",
+        "ph-row group relative [contain-intrinsic-block-size:9rem] [content-visibility:auto]",
         selected && "ph-row-selected",
       )}
     >
@@ -259,9 +275,9 @@ export const BoardResult = memo(function BoardResult({
               "aria-expanded": detailOpen,
               "aria-controls": detailOpen ? "mobile-board-detail" : undefined,
             })}
-        className="absolute inset-0 z-0 outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0e13]"
+        className="absolute inset-0 z-0 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0e13]"
       />
-      <div className="pointer-events-none relative z-10 px-4 py-3.5">
+      <div className="ph-row-body pointer-events-none relative z-10 px-4 py-3.5">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 pr-12">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[#0a0c11] text-sm font-bold text-zinc-300">
@@ -270,18 +286,21 @@ export const BoardResult = memo(function BoardResult({
                 {board.name.charAt(0)}
               </span>
             </span>
-            <div className="min-w-0">
-              <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+            <div className="ph-row-text min-w-0">
+              <div className="ph-row-head flex min-w-0 flex-wrap items-center gap-1.5">
                 <h2 className="break-words text-[17px] font-semibold tracking-tight text-white">{board.name}</h2>
                 {!board.hasPinout ? <span className="text-[10px] text-zinc-400">No in-app map</span> : null}
-                {board.warningCount ? <span className="ph-row-warning inline-flex items-center gap-1 text-[11px] text-orange-200"><TriangleAlert className="size-3" aria-hidden="true" />{board.warningCount}<span className="sr-only"> wiring</span> {board.warningCount === 1 ? "caution" : "cautions"}</span> : null}
+                {detailOpen === null ? null : cautions}
               </div>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="text-xs text-zinc-500">
-                  {board.vendor} · {board.category} · {board.logicLevel}
+              <div className="ph-row-specs mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                {/* Voltage first and never cut: "3.3 V GPIO; not…" hides the
+                    half that matters. The narrow list shortens the category. */}
+                <span className="ph-row-meta text-xs text-zinc-500">
+                  <span className="ph-row-vendor">{board.vendor} · </span><span className="ph-row-logic">{board.logicLevel}</span><span className="ph-row-category">{`\u00a0· ${board.category}`}</span>
                 </span>
+                {detailOpen === null ? cautions : null}
                 {matchedBy ? (
-                  <span className="shrink-0 rounded border border-cyan-300/25 bg-cyan-300/[0.07] px-1.5 py-px font-mono text-[10px] uppercase tracking-[0.1em] text-cyan-200/90">
+                  <span className="shrink-0 rounded border border-transparent bg-cyan-300/[0.07] px-1.5 py-px font-mono text-[10px] uppercase tracking-[0.1em] text-cyan-200/90">
                     <span className="sr-only">
                       Matched by {matchFieldLabels[matchedBy]}
                     </span>
@@ -295,16 +314,18 @@ export const BoardResult = memo(function BoardResult({
           </div>
         </div>
 
+        {limits ? <p className="mt-1.5 text-xs leading-[1.45] text-orange-200">{limits}</p> : null}
+
         <p
           className={clsx(
-            "mt-2 line-clamp-2 text-[13px] leading-5 transition",
+            "ph-row-about mt-2 line-clamp-2 text-[13px] leading-5 transition",
             selected ? "text-zinc-200" : "text-zinc-400",
           )}
         >
           {board.description}
         </p>
 
-        <div className="mt-2.5 flex flex-wrap items-center gap-1">
+        <div className="ph-row-chips mt-2.5 flex flex-wrap items-center gap-1">
           {board.interfaces.slice(0, 7).map((item) => (
             <InterfaceChip key={item} name={item} />
           ))}

@@ -85,7 +85,7 @@ export function FavoriteLimitToast({ message }: { message: string }) {
             type="button"
             onClick={() => setDismissedGeneration(unsavedGeneration)}
             aria-label="Dismiss favorites storage notice"
-            className="grid size-11 shrink-0 place-items-center rounded-md hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            className="grid size-11 shrink-0 place-items-center rounded-md hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
           >
             <X className="size-4" aria-hidden="true" />
           </button>

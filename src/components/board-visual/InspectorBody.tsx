@@ -18,7 +18,9 @@ import {
   PinoutTable,
   type PinoutFilterCategory,
 } from "@/components/board-visual/PinoutTable";
+import { searchHeader } from "@/components/board-visual/pin-header-search";
 import { countRoles, roleLabels } from "@/components/board-visual/roles";
+import { useStuckDrawing } from "@/components/board-visual/useStuckDrawing";
 import { probedNet, useBoardNets } from "@/components/board-visual/use-board-nets";
 import { classifySource, verificationSourceFor } from "@/lib/source-trust";
 import { pinReportContextFor } from "@/lib/pin-report";
@@ -55,7 +57,7 @@ export function InspectorBody({
   query?: string;
   onQueryChange?: (query: string) => void;
   activeCategories?: readonly PinoutFilterCategory[];
-  onActiveCategoriesChange?: (categories: PinoutFilterCategory[]) => void;
+  onActiveCategoriesChange?: (change: (current: PinoutFilterCategory[]) => PinoutFilterCategory[]) => void;
 }) {
   const nets = useBoardNets(geometry.anchors);
   const probe = probedNet(nets, activeKey);
@@ -79,6 +81,11 @@ export function InspectorBody({
       }),
     [board.pinFunctions, connector, explorerCategories, explorerQuery, geometry.anchors],
   );
+  const headerSearch = useMemo(
+    () => searchHeader(geometry.anchors, explorerQuery, connector),
+    [connector, explorerQuery, geometry.anchors],
+  );
+  const unrecordedHeader = headerSearch?.unrecorded ? explorerQuery.trim().toUpperCase() : null;
   // The drawing highlights exactly what the table lists, so "Show pins" is one
   // control with one meaning on both halves of the workbench.
   const filtering = explorerCategories.length > 0 || explorerQuery.trim() !== "";
@@ -100,31 +107,36 @@ export function InspectorBody({
   const report = useMemo(() => pinReportContextFor(board), [board]);
   const clearExplorerFilters = useCallback(() => {
     setExplorerQuery("");
-    setExplorerCategories([]);
+    setExplorerCategories(() => []);
   }, [setExplorerCategories, setExplorerQuery]);
   const toggleCategory = useCallback(
     (category: PinoutFilterCategory) => {
-      setExplorerCategories(
-        explorerCategories.includes(category)
-          ? explorerCategories.filter((item) => item !== category)
-          : [...explorerCategories, category],
+      setExplorerCategories((current) =>
+        current.includes(category)
+          ? current.filter((item) => item !== category)
+          : [...current, category],
       );
     },
-    [explorerCategories, setExplorerCategories],
+    [setExplorerCategories],
   );
   const roleCounts = useMemo(
     () => countRoles(geometry.anchors.map((anchor) => anchor.pin)),
     [geometry.anchors],
   );
   const baseId = useId();
+  // The full page only: the inspector dialog scrolls in a box of its own.
+  const fullPage = query !== undefined;
+  const stageRef = useStuckDrawing<HTMLDivElement>(fullPage);
   const showPinsId = `${baseId}-show-pins`;
   const activeCategoryLabels = explorerCategories.map(
     (category) =>
       pinoutFilterOptions.find((option) => option.id === category)?.label ??
       category,
   );
+  // Listing every pin because none records the header is not a match.
+  const queryMatched = !unrecordedHeader || headerSearch?.matches !== geometry.anchors;
   const filterStatus = [
-    explorerQuery.trim() ? `matching “${explorerQuery.trim()}”` : "",
+    explorerQuery.trim() && queryMatched ? `matching “${explorerQuery.trim()}”` : "",
     activeCategoryLabels.length
       ? `in ${activeCategoryLabels.join(", ")}`
       : "",
@@ -134,8 +146,8 @@ export function InspectorBody({
 
   return (
     <div className="@container grid min-h-0 gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-      <div className="min-w-0">
-        {query === undefined ? (
+      <div ref={stageRef} className={clsx("min-w-0", fullPage && "ph-pin-stage")}>
+        {!fullPage ? (
           <label className="relative block">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
@@ -146,7 +158,7 @@ export function InspectorBody({
               onChange={(event) => setExplorerQuery(event.target.value)}
               placeholder="Find a pin, position, group, or connector…"
               aria-label="Search pins, groups, or connector"
-              className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-11 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+              className="ph-search-input h-11 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-11 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-[var(--focus)] focus:ring-1 focus:ring-[var(--focus)]"
             />
             {explorerQuery ? (
               <button
@@ -161,7 +173,7 @@ export function InspectorBody({
           </label>
         ) : null}
 
-        <div className={clsx("space-y-2", query === undefined ? "mt-3" : "mt-0")}>
+        <div className={clsx("space-y-2", fullPage ? "mt-0" : "mt-3")}>
           <div className="flex items-center justify-between gap-2">
             <span id={showPinsId} className="text-[13px] font-semibold text-zinc-300">
               Show pins
@@ -195,7 +207,7 @@ export function InspectorBody({
                   className={clsx(
                     "min-h-11 min-w-11 shrink-0 rounded-md border px-2.5 text-[11px] font-medium transition",
                     active
-                      ? "border-cyan-300/65 bg-cyan-300/12 text-cyan-50"
+                      ? "border-transparent bg-cyan-300/12 text-cyan-50"
                       : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white",
                   )}
                 >
@@ -210,6 +222,11 @@ export function InspectorBody({
             {filtering
               ? `Showing ${filteredAnchors.length} of ${geometry.anchors.length} pins${filterStatus ? ` · ${filterStatus}` : ""}`
               : `All ${geometry.anchors.length} pins`}
+            {unrecordedHeader ? (
+              <span className="block leading-5">
+                PinHub doesn’t record which of these pins are on {unrecordedHeader}. Check the board’s own pinout.
+              </span>
+            ) : null}
           </p>
           {explorerCategories.length ? (
             <p className="text-[11px] leading-5 text-zinc-500">
@@ -300,7 +317,7 @@ export function InspectorBody({
             <button
               type="button"
               onClick={clearExplorerFilters}
-              className="mt-3 min-h-11 rounded-md border border-cyan-300/40 bg-cyan-300/10 px-3 text-xs font-medium text-cyan-50 transition hover:bg-cyan-300/20"
+              className="mt-3 min-h-11 rounded-md border border-transparent bg-cyan-300/10 px-3 text-xs font-medium text-cyan-50 transition hover:bg-cyan-300/20"
             >
               Clear pin filters
             </button>

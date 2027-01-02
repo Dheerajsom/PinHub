@@ -76,17 +76,18 @@ export function BoardPinoutVisualization({ board }: { board: Board }) {
         if (event.key === "Escape") handleEscape();
       }}
     >
-      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
-        <div className="min-w-0">
-          <h3 className="text-sm font-semibold text-white">{board.pinout.connector}</h3>
-          <p className="mt-1 text-xs text-zinc-400">{board.logicLevel}</p>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        {/* The connector is named by the row above, shared with the Static map. */}
+        <div className="min-w-0 flex-[1_1_10rem] text-xs leading-[1.4] text-zinc-400">
+          <p>{board.logicLevel}</p>
+          {(geometry.artworkId || geometry.portraitId) && <p>{geometry.orientation}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <button
             ref={expandButtonRef}
             type="button"
             onClick={() => setExpanded(true)}
-            className="touch-target inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#15181f] px-2.5 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-cyan-300/60 hover:text-white"
+            className="touch-target inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#15181f] px-2.5 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-white/25 hover:text-white"
           >
             <Expand className="size-3.5" aria-hidden="true" />
             Inspect
@@ -106,7 +107,6 @@ export function BoardPinoutVisualization({ board }: { board: Board }) {
       </div>
 
       <div className="connector-drawing mt-3">
-        {(geometry.artworkId || geometry.portraitId) && <p className="text-xs text-zinc-400">{geometry.orientation}</p>}
         <BoardDrawingViewport
           board={board} geometry={geometry} selectedKey={selectedKey} activeKey={liveKey} activeRole={activeRole}
           netKeys={probe.keys} onActiveKey={setActiveKey}
@@ -302,7 +302,7 @@ export function ExpandedInspector({
             type="button"
             onClick={onClose}
             aria-label="Close inspector"
-            className="touch-target grid size-9 shrink-0 place-items-center rounded-md border border-white/15 text-zinc-300 transition hover:border-cyan-300/60 hover:text-white"
+            className="touch-target grid size-9 shrink-0 place-items-center rounded-md border border-white/15 text-zinc-300 transition hover:border-white/25 hover:text-white"
           >
             <X className="size-4" aria-hidden="true" />
           </button>

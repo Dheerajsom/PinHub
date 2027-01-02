@@ -160,7 +160,7 @@ export function FindControls({ query, children }: { query: FinderQuery; children
                       className={clsx(
                         "min-h-11 min-w-11 rounded-md border px-3 text-xs font-medium transition",
                         active
-                          ? "border-cyan-300/65 bg-cyan-300/12 text-cyan-50"
+                          ? "border-transparent bg-cyan-300/12 text-cyan-50"
                           : "ph-find-option border-white/10 text-zinc-400",
                       )}
                     >

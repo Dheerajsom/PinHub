@@ -14,7 +14,7 @@ export function PlanPinsLink({
     <Link
       href={`/planner?board=${encodeURIComponent(boardId)}`}
       className={clsx(
-        "flex min-h-11 items-center justify-between gap-3 rounded-lg border border-white/10 bg-[#15181f] px-3 py-2 text-sm text-zinc-300 transition hover:border-cyan-300/50 hover:bg-[#1c2029] hover:text-white sm:max-w-sm",
+        "flex min-h-11 items-center justify-between gap-3 rounded-lg border border-white/10 bg-[var(--panel)] px-3 py-2 text-sm text-zinc-300 transition hover:border-white/25 hover:bg-[var(--panel-hover)] hover:text-white sm:max-w-sm",
         className,
       )}
     >

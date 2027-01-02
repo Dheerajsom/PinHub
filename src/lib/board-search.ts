@@ -48,8 +48,13 @@ export type BoardSearchMatch = {
   matchedBy: BoardMatchField | null;
 };
 
-export type BoardSearchEntry = {
-  board: BoardSummary;
+export type BoardSearchEntry<B = BoardSummary> = BoardSearchText & { board: B };
+
+/** What the board's own record states about 5 V on its pins (`statedFiveVoltTolerance`). */
+type StatedTolerance = "some" | "not" | null;
+
+/** The searchable text of one board, whatever record it came from. */
+export type BoardSearchText = {
   /** Lowercased board name, for substring hits. */
   name: string;
   /** Name reduced to single-spaced words, for whole-query comparisons. */
@@ -60,8 +65,13 @@ export type BoardSearchEntry = {
   compactNames: string[];
   /** Per-field haystacks, lowercased, in match-reason order. */
   fields: Record<Exclude<BoardMatchField, "name">, string>;
+  /** Per field, the words written with a hyphen, run together: "wi-fi" as "wifi". */
+  joined: Record<Exclude<BoardMatchField, "name">, readonly string[]>;
+  /** False for an index of names alone, which cannot say what a board lacks. */
+  statesFeatures: boolean;
   /** Everything worth matching, lowercased and joined. */
   text: string;
+  fiveVolt: StatedTolerance;
 };
 
 // Token scores. A token is scored once, by the strongest field it hits.
@@ -138,17 +148,8 @@ export function createBoardSearchIndex(
   catalog: readonly BoardSummary[],
 ): BoardSearchEntry[] {
   return catalog.map((board) => {
-    const name = canonicalizeUnits(board.name.toLowerCase());
     const fields = {
-      vendor: [
-        board.vendor,
-        board.family,
-        ...namePrefixShorthand
-          .filter(([prefix]) => `${board.vendor.toLowerCase()} `.startsWith(prefix))
-          .map(([, shorthand]) => shorthand),
-      ]
-        .join(" ")
-        .toLowerCase(),
+      vendor: vendorText(board.vendor, board.family),
       spec: [
         board.processor,
         board.category,
@@ -169,20 +170,90 @@ export function createBoardSearchIndex(
       description: board.description.toLowerCase(),
     };
 
-    for (const field of Object.keys(fields) as (keyof typeof fields)[]) {
-      fields[field] = canonicalizeUnits(fields[field]);
-    }
-
-    return {
-      board,
-      name,
-      normalizedName: normalize(board.name),
-      nameWords: name.split(/[^a-z0-9+]+/).filter(Boolean),
-      compactNames: compactNameVariants(name),
-      fields,
-      text: [name, ...Object.values(fields)].join(" "),
-    };
+    // Other names for what the record states, matched whole like any other word.
+    const alsoCalled = [
+      ...(board.interfaces.some((item) => /\bcan\b/i.test(item)) ? ["canbus"] : []),
+      ...(board.discovery.wireless.length ? ["wireless"] : []),
+    ];
+    const fiveVolt = board.fiveVoltLimits ? "some" : board.discovery.fiveVoltTolerance === "No" ? "not" : null;
+    return { board, ...searchText(board.name, fields, { fiveVolt, alsoCalled, statesFeatures: true }) };
   });
+}
+
+function searchText(
+  boardName: string,
+  rawFields: BoardSearchText["fields"],
+  { fiveVolt = null, alsoCalled = [], statesFeatures = false }: {
+    fiveVolt?: StatedTolerance;
+    alsoCalled?: readonly string[];
+    statesFeatures?: boolean;
+  } = {},
+): BoardSearchText {
+  const name = canonicalizeUnits(boardName.toLowerCase());
+  const fields = { ...rawFields };
+  for (const field of Object.keys(fields) as (keyof typeof fields)[]) {
+    fields[field] = canonicalizeUnits(fields[field]);
+  }
+  return {
+    name,
+    normalizedName: normalize(boardName),
+    nameWords: name.split(/[^a-z0-9+]+/).filter(Boolean),
+    compactNames: compactNameVariants(name),
+    fields,
+    joined: {
+      vendor: joinedWords(fields.vendor),
+      spec: joinedWords(fields.spec),
+      interface: [...joinedWords(fields.interface), ...alsoCalled],
+      warning: joinedWords(fields.warning),
+      description: joinedWords(fields.description),
+    },
+    statesFeatures,
+    text: [name, ...Object.values(fields)].join(" "),
+    fiveVolt,
+  };
+}
+
+/** "wi-fi-only" gives "wifi" and "wifionly". */
+function joinedWords(text: string): string[] {
+  const joined = (text.match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) ?? []).flatMap((word) => {
+    const parts = word.split("-");
+    return parts.slice(1).map((_, index) => parts.slice(0, index + 2).join(""));
+  });
+  return [...new Set(joined)];
+}
+
+/** The vendor field, with the shorthand people type for that vendor. */
+function vendorText(vendor: string, family = ""): string {
+  return [
+    vendor,
+    family,
+    ...namePrefixShorthand
+      .filter(([prefix]) => `${vendor.toLowerCase()} `.startsWith(prefix))
+      .map(([, shorthand]) => shorthand),
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+/**
+ * The header's index: boards by what they are called, who makes them, and the
+ * chip they carry. Interfaces and prose stay out on purpose. Enter opens the
+ * first suggestion, and "i2c" must not open whichever board sorts first; a
+ * query like that goes to the catalog, which searches everything.
+ */
+export function createBoardNameIndex<
+  B extends { name: string; vendor: string; processor: string },
+>(boards: readonly B[]): BoardSearchEntry<B>[] {
+  return boards.map((board) => ({
+    board,
+    ...searchText(board.name, {
+      vendor: vendorText(board.vendor),
+      spec: board.processor.toLowerCase(),
+      interface: "",
+      warning: "",
+      description: "",
+    }),
+  }));
 }
 
 // Matching cost is linear in tokens × boards, and the query is re-scored on
@@ -194,11 +265,74 @@ export function createBoardSearchIndex(
 const maxQueryLength = 256;
 const maxQueryTokens = 32;
 
+// One spelling for names that are written several ways, spaces included.
+const spellings: ReadonlyArray<readonly [RegExp, string]> = [
+  [/(?<![a-z0-9])wi[\s-]fi(?![a-z])/g, "wifi"],
+  [/(?<![a-z0-9])risc[\s-]v(?![a-z0-9])/g, "riscv"],
+  [/(?<![a-z0-9])can[\s-]bus(?![a-z0-9])/g, "canbus"],
+];
+
+// What PinHub shows for every board, not something to find in one: "raspberry pi
+// pinout" asks for the Raspberry Pi. The last word counts while it is being typed.
+const pinoutPhrase = /(?<![^\s])(?:pinouts?(?:\s+(?:diagram|map|chart)s?)?|pin[\s-](?:outs?|maps?|diagrams?|charts?)|pinou?$)(?![^\s])/g;
+
 export function tokenizeQuery(query: string): string[] {
-  return canonicalizeUnits(query.slice(0, maxQueryLength).trim().toLowerCase())
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, maxQueryTokens);
+  let text = canonicalizeUnits(query.slice(0, maxQueryLength).trim().toLowerCase());
+  for (const [written, spelling] of spellings) text = text.replace(written, spelling);
+  const words = (value: string) => value.split(/\s+/).filter(Boolean).slice(0, maxQueryTokens);
+  const asked = words(text.replace(pinoutPhrase, " "));
+  return asked.length ? asked : words(text);
+}
+
+// "5V tolerant" is a claim about a board, not two words to find: matched apart,
+// they also find "not 5 V tolerant". Every spelling is read here, in any order
+// and while the last word is still being typed.
+const fiveVolts = /^5(?:\.0)?(?:v|volts?)$/;
+const tolerantWord = /^tol(?:e(?:r(?:a(?:n(?:t|c(?:e)?)?)?)?)?)?$/;
+const denial = /^(?:not|non|no|never|isn['’]?t|without)$/;
+const claimFiller = /^(?:an?|is)$/;
+
+/** True for "no", "not", "without", and the like. */
+export function isDenial(token: string): boolean {
+  return denial.test(token);
+}
+
+/** True when a word is part of a 5 V tolerance claim, not a feature of its own. */
+export function claimsTolerance(token: string): boolean {
+  return fiveVolts.test(token) || tolerantWord.test(token) || /^5(?:\.0)?v-/.test(token);
+}
+
+/**
+ * Takes a 5 V tolerance claim out of a query. `asks` is which stated answer the
+ * reader wants, or null when the query makes no such claim; `rest` is the words
+ * to match as usual ("esp32 5V tolerant" is still about ESP32 boards).
+ */
+export function readToleranceQuery(tokens: readonly string[]): { asks: StatedTolerance; rest: readonly string[] } {
+  // "5v-tolerant" and "non-5v-tolerant" are one token; "5 volt" is two.
+  const words = tokens.flatMap((token) => (/5(?:\.0)?v/.test(token) && /tol/.test(token) ? token.split(/[-/]+|(?<=5v)(?=tol)/) : token));
+  for (let index = 0; index < words.length - 1; index += 1) {
+    if (words[index] === "5" && /^volts?$/.test(words[index + 1])) words.splice(index, 2, "5v");
+  }
+  if (!words.some((word) => fiveVolts.test(word)) || !words.some((word) => tolerantWord.test(word))) {
+    return { asks: null, rest: tokens };
+  }
+  // A denial answers for the claim only when it leads into it. The "no" of "5V
+  // tolerant no wifi" is about Wi-Fi, and must not list boards 5 V would damage.
+  const denies = words.map((word, index) => {
+    if (!denial.test(word)) return false;
+    let next = index + 1;
+    while (next < words.length && claimFiller.test(words[next])) next += 1;
+    return next < words.length && (fiveVolts.test(words[next]) || tolerantWord.test(words[next]));
+  });
+  return {
+    asks: denies.some(Boolean) ? "not" : "some",
+    rest: words.filter((word, index) => word && !denies[index] && !fiveVolts.test(word) && !tolerantWord.test(word)),
+  };
+}
+
+/** True when a query asks for boards that tolerate 5 V, whose limits a result must show. */
+export function asksForFiveVoltTolerance(query: string): boolean {
+  return readToleranceQuery(tokenizeQuery(query)).asks === "some";
 }
 
 // True when the token starts a word in the haystack, without allocating a
@@ -214,9 +348,28 @@ function hasWordPrefix(haystack: string, token: string): boolean {
   return false;
 }
 
+// A run-together spelling matches whole: "sbc" is not in "usb-c", and "pico" is
+// not the start of "pi-compatible".
+function hasJoinedWord(entry: BoardSearchText, field: keyof BoardSearchText["joined"], compactToken: string): boolean {
+  return compactToken.length >= minCompactTokenLength && entry.joined[field].includes(compactToken);
+}
+
+/**
+ * True when a board's name, maker, specs, or interfaces state a word. Prose is
+ * left out, because a caution may name what the board does not have.
+ */
+export function statesWord(entry: BoardSearchText, word: string): boolean {
+  // Nearly every Bluetooth radio in the catalog is LE, and few records say so.
+  if (word === "ble" && statesWord(entry, "bluetooth")) return true;
+  const compactWord = compact(word);
+  return entry.nameWords.some((item) => item.startsWith(word)) ||
+    (compactWord.length >= minCompactTokenLength && entry.compactNames.some((name) => name.includes(compactWord))) ||
+    (["vendor", "spec", "interface"] as const).some((field) => hasWordPrefix(entry.fields[field], word) || hasJoinedWord(entry, field, compactWord));
+}
+
 // The strongest field a single token hits, with the score it earns there.
 function scoreToken(
-  entry: BoardSearchEntry,
+  entry: BoardSearchText,
   token: string,
 ): BoardSearchMatch | null {
   if (entry.nameWords.includes(token)) {
@@ -239,7 +392,7 @@ function scoreToken(
     return { score: scoreNamePrefix, matchedBy: "name" };
   }
   for (const field of fieldOrder) {
-    if (hasWordPrefix(entry.fields[field], token)) {
+    if (hasWordPrefix(entry.fields[field], token) || hasJoinedWord(entry, field, compactToken)) {
       return { score: fieldScores[field], matchedBy: field };
     }
   }
@@ -257,7 +410,7 @@ function scoreToken(
 // the name itself, so this widens recall for model shorthand without letting a
 // stray digit match specs or prose. The weakest run sets the score.
 function scoreSplitToken(
-  entry: BoardSearchEntry,
+  entry: BoardSearchText,
   token: string,
 ): BoardSearchMatch | null {
   // Exactly one letter run and one number run ("nano33", "rpi5"). Longer
@@ -278,21 +431,31 @@ function scoreSplitToken(
   return nameHit ? { score: weakest, matchedBy: "name" } : null;
 }
 
+const exclusion = /^-[a-z]/;
+
 /**
  * Ranks one board against pre-tokenized query terms, reporting the field that
  * earned it the most. Every token must appear somewhere or the board is
  * excluded (null); the whole query matching the board name outranks everything
  * else, then name words, vendor, specs, interfaces, warnings, and prose. An
- * empty query matches every board equally so ordering falls to the sort key.
+ * empty query matches every board equally so ordering falls to the sort key. A
+ * 5 V tolerance claim matches only boards whose record states that answer, and
+ * "-wifi" (see `excludeWords`) leaves out the boards that state it.
  */
 export function matchBoardSearchEntry(
-  entry: BoardSearchEntry,
-  tokens: readonly string[],
+  entry: BoardSearchText,
+  queryTokens: readonly string[],
 ): BoardSearchMatch | null {
-  if (!tokens.length) return { score: 1, matchedBy: null };
+  if (!queryTokens.length) return { score: 1, matchedBy: null };
 
-  let total = 0;
-  let best: BoardSearchMatch | null = null;
+  const excluded = queryTokens.filter((token) => exclusion.test(token));
+  if (excluded.length && (!entry.statesFeatures || excluded.some((token) => statesWord(entry, token.slice(1))))) return null;
+  const { asks, rest: tokens } = readToleranceQuery(excluded.length ? queryTokens.filter((token) => !exclusion.test(token)) : queryTokens);
+  if (asks && entry.fiveVolt !== asks) return null;
+  if (!asks && !tokens.length) return { score: 1, matchedBy: null };
+
+  let total = asks ? fieldScores.spec : 0;
+  let best: BoardSearchMatch | null = asks ? { score: fieldScores.spec, matchedBy: "spec" } : null;
   for (const token of tokens) {
     const hit = scoreToken(entry, token) ?? scoreSplitToken(entry, token);
     if (!hit) return null;
@@ -300,6 +463,7 @@ export function matchBoardSearchEntry(
     if (!best || hit.score > best.score) best = hit;
   }
 
+  if (!tokens.length) return { score: total, matchedBy: best?.matchedBy ?? null };
   const query = normalize(tokens.join(" "));
   if (
     query === entry.normalizedName ||
@@ -320,7 +484,7 @@ export function matchBoardSearchEntry(
 
 /** Score-only view of {@link matchBoardSearchEntry}; 0 means excluded. */
 export function scoreBoardSearchEntry(
-  entry: BoardSearchEntry,
+  entry: BoardSearchText,
   tokens: readonly string[],
 ): number {
   return matchBoardSearchEntry(entry, tokens)?.score ?? 0;

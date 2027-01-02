@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { clsx } from "clsx";
 import { Search } from "lucide-react";
@@ -8,7 +8,6 @@ import type { BoardSummary } from "@/lib/board-summary";
 import { createBoardSearchIndex } from "@/lib/board-search";
 import { VendorLogo } from "@/components/VendorLogo";
 import { PortraitArt } from "@/components/board-visual/BoardPortrait";
-import { useSlashToFocus } from "@/components/catalog/useSlashToFocus";
 import { useBoardCombobox } from "@/components/catalog/useBoardCombobox";
 
 const maxResults = 12;
@@ -45,8 +44,6 @@ export function PlannerBoardPicker({
   onPick: (id: string) => void;
   notice?: string;
 }) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  useSlashToFocus(inputRef);
   const index = useMemo(() => createBoardSearchIndex(catalog), [catalog]);
   const auto = useMemo(() => new Set(autoAssignIds), [autoAssignIds]);
   const quickPicks = useMemo(
@@ -92,11 +89,10 @@ export function PlannerBoardPicker({
       <div className="relative mt-5 max-w-2xl">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
         <input
-          ref={inputRef}
           {...inputProps}
           aria-label="Search for your board"
           placeholder="Search by board, vendor, or chip…"
-          className="ph-search-input h-12 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-cyan-300/70 focus:ring-1 focus:ring-cyan-300/30"
+          className="ph-search-input h-12 w-full rounded-lg border border-[var(--panel-border)] bg-[var(--well)] pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-[var(--focus)] focus:ring-1 focus:ring-[var(--focus)]"
         />
       </div>
 
@@ -152,7 +148,7 @@ export function PlannerBoardPicker({
                 key={board.id}
                 type="button"
                 onClick={() => onPick(board.id)}
-                className="surface-well flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-zinc-200 transition hover:border-cyan-300/40 hover:text-white"
+                className="surface-well flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-zinc-200 transition hover:border-white/25 hover:text-white"
               >
                 <VendorLogo vendor={board.vendor} />
                 <span className="min-w-0 truncate text-sm font-medium">{board.name}</span>
