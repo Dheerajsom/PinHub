@@ -13,6 +13,11 @@ function timed(run: () => void): number {
   return performance.now() - start;
 }
 
+/** `<head>((( … body … )))`: as many parentheses as a value the scanner follows can hold. */
+function wrapped(head: string, body: string): string {
+  return `${head}${"(".repeat(250)}${body}${")".repeat(250)}\n`;
+}
+
 describe("scanner time on pathological input", () => {
   const cases: Array<[string, string, Dialect | null]> = [
     ["one long identifier", `void setup(){}\n${"a".repeat(n - 20)}`, "arduino"],
@@ -35,17 +40,44 @@ describe("scanner time on pathological input", () => {
     ["digit separators", `void setup(){ delay(${"1'".repeat((n - 30) / 2)}0); }`, "arduino"],
     ["nested #if 0", `${"#if 0\n".repeat(n / 14)}${"#endif\n".repeat(n / 14)}`, "arduino"],
     ["many unfollowed values", `void setup(){\n${"pinMode(x, OUTPUT);\n".repeat((n - 20) / 20)}}`, "arduino"],
+    // Security audit, 2027-01-02. Each took 2.5 to 24 s at the input limit
+    // before its fix. The list constants are only 36,000 characters, because at
+    // half the limit they held the page for 47 s.
+    ["an RPi import padded with spaces, dialect detected", `from RPi import${" ".repeat(n - 20)}x`, null],
+    ["a Python tuple padded with spaces", `a, b${" ".repeat(n - 10)}x`, "micropython"],
+    ["a Python tuple before a long comment", `a, b # ${"x".repeat(n - 10)}`, "micropython"],
+    ["a struct field padded with spaces", `c.mode = a${" ".repeat(n - 20)}b;`, "esp-idf"],
+    ["a gpio_config( call padded with spaces", `gpio_config(${" ".repeat(n - 20)}1`, "esp-idf"],
+    ["#define lines that continue each other", "#define A \\\n".repeat(n / 12), "arduino"],
+    ["a wrapped constant used everywhere", `${wrapped("#define A ", "x")}${"tone(A);".repeat((n - 600) / 8)}`, "arduino"],
+    ["a chain of wrapped constants used everywhere", `${Array.from({ length: 8 }, (_, i) => wrapped(`#define A${i} `, `A${i + 1}`)).join("")}#define A8 x\n${"tone(A0);".repeat((n - 4400) / 9)}`, "arduino"],
+    ["a list of wrapped constants used everywhere", `${Array.from({ length: 60 }, (_, i) => wrapped(`Q${i}=`, "x")).join("")}P=[${Array.from({ length: 60 }, (_, i) => `Q${i}`).join(",")}]\n${"Pin(P)\n".repeat(700)}`, "micropython"],
   ];
 
-  it.each(cases)("%s", (_name, code, dialect) => {
+  function run(code: string, dialect: Dialect | null): number {
     expect(code.length).toBeLessThanOrEqual(n);
-    const ms = timed(() => {
+    return timed(() => {
       if (dialect === null) {
         detectDialect(code);
         scanCode(code);
       } else scanCode(code, dialect);
     });
-    expect(ms).toBeLessThan(budgetMs);
+  }
+
+  it.each(cases)("%s", (_name, code, dialect) => {
+    expect(run(code, dialect)).toBeLessThan(budgetMs);
+  });
+
+  // These took 0.4 to 1 s before the same audit and take under 80 ms now.
+  const tighter: Array<[string, string, Dialect, number]> = [
+    ["nested for headers around a long name", `${"for(".repeat(25)}${"a".repeat(390)}${")".repeat(25)}`.repeat(n / 515), "arduino", 400],
+    ["many structs, then many closing braces", `${Array.from({ length: 4200 }, (_, i) => `v${i}.mode=1;`).join("")}${"}".repeat(46_000)}`, "esp-idf", 250],
+    ["one long pin mask configured many times", `c.pin_bit_mask = ${"1ULL<<1|".repeat(6000)}0;${"gpio_config(&c);".repeat(3000)}`, "esp-idf", 400],
+    ["nested Pin calls", `${"Pin(1,".repeat(n / 7)}${")".repeat(n / 7)}`, "micropython", 400],
+  ];
+
+  it.each(tighter)("%s", (_name, code, dialect, budget) => {
+    expect(run(code, dialect)).toBeLessThan(budget);
   });
 });
 

@@ -162,7 +162,7 @@ const LogoField = memo(function LogoField({ lit }: { lit: boolean }) {
       {logoPlacements.map((logo, index) => (
         <Image
           key={index}
-          src={vendorFaviconUrl(logo.domain, 128)}
+          src={vendorFaviconUrl(logo.domain)}
           alt=""
           width={logo.size}
           height={logo.size}

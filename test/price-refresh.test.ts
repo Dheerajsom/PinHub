@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { boardPrices as snapshots } from "@/lib/board-prices";
-import { dollarsToCents, fetchRetailerText, maxRetailerResponseBytes, parseAdafruit, parseArduino, refreshListings, refreshPriceFile } from "../scripts/lib/price-refresh";
+import { dollarsToCents, fetchRetailerText, maxRetailerResponseBytes, maxUnansweredListings, parseAdafruit, parseArduino, refreshListings, refreshPriceFile } from "../scripts/lib/price-refresh";
 
 // Real refreshes can change every price/date/stock; parser fixtures stay deterministic.
 const boardPrices = snapshots.map((price) => ({ ...price, checkedAt: "2026-09-02T14:00:00Z" }));
@@ -137,6 +137,94 @@ describe("retailer price parsers", () => {
     expect(result.updated[0]).toEqual(listing);
     expect(result.results[0].error).toMatch(/size limit/);
     expect(fetcher).toHaveBeenCalledOnce();
+  });
+});
+
+describe("hostile or broken retailer pages", () => {
+  const listing = boardPrices.find((item) => item.retailer === "Adafruit")!;
+  const jsonLd = '<script type="application/ld+json"';
+
+  // A single regex over the page needed 30 s for 64 KB of the first shape and
+  // grew eightfold per doubling; the job has 15 minutes and cannot interrupt it.
+  const shapes: Array<[string, string, string]> = [
+    ["JSON-LD openers that never close", "", `${jsonLd} `],
+    ["bare script openers", "", "<script "],
+    ["script openers cut at the type", "", "<script type="],
+    ["one opener with endless type attributes", "<script", ' type="application/ld+json"'],
+    ["JSON-LD scripts without an end tag", "", `${jsonLd}>`],
+    ["an end tag padded with spaces", `${jsonLd}>{}</script`, " "],
+  ];
+  it.each(shapes)("rejects %s in linear time", (_name, head, unit) => {
+    // Smaller pages first, so a slow parser fails here in seconds, not minutes.
+    for (const size of [64 * 1024, 512 * 1024, maxRetailerResponseBytes]) {
+      const html = head + unit.repeat(Math.floor((size - head.length) / unit.length));
+      const start = performance.now();
+      expect(() => parseAdafruit(html, listing)).toThrow("exactly one Product");
+      expect(performance.now() - start).toBeLessThan(1000);
+    }
+  });
+
+  it("reads the product after other scripts, whatever their attributes", () => {
+    const page = `<script async src="/a.js"></script><SCRIPT data-x="a<b" TYPE = 'application/ld+json' id=x>{"@type":"WebSite"}</SCRIPT ><script>var a = "<p>";</script>${adafruitHtml(listing.sku, "130")}`;
+    expect(parseAdafruit(page, listing).amount).toBe(13000);
+  });
+
+  it("walks deeply nested graphs without overflowing or slowing down", () => {
+    const product = adafruitHtml(listing.sku, "130").replace(/^<script[^>]*>|<\/script>$/g, "");
+    const depth = 6000;
+    const padding = `"pad":"${"x".repeat(600)}",`;
+    const html = `${jsonLd}>${`{${padding}"@graph":[{},`.repeat(depth)}${product}${"]}".repeat(depth)}</script>`;
+    const start = performance.now();
+    expect(parseAdafruit(html, listing).amount).toBe(13000);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
+  it("never repeats page text in the log, where GitHub Actions would run it as a command", async () => {
+    const log = vi.fn<(message: string) => void>();
+    const fetcher = vi.fn(async () => new Response(`${jsonLd}>\n::stop-commands::z</script>`)) as typeof fetch;
+    const result = await refreshListings([listing], { fetcher, log });
+    expect(result.results[0].error).toBe("Malformed JSON-LD");
+    for (const [message] of log.mock.calls) expect(message).not.toMatch(/[\r\n]|::/);
+  });
+});
+
+describe("a store that stops answering", () => {
+  const adafruit = boardPrices.filter((item) => item.retailer === "Adafruit");
+  const arduino = boardPrices.filter((item) => item.retailer === "Arduino");
+  const options = { now: () => Date.parse(boardPrices[0].checkedAt) + 1000, sleep: async () => undefined };
+  const timeout = () => { throw new DOMException("The operation was aborted due to timeout", "TimeoutError"); };
+
+  it("is left for the next run, so the other store's checks are still published", async () => {
+    // Regression: at 48 s a listing, a store that hung used 14.5 of the job's
+    // 15 minutes, and nothing was published for either store.
+    const answers = retailerFetcher();
+    const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) =>
+      String(input).includes("adafruit.com") ? timeout() : answers(input, init));
+    const result = await refreshListings(boardPrices, { ...options, fetcher: fetcher as typeof fetch });
+    const asked = fetcher.mock.calls.filter(([input]) => String(input).includes("adafruit.com"));
+    expect(asked).toHaveLength(maxUnansweredListings * 3);
+    expect(result.failed).toBe(adafruit.length);
+    expect(result.results.filter((entry) => entry.status === "checked")).toHaveLength(arduino.length);
+    const skipped = result.results.filter((entry) => entry.error === "Adafruit stopped answering; not checked this run");
+    expect(skipped).toHaveLength(adafruit.length - maxUnansweredListings);
+    for (const item of adafruit) expect(result.updated).toContainEqual(item);
+  });
+
+  it("is still asked about every listing when only some go unanswered", async () => {
+    const answers = retailerFetcher();
+    // Two in a row fail, then one answers, over and over.
+    const silent = new Set(adafruit.filter((_, index) => index % 3 !== 2).map((item) => item.url));
+    const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) =>
+      silent.has(String(input)) ? timeout() : answers(input, init));
+    const result = await refreshListings(adafruit, { ...options, fetcher: fetcher as typeof fetch });
+    expect(new Set(fetcher.mock.calls.map(([input]) => String(input))).size).toBe(adafruit.length);
+    expect(result.failed).toBe(silent.size);
+  });
+
+  it("counts an HTTP error as an answer, so broken pages cannot hide the rest", async () => {
+    const fetcher = vi.fn(async () => new Response("down", { status: 503 }));
+    await refreshListings(adafruit, { ...options, fetcher: fetcher as typeof fetch });
+    expect(fetcher).toHaveBeenCalledTimes(adafruit.length * 3);
   });
 });
 

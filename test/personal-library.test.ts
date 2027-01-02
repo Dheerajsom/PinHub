@@ -11,6 +11,21 @@ async function loadLibrary(): Promise<LibraryModule> {
 beforeEach(() => window.localStorage.clear());
 
 describe("personal project library", () => {
+  it("does not keep a stored date longer than a date", async () => {
+    // Date.parse accepts any text in parentheses, so a 50,000-character "date"
+    // used to pass and could push the next write past the read limit.
+    const padded = `2026-09-01 (${"x".repeat(50_000)})`;
+    expect(Number.isNaN(Date.parse(padded))).toBe(false);
+    window.localStorage.setItem("pinhub.library.v1", JSON.stringify({
+      version: 1, recentBoardIds: [],
+      collections: [{ id: "c1", name: "Bench", boardIds: [], createdAt: padded, updatedAt: padded }],
+    }));
+    const [collection] = (await loadLibrary()).getPersonalLibrarySnapshot().collections;
+    expect(collection.name).toBe("Bench");
+    expect(collection.createdAt.length).toBeLessThanOrEqual(40);
+    expect(collection.updatedAt.length).toBeLessThanOrEqual(40);
+  });
+
   it("applies the board-id and size limits to stored data, as writes do", async () => {
     window.localStorage.setItem("pinhub.library.v1", JSON.stringify({
       version: 1,

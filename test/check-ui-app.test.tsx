@@ -101,6 +101,21 @@ describe("CheckApp", () => {
     expect(live!.textContent).toBe("The pin matches the record");
   }, 20_000);
 
+  it("survives a pasted name that plain objects inherit, and a reload of that draft", async () => {
+    // Regression: `constructor` read a function out of a lookup table. The page
+    // crashed, and the saved draft crashed it again on every reload.
+    window.history.replaceState(null, "", "/check?board=raspberry-pi-pico");
+    const first = render(<CheckApp catalog={catalog} loader={createBoardDetailLoader(checkable)} />);
+    await settle();
+    const code = '#include "pico/stdlib.h"\ngpio_set_function(ledPin, constructor);';
+    fireEvent.change(screen.getByRole("textbox", { name: "Your code" }), { target: { value: code } });
+    expect(await screen.findByText("as digital i/o")).toBeTruthy();
+    first.unmount();
+    render(<CheckApp catalog={catalog} loader={createBoardDetailLoader(checkable)} />);
+    await settle();
+    expect(await screen.findByText("as digital i/o")).toBeTruthy();
+  }, 20_000);
+
   it("announces the verdict through one persistent status region", async () => {
     window.history.replaceState(null, "", "/check?board=arduino-uno-rev3");
     render(<CheckApp catalog={catalog} loader={createBoardDetailLoader(checkable)} />);

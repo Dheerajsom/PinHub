@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { boards, type Board } from "@/lib/boards";
 import { checkCode } from "@/lib/code-check/check";
+import { reportMarkdown } from "@/lib/code-check/report-text";
 import { maxRefs, maxUnfollowed, scanCode, type Dialect, type PinRef } from "@/lib/code-check/scan";
 
 // Regressions from the 2026-11-11 review of Pin check. Each case failed
@@ -482,5 +483,62 @@ describe("input-only pins reached without an explicit OUTPUT call", () => {
 
   it("flags a DHT data line on an input-only pin, which the host drives to start a reading", () => {
     expect(inputOnly("import dht\nfrom machine import Pin\nsensor = dht.DHT22(Pin(34))\n", "micropython")).toBeDefined();
+  });
+});
+
+// Security audit, 2027-01-02.
+describe("names that plain objects inherit", () => {
+  // Regression: two lookup tables were read with the pasted name alone, so
+  // `constructor` found a function where a pin use was expected and the page
+  // crashed, then crashed again on reload because the draft had been saved.
+  it.each(["__proto__", "constructor", "toString", "valueOf", "hasOwnProperty"])("reads %s as an ordinary name", (name) => {
+    const cases: Array<[string, Dialect, string]> = [
+      ["raspberry-pi-pico", "pico-sdk", `gpio_set_function(4, ${name}); gpio_set_function(somePin, ${name});`],
+      ["esp32-devkitc", "esp-idf", `gpio_config_t c = {.${name} = 4, .sda_io_num = 4}; gpio_set_level(4, 1);`],
+    ];
+    for (const [id, dialect, code] of cases) {
+      const scan = scanCode(code, dialect);
+      expect(scan.refs.length).toBeGreaterThan(0);
+      for (const item of [...scan.refs, ...scan.unfollowed]) expect(typeof item.usage.label).toBe("string");
+      const report = checkCode(board(id), scan);
+      expect(reportMarkdown(board(id), report, dialect)).toContain("4");
+    }
+  });
+});
+
+describe("what the faster scanner still reads the same way", () => {
+  it("treats a line that continues a #define as part of it, not as another #define", () => {
+    const scan = scanCode("#define A 1 \\\n#define B 2\n#define C 3\nvoid setup(){ tone(B); tone(C); }", "arduino");
+    expect(numbers(scan.refs)).toEqual([3]);
+    expect(scan.unfollowed.map((item) => item.text)).toEqual(["B"]);
+  });
+
+  it("still detects a parenthesised RPi import and counts a tuple with a trailing comma", () => {
+    expect(scanCode("from RPi import (GPIO)\nGPIO.setup(4, GPIO.OUT)").dialect).toBe("rpi-python");
+    expect(scanCode("from RPi import ( GPIO )\nGPIO.setup(4, GPIO.OUT)").dialect).toBe("rpi-python");
+    const twice = scanCode("a = 3\na, b, = 1, 2\nPin(a, Pin.OUT)", "micropython");
+    expect(twice.refs).toEqual([]);
+    expect(twice.unfollowed.map((item) => item.text)).toEqual(["a"]);
+  });
+
+  it("reads a constant at its own depth, whatever longer chain was read first", () => {
+    const chain = Array.from({ length: 12 }, (_, i) => `C${i} = ${i === 11 ? "5" : `C${i + 1}`}`).join("\n");
+    const scan = scanCode(`${chain}\nPin(C0)\nPin(C6)`, "micropython");
+    expect(scan.unfollowed.map((item) => item.text)).toEqual(["C0"]);
+    expect(numbers(scan.refs)).toEqual([5]);
+  });
+
+  it("reads each use of a macro with the definition in force there", () => {
+    const scan = scanCode("#define A (2)\nvoid a(){ tone(A); }\n#undef A\n#define A (3)\nvoid b(){ tone(A); }", "arduino");
+    expect(numbers(scan.refs)).toEqual([2, 3]);
+  });
+
+  it("closes only the structs its own block declared", () => {
+    const code = [
+      "gpio_config_t io = { .pin_bit_mask = 1ULL << 4, .mode = GPIO_MODE_OUTPUT };",
+      "void f(void) { { gpio_config_t io = { .pin_bit_mask = 1ULL << 34, .mode = GPIO_MODE_INPUT }; gpio_config(&io); } gpio_config( & io ); }",
+    ].join("\n");
+    const scan = scanCode(code, "esp-idf");
+    expect(scan.refs.map((ref) => [ref.text, ref.usage.kind])).toEqual([["4", "output"], ["34", "input"]]);
   });
 });

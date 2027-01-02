@@ -45,7 +45,11 @@ export const vendorDomains: Record<string, string> = {
   SparkFun: "sparkfun.com",
 };
 
-/** Favicon URL for a vendor's site; `size` is the requested source size in px. */
-export function vendorFaviconUrl(domain: string, size = 64): string {
-  return `https://www.google.com/s2/favicons?domain=${domain}&sz=${size}`;
+/**
+ * Favicon URL for a vendor's site, always at the same source size: next.config.ts
+ * allows the image optimizer exactly these URLs, and Next.js takes at most 50.
+ * Waveshare's larger file is a wide wordmark, unreadable in a square mark.
+ */
+export function vendorFaviconUrl(domain: string): string {
+  return `https://www.google.com/s2/favicons?domain=${domain}&sz=${domain === "waveshare.com" ? 64 : 128}`;
 }

@@ -59,7 +59,8 @@ function uniqueIds(value: unknown, limit: number): string[] {
 }
 
 function validDate(value: unknown, fallback: string): string {
-  return typeof value === "string" && !Number.isNaN(Date.parse(value))
+  // Date.parse skips text in parentheses, so a date can otherwise be any length.
+  return typeof value === "string" && value.length <= 40 && !Number.isNaN(Date.parse(value))
     ? value
     : fallback;
 }

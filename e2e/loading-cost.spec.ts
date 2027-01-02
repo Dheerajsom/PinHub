@@ -12,8 +12,10 @@ const png = Buffer.from(
 async function countMarks(page: Page) {
   const urls: string[] = [];
   await page.route("**/_next/image?*", (route) => {
-    // The background asks for 128px sources; the vendor marks in the page ask for 64.
-    if (route.request().url().includes("sz%3D128")) urls.push(route.request().url());
+    // Background marks are drawn at 34px and up, the vendor marks in the page
+    // at 30px and below, so only the background asks for more than 32px.
+    const url = new URL(route.request().url());
+    if (Number(url.searchParams.get("w")) > 32) urls.push(url.href);
     return route.fulfill({ body: png, contentType: "image/png" });
   });
   return urls;

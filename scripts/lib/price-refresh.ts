@@ -51,11 +51,53 @@ function schemaType(value: unknown, type: string): boolean {
     Array.isArray(value) ? value.includes(name) : value === name);
 }
 
+/** Every node, however deep its `@graph`; a loop, so nesting cannot overflow the stack. */
 function graphNodes(value: unknown): RecordValue[] {
-  if (Array.isArray(value)) return value.flatMap(graphNodes);
-  if (!value || typeof value !== "object") return [];
-  const node = value as RecordValue;
-  return [node, ...graphNodes(node["@graph"])];
+  const nodes: RecordValue[] = [];
+  const pending = [value];
+  while (pending.length) {
+    const next = pending.pop();
+    if (Array.isArray(next)) for (const item of next) pending.push(item);
+    else if (next && typeof next === "object") {
+      nodes.push(next as RecordValue);
+      pending.push((next as RecordValue)["@graph"]);
+    }
+  }
+  return nodes;
+}
+
+/**
+ * The text of each JSON-LD script. It steps through the page tag by tag: one
+ * regex for the whole element backtracked for minutes on a page of unclosed
+ * tags, and nothing can interrupt a regex, so the job ran out of time.
+ */
+function jsonLdBlocks(html: string): string[] {
+  const blocks: string[] = [];
+  const opener = /<script\b/gi;
+  const closer = /<\/script\s*>/gi;
+  while (opener.exec(html)) {
+    const tagEnd = html.indexOf(">", opener.lastIndex);
+    if (tagEnd === -1) break;
+    const attributes = html.slice(opener.lastIndex, tagEnd);
+    opener.lastIndex = tagEnd + 1;
+    if (!/\btype\s*=\s*["']application\/ld\+json["']/i.test(attributes)) continue;
+    closer.lastIndex = tagEnd + 1;
+    const end = closer.exec(html);
+    if (!end) break;
+    blocks.push(html.slice(tagEnd + 1, end.index));
+    opener.lastIndex = closer.lastIndex;
+  }
+  return blocks;
+}
+
+function parseJsonLd(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    // V8's message quotes the page. Logged, a line of it that starts with "::"
+    // would be a command to GitHub Actions.
+    throw new Error("Malformed JSON-LD");
+  }
 }
 
 function exactAdafruitUrl(value: unknown, sku: string): boolean {
@@ -68,11 +110,8 @@ function exactAdafruitUrl(value: unknown, sku: string): boolean {
 }
 
 function parseRetailerHtml(html: string, listing: BoardPrice): Observation {
-  const nodes: RecordValue[] = [];
-  for (const match of html.matchAll(/<script\b[^>]*\btype\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script\s*>/gi)) {
-    // Fail closed on malformed JSON-LD rather than accidentally choosing a related product.
-    nodes.push(...graphNodes(JSON.parse(match[1])));
-  }
+  // Fail closed on malformed JSON-LD rather than accidentally choosing a related product.
+  const nodes = graphNodes(jsonLdBlocks(html).map(parseJsonLd));
   const products = nodes.filter((node) => schemaType(node["@type"], "Product") && String(node.sku) === listing.sku);
   if (products.length !== 1) throw new Error("Expected exactly one Product matching the retailer SKU");
   const product = products[0];
@@ -135,6 +174,11 @@ export function isTransientRetailerError(error: unknown): boolean {
   if (error instanceof HttpError) return error.status === 429 || error.status >= 500;
   return error instanceof TypeError || error instanceof RetailerNetworkError
     || (error instanceof Error && ["TimeoutError", "AbortError"].includes(error.name));
+}
+
+/** A timeout or a network failure. An HTTP error, even a 503, is an answer. */
+function isUnanswered(error: unknown): boolean {
+  return isTransientRetailerError(error) && !(error instanceof HttpError);
 }
 
 /** Undici reports every network failure as "fetch failed"; keep its cause. */
@@ -201,6 +245,14 @@ export async function fetchRetailerText(url: string, options: RefreshOptions = {
   }
 }
 
+/**
+ * After this many listings in a row get no answer, the rest of that store is
+ * left for the next run. Each one costs 48 seconds of retries, so a store that
+ * hangs would otherwise use up the job's 15 minutes before anything is
+ * published, the other store's good checks included.
+ */
+export const maxUnansweredListings = 3;
+
 export async function refreshListings(listings: BoardPrice[], options: RefreshOptions = {}) {
   parseBoardPrices(listings);
   for (const [id, amount] of options.acceptedPrices ?? []) {
@@ -209,15 +261,15 @@ export async function refreshListings(listings: BoardPrice[], options: RefreshOp
   }
   const updated: BoardPrice[] = [];
   const results: RefreshResult[] = [];
+  const unansweredInARow = new Map<BoardPrice["retailer"], number>();
   // Keep retailer traffic sequential and bounded, independently of visitor traffic.
   for (const listing of listings) {
+    const unanswered = unansweredInARow.get(listing.retailer) ?? 0;
     try {
-      let observation: Observation;
-      if (listing.retailer === "Adafruit") {
-        observation = parseAdafruit(await fetchRetailerText(listing.url, options), listing);
-      } else {
-        observation = parseArduino(await fetchRetailerText(listing.url, options), listing);
-      }
+      if (unanswered >= maxUnansweredListings) throw new Error(`${listing.retailer} stopped answering; not checked this run`);
+      const html = await fetchRetailerText(listing.url, options);
+      unansweredInARow.set(listing.retailer, 0);
+      const observation = listing.retailer === "Adafruit" ? parseAdafruit(html, listing) : parseArduino(html, listing);
       const accepted = options.acceptedPrices?.get(listing.id);
       if (accepted !== undefined && accepted !== observation.amount) throw new Error(`Price no longer matches the manually accepted ${accepted} cents`);
       const reviewed = options.reviewedPrices?.get(listing.id);
@@ -232,6 +284,7 @@ export async function refreshListings(listings: BoardPrice[], options: RefreshOp
       results.push({ id: listing.id, status: "checked", previousAmount: listing.amount, ...observation, checkedAt: next.checkedAt });
       options.log?.(`${listing.id}: ${listing.amount} -> ${next.amount} cents, ${next.stock}, checked ${next.checkedAt}`);
     } catch (error) {
+      if (unanswered < maxUnansweredListings) unansweredInARow.set(listing.retailer, isUnanswered(error) ? unanswered + 1 : 0);
       const message = error instanceof Error ? error.message : "Unknown retailer error";
       updated.push({ ...listing });
       results.push({ id: listing.id, status: "failed", previousAmount: listing.amount, error: message });

@@ -1,4 +1,5 @@
 import { BlobNotFoundError, BlobPreconditionFailedError, del, head, put } from "@vercel/blob";
+import { blobDeadline } from "./blob-deadline";
 
 /**
  * How a claim ended. "active": an earlier claim still covers the interval.
@@ -34,7 +35,7 @@ type StoredLease = { claimedAt: number; etag: string };
  */
 async function readLease(): Promise<StoredLease | null> {
   try {
-    const { etag, uploadedAt } = await head(dispatchLeasePath, { abortSignal: AbortSignal.timeout(storageTimeoutMs) });
+    const { etag, uploadedAt } = await head(dispatchLeasePath, { abortSignal: blobDeadline(storageTimeoutMs) });
     if (!etag || etag.startsWith("W/")) throw new Error("Lease storage returned no strong ETag");
     const claimedAt = uploadedAt.getTime();
     // An unknown time must not read as expired: that could start a second run.
@@ -62,7 +63,7 @@ export function blobDispatchLease(): DispatchLease {
       try {
         const written = await put(dispatchLeasePath, JSON.stringify({ claimedAt: new Date(now).toISOString() }), {
           access: "public", addRandomSuffix: false, contentType: "application/json",
-          cacheControlMaxAge: 60, abortSignal: AbortSignal.timeout(storageTimeoutMs),
+          cacheControlMaxAge: 60, abortSignal: blobDeadline(storageTimeoutMs),
           // Compare-and-swap: only the caller whose read is still current wins.
           ...(current ? { ifMatch: current.etag } : { allowOverwrite: false }),
         });
@@ -80,7 +81,7 @@ export function blobDispatchLease(): DispatchLease {
       if (!held) return;
       const etag = held;
       held = null;
-      await del(dispatchLeasePath, { ifMatch: etag, abortSignal: AbortSignal.timeout(storageTimeoutMs) });
+      await del(dispatchLeasePath, { ifMatch: etag, abortSignal: blobDeadline(storageTimeoutMs) });
     },
   };
 }

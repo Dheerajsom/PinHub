@@ -294,7 +294,7 @@ const dialectSignals: Array<{ dialect: Dialect; pattern: RegExp; weight: number 
   { dialect: "circuitpython", pattern: /\bboard\.[A-Z][A-Z0-9_]*\b/, weight: 2 },
   { dialect: "rpi-python", pattern: /\b(?:RPi\.GPIO|gpiozero|lgpio)\b/, weight: 5 },
   // `from RPi import GPIO` never spells `RPi.GPIO`.
-  { dialect: "rpi-python", pattern: /^[ \t]*from[ \t]+RPi[ \t]+import[ \t]+\(?[ \t]*GPIO\b/m, weight: 5 },
+  { dialect: "rpi-python", pattern: /^[ \t]*from[ \t]+RPi[ \t]+import[ \t]+(?:\([ \t]*)?GPIO\b/m, weight: 5 },
   { dialect: "micropython", pattern: /^[ \t]*(?:from[ \t]+machine[ \t]+import|import[ \t]+machine\b)/m, weight: 5 },
   { dialect: "micropython", pattern: /\b(?:Pin\.(?:OUT|IN)|SoftI2C|neopixel\.NeoPixel\([ \t]*Pin)\b/, weight: 2 },
   { dialect: "pico-sdk", pattern: /#include[ \t]*[<"](?:pico\/|hardware\/)/, weight: 5 },
@@ -523,7 +523,7 @@ function addWrite(tally: Tally, name: string) {
 
 /** Identifiers a for-header or Python `for` target declares or writes. */
 function markLoopNames(text: string, tally: Tally) {
-  for (const match of text.matchAll(/([A-Za-z_]\w*)\s*(?:[-+*/%&|^]|<<|>>)?(?:=(?!=)|:(?!:)|\+\+|--)|(?:\+\+|--)\s*([A-Za-z_]\w*)/g)) {
+  for (const match of text.matchAll(/(?<!\w)([A-Za-z_]\w*)\s*(?:[-+*/%&|^]|<<|>>)?(?:=(?!=)|:(?!:)|\+\+|--)|(?:\+\+|--)\s*([A-Za-z_]\w*)/g)) {
     tally.declared.add(match[1] ?? match[2]);
   }
 }
@@ -610,9 +610,12 @@ function valueOf(source: string, masked: string, from: number, to: number): Cons
 
 function collectMacros(source: string, masked: string, constants: Constants) {
   const pattern = /^[ \t]*#[ \t]*(define|undef)[ \t]+([A-Za-z_]\w*)([^\r\n]*)/gm;
+  let continuedTo = 0;
   for (const match of masked.matchAll(pattern)) {
     const [, directive, name, rest] = match;
     const at = match.index ?? 0;
+    // A line that continues the definition above it is not a directive.
+    if (at < continuedTo) continue;
     const events = constants.macros.get(name) ?? [];
     constants.macros.set(name, events);
     if (directive === "undef") {
@@ -625,6 +628,7 @@ function collectMacros(source: string, masked: string, constants: Constants) {
     let to = at + match[0].length;
     // `\` at the end of a line continues the definition.
     while (masked[to - 1] === "\\" && to < masked.length) to = lineEndOf(masked, nextLineStart(masked, to));
+    continuedTo = to;
     const value = valueOf(source, masked, from, to);
     if (!value) {
       events.push({ at });
@@ -774,7 +778,7 @@ function collectPythonConstants(source: string, masked: string, pairs: Int32Arra
     if (depth[at] === 0 || match[0].endsWith(":=")) addWrite(tally, match[1]);
   }
   // `a, b = 1, 2` writes both names.
-  for (const match of masked.matchAll(/^[ \t]*([A-Za-z_]\w*(?:[ \t]*,[ \t]*[A-Za-z_]\w*)+)[ \t]*,?[ \t]*=(?!=)/gm)) {
+  for (const match of masked.matchAll(/^[ \t]*([A-Za-z_]\w*(?:[ \t]*,[ \t]*[A-Za-z_]\w*)+)[ \t]*(?:,[ \t]*)?=(?!=)/gm)) {
     for (const name of match[1].split(",")) addWrite(tally, name.trim());
   }
   for (const match of masked.matchAll(/\bfor\b/g)) {
@@ -863,8 +867,12 @@ type Context = {
   family: Family;
   constants: Constants;
   aliases: ReadonlyMap<string, string>;
-  /** Values already worked out for a definition, by definition and options. */
-  memo: Map<Constant, Map<string, Value | "visiting">>;
+  /** Values already worked out for a definition, by definition and how it was read. */
+  memo: Map<Constant, Map<string, Value>>;
+  /** Definitions being worked out now: meeting one again is a cycle. */
+  visiting: Set<Constant>;
+  /** `stripWrapping` results, so a constant used everywhere is unwrapped once. */
+  stripped: Map<string, string>;
 };
 
 /** Where the value is read (for `#define` order) and whether bare numbers are header positions. */
@@ -976,20 +984,27 @@ function constantValue(name: string, ctx: Context, read: ReadAt, depth: number):
     memo = new Map();
     ctx.memo.set(found, memo);
   }
-  const key = `${read.at}:${read.physical}`;
-  const known = memo.get(key);
   // A constant that refers back to itself, directly or through others.
-  if (known === "visiting") return cycleValue;
+  if (ctx.visiting.has(found)) return cycleValue;
+  // Where it is read matters only when a `#define` can change what a name
+  // means; the depth, because a long chain is cut off at `maxConstantDepth`.
+  const key = `${ctx.constants.macros.size ? read.at : 0}:${read.physical}:${depth}`;
+  const known = memo.get(key);
   if (known) return withVia(known, name);
-  memo.set(key, "visiting");
+  ctx.visiting.add(found);
   const value = evaluate(found.text, ctx, read, depth + 1);
+  ctx.visiting.delete(found);
   memo.set(key, value);
   return withVia(value, name);
 }
 
 function evaluate(text: string, ctx: Context, read: ReadAt, depth = 0): Value {
   if (text.length > maxValueLength || depth > maxConstantDepth) return unfollowedValue;
-  let value = stripWrapping(text, ctx.family);
+  let value = ctx.stripped.get(text);
+  if (value === undefined) {
+    value = stripWrapping(text, ctx.family);
+    ctx.stripped.set(text, value);
+  }
   if (!value) return unfollowedValue;
   if (ctx.family === "python") value = unalias(value, ctx.aliases);
 
@@ -1103,6 +1118,11 @@ function modeUsage(text: string | undefined): Usage {
   return usage.gpio;
 }
 
+/** The mode a call names. Nested calls repeat the code inside them, so a runaway argument is cut. */
+function modeArgument(arg: Arg | undefined): Usage {
+  return modeUsage(arg?.text.slice(0, maxStatementLength));
+}
+
 function positional(call: Call, index: number): Arg | undefined {
   return call.args.filter((arg) => !arg.keyword)[index];
 }
@@ -1147,7 +1167,7 @@ function arduinoRules(call: Call, servos: ReadonlySet<string>): Pick[] {
   }
   switch (name) {
     case "pinMode":
-      return picks([a(0), modeUsage(a(1)?.text)]);
+      return picks([a(0), modeArgument(a(1))]);
     case "digitalWrite":
     case "tone":
     case "noTone":
@@ -1229,7 +1249,7 @@ function picoSdkRules(call: Call): Pick[] {
     case "gpio_init":
       return picks([a(0), usage.gpio]);
     case "gpio_set_dir":
-      return picks([a(0), modeUsage(a(1)?.text)]);
+      return picks([a(0), modeArgument(a(1))]);
     case "gpio_put":
       return picks([a(0), usage.output]);
     case "gpio_get":
@@ -1240,7 +1260,7 @@ function picoSdkRules(call: Call): Pick[] {
       return picks([a(0), usage.input]);
     case "gpio_set_function": {
       const fn = a(1)?.text.trim() ?? "";
-      return picks([a(0), picoFunctionUsage[fn] ?? usage.gpio]);
+      return picks([a(0), Object.hasOwn(picoFunctionUsage, fn) ? picoFunctionUsage[fn] : usage.gpio]);
     }
     case "adc_gpio_init":
       return picks([a(0), usage.adc]);
@@ -1258,7 +1278,7 @@ function espIdfRules(call: Call): Pick[] {
     case "gpio_reset_pin":
       return picks([a(0), usage.gpio]);
     case "gpio_set_direction":
-      return picks([a(0), modeUsage(a(1)?.text)]);
+      return picks([a(0), modeArgument(a(1))]);
     case "gpio_set_level":
       return picks([a(0), usage.output]);
     case "gpio_get_level":
@@ -1288,7 +1308,7 @@ type IdfEvent =
 
 /** A value runs to the next `,` `;` or `}` and may span lines (`(1ULL << 4) |\n (1ULL << 34)`). */
 function fieldValue(masked: string, start: number, length: number): IdfField {
-  return { text: masked.slice(start, start + length).replace(/\s+$/, ""), start };
+  return { text: masked.slice(start, start + length).trimEnd(), start };
 }
 
 /** The designated `.field = value` entries of the initializer between `open` and `close`. */
@@ -1339,7 +1359,7 @@ function gpioConfigUses(masked: string): Array<{ mask: IdfField; mode: string | 
     const start = (found.index ?? 0) + found[0].length - found[3].length;
     events.push({ at: found.index ?? 0, kind: "assign", name: found[1], field: found[2], value: fieldValue(masked, start, found[3].length) });
   }
-  for (const found of masked.matchAll(/\bgpio_config\s*\(\s*&?\s*([A-Za-z_]\w*)\s*\)/g)) {
+  for (const found of masked.matchAll(/\bgpio_config\s*\(\s*(?:&\s*)?([A-Za-z_]\w*)\s*\)/g)) {
     events.push({ at: found.index ?? 0, kind: "apply", name: found[1] });
   }
   // A declaration sorts before the `{` of its own initializer at a later offset.
@@ -1357,18 +1377,19 @@ function gpioConfigUses(masked: string): Array<{ mask: IdfField; mode: string | 
   /** Each name's visible structs, innermost last, with the block depth that declared them. */
   const scopes = new Map<string, Array<{ depth: number; fields: Map<string, IdfField> }>>();
   const visible = (name: string) => scopes.get(name)?.at(-1);
-  let depth = 0;
+  /** The names each open block declares, so closing one touches only its own. */
+  const declared: string[][] = [[]];
   for (const event of events) {
-    if (event.kind === "open") depth += 1;
+    if (event.kind === "open") declared.push([]);
     else if (event.kind === "close") {
-      depth = Math.max(0, depth - 1);
-      for (const stack of scopes.values()) {
-        while (stack.length && stack.at(-1)!.depth > depth) settle(stack.pop()!.fields);
-      }
+      // An unmatched `}` closes nothing: names at file scope stay visible.
+      if (declared.length > 1) for (const name of declared.pop()!) settle(scopes.get(name)?.pop()?.fields);
     } else if (event.kind === "declare") {
+      const depth = declared.length - 1;
       const stack = scopes.get(event.name) ?? [];
       // Redeclared in the same block (two functions at file scope are each a block).
       if (stack.at(-1)?.depth === depth) settle(stack.pop()!.fields);
+      else declared[depth].push(event.name);
       stack.push({ depth, fields: new Map(event.fields) });
       scopes.set(event.name, stack);
     } else if (event.kind === "assign") {
@@ -1432,7 +1453,7 @@ function micropythonRules(call: Call): Pick[] {
   switch (name) {
     case "Pin":
       // Pin.board.X / machine.Pin(...) — a plain Pin(...) states its mode.
-      return picks([a(0), modeUsage(keyword(call, "mode")?.text ?? a(1)?.text)]);
+      return picks([a(0), modeArgument(keyword(call, "mode") ?? a(1))]);
     case "Signal":
       return picks([a(0), usage.gpio]);
     case "ADC":
@@ -1527,7 +1548,7 @@ function rpiGpioRules(call: Call): Pick[] {
   const a = (i: number) => positional(call, i);
   switch (tail(call.callee)) {
     case "setup":
-      return picks([a(0), modeUsage(a(1)?.text)]);
+      return picks([a(0), modeArgument(a(1))]);
     case "output":
       return picks([a(0), usage.output]);
     case "input":
@@ -1654,7 +1675,7 @@ export function scanCode(input: string, chosen?: Dialect | null): ScanResult {
   const aliases = family === "python" ? pythonAliases(masked) : new Map<string, string>();
   const rpiNumbering = dialect === "rpi-python" ? rpiNumberingMode(masked, aliases) : "bcm";
   const rpiBoardNumbering = rpiNumbering === "board";
-  const ctx: Context = { dialect, family, constants, aliases, memo: new Map() };
+  const ctx: Context = { dialect, family, constants, aliases, memo: new Map(), visiting: new Set(), stripped: new Map() };
   const starts = lineStarts(source);
 
   const refs: PinRef[] = [];
@@ -1742,16 +1763,21 @@ export function scanCode(input: string, chosen?: Dialect | null): ScanResult {
 
   if (dialect === "esp-idf") {
     for (const match of masked.matchAll(/\.([a-z_]+)[ \t]*=[ \t]*([^,;}\r\n]+)/g)) {
+      if (!Object.hasOwn(idfFields, match[1])) continue;
       const use = idfFields[match[1]];
-      if (!use) continue;
       const start = (match.index ?? 0) + match[0].length - match[2].length;
       const text = source.slice(start, start + match[2].length).trimEnd();
       record({ arg: { text, start, end: start + text.length }, usage: use });
     }
     // The bits of a gpio_config_t's pin_bit_mask name pins; the struct's
     // `.mode` at the gpio_config() call that applies it says how they are used.
+    const read = new Set<string>();
     for (const { mask, mode } of gpioConfigUses(masked)) {
       const use = modeUsage(mode);
+      // One struct applied many times sets its pins once per mode.
+      const key = `${mask.start}:${use.label}`;
+      if (read.has(key)) continue;
+      read.add(key);
       for (const bit of mask.text.matchAll(/(?:1ULL\s*<<\s*|BIT64\s*\(\s*)([A-Za-z_0-9]+)/g)) {
         const start = mask.start + (bit.index ?? 0) + bit[0].length - bit[1].length;
         record({ arg: { text: bit[1], start, end: start + bit[1].length }, usage: use });

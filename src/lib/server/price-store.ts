@@ -1,6 +1,7 @@
 import { get, put } from "@vercel/blob";
 import { boardPrices } from "../board-prices";
 import { maxPriceSnapshotBytes, mergePriceSnapshot, parsePriceSnapshot, priceSnapshotPath, readPriceSnapshot, type PriceResponse, type PriceSnapshot } from "../price-snapshot";
+import { blobDeadline } from "./blob-deadline";
 
 export function priceStoreConfigured(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
@@ -25,7 +26,7 @@ export async function writeStoredPrices(snapshot: PriceSnapshot, etag?: string) 
   if (new TextEncoder().encode(body).length > maxPriceSnapshotBytes) throw new Error("Price snapshot exceeds size limit");
   return put(priceSnapshotPath, body, {
     access: "public", addRandomSuffix: false, contentType: "application/json",
-    cacheControlMaxAge: 60, abortSignal: AbortSignal.timeout(15_000),
+    cacheControlMaxAge: 60, abortSignal: blobDeadline(15_000),
     // Public reads may be cached for 60s. Compare that read's ETag at the
     // origin: a stale read fails publication rather than overwriting newer data.
     ...(etag ? { ifMatch: etag } : { allowOverwrite: false }),
